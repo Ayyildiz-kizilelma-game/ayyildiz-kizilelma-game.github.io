@@ -126,11 +126,12 @@ V2.62'deki reklamlar Google'ın **deneme reklamlarıdır**: gelir getirmez, ama 
 Play Console → **Politika → Uygulama içeriği**:
 
 - **Gizlilik politikası:** `https://ayyildiz-kizilelma-game.github.io/privacy.html`
+- **Reklamlar (V2.81):** AdMob hesabı bağlanana kadar oyun reklam göstermiyor (yalnız kendi tanıtım kartları) ve AdMob başlatılmıyor; bu sürede formda **Hayır** seçilebilir. AdMob açılınca aşağıdaki gibi **Evet**.
 - **Reklamlar:** **Evet**, reklam içeriyor (AdMob; ödüllü ve seyrek geçiş reklamı, afiş yok).
 - **Uygulama erişimi:** Bütün işlevler kısıtlamasız (hesap isteğe bağlı, misafir olarak oynanır).
 - **İçerik derecelendirmesi (IARC anketi):** kategori *Oyun*. Şiddet: gerçekçi olmayan askerî araç çatışması, insan
   karakter yok, kan yok. Kullanıcı etkileşimi: **Evet** (çok oyunculu sohbet ve sesli sohbet). Konum paylaşımı: Hayır.
-  Dijital satın alma: V2.81'ten sonra **Evet** (kozmetik ürünler). Beklenen sonuç: PEGI 7–12 / Herkes 10+.
+  Dijital satın alma: V2.82'ten sonra **Evet** (kozmetik ürünler). Beklenen sonuç: PEGI 7–12 / Herkes 10+.
 - **Hedef kitle:** **13 yaş ve üstü** seç. Çok oyunculu sohbet olduğu için 13 yaş altını seçmek Aileler politikasının
   ek şartlarını getirir.
 - **Veri güvenliği:**

@@ -3,7 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="V2.80">
+<meta name="game-version" content="V2.81">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ay Yıldız: Hedef Kızıl Elma</title>
 <meta name="theme-color" content="#a10d1c">
@@ -1301,8 +1301,18 @@ canvas.ckrain{ pointer-events:none; }
 }
 /* bilgisayar: önceki/sonraki okları bilgi sütununun değil, uçağın iki yanında */
 @media (min-height:521px) and (min-width:761px){ #hangarUI .navb.prev{ left:calc(62% + 8px); } }
+/* V2.81 tanıtım kartı (reklam yerine) */
+.adsim.house{ background:rgba(4,9,18,.9); backdrop-filter:blur(4px); text-align:left; }
+.adsim.house .hcard{ width:min(460px,92vw); max-height:94vh; overflow:auto; background:var(--surf2); border:1px solid var(--edge); border-radius:var(--r3); padding:20px 22px; box-shadow:var(--glow); }
+.adsim.house small{ font-size:10px; letter-spacing:.22em; color:#ff8a8a; opacity:1; }
+.adsim.house b{ font-size:24px; margin:6px 0 8px; }
+.adsim.house .hd{ font-size:14px; line-height:1.5; color:#c9d6e2; margin:0 0 14px; }
+.adsim.house .hsw{ display:flex; gap:6px; margin:4px 0 10px; } .adsim.house .hsw i{ width:26px; height:26px; border-radius:50%; border:1px solid rgba(255,255,255,.35); display:inline-block; }
+.adsim.house .hbar{ height:4px; border-radius:2px; background:rgba(255,255,255,.12); overflow:hidden; margin:0 0 14px; } .adsim.house .hbar i{ display:block; height:100%; width:0; background:var(--red); transition:width 5s linear; }
+.adsim.house .hbtns{ display:flex; gap:10px; justify-content:flex-end; } .adsim.house .hbtns .btn{ padding:10px 18px; font-size:14px; } .adsim.house .hbtns .btn:disabled{ opacity:.55; cursor:default; }
+@media (max-height:420px){ .adsim.house .hcard{ padding:14px 16px; } .adsim.house b{ font-size:20px; } .adsim.house .hd{ font-size:13px; margin-bottom:10px; } }
 </style>
-<link rel="preload" href="oyun.js?v=V2.80" as="script">
+<link rel="preload" href="oyun.js?v=V2.81" as="script">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1870,6 +1880,6 @@ canvas.ckrain{ pointer-events:none; }
   <p class="vr" id="prepVr"></p>
 </div>
 <script src="vendor/three-r187/three.min.js"></script>
-<script src="oyun.js?v=V2.80"></script>
+<script src="oyun.js?v=V2.81"></script>
 </body>
 </html>

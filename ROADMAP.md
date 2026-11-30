@@ -1,6 +1,6 @@
 # Yol haritası — Ay Yıldız: Hedef Kızıl Elma
 
-Tek yol haritası (V2.40'ta birleştirildi). Yayındaki sürüm: V2.80 · son güncelleme: 30 Kasım 2026
+Tek yol haritası (V2.40'ta birleştirildi). Yayındaki sürüm: V2.81 · son güncelleme: 30 Kasım 2026
 
 Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurallar, bütün dönemlerin özeti ve düzen döneminin (V2.12–V2.40) her sürümünün hedefi ile sonucu. Eski planların tam metni [docs/arsiv](docs/arsiv/) klasöründe duruyor. Her sürümün ayrıntısı [CHANGELOG.md](CHANGELOG.md) dosyasında, dönemlere ayrılmış özeti [docs/SURUM-GECMISI.md](docs/SURUM-GECMISI.md) dosyasında.
 
@@ -18,7 +18,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 - **Sıralama (V2.68):** Kariyer → Sıralama: haftalık ve toplam TP, yarış rekorları, birlik yarışı (bulutta, Pazartesi başlayan haftalar).
 - **Sezonlar (V2.69):** Kariyer → Harekât Kartı; ilk sezon "Çanakkale Geçilmez" 18 Mart 2027'de, o güne kadar Hazırlık Dönemi. Günlük ödül ve Harekât'ta kaldığın yerden devam.
 - **Filolar (V2.70):** Kariyer → Filo; en çok 30 pilot, haftalık filo hedefi, sıralamada etiket.
-- **Gece Görev Paketi (V2.71):** beş gece görevi, ilk görev ücretsiz; satın alma V2.81'de.
+- **Gece Görev Paketi (V2.71):** beş gece görevi, ilk görev ücretsiz; satın alma V2.82'de.
 - **Gerçekçi uçuş (V2.72):** Ayarlar → Uçuş → Uçuş modeli: Arcade / Gerçekçi.
 - **Tıklanabilir kokpit (V2.73):** KAAN, Hürjet, Hürkuş kokpitinde iniş takımı, MASTER ARM, fırlatma kolu, flare, silah seçimi, gece görüş; harita ölçeği.
 - **Kokpitler 2.0 (V2.74):** her insanlı uçak ve helikopterin kendi kokpiti; İHA'larda sensör ve yer kontrol istasyonu görünümü.
@@ -73,7 +73,8 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V2.78 | Gidilebilir yer kontrol istasyonu: üste konteyner, harekât merkezi, mobil kamyon; yeni EO/IR kamera görünümü (oyuncu isteği, 26 Kasım) | ✅ |
 | V2.79 | Öneriler: lazer işaretleme, ekip modu (pilot + operatör), fotoğraf modu, camda yağmur, kask ekranı, İHA kalkışı, kapı topçusu ateşi (oyuncu isteği, 26 Kasım) | ✅ |
 | V2.80 | Arayüz düzeltmeleri: menülerde kalan kamera çipi, hangar çakışmaları (bilgisayar ve telefon), telefonda uçuş göstergesi (pusula, mesajlar, sayaçlar), Kontroller penceresi, günlük ödül yalnız ana menüde (arayüz analizi, 30 Kasım) | ✅ |
-| V2.81 | Gelir yolu 3 — Google Play satın alımları (Play Billing) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
+| V2.81 | Reklam yerine tanıtım kartları: AdMob hesabı yokken ödüllü reklamın yerine oyunun kendi 5 sn'lik tanıtım kartları (web ve uygulama), aynı ödüller, geçiş reklamı yok, AdMob başlamaz; emülatör denemesinde reklam artık yayını durdurmuyor (oyuncu kararı, 30 Kasım) | ✅ |
+| V2.82 | Gelir yolu 3 — Google Play satın alımları (Play Billing) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**
 - Her model, Defence Turk sayfasındaki fotoğraflara bakılarak ve gerçek ölçülerle yeniden yapılır. Fotoğraflar oyuna konmaz, yalnız görsel kaynak olarak kullanılır; sayısal veriler atıfla kullanılır.
@@ -84,6 +85,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 ## Gelir planı (oyuncu kararı, 21 Kasım)
 
 - **Oyun ücretsiz kalır, para güç satın almaz.** Uçak, silah ya da güç satılmaz; uçaklar ilerledikçe açılır. Oyun içi para birimi yok, ürünler doğrudan satılır.
+- **Şimdilik tanıtım kartları (V2.81, oyuncu kararı 30 Kasım):** AdMob hesabı olmadığı için ödüllü reklam yerine oyunun kendi tanıtım kartları gösteriliyor; ödüller aynı, gelir yok. AdMob kimlikleri `ag/reklam.js` → `ADS.ids` alanına yazılıp `ADS.test=false` yapılınca reklamlar geri gelir. Unity sürümünde Unity Ads de seçenek (Google hesabı gerekmez).
 - **Ödüllü reklam (asıl gelir, isteğe bağlı):** 2× TP, 2× günlük ödül, Harekât'ta kaldığın yerden devam, kaplamayı 24 saat deneme. V2.62'de 2× TP ve 24 saat kaplama denemesi, V2.69'da 2× günlük ödül ve Harekât'ta kaldığın yerden devam geldi.
 - **Ara reklam (az):** yalnız görev aralarında, en çok 5 dakikada bir, ilk oturumda hiç. Afiş (banner) reklam yok.
 - **Satın alımlar:** Reklamsız, kaplama paketleri, birlik/pilot görünümleri, Harekât Kartı (sezon), görev paketleri (ör. Gece Görev Paketi), Destekçi paketi.

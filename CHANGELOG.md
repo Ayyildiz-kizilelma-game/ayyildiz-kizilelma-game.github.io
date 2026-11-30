@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.81 — 2026-11-30 · Reklam yerine tanıtım kartları
+- **Reklam yerine tanıtım:** AdMob hesabı bağlanana kadar ödüllü reklamın yerine oyunun kendi 5 saniyelik tanıtım kartları gösteriliyor (mağaza paketleri, Harekât Kartı, Gece Görev Paketi, filolar, çok oyunculu, yeni sürüm). Ödüller aynı: görev sonu 2× TP, 2× günlük ödül, Harekât'ta kaldığın yerden devam, kaplama paketini 24 saat deneme. Artık web'de de çalışıyor.
+- Geçiş reklamı yok; AdMob başlatılmıyor ve reklam izni sorulmuyor.
+- Telefona güncelleme gönderen emülatör denemesi, yüklenmeyen deneme reklamı yüzünden artık durmuyor.
+- Google Play satın alımları V2.82'ye kaydı.
+
 ## V2.80 — 2026-11-30 · Arayüz düzeltmeleri
 - **Kamera çipi:** uçuştan Duraklat → Ana menü ile dönünce "🎥 Takip" düğmesi artık menülerde kalmıyor.
 - **Hangar (bilgisayar):** uçak adı sınıf filtresinin üstüne binmiyor; kısa ekranlarda boya düğmeleri yalnız renk olarak görünüyor. Önceki/sonraki okları bilgi sütununun değil, uçağın iki yanında.

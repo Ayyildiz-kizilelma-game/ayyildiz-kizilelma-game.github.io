@@ -1,7 +1,7 @@
 let ok=0,bad=0; function T_(n,c,i){ if(c){ok++;} else {bad++; console.log('FAIL',n,i===undefined?'':i);} }
 /* V2.62: Android app shell (Capacitor) and ads — web side behaves as before, app pieces are testable without a phone */
 T_('web: not native',APP.native===false&&ADS.native===false);
-T_('web: no ads offered to guests',!adsOfferable());
+T_('web: tanıtım offered instead of ads (V2.81)',adsOfferable()&&ADS.house===true);
 const t=appBridgeTarget('?uyg=giris','#access_token=AAA&refresh_token=BBB&expires_in=3600');
 T_('bridge: intent link to the app package',/^intent:\/\/giris\?at=AAA&rt=BBB#Intent;scheme=tr\.ayyildiz\.hedefkizilelma;package=tr\.ayyildiz\.hedefkizilelma;end$/.test(t),t);
 T_('bridge: error passed on',/hata=/.test(appBridgeTarget('?uyg=giris','#error=access_denied')));

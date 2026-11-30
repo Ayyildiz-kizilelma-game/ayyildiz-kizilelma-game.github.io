@@ -17,7 +17,7 @@ function goTake(x2,ms){ const s=goState(ms); if(s.taken) return 0; const st=accP
 function goRender(){ const el=$('goBody'); if(!el) return; const s=goState(), ad=typeof adsOfferable==='function'&&adsOfferable(), no=typeof adsNoAds==='function'&&adsNoAds();
   el.innerHTML='<p class="mgn">'+s.day+'. gün · her gün gelirsen ödül büyür; bir gün kaçarsa 1. günden başlar.</p><div class="godays">'+GO_TP.map(function(v,i){ const d=i+1;
       return '<span class="'+(d<s.day?'got':d===s.day?'now':'')+'"><small>'+d+'. gün</small><b>'+v+'</b><em>TP</em></span>'; }).join('')+'</div>'+
-    '<div class="stack"><button class="btn primary" type="button" data-go="1">+'+s.tp+' TP al</button>'+(ad?'<button class="btn gold" type="button" data-go="2">'+(no?'⭐ 2× al':'🎬 Reklam izle · 2× al')+' (+'+s.tp*2+' TP)</button>':'')+'</div>'; }
+    '<div class="stack"><button class="btn primary" type="button" data-go="1">+'+s.tp+' TP al</button>'+(ad?'<button class="btn gold" type="button" data-go="2">'+(no?'⭐ 2× al':adsLabel()+'2× al')+' (+'+s.tp*2+' TP)</button>':'')+'</div>'; }
 function goOpen(){ const s=goState(); if(s.taken) return false; let el=$('goUI'); if(!el&&document.createElement){ el=document.createElement('div'); el.id='goUI'; el.className='modal hidden';
     el.innerHTML='<div class="card relcard gocard"><h2>🎁 Günlük ödül</h2><div id="goBody"></div></div>'; document.body.appendChild(el); MODALS.push('goUI');
     el.addEventListener('click',function(e){ const b=e.target.closest('button[data-go]'); if(!b||GO.busy) return;
@@ -45,7 +45,7 @@ function cdvBtn(show){ const card=$('missionEnd')&&$('missionEnd').querySelector
       CDV.go=true; b.classList.add('hidden'); const r=$('btnMRetry'); if(r){ r._adPass=true; r.click(); } }); });
     const stk=card.querySelector('.stack'); card.insertBefore(b,stk||null); }
   b.disabled=false; const ok=show&&typeof adsOfferable==='function'&&adsOfferable(); b.classList.toggle('hidden',!ok);
-  if(ok) b.textContent=(typeof adsNoAds==='function'&&adsNoAds()?'⭐ ':'🎬 Reklam izle · ')+'kaldığın yerden devam ('+cdvText(CDV.prog,CDV.ch._D)+')'; }
+  if(ok) b.textContent=(typeof adsNoAds==='function'&&adsNoAds()?'⭐ ':adsLabel())+'kaldığın yerden devam ('+cdvText(CDV.prog,CDV.ch._D)+')'; }
 endMission=HOOK.wrap('endMission','ag/gunluk-odul#cdv',function(next){ return function(ok){ const ch=typeof CAMP!=='undefined'?CAMP.run:null, was=M.done;
   const hit=!was&&ch&&ch._D&&M&&M.id==='dyn'&&DYN.cur===ch._D, prog=hit?cdvProg():null; const r=next.apply(this,arguments);
   if(!was&&M.done){ if(hit&&!ok&&cdvHas(prog)){ CDV.ch=ch; CDV.prog=prog; cdvBtn(true); } else { CDV.ch=null; CDV.prog=null; cdvBtn(false); } } return r; }; },endMission);

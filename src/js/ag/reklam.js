@@ -13,12 +13,19 @@ const ADS={native:false, sim:false, ok:false, rewReady:false, intReady:false, bu
 try{ const s=JSON.parse(stGet('ayy-reklam')||'{}'); if(s&&typeof s==='object') Object.assign(ADS.st,s); }catch(e){}
 ADS.native=!!(APP.native&&APP.P.AdMob);
 try{ ADS.sim=!ADS.native&&/[?&]reklam=dene\b/.test(location.search); }catch(e){}
+/* V2.81: no AdMob account yet → "tanıtım" mode, on the web and in the app: instead of an ad the player watches a 5-second card
+   about the game itself (store packs, season card, night missions, squadrons, the newest version) and gets the same reward.
+   AdMob does not start (no ad id, no consent notice) and there are no interstitials. When the real AdMob ids are written into
+   ADS.ids and ADS.test becomes false, the AdMob path below comes back by itself. */
+ADS.house=ADS.test&&!ADS.sim;
+if(ADS.house) console.log('[AyYildiz] tanıtım modu: reklam yerine oyun içi tanıtım');
+function adsLabel(){ return ADS.house?'🎬 Tanıtım izle · ':'🎬 Reklam izle · '; }
 ADS.st.runs=(ADS.st.runs||0)+1;
 function adsSave(){ try{ stSet('ayy-reklam',JSON.stringify(ADS.st)); }catch(e){} }
 adsSave();
 function adsNoAds(){ return typeof entOwns==='function'&&entOwns('reklamsiz'); }
 /* a rewarded offer can be shown: the player owns Reklamsız (reward without ad) or an ad can be shown */
-function adsOfferable(){ return adsNoAds()||ADS.sim||(ADS.native&&ADS.ok); }
+function adsOfferable(){ return adsNoAds()||ADS.sim||ADS.house||(ADS.native&&ADS.ok); }
 function adsNpa(){ return ADS.st.pers!=='evet'; }
 function adsPrepare(kind){ if(!ADS.native||!ADS.ok) return; const A=APP.P.AdMob, o={adId:ADS.ids[kind], isTesting:ADS.test, npa:adsNpa(), immersiveMode:true};
   (kind==='rew'?A.prepareRewardVideoAd(o):A.prepareInterstitial(o)).then(function(){ ADS[kind+'Ready']=true; console.log('[AyYildiz] reklam hazır: '+kind); })
@@ -36,9 +43,29 @@ function adsSimShow(kind){ return new Promise(function(res){ const d=document.cr
   d.innerHTML='<div><small>DENEME REKLAMI</small><b>'+(kind==='rew'?'Ödüllü reklam':'Geçiş reklamı')+'</b><p id="adsimT">'+left+'</p><button class="btn" type="button">Kapat</button></div>';
   document.body.appendChild(d); const t=setInterval(function(){ left--; const e=d.querySelector('#adsimT'); if(e) e.textContent=left>0?left:'✓'; if(left<=0) clearInterval(t); },1000);
   d.querySelector('button').addEventListener('click',function(){ clearInterval(t); d.remove(); res(left<=0); }); }); }
+/* ---- V2.81 tanıtım: one card from the game's own news, 5 s, then "Ödülü al" (resolves true) or "Vazgeç" (false) */
+const HOUSE={i:-1};
+function adsHousePool(){ const L=[], own=function(id){ return typeof entOwns==='function'&&entOwns(id); }, sw=function(id){ try{ return typeof magSw==='function'?magSw(id):''; }catch(e){ return ''; } };
+  if(typeof STORE!=='undefined') STORE.forEach(function(p){ if(!own(p.id)&&p.id!=='reklamsiz') L.push({k:p.tur.toUpperCase()+' · MAĞAZA',t:p.ad,d:p.ne,sw:sw(p.id)}); });
+  L.push({k:'SEZON',t:'Harekât Kartı',d:'Kariyerde kazandığın her TP sezon puanı da sayılır. İlk sezon 18 Mart\'ta başlıyor; ücretsiz yolda TP, amblem ve kaplama var. Kariyer → Harekât Kartı.'});
+  if(!own('gece')) L.push({k:'GÖREV PAKETİ',t:'Gece Görev Paketi',d:'Beş gece görevi: keşif, İHA avı, gece taarruzu, deniz devriyesi, refakat. İlki ücretsiz. Kariyer → Gece Görev Paketi.'});
+  L.push({k:'BİRLİKTE UÇ',t:'Filolar',d:'Teğmen rütbesinden sonra kendi filonu kur ya da birine katıl. Haftalık filo hedefini tutturan herkes TP kazanır. Kariyer → Filo.'});
+  L.push({k:'ÇOK OYUNCULU',t:'Arkadaşınla aynı gökyüzünde',d:'Çok Oyunculu → Oda kur, çıkan 5 harfli kodu gönder. 4 kişiye kadar, sesli sohbetle.'});
+  try{ if(typeof RELNOTES!=='undefined'&&RELNOTES[0]) L.push({k:'YENİ · '+RELNOTES[0].v,t:RELNOTES[0].t,d:'Bütün yenilikler: ana menü → Yenilikler.'}); }catch(e){}
+  return L; }
+function adsHouseShow(why){ return new Promise(function(res){ if(!document.createElement){ res(true); return; }
+  const L=adsHousePool(); HOUSE.i=(HOUSE.i+1)%L.length; const c=L[HOUSE.i]; let left=5;
+  const d=document.createElement('div'); d.className='adsim house';
+  d.innerHTML='<div class="hcard"><small>TANITIM · '+c.k+'</small><b>'+c.t+'</b>'+(c.sw?'<div class="hsw">'+c.sw+'</div>':'')+'<p class="hd">'+c.d+'</p>'+
+    '<div class="hbar"><i></i></div><div class="hbtns"><button class="btn" type="button" data-h="0">Vazgeç</button><button class="btn primary" type="button" data-h="1" disabled>Ödül '+left+' sn sonra</button></div></div>';
+  document.body.appendChild(d); const ok=d.querySelector('[data-h="1"]'), bar=d.querySelector('.hbar i'); if(bar) setTimeout(function(){ void bar.offsetWidth; bar.style.width='100%'; },50);
+  const t=setInterval(function(){ left--; if(left>0){ ok.textContent='Ödül '+left+' sn sonra'; return; } clearInterval(t); ok.disabled=false; ok.textContent='Ödülü al'; try{ ok.focus(); }catch(e){} },1000);
+  d.addEventListener('click',function(e){ const b=e.target.closest('button[data-h]'); if(!b||b.disabled) return; clearInterval(t); d.remove();
+    console.log('[AyYildiz] tanıtım ('+why+'): '+(b.dataset.h==='1'?'ödül':'vazgeçti')); res(b.dataset.h==='1'); }); }); }
 /* ---- rewarded: resolves true when the reward is earned */
 function adsReward(why){ if(adsNoAds()) return Promise.resolve(true);
   if(ADS.sim) return adsSimShow('rew');
+  if(ADS.house) return adsHouseShow(why);
   if(!ADS.native||!ADS.ok||!ADS.rewReady){ toast('Reklam henüz hazır değil, biraz sonra tekrar dene','#ffc24a'); if(ADS.native&&ADS.ok) adsPrepare('rew'); return Promise.resolve(false); }
   const A=APP.P.AdMob; ADS.rewReady=false; let got=false, hs=[];
   return new Promise(function(res){ let done=false; const fin=function(){ if(done) return; done=true; hs.forEach(function(h){ try{ h.remove(); }catch(e){} }); setTimeout(function(){ adsPrepare('rew'); },500); res(got); };
@@ -47,7 +74,7 @@ function adsReward(why){ if(adsNoAds()) return Promise.resolve(true);
       .then(function(r){ if(r) got=true; }).catch(function(e){ ADS.err=e&&e.message||String(e); fin(); }); })
     .then(function(ok){ console.log('[AyYildiz] ödüllü reklam ('+why+'): '+(ok?'ödül':'ödül yok')); return ok; }); }
 /* ---- interstitial: only when leaving a finished mission */
-function adsInterDue(){ return !adsNoAds()&&(ADS.sim||(ADS.native&&ADS.ok&&ADS.intReady))&&ADS.st.runs>1&&Date.now()-ADS.lastInter>5*60e3; }
+function adsInterDue(){ return !adsNoAds()&&!ADS.house&&(ADS.sim||(ADS.native&&ADS.ok&&ADS.intReady))&&ADS.st.runs>1&&Date.now()-ADS.lastInter>5*60e3; }
 function adsInter(){ if(!adsInterDue()) return Promise.resolve(false); ADS.lastInter=Date.now();
   if(ADS.sim) return adsSimShow('int').then(function(){ return true; });
   const A=APP.P.AdMob; ADS.intReady=false; let hs=[];
@@ -63,7 +90,7 @@ function adsDoubleBtn(){ const card=$('missionEnd')&&$('missionEnd').querySelect
     b.addEventListener('click',function(){ if(ADX.used||ADX.xp<=0) return; b.disabled=true; adsReward('2x TP').then(function(ok){ if(!ok){ b.disabled=false; return; }
       ADX.used=true; careerAdd(ADX.xp,null,'Ödüllü reklam: 2× TP'); b.textContent='✓ +'+ADX.xp+' TP eklendi'; toast('+'+ADX.xp+' TP','#7dffb0'); }); });
     const st=card.querySelector('.stack'); card.insertBefore(b,st||null); }
-  b.disabled=false; b.textContent=(adsNoAds()?'⭐ ':'🎬 Reklam izle · ')+'TP\'yi ikiye katla (+'+ADX.xp+' TP)'; b.classList.toggle('hidden',!(ADX.xp>=20&&adsOfferable())); }
+  b.disabled=false; b.textContent=(adsNoAds()?'⭐ ':adsLabel())+'TP\'yi ikiye katla (+'+ADX.xp+' TP)'; b.classList.toggle('hidden',!(ADX.xp>=20&&adsOfferable())); }
 /* the reward to double = the TP this mission's end gave (the ÖDÜL line of the report) */
 endMission=HOOK.wrap('endMission','ag/reklam#adsDouble',function(next){ return function(ok){ const was=M.done, p0=(accProfile().xp||0), r=next.apply(this,arguments);
   if(!was&&M.done){ ADX.used=false; ADX.xp=ok&&!NET.on?Math.round((accProfile().xp||0)-p0):0; adsDoubleBtn(); } return r; }; },endMission);
@@ -80,5 +107,5 @@ function adsPrefOpen(first){ let el=$('adsUI'); if(!el){ el=document.createEleme
   const more=$('adsMore'); if(more) more.innerHTML=ADS.consent&&ADS.consent.privacyOptionsRequirementStatus==='REQUIRED'?'<button class="btn ghost" type="button" data-ump="1">Google izin ayarları</button>':'';
   el.classList.remove('hidden'); }
 /* show the notice once the menu is up (not over the loading screen), then start the ads */
-if(ADS.native||ADS.sim){ const wait=setInterval(function(){ if(typeof state==='undefined'||state!=='menu'||(typeof BOOT!=='undefined'&&!BOOT.done)||anyModalOpen()||(typeof GUN!=='undefined'&&!GUN.checked)) return; clearInterval(wait);
+if((ADS.native&&!ADS.house)||ADS.sim){ const wait=setInterval(function(){ if(typeof state==='undefined'||state!=='menu'||(typeof BOOT!=='undefined'&&!BOOT.done)||anyModalOpen()||(typeof GUN!=='undefined'&&!GUN.checked)) return; clearInterval(wait);
     if(!ADS.st.pers) adsPrefOpen(true); else adsStart(); },1500); }
