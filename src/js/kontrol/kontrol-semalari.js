@@ -73,7 +73,18 @@ function renderCtlHelp(){ const el=$('ctlHelp'); if(!el) return;
       h+='<li><span class="k">'+L.map(function(c){ return '<kbd>'+(dev==='kb'?keyName(c):padName(c))+'</kbd>'; }).join('')+'</span>'+a[1]+'</li>'; }); h+='</ul>'; });
     if(dev==='kb') h+='<h4>Sabit tuşlar</h4><ul class="keys"><li><span class="k"><kbd>1</kbd>–<kbd>5</kbd></span>Silah seç (uçuşta) · başlangıç yeri (başlat ekranında) · tekrar hızı (tekrar izlerken)</li><li><span class="k"><kbd>↑</kbd><kbd>↓</kbd><kbd>Enter</kbd><kbd>Esc</kbd></span>Menülerde gezin, seç, geri</li><li><span class="k"><kbd>Fare</kbd></span>Sürükle: kamerayı döndür · tekerlek: yakınlaş</li></ul>';
     return h+'</div>'; };
-  el.innerHTML=col('kb','Klavye ve fare')+col('pad','Kumanda (Xbox / PlayStation)')+'<p class="lnote" style="grid-column:1/-1">Tuşları <b>Ayarlar → Kontroller</b> bölümünden değiştirebilirsin.</p>'; }
+  const tc=(function(){ try{ return lastIn==='touch'||!!DEV.mobile; }catch(e){ return false; } })();   /* V2.80: on a phone the touch layout comes first */
+  el.innerHTML=(tc?ctlTouchCol():'')+col('kb','Klavye ve fare')+col('pad','Kumanda (Xbox / PlayStation)')+'<p class="lnote" style="grid-column:1/-1">Tuşları <b>Ayarlar → Kontroller</b> bölümünden değiştirebilirsin.</p>'; }
+function ctlTouchCol(){ return '<div><h3>Dokunmatik</h3><ul class="keys">'+
+  '<li><span class="k"><kbd>Sol</kbd></span>Dokunduğun yerde kumanda çubuğu açılır: burun ve yatış</li>'+
+  '<li><span class="k"><kbd>GAZ</kbd></span>Sağdaki kaydırıcı; en üstte art yakıcı</li>'+
+  '<li><span class="k"><kbd>ATEŞ</kbd></span>Seçili silahı ateşler</li>'+
+  '<li><span class="k"><kbd>Silah kutuları</kbd></span>Alttaki kutuya dokun: silah değiştir</li>'+
+  '<li><span class="k"><kbd>FLARE</kbd><kbd>TEKER</kbd></span>Karşı tedbir · iniş takımı</li>'+
+  '<li><span class="k"><kbd>◀</kbd><kbd>▶</kbd></span>Dümen (sola, sağa dönüş)</li>'+
+  '<li><span class="k"><kbd>Üst sıra</kbd></span>Duraklat, Harita, Telsiz, Kamera, Görüş, Duman</li>'+
+  '<li><span class="k"><kbd>Sürükle</kbd></span>Boş yerde: kamerayı döndür</li></ul>'+
+  '<p class="lnote">Düzeni <b>Ayarlar → Kontroller → Dokunmatik</b> bölümünden değiştirebilirsin.</p></div>'; }
 /* ---- settings UI (Settings → Controls): device tabs, scheme chips, rebinding by pressing a key / button */
 const CUI={dev:'kb', scheme:'air', cap:null};
 function ctlUI(){ const host=$('ctlUI'); if(!host) return;

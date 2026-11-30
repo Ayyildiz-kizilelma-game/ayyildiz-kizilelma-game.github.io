@@ -123,3 +123,5 @@ function camxOverlay(){ try{ camxDom(); }catch(e){} if(!CAMX.ov) return; const o
   const n=CAMX.ov.querySelector('.cxn'); if(n&&n.style) n.style.transform='rotate('+(-az)+'deg)';
   const cv=CAMX.ov.querySelector('.cxmap'); fwdOf(S.q,vF); if(cv) eoirMap(cv,Math.atan2(vF.x,-vF.z)); }
 function camFwdX(){ return cxV2.set(0,0,-1).applyQuaternion(camera.quaternion).x; } function camFwdZ(){ return cxV2.set(0,0,-1).applyQuaternion(camera.quaternion).z; }
+/* V2.80: the chip follows every screen change, so it never stays over the menus after Pause → Ana menü */
+showScreen=HOOK.wrap('showScreen','ucus/kamera-acilari#_camxScreen',function(next){ return function(n){ const r=next(n); try{ camxDom(); }catch(e){} return r; }; },showScreen);

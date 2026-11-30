@@ -27,6 +27,7 @@ function goOpen(){ const s=goState(); if(s.taken) return false; let el=$('goUI')
   if(!el) return false; goRender(); el.classList.remove('hidden'); GO.shown=s.today; return true; }
 /* shown once a day when the menu is calm: loading done, account settled, no update card or ads notice open */
 setInterval(function(){ try{ if(typeof state==='undefined'||state!=='menu'||(typeof BOOT!=='undefined'&&!BOOT.done)||anyModalOpen()) return;
+  if(menuMode!=='title'||(document.querySelector&&document.querySelector('.modal:not(.hidden)'))) return;   /* V2.80: only on the main menu, never over the hangar or another window */
   if(typeof GUN!=='undefined'&&!GUN.checked) return; if(typeof ADS!=='undefined'&&(ADS.native||ADS.sim)&&!ADS.st.pers) return;
   if(typeof ACC!=='undefined'&&(ACC.status==='connecting'||ACC.status==='syncing'||ACC.status==='newprofile')) return;
   const s=goState(); if(s.taken||GO.shown===s.today) return; goOpen(); }catch(e){} },2500);

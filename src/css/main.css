@@ -1269,3 +1269,17 @@ canvas.fpsgraph{ position:static; inset:auto; display:inline-block; vertical-ali
 canvas.ckrain{ pointer-events:none; }
 .atobtn{ position:fixed; left:50%; transform:translateX(-50%); bottom:calc(env(safe-area-inset-bottom,0px) + 150px); z-index:25; padding:10px 18px; border-radius:10px; border:1px solid rgba(125,255,176,.6); background:rgba(8,15,28,.8); color:#9fffc4; font:700 14px/1 "Chakra Petch",monospace; }
 .phx{ display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:6px; font:600 12px/1.2 Inter,sans-serif; color:#dfe9f1; } .phx input[type=range]{ vertical-align:middle; width:140px; }
+
+/* V2.80 arayüz düzeltmeleri: hangar */
+/* bilgisayar, kısa ekran (ör. 1280×720): boya düğmeleri yalnız renk; uçak adı sınıf filtresinin altında kalır */
+@media (min-height:521px) and (max-height:860px){
+  #hangarUI .pchips button span{ display:none; } #hangarUI .pchips button{ padding:4px; }
+  #hangarUI .hinfo .desc{ display:none; }
+}
+/* yatay telefon: sınıf filtresi geri düğmesinin altında tam satır; oklar yerine alttaki uçak şeridi */
+@media (max-height:520px) and (orientation:landscape){
+  #hangarUI .clsrow{ top:calc(max(12px,env(safe-area-inset-top)) + 50px); left:max(14px,env(safe-area-inset-left)); right:max(14px,env(safe-area-inset-right)); max-width:none; }
+  #hangarUI .navb{ display:none; }
+}
+/* bilgisayar: önceki/sonraki okları bilgi sütununun değil, uçağın iki yanında */
+@media (min-height:521px) and (min-width:761px){ #hangarUI .navb.prev{ left:calc(62% + 8px); } }

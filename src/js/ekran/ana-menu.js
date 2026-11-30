@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------ input + menu */
 let menuMode='title';
 function showScreen(name){ $('startUI').classList.add('hidden'); ['title','hangarUI','setupUI','pause','missionsUI'].forEach(function(id){ $(id).classList.toggle('hidden',id!==name); }); }
-function openControls(){ $('controls').classList.remove('hidden'); $('btnCtlClose').focus(); }
+function openControls(){ $('controls').classList.remove('hidden'); try{ renderCtlHelp(); }catch(e){} const c=$('controls').querySelector('.card'); if(c) c.scrollTop=0; try{ $('btnCtlClose').focus({preventScroll:true}); }catch(e){ $('btnCtlClose').focus(); } }   /* V2.80: opens at the top (title visible) */
 function closeControls(){ $('controls').classList.add('hidden'); }
 function enterTitle(){ if(!NET.on) aiClear(); state='menu'; menuMode='title'; if(activeId!==selectedId) setAircraft(selectedId); showScreen('title'); setPrep(false,[],''); refreshTitle(); }
 /* ---------- main menu (A: Komuta, B: Sinematik) */

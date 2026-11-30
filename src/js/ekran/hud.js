@@ -1,7 +1,7 @@
 /* ------------------------------------------------------------------ HUD */
 const hud=$('hud'), hx=hud.getContext('2d');
 let HW=1,HH=1,DPR=1,sc=1;
-const C='#b8ecff', CD='rgba(184,236,255,0.5)', RED='#ff4a4a', AMB='#ffc24a';
+const C='#b8ecff', CD='rgba(184,236,255,0.5)', CS='rgba(214,240,255,0.92)', RED='#ff4a4a', AMB='#ffc24a';
 function resize(){
   DPR=Math.min(window.devicePixelRatio||1,2); HW=window.innerWidth; HH=window.innerHeight;
   hud.width=Math.round(HW*DPR); hud.height=Math.round(HH*DPR);
@@ -179,7 +179,7 @@ function drawHUD(){
 
   // heading tape
   {
-    const tw=Math.min(360*sc,w*0.5), ppdH=4.2*sc, y0=46*sc;
+    const tw=Math.min(360*sc,w*0.5), ppdH=4.2*sc, y0=46*sc+(tch?44:0);   /* V2.80: on touch the tape sits under the top button row */
     hx.save(); hx.beginPath(); hx.rect(cx-tw/2,y0-34*sc,tw,40*sc); hx.clip();
     for(let d=Math.floor((hdDeg-60)/5)*5; d<=hdDeg+60; d+=5){
       const x=cx+(d-hdDeg)*ppdH, dd=((d%360)+360)%360, maj=dd%10===0;
@@ -210,13 +210,13 @@ function drawHUD(){
     if(M.id!=='free'){ tx('GÖREV · '+MISSIONS[M.id].name,px,y,14,'right','#7dffb0'); y+=20*sc; }
     tx('PUAN  '+score,px,y,17,'right'); y+=22*sc;
     y=hudNetLines(px,y);
-    if(MS.rings){ tx('HALKA  '+ringIdx+'/'+rings.length,px,y,14,'right',CD); y+=19*sc; }
-    if(MS.air){ tx('HEDEF  '+kills+'/'+targets.length,px,y,14,'right',CD); y+=19*sc; }
-    if(MS.ground){ tx('YER  '+gtargets.filter(function(o){ return !o.alive; }).length+'/'+gtargets.length,px,y,14,'right',CD); y+=19*sc; }
-    if(MS.recon){ tx('NOKTA  '+Math.min(M.scanIdx,reconPts.length)+'/'+reconPts.length,px,y,14,'right',CD); y+=19*sc; }
-    if(MS.rings){ tx('SÜRE  '+(courseT===null?'—':fmtT(courseT)),px,y,14,'right',CD); y+=19*sc; }
-    else if(MISSIONS[M.id].limit){ const left=Math.max(0,MISSIONS[M.id].limit-M.t); tx('KALAN  '+fmtT(left),px,y,14,'right',left<60?AMB:CD); y+=19*sc; }
-    const rr0=rec(activeId), bst=(M.id==='rings'||M.id==='free')?rr0.best:(rr0.mt||{})[M.id]; if(bst!=null){ tx('REKOR  '+fmtT(bst),px,y,14,'right',CD); y+=19*sc; }
+    if(MS.rings){ tx('HALKA  '+ringIdx+'/'+rings.length,px,y,14,'right',CS); y+=19*sc; }
+    if(MS.air){ tx('HEDEF  '+kills+'/'+targets.length,px,y,14,'right',CS); y+=19*sc; }
+    if(MS.ground){ tx('YER  '+gtargets.filter(function(o){ return !o.alive; }).length+'/'+gtargets.length,px,y,14,'right',CS); y+=19*sc; }
+    if(MS.recon){ tx('NOKTA  '+Math.min(M.scanIdx,reconPts.length)+'/'+reconPts.length,px,y,14,'right',CS); y+=19*sc; }
+    if(MS.rings){ tx('SÜRE  '+(courseT===null?'—':fmtT(courseT)),px,y,14,'right',CS); y+=19*sc; }
+    else if(MISSIONS[M.id].limit){ const left=Math.max(0,MISSIONS[M.id].limit-M.t); tx('KALAN  '+fmtT(left),px,y,14,'right',left<60?AMB:CS); y+=19*sc; }
+    const rr0=rec(activeId), bst=(M.id==='rings'||M.id==='free')?rr0.best:(rr0.mt||{})[M.id]; if(bst!=null){ tx('REKOR  '+fmtT(bst),px,y,14,'right',CS); y+=19*sc; }
     hudScoreBottom=y+4*sc;
   }
 
@@ -301,7 +301,7 @@ function drawHUD(){
     const bw=170*sc; hx.strokeStyle='#7dffb0'; hx.strokeRect(cx-bw/2,h-108*sc,bw,8*sc); hx.fillStyle='#7dffb0'; hx.fillRect(cx-bw/2,h-108*sc,bw*Math.min(1,M.scanT/4),8*sc); hx.fillStyle=C; hx.strokeStyle=C;
   }
   // toasts
-  for(let i=0;i<msgs.length;i++){ const m=msgs[msgs.length-1-i]; hx.globalAlpha=clamp(m.t/0.6,0,1); tx(m.text,cx,h-(tch?172:132)*sc-i*22*sc,16,'center',m.color); }
+  for(let i=0;i<msgs.length;i++){ const m=msgs[msgs.length-1-i]; hx.globalAlpha=clamp(m.t/0.6,0,1); if(tch) tx(m.text,cx,44+112*sc+i*22*sc,16,'center',m.color); else tx(m.text,cx,h-132*sc-i*22*sc,16,'center',m.color);   /* V2.80: on touch the messages go under the heading tape, away from the gunsight */ }
   hx.globalAlpha=1;
   if(hitFlash>0){ hx.fillStyle='rgba(255,40,40,'+(0.35*hitFlash)+')'; hx.fillRect(0,0,w,h); }
   if(state==='paused'){ hx.fillStyle='rgba(4,9,18,0.45)'; hx.fillRect(0,0,w,h); }

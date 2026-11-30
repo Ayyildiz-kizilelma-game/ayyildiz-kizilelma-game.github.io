@@ -1,6 +1,15 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.80 — 2026-11-30 · Arayüz düzeltmeleri
+- **Kamera çipi:** uçuştan Duraklat → Ana menü ile dönünce "🎥 Takip" düğmesi artık menülerde kalmıyor.
+- **Hangar (bilgisayar):** uçak adı sınıf filtresinin üstüne binmiyor; kısa ekranlarda boya düğmeleri yalnız renk olarak görünüyor. Önceki/sonraki okları bilgi sütununun değil, uçağın iki yanında.
+- **Hangar (telefon):** sınıf filtresi geri düğmesinin altında tam bir satır; uçak adının üstüne binen oklar kalktı, uçak alttaki şeritten seçiliyor.
+- **Telefonda uçuş göstergesi:** pusula üstteki düğmelerin altına indi; görev ve telsiz mesajları nişangâhın üstünden pusulanın altına taşındı; sağ üstteki puan ve hedef sayaçları daha okunur.
+- **Kontroller penceresi:** başlığı görünerek açılıyor; telefonda ilk sütun dokunmatik kontroller.
+- **Günlük ödül:** yalnız ana menüde çıkıyor, hangarın ya da başka bir pencerenin üstüne açılmıyor.
+- Google Play satın alımları V2.81'e kaydı.
+
 ## V2.79 — 2026-11-27 · Öneriler: lazer, operatör, kalkış, kask ekranı
 - **Lazer işaretleme:** İHA'nın EO/IR kamerasında **LAZER** artık noktayı işaretli tutar (tekrar basınca kapanır); artı işaretini ya da kilitli noktayı izler, ince bir ışın ve hedefte yanıp sönen bir nokta görünür. İşaret açıkken lazer güdümlü bomba ve füzeler (MAM-L, MAM-C, TEBER, L-UMTAS…) o noktaya gider.
 - **ATIŞ İSTE:** lazerle işaretlenen noktaya Kılıç 2 (KAAN) 8 saniye sonra TEBER-82 bırakır (30 saniyede bir).
