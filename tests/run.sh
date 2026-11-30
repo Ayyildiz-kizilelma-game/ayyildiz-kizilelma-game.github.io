@@ -136,3 +136,5 @@ node harness.js /tmp/sim.js v278.test.js
 node harness.js /tmp/sim.js v279.test.js
 node harness.js /tmp/sim.js v280.test.js
 node harness.js /tmp/sim.js v281.test.js
+node harness.js /tmp/sim.js v282.test.js
+sh v282-dosya.sh

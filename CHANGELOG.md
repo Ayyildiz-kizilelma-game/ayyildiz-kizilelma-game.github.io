@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.82 — 2026-11-30 · Tanıtım görselleri
+- **Tanıtım kartlarına resim ve hareket:** ödül için izlenen 5 saniyelik tanıtım kartlarının her birinin artık kendi resmi var: Kış Harekâtı, Mavi Vatan ve Tarihî kaplamalar, Destekçi paketi, Harekât Kartı, Gece Görev Paketi, Filolar, Çok oyunculu ve Yenilikler.
+  - Resim yavaşça yaklaşır, üstünden bir ışık geçer, yazılar sırayla gelir; süre dolunca "Ödülü al" düğmesi parlar.
+  - Telefonda yatay ekranda resim solda, yazı sağda.
+  - Resimler küçük (hepsi ~110 KB) ve açılıştan sonra arka planda yüklenir; "Hareketi azalt" ayarı açıksa kartlar kıpırdamaz.
+- Gece Görev Paketi kartı artık iki kez çıkmıyor.
+- Google Play satın alımları V2.83'e kaydı.
+
 ## V2.81 — 2026-11-30 · Reklam yerine tanıtım kartları
 - **Reklam yerine tanıtım:** AdMob hesabı bağlanana kadar ödüllü reklamın yerine oyunun kendi 5 saniyelik tanıtım kartları gösteriliyor (mağaza paketleri, Harekât Kartı, Gece Görev Paketi, filolar, çok oyunculu, yeni sürüm). Ödüller aynı: görev sonu 2× TP, 2× günlük ödül, Harekât'ta kaldığın yerden devam, kaplama paketini 24 saat deneme. Artık web'de de çalışıyor.
 - Geçiş reklamı yok; AdMob başlatılmıyor ve reklam izni sorulmuyor.

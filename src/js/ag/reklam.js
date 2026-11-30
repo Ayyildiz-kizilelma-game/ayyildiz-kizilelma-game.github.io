@@ -46,20 +46,23 @@ function adsSimShow(kind){ return new Promise(function(res){ const d=document.cr
 /* ---- V2.81 tanıtım: one card from the game's own news, 5 s, then "Ödülü al" (resolves true) or "Vazgeç" (false) */
 const HOUSE={i:-1};
 function adsHousePool(){ const L=[], own=function(id){ return typeof entOwns==='function'&&entOwns(id); }, sw=function(id){ try{ return typeof magSw==='function'?magSw(id):''; }catch(e){ return ''; } };
-  if(typeof STORE!=='undefined') STORE.forEach(function(p){ if(!own(p.id)&&p.id!=='reklamsiz') L.push({k:p.tur.toUpperCase()+' · MAĞAZA',t:p.ad,d:p.ne,sw:sw(p.id)}); });
-  L.push({k:'SEZON',t:'Harekât Kartı',d:'Kariyerde kazandığın her TP sezon puanı da sayılır. İlk sezon 18 Mart\'ta başlıyor; ücretsiz yolda TP, amblem ve kaplama var. Kariyer → Harekât Kartı.'});
-  if(!own('gece')) L.push({k:'GÖREV PAKETİ',t:'Gece Görev Paketi',d:'Beş gece görevi: keşif, İHA avı, gece taarruzu, deniz devriyesi, refakat. İlki ücretsiz. Kariyer → Gece Görev Paketi.'});
-  L.push({k:'BİRLİKTE UÇ',t:'Filolar',d:'Teğmen rütbesinden sonra kendi filonu kur ya da birine katıl. Haftalık filo hedefini tutturan herkes TP kazanır. Kariyer → Filo.'});
-  L.push({k:'ÇOK OYUNCULU',t:'Arkadaşınla aynı gökyüzünde',d:'Çok Oyunculu → Oda kur, çıkan 5 harfli kodu gönder. 4 kişiye kadar, sesli sohbetle.'});
-  try{ if(typeof RELNOTES!=='undefined'&&RELNOTES[0]) L.push({k:'YENİ · '+RELNOTES[0].v,t:RELNOTES[0].t,d:'Bütün yenilikler: ana menü → Yenilikler.'}); }catch(e){}
+  const IMG={paket_kis:'kis',paket_deniz:'deniz',paket_tarih:'tarih',destekci:'destekci',gece:'gece'};
+  if(typeof STORE!=='undefined') STORE.forEach(function(p){ if(!own(p.id)&&p.id!=='reklamsiz') L.push({k:p.tur.toUpperCase()+' · MAĞAZA',t:p.ad,d:p.ne,sw:sw(p.id),img:IMG[p.id]}); });
+  L.push({img:'sezon',k:'SEZON',t:'Harekât Kartı',d:'Kariyerde kazandığın her TP sezon puanı da sayılır. İlk sezon 18 Mart\'ta başlıyor; ücretsiz yolda TP, amblem ve kaplama var. Kariyer → Harekât Kartı.'});
+  if(!own('gece')&&!L.some(function(c){ return c.img==='gece'; })) L.push({img:'gece',k:'GÖREV PAKETİ',t:'Gece Görev Paketi',d:'Beş gece görevi: keşif, İHA avı, gece taarruzu, deniz devriyesi, refakat. İlki ücretsiz. Kariyer → Gece Görev Paketi.'});
+  L.push({img:'filo',k:'BİRLİKTE UÇ',t:'Filolar',d:'Teğmen rütbesinden sonra kendi filonu kur ya da birine katıl. Haftalık filo hedefini tutturan herkes TP kazanır. Kariyer → Filo.'});
+  L.push({img:'cok',k:'ÇOK OYUNCULU',t:'Arkadaşınla aynı gökyüzünde',d:'Çok Oyunculu → Oda kur, çıkan 5 harfli kodu gönder. 4 kişiye kadar, sesli sohbetle.'});
+  try{ if(typeof RELNOTES!=='undefined'&&RELNOTES[0]) L.push({img:'yeni',k:'YENİ · '+RELNOTES[0].v,t:RELNOTES[0].t,d:'Bütün yenilikler: ana menü → Yenilikler.'}); }catch(e){}
   return L; }
+/* the 9 pictures (~100 KB) load in the background after start-up, so the first card shows its picture at once */
+if(ADS.house&&typeof Image!=='undefined') setTimeout(function(){ ['kis','deniz','tarih','destekci','sezon','gece','filo','cok','yeni'].forEach(function(n){ try{ const i=new Image(); i.src='assets/tanitim/'+n+'.webp'; }catch(e){} }); },9000);
 function adsHouseShow(why){ return new Promise(function(res){ if(!document.createElement){ res(true); return; }
   const L=adsHousePool(); HOUSE.i=(HOUSE.i+1)%L.length; const c=L[HOUSE.i]; let left=5;
   const d=document.createElement('div'); d.className='adsim house';
-  d.innerHTML='<div class="hcard"><small>TANITIM · '+c.k+'</small><b>'+c.t+'</b>'+(c.sw?'<div class="hsw">'+c.sw+'</div>':'')+'<p class="hd">'+c.d+'</p>'+
-    '<div class="hbar"><i></i></div><div class="hbtns"><button class="btn" type="button" data-h="0">Vazgeç</button><button class="btn primary" type="button" data-h="1" disabled>Ödül '+left+' sn sonra</button></div></div>';
+  d.innerHTML='<div class="hcard">'+(c.img?'<div class="himg"><img src="assets/tanitim/'+c.img+'.webp" alt="" draggable="false"><i class="hshine"></i><span class="htag">TANITIM</span></div>':'')+'<div class="hbody"><small>'+(c.img?'':'TANITIM · ')+c.k+'</small><b>'+c.t+'</b>'+(c.sw?'<div class="hsw">'+c.sw+'</div>':'')+'<p class="hd">'+c.d+'</p>'+
+    '<div class="hbar"><i></i></div><div class="hbtns"><button class="btn" type="button" data-h="0">Vazgeç</button><button class="btn primary" type="button" data-h="1" disabled>Ödül '+left+' sn sonra</button></div></div></div>';
   document.body.appendChild(d); const ok=d.querySelector('[data-h="1"]'), bar=d.querySelector('.hbar i'); if(bar) setTimeout(function(){ void bar.offsetWidth; bar.style.width='100%'; },50);
-  const t=setInterval(function(){ left--; if(left>0){ ok.textContent='Ödül '+left+' sn sonra'; return; } clearInterval(t); ok.disabled=false; ok.textContent='Ödülü al'; try{ ok.focus(); }catch(e){} },1000);
+  const t=setInterval(function(){ left--; if(left>0){ ok.textContent='Ödül '+left+' sn sonra'; return; } clearInterval(t); ok.disabled=false; ok.textContent='Ödülü al'; ok.classList.add('hready'); try{ ok.focus(); }catch(e){} },1000);
   d.addEventListener('click',function(e){ const b=e.target.closest('button[data-h]'); if(!b||b.disabled) return; clearInterval(t); d.remove();
     console.log('[AyYildiz] tanıtım ('+why+'): '+(b.dataset.h==='1'?'ödül':'vazgeçti')); res(b.dataset.h==='1'); }); }); }
 /* ---- rewarded: resolves true when the reward is earned */
