@@ -1,6 +1,15 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.86 — 2026-12-01 · Yeni çalgılar ve sekiz yeni müzik
+- **Yeni çalgılar:** keman (yay sesi, titreşim, notaya kayarak giriş), kanun (parlak telli, mızrap tremolosu), ud (sıcak, perdesiz kayma), akustik gitar (parmakla ve tarayarak), elektro saz (Anadolu rock).
+- **Sekiz yeni müzik**, hepsi Ses Kütüphanesi → Müzik'te ayrı kayıt ve çalma listesinde:
+  - Menü: Kanun ve Keman (Hicaz), Ud Taksimi (Kürdi), Gitar Ufku, Halay (davul, zurna, saz).
+  - Uçuş: Ney ve Ud, Gitar ve Keman.
+  - Çatışma: Anadolu Rock, Keman Fırtınası.
+- Kütüphanede toplam 21 müzik var. Daha önce çalma listesini değiştirdiysen yeni parçalar listene bir kez eklenir; istemediğini kapatabilirsin.
+- Google Play satın alımları V2.87'ye kaydı.
+
 ## V2.85 — 2026-12-01 · Müzik kütüphanesi
 - **Müzik kütüphanesi:** her müzik artık Ses Kütüphanesi → Müzik'te ayrı bir kayıt (13 düzenleme).
   - ▶ Dinle ile tek tek dene.

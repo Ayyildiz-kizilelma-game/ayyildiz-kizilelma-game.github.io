@@ -168,5 +168,6 @@ ekran/us-ekrani.js
 ekran/hangar-oklari.js
 ses/ses-2.js
 ses/muzik-kutuphanesi.js
+ses/muzik-2.js
 performans/modul-maliyeti.js
 cekirdek/ana-dongu.js
