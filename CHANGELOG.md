@@ -1,6 +1,20 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.84 — 2026-12-01 · Ses 2.0 ve oyuncu düzeltmeleri
+- **Ses 2.0:**
+  - Müzik yenilendi: yeni çalgılar (yaylılar, ney, zurna, nefesliler, davul, zil, kanun benzeri telli) ve her temanın üç düzenlemesi. Menüde Hicaz destan, mehter yürüyüşü ve kahramanlık yaylıları; uçuşta sakin tema, ney'li ambiyans ve arpej; çatışmada üç ayrı ritim. Her yeni bölümde bir öncekinden farklı düzenleme çalar.
+  - Ses dengesi: ana çıkışta sınırlayıcı (patlamalar üst üste binince cızırtı yok), yeni varsayılan seviyeler (müzik %34, efekt %85, arayüz %60). Kendi değiştirdiğin kaydırıcılar olduğu gibi kalır.
+  - Efektler yeniden yapıldı: patlama (çatlama, gövde, alt bas, kıymıklar, yankı), top, füze, bomba, flare, iniş takımı, teker teması.
+  - Jet motoru: gazla yükselen türbin ıslığı, alçak uğultu, art yakıcı çatırtısı, hızla artan rüzgâr sesi.
+  - Arayüz: yumuşak tık ve çan sesleri; Akçe kazanınca ve ödül alınca kendi sesleri.
+- **Hangar:** uçak değiştirme okları artık ekranın iki kenarında, alttaki uçak şeridinin iki ucunda (telefonda da).
+- **Üs ekranı düzeltmeleri:**
+  - UÇ artık hep hangara gitmiyor: seçili uçak açıksa onunla, kilitliyse açık olan en iyi uçakla uçar; hiç belgen yoksa ilk dersi (Kalkış) başlatır.
+  - Günlük ödül ve İkmal sandığı ayrı pencere açıyor.
+  - "Bugünün görevleri" kartı Sıralama yerine Kariyer sayfasını açıyor.
+- Google Play satın alımları V2.85'e kaydı.
+
 ## V2.83 — 2026-12-01 · Akçe ve üs ekranı
 - **Akçe, mağazanın parası:** oynayarak kazanılır, satın alınmaz.
   - Kazanma: kariyerde her 10 TP = 1 Akçe, günlük görev +15, haftalık görev +60, terfi +150, madalya +30, sezon seviyesi +40. Günlük ödül ve İkmal sandığı da Akçe verir. Bayram günlerinde her Akçe iki kat.

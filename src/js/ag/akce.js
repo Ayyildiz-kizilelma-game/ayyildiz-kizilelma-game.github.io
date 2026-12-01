@@ -90,15 +90,15 @@ goTake=function(x2,ms){ const s=goState(ms); if(s.taken) return 0; const st=accP
   toast('🎁 Günlük ödül: +'+n+' TP · +'+s.akce*m+' Akçe'+(x2?' (2×)':''),'#7dffb0'); return n; };
 /* ---- one window for both rewards (design: "Günlük ödül ve İkmal sandığı") */
 const OD={busy:false, t:0};
-function odRender(){ const el=$('odBody'); if(!el) return; const s=goState(), ad=typeof adsOfferable==='function'&&adsOfferable(), no=typeof adsNoAds==='function'&&adsNoAds(), adl=no?'⭐ ':(typeof adsLabel==='function'?adsLabel():'');
+function odRender(){ const el=$('odBody'); if(!el) return; const only=OD.only; const s=goState(), ad=typeof adsOfferable==='function'&&adsOfferable(), no=typeof adsNoAds==='function'&&adsNoAds(), adl=no?'⭐ ':(typeof adsLabel==='function'?adsLabel():'');
   const days=GO_TP.map(function(v,i){ const d=i+1, got=s.taken?d<=s.day:d<s.day, now=!s.taken&&d===s.day, last=d===7;
     return '<div class="odd'+(got?' got':'')+(now?' now':'')+(last?' last':'')+'"><small>'+(now?'BUGÜN':d+'. gün')+'</small>'+(got?'<i>✓</i>':'')+'<b>'+v+'</b><em>TP</em><span>+'+AK_GUN[i]+' '+akIcon()+'</span>'+(last?'<span class="odp">+1 parça</span>':'')+'</div>'; }).join('');
   const P=akIkTarget(), k=akIk(), ready=akIkReady(), c=akIkContents();
-  el.innerHTML='<section class="odg"><div class="odh"><h2>Günlük ödül</h2><span>Hafta '+s.hafta+' · '+s.day+'. gün</span></div>'+
+  el.className='odbody'+(only?' one':''); el.innerHTML=(only==='ik'?'':'<section class="odg"><div class="odh"><h2>Günlük ödül</h2><span>Hafta '+s.hafta+' · '+s.day+'. gün</span></div>'+
     '<p class="odn">Bir gün kaçırsan da serin bozulmaz, kaldığın günden devam eder.</p><div class="oddays">'+days+'</div>'+
     (s.taken?'<p class="odok">✓ Bugünün ödülü alındı · yarın '+GO_TP[s.day%7]+' TP + '+AK_GUN[s.day%7]+' Akçe</p>':
       '<div class="odbtns"><button class="btn primary" type="button" data-od="go1">+'+s.tp+' TP · +'+s.akce+' Akçe al</button>'+(ad?'<button class="btn gold" type="button" data-od="go2">'+adl+'2× al</button>':'')+'</div>')+
-    '<p class="odn">7. gün: '+GO_TP[6]+' TP, '+AK_GUN[6]+' Akçe ve bir kaplama parçası.</p></section>'+
+    '<p class="odn">7. gün: '+GO_TP[6]+' TP, '+AK_GUN[6]+' Akçe ve bir kaplama parçası.</p></section>')+(only==='go'?'':
     '<section class="odi'+(ready?' ready':'')+'"><div class="odk">'+(ready?'İKMAL GELDİ':'SONRAKİ İKMAL')+'</div><h2>İkmal sandığı</h2>'+
     '<div class="odbox"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 8l8-4 8 4v8l-8 4-8-4z"/><path d="M4 8l8 4 8-4M12 12v8"/></svg><div>'+
       (ready?'<span><b>+'+c.tp+' TP</b> · <b class="ak">+'+c.akce+' Akçe</b></span>':'<span>Hazır olmasına <b>'+akDur(akIkLeft())+'</b></span>')+
@@ -106,8 +106,9 @@ function odRender(){ const el=$('odBody'); if(!el) return; const s=goState(), ad
     '</div></div>'+(P?'<div class="odbar"><i style="width:'+Math.round(k.parca/AK_PARCA*100)+'%"></i></div>':'')+
     '<div class="odbtns">'+(ready?'<button class="btn primary" type="button" data-od="ik1">Al</button>'+(ad?'<button class="btn gold" type="button" data-od="ik2">'+adl+'ikiye katla</button>':''):
       '<button class="btn" type="button" data-od="ikn">Hemen aç · '+AK_IKMAL_HEMEN+' Akçe</button>')+'</div>'+
-    '<p class="odn">Her 6 saatte bir yeni ikmal · Akçen: <b class="ak">'+akFmt(akBal())+'</b></p></section>'; }
-function odOpen(){ let el=$('odUI'); if(!el&&document.createElement){ el=document.createElement('div'); el.id='odUI'; el.className='modal hidden';
+    '<p class="odn">Her 6 saatte bir yeni ikmal · Akçen: <b class="ak">'+akFmt(akBal())+'</b></p></section>'); }
+/* V2.84: each button opens its own card (Günlük ödül → the week, İkmal → the crate); odOpen() with nothing shows both */
+function odOpen(which){ OD.only=which==='go'||which==='ik'?which:null; let el=$('odUI'); if(!el&&document.createElement){ el=document.createElement('div'); el.id='odUI'; el.className='modal hidden';
     el.innerHTML='<div class="card odcard"><button class="xbtn" type="button" id="odX" aria-label="Kapat">✕</button><div id="odBody" class="odbody"></div></div>'; document.body.appendChild(el); MODALS.push('odUI');
     el.querySelector('#odX').addEventListener('click',function(){ el.classList.add('hidden'); akUiRefresh(); });
     el.addEventListener('click',function(e){ const b=e.target.closest('button[data-od]'); if(!b||OD.busy) return; const a=b.dataset.od;
@@ -118,7 +119,7 @@ function odOpen(){ let el=$('odUI'); if(!el&&document.createElement){ el=documen
     clearInterval(OD.t); OD.t=setInterval(function(){ if(el&&!el.classList.contains('hidden')&&!OD.busy) odRender(); },30000); }
   if(!el) return false; odRender(); el.classList.remove('hidden'); GO.shown=goState().today; return true; }
 /* the daily popup (gunluk-odul's timer calls goOpen) opens the new window */
-goOpen=function(){ if(goState().taken) return false; return odOpen(); };
+goOpen=function(){ if(goState().taken) return false; return odOpen(akIkReady()?null:'go'); };
 /* ---- store: prices, single paints, aircraft, how to earn */
 function akStoreHtml(){
   let h='<div class="akhead">'+akIcon()+'<div><b>'+akFmt(akBal())+' Akçe</b><small>Oynayarak kazanılır, satın alınmaz</small></div><details class="aknasil"><summary>Nasıl kazanılır?</summary><ul>'+

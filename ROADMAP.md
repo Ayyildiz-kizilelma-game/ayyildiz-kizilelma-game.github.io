@@ -1,6 +1,6 @@
 # Yol haritası — Ay Yıldız: Hedef Kızıl Elma
 
-Tek yol haritası (V2.40'ta birleştirildi). Yayındaki sürüm: V2.83 · son güncelleme: 1 Aralık 2026
+Tek yol haritası (V2.40'ta birleştirildi). Yayındaki sürüm: V2.84 · son güncelleme: 1 Aralık 2026
 
 Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurallar, bütün dönemlerin özeti ve düzen döneminin (V2.12–V2.40) her sürümünün hedefi ile sonucu. Eski planların tam metni [docs/arsiv](docs/arsiv/) klasöründe duruyor. Her sürümün ayrıntısı [CHANGELOG.md](CHANGELOG.md) dosyasında, dönemlere ayrılmış özeti [docs/SURUM-GECMISI.md](docs/SURUM-GECMISI.md) dosyasında.
 
@@ -18,7 +18,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 - **Sıralama (V2.68):** Kariyer → Sıralama: haftalık ve toplam TP, yarış rekorları, birlik yarışı (bulutta, Pazartesi başlayan haftalar).
 - **Sezonlar (V2.69):** Kariyer → Harekât Kartı; ilk sezon "Çanakkale Geçilmez" 18 Mart 2027'de, o güne kadar Hazırlık Dönemi. Günlük ödül ve Harekât'ta kaldığın yerden devam.
 - **Filolar (V2.70):** Kariyer → Filo; en çok 30 pilot, haftalık filo hedefi, sıralamada etiket.
-- **Gece Görev Paketi (V2.71):** beş gece görevi, ilk görev ücretsiz; satın alma V2.84'te.
+- **Gece Görev Paketi (V2.71):** beş gece görevi, ilk görev ücretsiz; satın alma V2.85'te.
 - **Gerçekçi uçuş (V2.72):** Ayarlar → Uçuş → Uçuş modeli: Arcade / Gerçekçi.
 - **Tıklanabilir kokpit (V2.73):** KAAN, Hürjet, Hürkuş kokpitinde iniş takımı, MASTER ARM, fırlatma kolu, flare, silah seçimi, gece görüş; harita ölçeği.
 - **Kokpitler 2.0 (V2.74):** her insanlı uçak ve helikopterin kendi kokpiti; İHA'larda sensör ve yer kontrol istasyonu görünümü.
@@ -76,7 +76,8 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V2.81 | Reklam yerine tanıtım kartları: AdMob hesabı yokken ödüllü reklamın yerine oyunun kendi 5 sn'lik tanıtım kartları (web ve uygulama), aynı ödüller, geçiş reklamı yok, AdMob başlamaz; emülatör denemesinde reklam artık yayını durdurmuyor (oyuncu kararı, 30 Kasım) | ✅ |
 | V2.82 | Tanıtım görselleri: dokuz tanıtım kartına resim (kaplama paketleri, Destekçi, Harekât Kartı, Gece, Filolar, Çok oyunculu, Yenilikler) ve hareket (resim yavaşça yaklaşır, üstünden ışık geçer, yazılar sırayla gelir, ödül düğmesi parlar); telefonda resim solda (oyuncu isteği, 30 Kasım) | ✅ |
 | V2.83 | Akçe ve üs ekranı: oyun içi para birimi Akçe (oynayarak kazanılır, satın alınmaz: 10 TP = 1 Akçe, günlük/haftalık görev, terfi, madalya, sezon seviyesi, günlük ödül, İkmal sandığı; bayramda 2×); mağazada Akçe ile kaplama paketi, tek boya, Gece Görev Paketi, Harekât Kartı, uçağı erken açma, ikmali hemen açma; İkmal sandığı (6 saatte bir, 5 kaplama parçası = 1 boya); affedici günlük ödül; ana menünün ilk seviyesi yeni üs ekranı (oyuncu isteği, 1 Aralık) | ✅ |
-| V2.84 | Gelir yolu 3 — Google Play satın alımları (Play Billing) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
+| V2.84 | Ses 2.0 ve oyuncu düzeltmeleri: ses dengesi (sınırlayıcı, yeni varsayılan seviyeler), katmanlı efektler (patlama, top, füze, bomba, iniş takımı, teker), jet motoruna türbin ıslığı, uğultu, art yakıcı çatırtısı ve rüzgâr; yeni arayüz sesleri (Akçe, ödül); müzikte yeni çalgılar (ney, zurna, yaylılar, nefesliler, davul, zil) ve tema başına üç düzenleme; hangar okları ekranın iki kenarında; üs ekranında UÇ ilk dersi ya da açık uçağı başlatır, İkmal ve Günlük ödül ayrı pencere, görevler kartı Kariyer'i açar (oyuncu isteği, 1 Aralık) | ✅ |
+| V2.85 | Gelir yolu 3 — Google Play satın alımları (Play Billing) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**
 - Her model, Defence Turk sayfasındaki fotoğraflara bakılarak ve gerçek ölçülerle yeniden yapılır. Fotoğraflar oyuna konmaz, yalnız görsel kaynak olarak kullanılır; sayısal veriler atıfla kullanılır.

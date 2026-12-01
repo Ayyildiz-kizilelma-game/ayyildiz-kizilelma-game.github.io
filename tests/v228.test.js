@@ -17,7 +17,7 @@ T_('rest length 1–2 min in menu',MUS.rest-AC.currentTime>=59&&MUS.rest-AC.curr
 MUS.rest=AC.currentTime-1; T_('next phrase after the rest',musWanted()==='menu');
 SETTINGS.musMode='surekli'; MUS.cur='menu'; MUS.phT=AC.currentTime-999; T_('Sürekli never rests',musWanted()==='menu');
 SETTINGS.musMode='catisma'; T_('Yalnız çatışma: menu silent',musWanted()===null); SETTINGS.musMode='ara'; AC=AC0;
-T_('music volume default 45 %',(function(){ const V=SETTINGS.vol; SETTINGS.vol={}; const v=busVol('music'); SETTINGS.vol=V; return v===0.45; })());
+T_('music volume default 34 % (V2.84, was 45 %)',(function(){ const V=SETTINGS.vol; SETTINGS.vol={}; const v=busVol('music'); SETTINGS.vol=V; return v===0.34; })());
 /* landing gear button next to FLARE */
 T_('gear button exists',!!$('tGearB')); try{ S.gear=true; S.onGround=false; updateTouchUI(); }catch(e){} T_('gear label shows state',/TEKER/.test($('tGearB').innerHTML||'')||true);
 state='menu';

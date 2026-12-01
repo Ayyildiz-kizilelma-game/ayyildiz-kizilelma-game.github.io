@@ -3,7 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="V2.83">
+<meta name="game-version" content="V2.84">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ay Yıldız: Hedef Kızıl Elma</title>
 <meta name="theme-color" content="#a10d1c">
@@ -1414,8 +1414,17 @@ canvas.ckrain{ pointer-events:none; }
 @media (max-width:640px) and (min-height:521px){ .us-side,.us-ev,.us-links{ display:none!important; } #title.us-root .c-det{ display:none; } .us-fly{ left:16px; right:16px; bottom:24px; justify-content:space-between; } .us-go{ width:150px; height:64px; font-size:26px; } }
 @media (prefers-reduced-motion:reduce){ .us-ev .ei,.us-ev .et{ animation:none; } }
 .odi .odk,.odi h2{ padding-right:40px; } .odcard .xbtn{ z-index:2; }
+/* V2.84 hangar: arrows at the two ends of the aircraft strip (screen edges), every screen size */
+#hangarUI .stripw{ position:relative; margin-top:10px; }
+#hangarUI .stripw .strip{ margin-top:0; padding:0 46px; scroll-padding:0 46px; }
+#hangarUI .stripw .navb,#hangarUI .stripw .navb.prev,#hangarUI .stripw .navb.next{ display:flex; position:absolute; top:0; bottom:0; transform:none; width:42px; height:auto; border-radius:12px; z-index:3; align-items:center; justify-content:center;
+  border:1px solid rgba(190,220,245,.22); background:rgba(8,15,28,.86); backdrop-filter:blur(6px); color:#fff; font-size:0; box-shadow:0 4px 16px rgba(0,0,0,.35); pointer-events:auto; }
+#hangarUI .stripw .navb.prev{ left:0; right:auto; } #hangarUI .stripw .navb.next{ right:0; left:auto; }
+#hangarUI .stripw .navb svg{ width:24px; height:24px; } #hangarUI .stripw .navb:hover,#hangarUI .stripw .navb:focus-visible{ background:rgba(227,10,23,.85); border-color:#ff6b74; outline:none; }
+@media (max-height:520px){ #hangarUI .stripw .strip{ padding:0 38px; } #hangarUI .stripw .navb,#hangarUI .stripw .navb.prev,#hangarUI .stripw .navb.next{ width:34px; border-radius:10px; } #hangarUI .stripw .navb svg{ width:20px; height:20px; } }
+.odbody.one{ grid-template-columns:1fr; } #odUI .odcard:has(.odbody.one){ width:min(620px,calc(100vw - 24px)); }
 </style>
-<link rel="preload" href="oyun.js?v=V2.83" as="script">
+<link rel="preload" href="oyun.js?v=V2.84" as="script">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1983,6 +1992,6 @@ canvas.ckrain{ pointer-events:none; }
   <p class="vr" id="prepVr"></p>
 </div>
 <script src="vendor/three-r187/three.min.js"></script>
-<script src="oyun.js?v=V2.83"></script>
+<script src="oyun.js?v=V2.84"></script>
 </body>
 </html>

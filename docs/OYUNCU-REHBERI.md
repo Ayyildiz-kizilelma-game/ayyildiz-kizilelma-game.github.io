@@ -126,7 +126,8 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 
 ## Ses ve telsiz
 
-- **Müzik:** Oyunun kendi bestesi: menü, sakin uçuş, çatışma, zafer, yenilgi; ara ara çalar. *Nereden:* Ayarlar → Ses → Müzik / Müzik sıklığı. *Tuş:* U sesi kapat.
+- **Müzik:** Oyunun kendi bestesi: menü, sakin uçuş, çatışma, zafer, yenilgi; ara ara çalar. V2.84: yeni çalgılar (yaylılar, ney, zurna, nefesliler, davul, zil, kanun benzeri telli) ve her tema için üç düzenleme: menüde Hicaz destan, mehter yürüyüşü, kahramanlık yaylıları; uçuşta sakin, Lidya ney, Re majör arpej; çatışmada asıl tema, Frig ostinato, ağır davul. Her yeni bölümde farklı bir düzenleme seçilir. *Nereden:* Ayarlar → Ses → Müzik / Müzik sıklığı. *Tuş:* U sesi kapat.
+- **Ses efektleri ve denge:** V2.84 Ses 2.0: ana çıkışta sınırlayıcı (patlamalar üst üste binince cızırtı yok), yeni varsayılan seviyeler (müzik %34, efekt %85, arayüz %60, ortam %75; oynatılan kaydırıcı kendi değerinde kalır). Katmanlı efektler: patlama (çatlama, gövde, alt bas, kıymıklar, yankı), top, füze ateşleme ve uğultu, bomba bırakma, flare, iniş takımı, teker teması. Jet motorunda türbin ıslığı, alçak uğultu, art yakıcı çatırtısı ve hızla artan rüzgâr. Arayüzde yumuşak tık, çan sesleri, Akçe ve ödül sesleri. Her ses Ses Kütüphanesinden dosyayla değiştirilebilir. *Nereden:* Her yerde · Ayarlar → Ses.
 - **Telsiz:** Kule, AWACS (Kartal Gözü), kanat adamı ve eğitmen konuşmaları; hazır mesaj menüsü, altyazı. *Nereden:* Uçuşta. *Tuş:* O telsiz menüsü.
 
 ## Kontroller

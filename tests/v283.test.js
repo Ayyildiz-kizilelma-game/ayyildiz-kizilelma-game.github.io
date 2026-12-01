@@ -42,6 +42,6 @@ T_('base nav sections',['careerMenu','start','net','us_hangar','store'].every(fu
 T_('base side panel built',!!$('usSide')&&/Günlük ödül/.test($('usSide').innerHTML)&&/İkmal sandığı/.test($('usSide').innerHTML));
 T_('fly button',!!$('usFly')&&/us_fly/.test($('usFly').innerHTML));
 let er=null; try{ titleAct('us_daily'); }catch(x){ er=x.stack; } T_('reward window opens',!er&&!!$('odUI'),er);
-try{ odRender(); }catch(x){ er=x.stack; } T_('reward window renders',!er&&/İkmal sandığı/.test($('odBody').innerHTML),er);
+try{ odRender(); }catch(x){ er=x.stack; } T_('daily button: only the week',!er&&/Günlük ödül/.test($('odBody').innerHTML)&&!/İkmal sandığı<\/h2>/.test($('odBody').innerHTML),er);
 try{ magOpen(); }catch(x){ er=x.stack; } T_('store opens with Akçe',!er,er);
 console.log('v283: pass '+ok+' fail '+bad);
