@@ -1,6 +1,32 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.85 — 2026-12-01 · Müzik kütüphanesi
+- **Müzik kütüphanesi:** her müzik artık Ses Kütüphanesi → Müzik'te ayrı bir kayıt (13 düzenleme).
+  - ▶ Dinle ile tek tek dene.
+  - "Çalma listesi" düğmesiyle oyunda çalıp çalmayacağını seç.
+  - İstersen kendi dosyanı yükle; Yönetim → İçerik yayınla ile bütün oyunculara gider.
+- **Dört yeni menü teması:**
+  - Gök Vatan: sinematik yaylılar, nefesliler, davul.
+  - Yüksek İrtifa: elektronik.
+  - Ufuk: piyano.
+  - Anadolu: bağlama, darbuka, ney.
+- Menü artık varsayılan olarak bu dört temayı çalıyor; eski üç menü müziği kütüphanede kapalı duruyor, istersen geri açabilirsin.
+- Google Play satın alımları V2.86'ya kaydı.
+
+## V2.85 — 2026-12-01 · Müzik kütüphanesi
+- **Müzik kütüphanesi:** her müzik artık Ses Kütüphanesi → Müzik'te ayrı bir kayıt (13 düzenleme).
+  - ▶ Dinle ile tek tek dene.
+  - "Çalma listesi" düğmesiyle oyunda çalıp çalmayacağını seç.
+  - İstersen kendi dosyanı yükle; Yönetim → İçerik yayınla ile bütün oyunculara gider.
+- **Dört yeni menü teması:**
+  - Gök Vatan: sinematik yaylılar, nefesliler, davul.
+  - Yüksek İrtifa: elektronik.
+  - Ufuk: piyano.
+  - Anadolu: bağlama, darbuka, ney.
+- Menü artık varsayılan olarak bu dört temayı çalıyor; eski üç menü müziği kütüphanede kapalı duruyor, istersen geri açabilirsin.
+- Google Play satın alımları V2.86'ya kaydı.
+
 ## V2.84 — 2026-12-01 · Ses 2.0 ve oyuncu düzeltmeleri
 - **Ses 2.0:**
   - Müzik yenilendi: yeni çalgılar (yaylılar, ney, zurna, nefesliler, davul, zil, kanun benzeri telli) ve her temanın üç düzenlemesi. Menüde Hicaz destan, mehter yürüyüşü ve kahramanlık yaylıları; uçuşta sakin tema, ney'li ambiyans ve arpej; çatışmada üç ayrı ritim. Her yeni bölümde bir öncekinden farklı düzenleme çalar.
