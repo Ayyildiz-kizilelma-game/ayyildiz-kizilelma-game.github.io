@@ -163,5 +163,7 @@ performans/shader-isitma.js
 dunya/arazi-kademeleri.js
 ekran/grafik-ayarlari.js
 ekran/ayarlar-gozden-gecirme.js
+ag/akce.js
+ekran/us-ekrani.js
 performans/modul-maliyeti.js
 cekirdek/ana-dongu.js

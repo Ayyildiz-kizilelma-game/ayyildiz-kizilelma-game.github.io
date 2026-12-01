@@ -42,7 +42,7 @@ T_('day 1',goState(d1).day===1&&goState(d1).tp===50);
 const x0=p.xp; T_('take',goTake(false,d1)===50&&p.xp-x0===50);
 T_('only once a day',goTake(false,d1)===0);
 T_('next day grows',goState(d2).day===2&&goTake(true,d2)===120);
-T_('missed day restarts',goState(d4).day===1);
+T_('missed day continues (V2.83: forgiving week)',goState(d4).day===3);
 p.stats.gunluk={son:'2026-11-24',seri:7}; T_('after 7 days back to 1',goState(d1).day===1);
 /* continue in Harekât */
 T_('progress check',cdvHas({i:1,tr:null,dead:[]})&&!cdvHas({i:0,tr:null,dead:[]})&&cdvHas({i:0,tr:{i:3},dead:[]})&&cdvHas({i:0,tr:null,dead:[2]}));

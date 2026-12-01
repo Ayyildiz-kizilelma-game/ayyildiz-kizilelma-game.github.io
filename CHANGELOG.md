@@ -1,6 +1,21 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.83 — 2026-12-01 · Akçe ve üs ekranı
+- **Akçe, mağazanın parası:** oynayarak kazanılır, satın alınmaz.
+  - Kazanma: kariyerde her 10 TP = 1 Akçe, günlük görev +15, haftalık görev +60, terfi +150, madalya +30, sezon seviyesi +40. Günlük ödül ve İkmal sandığı da Akçe verir. Bayram günlerinde her Akçe iki kat.
+  - Harcama (Mağaza): kaplama paketi 900, tek boya 350, Gece Görev Paketi 1 200, Harekât Kartı 1 500 (ilk sezonla), uçağı rütbeden önce açma, ikmali beklemeden açma. Reklamsız ve Destekçi paketi Akçe ile alınmaz.
+  - İlk açılışta 200 Akçe ve şimdiye kadar oynadıklarına göre birikim gelir. Akçe profilde durur, hesabınla her cihaza gelir. Bakiye ana menünün üstünde; dokununca mağaza açılır.
+- **İkmal sandığı:** altı saatte bir gelir: TP, Akçe ve bir kaplama parçası. Beş parça bir paket kaplamasını açar. Tanıtım izleyerek ikiye katlanır.
+- **Günlük ödül yenilendi:** artık affedici, bir gün kaçırırsan hafta bozulmaz, kaldığın günden sürer. Her gün TP ile birlikte Akçe, 7. gün bir kaplama parçası. Günlük ödül ve İkmal sandığı aynı pencerede.
+- **Yeni üs ekranı:** ana menünün ilk seviyesi yenilendi.
+  - Solda Kariyer, Hızlı Oyun, Çok Oyunculu, Hangar, Mağaza ve altında Rehber · Yenilikler · Rekorlar.
+  - Sağda bugünün görevleri, Harekât Kartı seviyesi, Günlük ödül ve İkmal sandığı (hazır olunca kırmızı nokta).
+  - Sol altta dönen etkinlik kartı, sağ altta seçili uçak ve büyük UÇ düğmesi.
+  - İlk seviyede tek dokunuş açar. Klavyede G günlük ödül, H hangar.
+- Hızlı oyundan sonra menüde alınan günlük ödülün TP'si artık kayboluyor değil, kariyere yazılıyor.
+- Google Play satın alımları V2.84'e kaydı.
+
 ## V2.82 — 2026-11-30 · Tanıtım görselleri
 - **Tanıtım kartlarına resim ve hareket:** ödül için izlenen 5 saniyelik tanıtım kartlarının her birinin artık kendi resmi var: Kış Harekâtı, Mavi Vatan ve Tarihî kaplamalar, Destekçi paketi, Harekât Kartı, Gece Görev Paketi, Filolar, Çok oyunculu ve Yenilikler.
   - Resim yavaşça yaklaşır, üstünden bir ışık geçer, yazılar sırayla gelir; süre dolunca "Ödülü al" düğmesi parlar.
