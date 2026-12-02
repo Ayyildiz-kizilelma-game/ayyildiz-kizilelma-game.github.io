@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.88 — 2026-12-02 · Müzik geçişi
+- **Müzikler arası yumuşak geçiş:** parça değişirken çalan müzik yarıda kesilmiyor. Çalmaya devam ederek yavaşça kısılıyor, yeni parça sessizden yükseliyor. İkisi eşit güç eğrisiyle geçtiği için ses düzeyi düşüp sıçramıyor. Menüden uçuşa, uçuştan çatışmaya geçerken ve müzik ara verirken de böyle.
+- **Ayar:** Ayarlar → Ses → Müzik geçişi: Kısa (1,5 sn), Normal (4 sn, varsayılan), Uzun (8 sn).
+- Zafer ve yenilgi müzikleri yine hemen başlıyor; önceki parça onların altında daha hızlı kısılıyor.
+- Google Play satın alımları V2.89'a kaydı.
+
 ## V2.87 — 2026-12-02 · Aksak ritimler ve yöresel müzikler
 - **Aksak ritimler:** müzik artık 9/8 ve 7/8 gibi ölçülerle de çalabiliyor.
 - **Yeni çalgılar:** kemençe (parlak, genizden, hızlı titreşim), klarnet, tulum (dem ve nağme), bendir, kudüm.
