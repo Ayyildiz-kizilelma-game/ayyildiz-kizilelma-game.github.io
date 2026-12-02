@@ -1,6 +1,16 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.87 — 2026-12-02 · Aksak ritimler ve yöresel müzikler
+- **Aksak ritimler:** müzik artık 9/8 ve 7/8 gibi ölçülerle de çalabiliyor.
+- **Yeni çalgılar:** kemençe (parlak, genizden, hızlı titreşim), klarnet, tulum (dem ve nağme), bendir, kudüm.
+- **Yedi yeni müzik**, hepsi Ses Kütüphanesi → Müzik'te ayrı kayıt ve çalma listesinde:
+  - Menü: Zeybek (Efe, 9/8: davul, tulum, bağlama, zurna), Karadeniz Horonu (7/8: kemençe, tulum, davul), Roman Havası (9/8: klarnet, darbuka, kanun).
+  - Uçuş: Semâ (ney, bendir, tanbur), Kemençe Sabahı.
+  - Çatışma: Karadeniz Hücumu (7/8: kemençe ve rock davulu), Mehter Savaş Marşı (kös, nakkare, zil, zurna, nefesliler).
+- Kütüphanede toplam 28 müzik var.
+- Google Play satın alımları V2.88'e kaydı.
+
 ## V2.86 — 2026-12-01 · Yeni çalgılar ve sekiz yeni müzik
 - **Yeni çalgılar:** keman (yay sesi, titreşim, notaya kayarak giriş), kanun (parlak telli, mızrap tremolosu), ud (sıcak, perdesiz kayma), akustik gitar (parmakla ve tarayarak), elektro saz (Anadolu rock).
 - **Sekiz yeni müzik**, hepsi Ses Kütüphanesi → Müzik'te ayrı kayıt ve çalma listesinde:
