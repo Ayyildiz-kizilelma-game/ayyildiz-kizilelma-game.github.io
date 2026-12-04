@@ -1,6 +1,6 @@
 # Yol haritası — Ay Yıldız: Hedef Kızıl Elma
 
-Tek yol haritası (V2.40'ta birleştirildi). Yayındaki sürüm: V2.88 · son güncelleme: 2 Aralık 2026
+Tek yol haritası (V2.40'ta birleştirildi). Yayındaki sürüm: V2.89 · son güncelleme: 4 Aralık 2026
 
 Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurallar, bütün dönemlerin özeti ve düzen döneminin (V2.12–V2.40) her sürümünün hedefi ile sonucu. Eski planların tam metni [docs/arsiv](docs/arsiv/) klasöründe duruyor. Her sürümün ayrıntısı [CHANGELOG.md](CHANGELOG.md) dosyasında, dönemlere ayrılmış özeti [docs/SURUM-GECMISI.md](docs/SURUM-GECMISI.md) dosyasında.
 
@@ -18,7 +18,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 - **Sıralama (V2.68):** Kariyer → Sıralama: haftalık ve toplam TP, yarış rekorları, birlik yarışı (bulutta, Pazartesi başlayan haftalar).
 - **Sezonlar (V2.69):** Kariyer → Harekât Kartı; ilk sezon "Çanakkale Geçilmez" 18 Mart 2027'de, o güne kadar Hazırlık Dönemi. Günlük ödül ve Harekât'ta kaldığın yerden devam.
 - **Filolar (V2.70):** Kariyer → Filo; en çok 30 pilot, haftalık filo hedefi, sıralamada etiket.
-- **Gece Görev Paketi (V2.71):** beş gece görevi, ilk görev ücretsiz; satın alma V2.89'da.
+- **Gece Görev Paketi (V2.71):** beş gece görevi, ilk görev ücretsiz; satın alma V2.90'da.
 - **Gerçekçi uçuş (V2.72):** Ayarlar → Uçuş → Uçuş modeli: Arcade / Gerçekçi.
 - **Tıklanabilir kokpit (V2.73):** KAAN, Hürjet, Hürkuş kokpitinde iniş takımı, MASTER ARM, fırlatma kolu, flare, silah seçimi, gece görüş; harita ölçeği.
 - **Kokpitler 2.0 (V2.74):** her insanlı uçak ve helikopterin kendi kokpiti; İHA'larda sensör ve yer kontrol istasyonu görünümü.
@@ -81,7 +81,8 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V2.86 | Yeni çalgılar ve sekiz yeni müzik: keman, kanun, ud, akustik gitar, elektro saz; menüde Kanun ve Keman (Hicaz), Ud Taksimi (Kürdi), Gitar Ufku, Halay; uçuşta Ney ve Ud, Gitar ve Keman; çatışmada Anadolu Rock, Keman Fırtınası; hepsi müzik kütüphanesinde ayrı kayıt ve çalma listesinde (oyuncu isteği, 2 Aralık) | ✅ |
 | V2.87 | Aksak ritimler ve yöresel müzikler: müzik sıralayıcısında parçaya özel döngü uzunluğu (9/8, 7/8); kemençe, klarnet, tulum, bendir, kudüm; menüde Zeybek (9/8), Karadeniz Horonu (7/8), Roman Havası (9/8); uçuşta Semâ, Kemençe Sabahı; çatışmada Karadeniz Hücumu (7/8), Mehter Savaş Marşı (oyuncu isteği, 2 Aralık) | ✅ |
 | V2.88 | Müzik geçişi: parça değişirken çalan müzik yazılmaya devam ederek yavaşça kısılır, yenisi sessizden yükselir (eşit güç eğrisi); Ayarlar → Ses → Müzik geçişi: Kısa 1,5 sn · Normal 4 sn · Uzun 8 sn (oyuncu isteği, 2 Aralık) | ✅ |
-| V2.89 | Gelir yolu 3 — Google Play satın alımları (Play Billing) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
+| V2.89 | Her sahneye müzik: gece uçuşunda Gece Devriyesi ve Yıldızlar Altında; üste yürürken Üs Sabahı ve Hangar Arası; araçta Konvoy ve Sahil Yolu; uçuş okulunda Ders Başı ve İlk Kanat; görev panosunda (brifing) Harekât Odası ve Hedef Kızıl Elma; zafer üç, yenilgi iki parça; rütbe terfisinde Tören fanfarı; hepsi müzik kütüphanesinde ayrı kayıt ve çalma listesinde (yol haritasındaki eksik müzikler, 4 Aralık) | ✅ |
+| V2.90 | Gelir yolu 3 — Google Play satın alımları (Play Billing) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**
 - Her model, Defence Turk sayfasındaki fotoğraflara bakılarak ve gerçek ölçülerle yeniden yapılır. Fotoğraflar oyuna konmaz, yalnız görsel kaynak olarak kullanılır; sayısal veriler atıfla kullanılır.

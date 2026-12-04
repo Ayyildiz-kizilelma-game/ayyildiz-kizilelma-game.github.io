@@ -1,11 +1,19 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.89 — 2026-12-04 · Her sahneye müzik
+- **Gece uçuşu:** gece, tehdit yokken sakin uçuş müziği yerine Gece Devriyesi (koyu bir zemin üstünde ney) ya da Yıldızlar Altında (piyano ve yaylılar) çalıyor.
+- **Yürüyüş ve araçlar:** üste yürürken Üs Sabahı (gitar, bendir) ya da Hangar Arası (ud); araç, kamyon ya da tekne kullanırken Konvoy ya da Sahil Yolu.
+- **Uçuş okulu:** ders sürerken Ders Başı (piyano) ya da İlk Kanat (yaylılar).
+- **Brifing:** görev panosu açıkken Harekât Odası ya da Hedef Kızıl Elma; menünün uzun aralarını beklemeden çalıyor.
+- **Zafer ve yenilgi:** zaferde Zafer, Sancak ya da Kartal; yenilgide Yenilgi ya da Ağır Kayıp rastgele çalıyor. Rütbe terfisinde artık Tören fanfarı var.
+- Her parça Ses Kütüphanesi → Müzik'te ayrı kayıt: dinle, çalma listesinden çıkar ya da kendi dosyanı yükle. Tehdit gelince yine çatışma müziği her şeyin önüne geçiyor.
+
 ## V2.88 — 2026-12-02 · Müzik geçişi
 - **Müzikler arası yumuşak geçiş:** parça değişirken çalan müzik yarıda kesilmiyor. Çalmaya devam ederek yavaşça kısılıyor, yeni parça sessizden yükseliyor. İkisi eşit güç eğrisiyle geçtiği için ses düzeyi düşüp sıçramıyor. Menüden uçuşa, uçuştan çatışmaya geçerken ve müzik ara verirken de böyle.
 - **Ayar:** Ayarlar → Ses → Müzik geçişi: Kısa (1,5 sn), Normal (4 sn, varsayılan), Uzun (8 sn).
 - Zafer ve yenilgi müzikleri yine hemen başlıyor; önceki parça onların altında daha hızlı kısılıyor.
-- Google Play satın alımları V2.89'a kaydı.
+- Google Play satın alımları V2.90'a kaydı.
 
 ## V2.87 — 2026-12-02 · Aksak ritimler ve yöresel müzikler
 - **Aksak ritimler:** müzik artık 9/8 ve 7/8 gibi ölçülerle de çalabiliyor.

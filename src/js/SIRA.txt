@@ -171,5 +171,6 @@ ses/muzik-kutuphanesi.js
 ses/muzik-2.js
 ses/muzik-3.js
 ses/muzik-gecis.js
+ses/muzik-4.js
 performans/modul-maliyeti.js
 cekirdek/ana-dongu.js
