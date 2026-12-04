@@ -1,4 +1,4 @@
-# Google Play'e yükleme rehberi (V2.52)
+# Google Play'e yükleme rehberi (V2.52, mağaza metinleri V2.89)
 
 > **V2.62'den beri uygulama Capacitor ile yapılıyor** (önceden TWA). Oyun dosyaları APK'nın içinde, sistemin WebView'ında
 > çalışır. Neden: AdMob reklamları ve Google Play satın alımları ancak böyle çalışır, alan adı da gerekmez. Sonuç: her oyun
@@ -11,7 +11,8 @@ Hazır olanlar:
 | Android paketi üreten iş akışı | GitHub → Actions → **Android uygulaması** (`.github/workflows/android.yml`): derler, emülatörde dener, APK'yı indirme sayfasına koyar |
 | Uygulama ayarları | `android-app/` (Capacitor, eklenti sürümleri) ve `tools/android-hazirla.py` (paket adı, yatay tam ekran, simgeler, giriş bağlantısı, AdMob kimliği) |
 | Mağaza görselleri | `docs/play-store/` (öne çıkan görsel 1024×500, 5 ekran görüntüsü 1600×900) |
-| Gizlilik politikası | https://ayyildiz-kizilelma-game.github.io/privacy.html |
+| Gizlilik politikası | https://ayyildiz-kizilelma-game.github.io/privacy.html (aynısı: https://game.astakyon.com/ay-yildiz/privacy.html) |
+| Oyunun web sayfası | https://game.astakyon.com/oyun/ay-yildiz |
 | Hesap silme (Play şartı) | Oyunda Profil → Hesap → **Hesabımı sil** · web: `privacy.html#hesap-silme` · sunucu: `supabase/hesap_silme.sql` |
 
 Senin yapman gerekenler aşağıda. Geliştirici hesabını açmak, ödeme, kimlik doğrulama ve Play Console'daki gönderimler
@@ -108,7 +109,41 @@ Bu oyun hobi amaçlı, bağımsız bir projedir; adı geçen şirketlerle resmî
 - **Öne çıkan görsel:** `docs/play-store/feature-graphic-1024x500.png`
 - **Telefon ekran görüntüleri:** `docs/play-store/ekran-1.png … ekran-5.png` (en az 2)
 - **Kategori:** Oyun → Simülasyon. **Etiketler:** Uçuş simülasyonu, Askerî.
-- **İletişim:** bir e-posta adresi ister (Play'de görünür; istersen ayrı bir adres aç).
+- **İletişim:** e-posta `iletisim@astakyon.com` (hPanel'de kutu açıldıktan sonra; Play'de görünür). Web sitesi: `https://game.astakyon.com/oyun/ay-yildiz`.
+- **Tam açıklamaya istersen ekle** (V2.89): `• Kendi bestesi olan müzikler: ney, kanun, keman, mehter; gece uçuşuna, brifinge ve törene özel parçalar.`
+
+**İngilizce mağaza girişi** (Mağaza girişi → Çeviriler → İngilizce (ABD) → kendi çevirini ekle):
+
+- **Başlık:** `Ay Yildiz: Target Red Apple`
+- **Kısa açıklama** (80 karakter): `Fly KAAN, Hürjet, Bayraktar and ANKA-3; fight with Altay, ATAK and TCG Anadolu.`
+- **Tam açıklama:**
+
+```
+Ay Yildiz: Target Red Apple is a flight and operations game built around Turkish air, land and naval systems.
+
+FLY
+• TUSAŞ KAAN, Hürjet, Hürkuş, ANKA, ANKA-3, Aksungur; Baykar Bayraktar TB2, TB3, Akıncı and Kızılelma.
+• Every aircraft at real scale with a detailed model and real Turkish munitions: GÖKDOĞAN, BOZDOĞAN, SOM-J,
+  MAM-L, MAM-C, TEBER-82, LUMTAS… Internal weapon bays open when firing; the TB3 folds its wings.
+• Take-off, landing, air-to-air refuelling, aerobatics, night flights and changing weather.
+
+COMBAT AND MISSIONS
+• Campaign: the Red Apple story campaign, a career and ranks.
+• Quick play, a mission board, a mission editor and races.
+• Multiplayer: share the sky with friends, with push-to-talk voice chat.
+
+ON LAND AND AT SEA
+• T129 ATAK and T625 GÖKBEY helicopters; Altay, Fırtına, Pars, Kirpi, Korkut, Hisar.
+• TCG Anadolu, Ada-class corvette, İstif-class frigate, fast attack craft; drive vehicles and command ships.
+
+MADE FOR PHONES
+• Touch controls or tilt to fly, vibration, automatic graphics settings.
+• Plays offline. Money doesn't buy power: ads are optional rewarded ads.
+• An original soundtrack with ney, kanun, violin and mehter, with pieces for night flights, briefings and ceremonies.
+
+Inspect every vehicle in 3D in the Model Library. System details are credited to the Defence Turk System Inventory.
+This is an independent hobby project with no official link to the companies named.
+```
 
 ## 5. AdMob hesabı (gerçek reklam için)
 
