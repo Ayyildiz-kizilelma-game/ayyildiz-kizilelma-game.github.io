@@ -3,7 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="V2.89">
+<meta name="game-version" content="V2.90">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ay Yıldız: Hedef Kızıl Elma</title>
 <meta name="theme-color" content="#a10d1c">
@@ -1427,7 +1427,7 @@ canvas.ckrain{ pointer-events:none; }
 .mknote{ margin:0 0 10px; padding:8px 12px; border-radius:var(--r2); border:1px solid rgba(255,210,122,.35); background:rgba(255,210,122,.07); font-size:12px; color:#d8e4ef; line-height:1.5; }
 .tagm.on{ background:rgba(125,255,176,.18); color:#7dffb0; } .tagm.off{ background:rgba(255,255,255,.06); color:#9aaec2; }
 </style>
-<link rel="preload" href="oyun.js?v=V2.89" as="script">
+<link rel="preload" href="oyun.js?v=V2.90" as="script">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -1611,6 +1611,7 @@ canvas.ckrain{ pointer-events:none; }
     <p class="snores hidden" id="setNoRes">Aramana uyan ayar yok.</p>
     <section data-tab="g">
       <div class="srow"><div class="sl"><b>Grafik kalitesi</b><small id="setQInfo">Hazır ayar</small></div><div class="seg" id="setQ"><button type="button" data-q="auto">Otomatik</button><button type="button" data-q="0">Düşük</button><button type="button" data-q="1">Orta</button><button type="button" data-q="2">Yüksek</button><button type="button" data-q="3">Ultra</button></div></div>
+      <div class="srow"><div class="sl"><b>Gelişmiş görsel <i class="cost c2">orta etki</i></b><small>Uçaklarda metal kaplama ve panel çizgileri, dalgalı deniz, hacimli bulutlar, gerçekçi arazi, güneş huzmesi. Otomatik: Yüksek ve Ultra kalitede açık · <span id="setGPInfo"></span></small></div><div class="seg" id="setGP"><button type="button" data-g="auto">Otomatik</button><button type="button" data-g="off">Kapalı</button><button type="button" data-g="on">Açık</button></div></div>
       <div class="srow"><div class="sl"><b>Gölgeler <i class="cost c3">çok etki</i></b><small>Güneş gölgeleri. Telefonda varsayılan kapalı; açınca FPS düşebilir</small></div><div class="seg" id="setShadow"><button type="button" data-s="0">Kapalı</button><button type="button" data-s="1">Açık</button></div></div>
       <div class="srow"><div class="sl"><b>Görsel efektler <i class="cost c3">çok etki</i></b><small>Düşük: renk düzeltme, hız bulanıklığı, kenar yumuşatma. Yüksek: + ışık parlaması (bloom). Telefonda FPS düşürebilir</small></div><div class="seg" id="setFx"><button type="button" data-f="0">Kapalı</button><button type="button" data-f="1">Düşük</button><button type="button" data-f="2">Yüksek</button></div></div>
       <div class="srow"><div class="sl"><b>Çözünürlük <i class="cost c3">çok etki</i></b><small>Otomatik: akıcılık için gerektiğinde biraz düşer (bilgisayarda en az %85). %125–150 bilgisayarda daha keskin görüntü verir, FPS düşürür</small></div><div class="seg" id="setRes"><button type="button" data-r="auto">Otomatik</button><button type="button" data-r="0.75">%75</button><button type="button" data-r="1">%100</button><button type="button" data-r="1.25">%125</button><button type="button" data-r="1.5">%150</button></div></div>
@@ -1995,6 +1996,6 @@ canvas.ckrain{ pointer-events:none; }
   <p class="vr" id="prepVr"></p>
 </div>
 <script src="vendor/three-r187/three.min.js"></script>
-<script src="oyun.js?v=V2.89"></script>
+<script src="oyun.js?v=V2.90"></script>
 </body>
 </html>

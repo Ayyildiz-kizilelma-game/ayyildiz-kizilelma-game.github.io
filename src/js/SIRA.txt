@@ -160,6 +160,7 @@ performans/golgeler.js
 performans/efekt-gecisleri.js
 performans/doku-bellegi.js
 performans/shader-isitma.js
+performans/gorsel-paket.js
 dunya/arazi-kademeleri.js
 ekran/grafik-ayarlari.js
 ekran/ayarlar-gozden-gecirme.js

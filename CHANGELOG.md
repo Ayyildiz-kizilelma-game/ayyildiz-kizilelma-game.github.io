@@ -1,6 +1,15 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.90 — 2026-12-07 · Gelişmiş görsel
+- **Uçak kaplaması:** uçaklar artık metal gibi parlıyor; panel çizgileri, perçinler ve hafif kir görünüyor. Gökyüzü ve çevre uçağın üstüne yansıyor.
+- **Deniz:** dalgalar hareket ediyor, güneş ve gökyüzü suya yansıyor; kıyıda turkuaz, açıkta koyu mavi.
+- **Arazi:** çimen tonları, kaya katmanları, kumsal ve dağ başlarında kar.
+- **Bulutlar:** düz bulutların yerine yumuşak, hacimli bulutlar; uzakta ufka karışıyor.
+- **Sinematik görüntü:** güneşe bakınca ışık huzmesi, hafif film rengi, gren ve kenar kararması.
+- **Ayar:** Ayarlar → Grafik → Gelişmiş görsel: Otomatik (Yüksek ve Ultra kalitede açık), Kapalı, Açık. Bir hata olursa kendiliğinden kapanır ve oyun eski görünümle sürer.
+- Google Play satın alımları V2.91'e kaydı.
+
 ## V2.89 — 2026-12-04 · Her sahneye müzik
 - **Gece uçuşu:** gece, tehdit yokken sakin uçuş müziği yerine Gece Devriyesi (koyu bir zemin üstünde ney) ya da Yıldızlar Altında (piyano ve yaylılar) çalıyor.
 - **Yürüyüş ve araçlar:** üste yürürken Üs Sabahı (gitar, bendir) ya da Hangar Arası (ud); araç, kamyon ya da tekne kullanırken Konvoy ya da Sahil Yolu.
