@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.93 — 2026-12-07 · Hangar: bilgiler düğmelerle açılır
+- **Sade hangar:** açıklama, boya listesi ve değer çubukları artık hep açık durmuyor. Her zaman görünen yalnız aracın türü, adı ve temel değerleri; uçak arkada rahatça görünüyor.
+- **Düğmeler:** Ayrıntılar (açıklama, gerçek veriler, hız/manevra/itki) · Boya · Silahlar · Görevler (varsa) · Karşılaştır · Kanatları katla (varsa). Her biri tek bir çekmece açar; aynı düğmeye yeniden basınca kapanır. Uçak değiştirince açık çekmece açık kalır.
+- **Silahlar:** uçağın kaç silah yuvası ve flaresi olduğu, taşıyabildiği her mühimmat kısa açıklamasıyla.
+- **Belgeyi al:** kilitli araçta başlat düğmesi "Belgeyi al" oluyor ve Ehliyet ve Sertifikalar ekranını gereken belgeyle açıyor.
+- Telefonda çekmece açılınca üstteki değerler gizlenir, çekmece ekrana sığar.
+
 ## V2.92 — 2026-12-07 · Telefonda deniz düzeltmesi
 - **Basamaklı koyu lekeler giderildi:** telefonda Gelişmiş görsel açıkken denizde ve giriş ekranında kare kare, basamaklı koyu lekeler çıkıyordu. Sebebi, telefondaki suyun çok küçük (128 piksel) bir çevre görüntüsünü büyütüp yansıtmasıydı. Telefonda su artık yumuşatılmış çevreyi yansıtıyor; bilgisayarda keskin yansıma aynı kaldı.
 - Telefondaki daha basit su malzemesinde Gelişmiş görselin açılıp kapanması artık hatasız.

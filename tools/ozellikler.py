@@ -12,7 +12,7 @@ T = lambda *a: list(a)
 # kat, ad, ne yapar, nereden açılır, tuş/düğme, ilk sürüm, testler, durum, not (durum gerekçesi / öneri)
 F = [
  # ---- Uçuş
- ('Uçuş','Uçak seçimi ve hangar','On Türk uçağı ve İHA arasından seçim; hangarda 3B inceleme, boya, performans çubukları ve karşılaştırma.','Hızlı Oyun → Serbest Uçuş / Sürüş · Kariyer → Hangar','—','V1.24',T('picker','menu3'),'iyi',''),
+ ('Uçuş','Uçak seçimi ve hangar','On Türk uçağı ve İHA arasından seçim; hangarda 3B inceleme. V2.93: bilgiler düğmelerle açılır (Ayrıntılar, Boya, Silahlar, Görevler, Karşılaştır); kilitli araçta Belgeyi al.','Hızlı Oyun → Serbest Uçuş / Sürüş · Kariyer → Hangar','—','V1.24',T('picker','menu3'),'iyi',''),
  ('Uçuş','Uçuş modeli','Gaz, art yakıcı, fren, iniş takımı; uçağa göre gerçek hız, tırmanma ve servis tavanı.','Her uçuşta','W/S/A/D · Q/E · R/F · Shift · B · G','V1.02',T('features','realperf'),'iyi',''),
  ('Uçuş','Taksi ve kalkış','Hangardan piste taksi, otomatik taksi ve taksiyi atlama; kule izni.','Başlangıç yeri: Hangardan','T otomatik taksi · L taksiyi atla','V1.00',T('taxi','hangar_taxi','airport'),'iyi',''),
  ('Uçuş','Gerçekçi uçuş modeli','Ayarlar → Uçuş → Uçuş modeli: Gerçekçi seçilince uçağın gerçek bir hız vektörü olur: hücum açısına bağlı taşıma ve stol (15°), sürükleme ve sert dönüşte enerji kaybı, tam yerçekimi, gerçek G sınırları (savaş uçağı 9, Hürjet 8, Hürkuş 7, İHA\'lar 3–4,5). Kumanda G ister; KAAN, Kızılelma, Hürjet ve İHA\'larda hücum açısı sınırlayıcı var, Hürkuş stola girebilir. İnsanlı uçaklarda 6,5 G üstünde görüş kararır (G-LOC). Göstergede α, G ve STALL uyarısı.','Ayarlar → Uçuş → Uçuş modeli','—','V2.72',T('v272'),'iyi',''),

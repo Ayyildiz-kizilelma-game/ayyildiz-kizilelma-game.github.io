@@ -85,7 +85,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V2.90 | Gelişmiş görsel (Görsel Paket 2): metal uçak kaplaması ve panel çizgileri, dalgalı ve yansımalı deniz, ayrıntılı arazi, hacimli bulutlar, güneş huzmesi ve sinematik renk; Ayarlar → Grafik → Gelişmiş görsel (oyuncu isteği: AAA görünüm, 6 Aralık) | ✅ |
 | V2.91 | Deniz: gölge su yüzeyine düşer (önceden deniz dibine kayık düşüyordu), bakış açısına göre yansıma (Fresnel), uzak dalgalarda kumlanma giderildi (oyuncu bildirimi, 7 Aralık) | ✅ |
 | V2.92 | Telefonda deniz: Gelişmiş görsel açıkken denizdeki ve giriş ekranındaki basamaklı koyu lekeler giderildi (su, küçük ham çevre görüntüsü yerine yumuşatılmış çevreyi yansıtır) (oyuncu bildirimi, 7 Aralık) | ✅ |
-| V2.93 | Yeni uçak seçim ekranı: uçak öne çıkar, açıklama ve değerler okunaklı (oyuncu isteği, 7 Aralık) | |
+| V2.93 | Hangar: bilgiler düğmelerle açılır (Ayrıntılar · Boya · Silahlar · Görevler · Karşılaştır), kilitli araçta Belgeyi al; mevcut tasarım korundu (oyuncu isteği, 7 Aralık) | ✅ |
 | V2.94 | Gelir yolu 3 — Google Play satın alımları (Play Billing) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**
