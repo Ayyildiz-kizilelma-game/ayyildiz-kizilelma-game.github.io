@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.91 — 2026-12-07 · Deniz: gölge ve yansıma
+- **Gölge su yüzeyinde:** uçağın gölgesi artık suyun üstüne, uçağın tam altına düşüyor. Önceden saydam suyun altından deniz dibine, uçaktan kayık bir yere düşüyordu.
+- **Yansıma bakış açısına göre:** suya yukarıdan bakınca derin mavi görünüyor, ufka doğru baktıkça gökyüzünü ve kıyıyı daha çok yansıtıyor. Akşam deniz ayna gibi.
+- **Kumlanma yok:** uzaktaki küçük dalgalar artık titreşip parlamıyor; dalga ayrıntısı uzaklaştıkça yumuşakça azalıyor.
+- Google Play satın alımları V2.93'e kaydı (V2.92: yeni uçak seçim ekranı).
+
 ## V2.90 — 2026-12-07 · Gelişmiş görsel
 - **Uçak kaplaması:** uçaklar artık metal gibi parlıyor; panel çizgileri, perçinler ve hafif kir görünüyor. Gökyüzü ve çevre uçağın üstüne yansıyor.
 - **Deniz:** dalgalar hareket ediyor, güneş ve gökyüzü suya yansıyor; kıyıda turkuaz, açıkta koyu mavi.

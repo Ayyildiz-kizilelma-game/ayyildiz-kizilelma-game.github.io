@@ -122,6 +122,7 @@ const TER={N:6, SEG:50, STEPS:[1,2,5,10], tiles:[], mat:null, size:30000, cell:1
 
   const wg = new THREE.PlaneGeometry(90000,90000); wg.rotateX(-Math.PI/2);
   const water = new THREE.Mesh(wg, new THREE.MeshPhongMaterial({color:0x2a7aa8, specular:0xffffff, shininess:90, transparent:true, opacity:0.84}));
+  water.userData.rs=true; water.receiveShadow=true;   /* V2.91: gölge su yüzeyine düşer (yoksa saydam suyun altından deniz dibine kayık düşüyordu) */
   scene.add(water); GFX.water=water;
 
   // trees
