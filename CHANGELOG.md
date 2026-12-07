@@ -1,11 +1,16 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.92 — 2026-12-07 · Telefonda deniz düzeltmesi
+- **Basamaklı koyu lekeler giderildi:** telefonda Gelişmiş görsel açıkken denizde ve giriş ekranında kare kare, basamaklı koyu lekeler çıkıyordu. Sebebi, telefondaki suyun çok küçük (128 piksel) bir çevre görüntüsünü büyütüp yansıtmasıydı. Telefonda su artık yumuşatılmış çevreyi yansıtıyor; bilgisayarda keskin yansıma aynı kaldı.
+- Telefondaki daha basit su malzemesinde Gelişmiş görselin açılıp kapanması artık hatasız.
+- Yeni uçak seçim ekranı V2.93'e, Google Play satın alımları V2.94'e kaydı.
+
 ## V2.91 — 2026-12-07 · Deniz: gölge ve yansıma
 - **Gölge su yüzeyinde:** uçağın gölgesi artık suyun üstüne, uçağın tam altına düşüyor. Önceden saydam suyun altından deniz dibine, uçaktan kayık bir yere düşüyordu.
 - **Yansıma bakış açısına göre:** suya yukarıdan bakınca derin mavi görünüyor, ufka doğru baktıkça gökyüzünü ve kıyıyı daha çok yansıtıyor. Akşam deniz ayna gibi.
 - **Kumlanma yok:** uzaktaki küçük dalgalar artık titreşip parlamıyor; dalga ayrıntısı uzaklaştıkça yumuşakça azalıyor.
-- Google Play satın alımları V2.93'e kaydı (V2.92: yeni uçak seçim ekranı).
+- Google Play satın alımları V2.93'e kaydı.
 
 ## V2.90 — 2026-12-07 · Gelişmiş görsel
 - **Uçak kaplaması:** uçaklar artık metal gibi parlıyor; panel çizgileri, perçinler ve hafif kir görünüyor. Gökyüzü ve çevre uçağın üstüne yansıyor.

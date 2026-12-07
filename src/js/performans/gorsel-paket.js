@@ -29,7 +29,7 @@ function gvCapture(){ try{
   const old=GVP.envRT; GVP.envRT=GVP.pm.fromCubemap(GVP.cube.texture); GVP.env=GVP.envRT.texture; if(old) old.dispose();
   GVP.envAt=camera.position.clone(); GVP.envT=0; GVP.envH=(typeof TOD!=='undefined'?TOD.h:0);
   if(planeGroup) planeGroup.traverse(function(o){ if(o.isMesh&&o.userData.gp0){ (Array.isArray(o.material)?o.material:[o.material]).forEach(function(m){ if(m&&m.userData.gp2) m.envMap=GVP.env; }); } });
-  if(GVP.water&&GVP.on) GVP.water.envMap=GVP.cube.texture;
+  if(GVP.water&&GVP.on){ GVP.water.envMap=gvWaterEnv(); GVP.water.needsUpdate=true; }
 }catch(e){ gvWarn('yansıma',e); } }
 
 /* ---- uçak kaplaması */
@@ -71,7 +71,7 @@ function gvPatchTerrain(){ const ter=(typeof gtTerrain==='function')?gtTerrain()
     sh.fragmentShader='uniform vec3 uSun; uniform float uGp; varying vec3 vWp; varying vec3 vNw;\n'+GV_N3+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n if(uGp>0.5){ vec2 q=vWp.xz; float n1=gfbm(q*0.0022), n2=gfbm(q*0.018), n3=gfbm(q*0.15), n4=gvn(q*1.3);\n vec3 base=diffuseColor.rgb; float sl=1.0-clamp(vNw.y,0.0,1.0);\n vec3 grass=mix(vec3(0.27,0.40,0.14),vec3(0.42,0.50,0.20),n2); grass=mix(grass,vec3(0.16,0.27,0.10),smoothstep(0.55,0.72,n1)*0.85); grass=mix(grass,vec3(0.58,0.52,0.30),smoothstep(0.6,0.8,gfbm(q*0.006+7.0))*0.6); grass*=0.85+0.3*n3+0.1*(n4-0.5);\n float g=clamp((base.g-base.r*0.6)*3.0,0.0,1.0); vec3 col=mix(base*(0.8+0.4*n3),grass,g*0.85);\n float strata=0.5+0.5*sin(vWp.y*0.11+n2*6.0); vec3 rock=mix(vec3(0.36,0.34,0.31),vec3(0.55,0.51,0.45),strata)*(0.7+0.5*n3); col=mix(col,rock,smoothstep(0.2,0.45,sl+0.15*(n2-0.5)));\n col=mix(col,vec3(0.86,0.79,0.60)*(0.85+0.25*n3),smoothstep(9.0,2.0,vWp.y)*smoothstep(-3.0,0.5,vWp.y)*0.85);\n col=mix(col,vec3(0.93,0.95,0.98)*(0.9+0.1*n3),smoothstep(520.0,700.0,vWp.y+n2*120.0)*(1.0-smoothstep(0.55,0.8,sl)));\n float hx=gfbm((q+vec2(2.5,0.0))*0.018)-n2, hz=gfbm((q+vec2(0.0,2.5))*0.018)-n2; vec3 bn=normalize(vec3(-hx*9.0,1.0,-hz*9.0)); col*=0.82+0.32*clamp(dot(bn,normalize(uSun)),0.0,1.0);\n diffuseColor.rgb=col; }'); };
   tm.customProgramCacheKey=function(){ return 'gp2ter'; }; tm.needsUpdate=true; }
 function gvPatchWater(){ const W=GFX.water; if(!W||!W.material||W.material.userData.gp2) return; const wm=W.material; wm.userData.gp2=true; GVP.water=wm;
-  GVP.wKeep={specular:wm.specular.clone(),shininess:wm.shininess,reflectivity:wm.reflectivity,combine:wm.combine,opacity:wm.opacity};
+  GVP.wKeep={specular:wm.specular?wm.specular.clone():null,shininess:wm.shininess,reflectivity:wm.reflectivity,combine:wm.combine,opacity:wm.opacity};   /* telefonda su Lambert: parlama rengi yok */
   wm.onBeforeCompile=function(sh){ sh.uniforms.uT=GVP.t; sh.uniforms.uGp=GVP.uOn;
     sh.vertexShader='varying vec3 vWp;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vWp=(modelMatrix*vec4(transformed,1.0)).xyz;');
     sh.fragmentShader='uniform float uT; uniform float uGp; varying vec3 vWp;\n'+GV_N3+sh.fragmentShader
@@ -80,9 +80,12 @@ function gvPatchWater(){ const W=GFX.water; if(!W||!W.material||W.material.userD
         return '#ifdef USE_ENVMAP\n float gvRefl=reflectivity; if(uGp>0.5){ vec3 gvV=normalize(vViewPosition); float gvC=clamp(dot(normalize(mix(gvN0,normal,0.45)),gvV),0.0,1.0); gvRefl=0.04+0.86*pow(1.0-gvC,4.0); }\n#endif\n'+c.replace(/\breflectivity\b/g,'gvRefl'); })())
       .replace('#include <color_fragment>','#include <color_fragment>\n if(uGp>0.5){ float far=smoothstep(800.0,12000.0,length(vWp.xz-cameraPosition.xz)); diffuseColor.rgb*=mix(vec3(0.35,0.72,0.7),vec3(0.55,0.62,0.76),far)*(0.9+0.2*gfbm(vWp.xz*0.004)); }'); };
   wm.customProgramCacheKey=function(){ return 'gp2water'; }; wm.needsUpdate=true; }
+/* V2.92: telefonda su süzülmüş (PMREM) çevreyi yansıtır: 128 piksellik ham küp düz suda kare kare, basamaklı lekeler yapıyordu.
+   Bilgisayarda 256 piksellik ham küp keskin kalır (akşam ayna gibi yansıma). */
+function gvWaterEnv(){ return DEV.mobile?(GVP.env||null):(GVP.cube?GVP.cube.texture:null); }
 function gvWaterLook(on){ const wm=GVP.water; if(!wm) return; const k=GVP.wKeep;
-  if(on){ wm.specular.setHex(0xfff2d8); wm.shininess=420; wm.envMap=GVP.cube?GVP.cube.texture:null; wm.reflectivity=0.46; wm.combine=THREE.MixOperation; wm.opacity=Math.max(k.opacity,0.9); }
-  else { wm.specular.copy(k.specular); wm.shininess=k.shininess; wm.envMap=null; wm.reflectivity=k.reflectivity; wm.combine=k.combine; wm.opacity=k.opacity; }
+  if(on){ if(wm.specular) wm.specular.setHex(0xfff2d8); if('shininess' in wm) wm.shininess=420; wm.envMap=gvWaterEnv(); wm.reflectivity=0.46; wm.combine=THREE.MixOperation; wm.opacity=Math.max(k.opacity,0.9); }
+  else { if(wm.specular&&k.specular) wm.specular.copy(k.specular); wm.shininess=k.shininess; wm.envMap=null; wm.reflectivity=k.reflectivity; wm.combine=k.combine; wm.opacity=k.opacity; }
   wm.needsUpdate=true; }
 
 /* ---- bulutlar: mevcut bulutların yerinde, tek çizimde yumuşak kümeler */
