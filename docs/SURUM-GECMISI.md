@@ -28,7 +28,7 @@ Bütün sürümler dönemlere ayrılmış hâlde. Her sürümün ayrıntısı [C
 
 Uçak, helikopter, kara ve deniz araçlarının gerçek ölçülerle yeniden yapılması; her uçağın gerçek Türk mühimmatı.
 
-- **V2.98** · 2026-12-08
+- **V2.98** · 2026-12-08 · Mağaza ve ödüller denemesi
 - **V2.97** · 2026-12-08 · Bulut kaydı: veri kaybı düzeltmesi
 - **V2.96** · 2026-12-08 · Çok oyunculu: ayrılanın yerine bot
 - **V2.95** · 2026-12-08 · Savaş, görev, iniş ve uzun oyun denemesi

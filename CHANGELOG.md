@@ -1,8 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
-## V2.98 — 2026-12-08
-- Ödüller: hızlı oyunda kayıp TP
+## V2.98 — 2026-12-08 · Mağaza ve ödüller denemesi
+Akçe harcama, ikmal sandığı, günlük ödül serisi ve Harekât Kartı denendi. Bulunanlar:
+- **Hızlı oyunda alınan ödül kayboluyordu:** son oyun hızlı oyunsa, Harekât Kartı'ndan alınan TP ödülleri, haftalık filo ödülü ve birlik zaferi "alındı" sayılıyor ama TP hesaba geçmiyordu. Artık her zaman kariyere yazılıyor.
+- **Hızlı oyun sezon puanı veriyordu:** hızlı oyunda kazanılan (sayılmayan) TP yine de sezon puanı ve seviye Akçesi veriyordu. Artık yalnız kariyerde sayılan TP sezon puanı verir.
+- Doğru çalıştığı görülenler: günlük ödül serisi 7 gün boyunca 1→7 ilerliyor, 8. gün yeni hafta başlıyor, gün kaçırınca seri bozulmuyor, gün Türkiye saatiyle gece yarısı değişiyor, aynı gün iki kez alınamıyor; sandık 6 saatte bir, erken açma yetersiz Akçe ile reddediliyor; Harekât Kartı Akçe ile alınıp ödülü alınabiliyor.
+- Google Play satın alımları V2.99'a kaydı.
 
 ## V2.97 — 2026-12-08 · Bulut kaydı: veri kaybı düzeltmesi
 - **Yeni cihaz eski kaydı silmiyor:** yeni bir telefonda oyun açılıp sonra aynı hesapla giriş yapılınca, telefonun boş kaydı buluttaki rekorların, mühimmat ayarlarının ve boyaların üstüne yazılıyordu. Artık bulut ve cihaz **birleştiriliyor**: iki taraftaki kayıtlar korunur; aynı kayıtta, o bölümde en son kim değişiklik yaptıysa onunki geçerli olur.
