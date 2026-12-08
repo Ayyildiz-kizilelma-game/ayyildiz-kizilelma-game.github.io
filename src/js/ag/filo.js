@@ -117,7 +117,7 @@ function flOdul(){ if(FL.odul||!flOn()) return Promise.resolve(0); FL.odul=true;
   return flQ(ACC.sb.from('lb_filo_hafta').select('filo_id,user_id,tp').eq('hafta',prev).eq('user_id',uid)).then(function(mine){
       if(!mine||!mine.length) return 0; const row=mine.slice().sort(function(a,b){ return b.tp-a.tp; })[0]; if(!(row.tp>0)) return 0;
       return flQ(ACC.sb.from('lb_filo_hafta').select('tp').eq('hafta',prev).eq('filo_id',row.filo_id)).then(function(all){ const tot=(all||[]).reduce(function(s,x){ return s+(+x.tp||0); },0), n=flOdulTier(tot);
-        stSet('ayy-filo-odul',key); if(n>0){ careerAdd(n,null,'Filo ödülü'); toast('🛩 Filon geçen hafta '+lbTp(tot)+' topladı: +'+n+' TP','#ffd27a'); } return n; }); })
+        stSet('ayy-filo-odul',key); if(n>0){ (typeof akCareer==='function'?akCareer:function(f){ return f(); })(function(){ careerAdd(n,null,'Filo ödülü'); }); toast('🛩 Filon geçen hafta '+lbTp(tot)+' topladı: +'+n+' TP','#ffd27a'); } return n; }); })
     .catch(function(e){ FL.odul=false; console.warn('[AyYildiz] filo ödülü denetlenemedi',e&&e.message||e); return 0; }); }
 accAfterLogin=HOOK.wrap('accAfterLogin','ag/filo#flLogin',function(next){ return function(){ const p=next.apply(this,arguments);
   Promise.resolve(p).then(function(ok){ if(!ok) return; FL.me=null; FL.odul=false;

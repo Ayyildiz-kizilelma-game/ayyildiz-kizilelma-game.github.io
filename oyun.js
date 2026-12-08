@@ -151,7 +151,7 @@ return out; };
  
 (function(){ if(typeof window==='undefined'||!window.addEventListener) return; ['keydown','keyup'].forEach(function(t){ [true,false].forEach(function(cap){ const key=t+(cap?':c':':b');
 INPUT.h[key]=INPUT.h[key]||[]; INPUT.real[key]=function(e){ INPUT.dispatch(key,e); }; window.addEventListener(t,INPUT.real[key],cap); }); }); })();
-const GAME_VERSION='V2.97', GAME_DATE='2026-12-08';
+const GAME_VERSION='V2.98', GAME_DATE='2026-12-08';
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
 const D2R = Math.PI/180, R2D = 180/Math.PI;
@@ -13940,7 +13940,7 @@ return Promise.all([lbRpc('lb_birlik',{h:prev}), Promise.resolve(ACC.sb.from('lb
 .then(function(a){ const L=(a[0]||[]).slice().sort(function(x,y){ return y.tp-x.tp; }), w=L[0], mine=a[1];
 if(!w||!(w.tp>0)||(L[1]&&L[1].tp===w.tp)) return false;    
 if(!mine||!(mine.tp>0)||mine.unit!==w.unit) return false;
-stSet('ayy-lb-zafer',key); careerAdd(LB_ODUL,null,'Birlik zaferi'); toast('🏆 Geçen hafta '+lbUnit(w.unit)+' kazandı! Birlik zaferi: +'+LB_ODUL+' TP','#ffd27a'); return true; })
+stSet('ayy-lb-zafer',key); (typeof akCareer==='function'?akCareer:function(f){ return f(); })(function(){ careerAdd(LB_ODUL,null,'Birlik zaferi'); }); toast('🏆 Geçen hafta '+lbUnit(w.unit)+' kazandı! Birlik zaferi: +'+LB_ODUL+' TP','#ffd27a'); return true; })
 .catch(function(e){ LB.zafer=false; console.warn('[AyYildiz] birlik ödülü denetlenemedi',e&&e.message||e); return false; }); }
 accAfterLogin=HOOK.wrap('accAfterLogin','ag/siralama#lbLogin',function(next){ return function(){ const p=next.apply(this,arguments);
 Promise.resolve(p).then(function(ok){ if(!ok) return; LB.me=null; setTimeout(function(){ lbFlush(); },3000);
@@ -14013,7 +14013,7 @@ return z; }
 function szLevel(z){ const S=SEZONLAR.find(function(s){ return s.id===z.id; }); return Math.min(S?S.lv:0,Math.floor((z.sp||0)/SZ_SP)); }
 function szOwns(k){ const st=accProfile().stats||{}; return (st.koz||[]).indexOf(k)>=0; }
 function szGive(rw,st,quiet){ if(!rw) return '';
-if(rw.tp){ careerAdd(rw.tp,null,'Sezon ödülü'); return '+'+rw.tp+' TP'; }
+if(rw.tp){ const f=function(){ careerAdd(rw.tp,null,'Sezon ödülü'); }; if(typeof akCareer==='function') akCareer(f); else f(); return '+'+rw.tp+' TP'; }    
 const k=rw.boya||rw.emb; if(st.koz.indexOf(k)<0) st.koz.push(k);
 const P=rw.boya&&PSCHEMES.find(function(s){ return s.id===rw.boya; }), E=rw.emb&&EMBLEMS.find(function(e){ return e[0]===rw.emb; });
 return P?'Kaplama: '+P.n:E?'Amblem '+E[1]:''; }
@@ -14036,8 +14036,8 @@ function szAddSP(n,why){ const z=szState(), S=szCur(); if(!S||!(n>0)) return 0; 
 const lv=szLevel(z); if(lv>lv0) setTimeout(function(){ toast('🎖 Sezon seviyesi '+lv+(szClaimable()?' · ödülün Harekât Kartı\'nda':''),'#ffd27a'); },600); return n; }
 function szTaskCheck(){ const L=szTasks(), z=szState(); L.forEach(function(t){ if(!t.done&&t.v>=t.need){ z.h.done.push(t.id); szAddSP(SZ_TASK_SP); toast('✅ Sezon görevi: '+t.txt+'  +'+SZ_TASK_SP+' SP','#7dffb0'); } }); }
  
-careerAdd=HOOK.wrap('careerAdd','ag/sezon#szAdd',function(next){ return function(xp,patch,why){ const r=next.apply(this,arguments);
-try{ if(szCur()){ if(xp>0&&!/^Sezon/.test(why||'')) szAddSP(xp*(szBayram(SZ.now)?2:1)); szTaskCheck(); } }catch(e){ console.warn('sezon',e); } return r; }; },careerAdd);
+careerAdd=HOOK.wrap('careerAdd','ag/sezon#szAdd',function(next){ return function(xp,patch,why){ const x0=accProfile().xp||0, r=next.apply(this,arguments), got=(accProfile().xp||0)>x0;    
+try{ if(szCur()){ if(xp>0&&got&&!/^Sezon/.test(why||'')) szAddSP(xp*(szBayram(SZ.now)?2:1)); szTaskCheck(); } }catch(e){ console.warn('sezon',e); } return r; }; },careerAdd);
  
 function szPaintHidden(P){ return !!(P&&P.sz&&!szOwns(P.id)&&(!szCur()||P.sz!==szCur().id)); }
 paintSet=HOOK.wrap('paintSet','ag/sezon#_szPaint',function(next){ return function(id,sid){ const P=PSCHEMES.find(function(s){ return s.id===sid; });
@@ -14249,7 +14249,7 @@ if(stGet('ayy-filo-odul')===key) return Promise.resolve(0);
 return flQ(ACC.sb.from('lb_filo_hafta').select('filo_id,user_id,tp').eq('hafta',prev).eq('user_id',uid)).then(function(mine){
 if(!mine||!mine.length) return 0; const row=mine.slice().sort(function(a,b){ return b.tp-a.tp; })[0]; if(!(row.tp>0)) return 0;
 return flQ(ACC.sb.from('lb_filo_hafta').select('tp').eq('hafta',prev).eq('filo_id',row.filo_id)).then(function(all){ const tot=(all||[]).reduce(function(s,x){ return s+(+x.tp||0); },0), n=flOdulTier(tot);
-stSet('ayy-filo-odul',key); if(n>0){ careerAdd(n,null,'Filo ödülü'); toast('🛩 Filon geçen hafta '+lbTp(tot)+' topladı: +'+n+' TP','#ffd27a'); } return n; }); })
+stSet('ayy-filo-odul',key); if(n>0){ (typeof akCareer==='function'?akCareer:function(f){ return f(); })(function(){ careerAdd(n,null,'Filo ödülü'); }); toast('🛩 Filon geçen hafta '+lbTp(tot)+' topladı: +'+n+' TP','#ffd27a'); } return n; }); })
 .catch(function(e){ FL.odul=false; console.warn('[AyYildiz] filo ödülü denetlenemedi',e&&e.message||e); return 0; }); }
 accAfterLogin=HOOK.wrap('accAfterLogin','ag/filo#flLogin',function(next){ return function(){ const p=next.apply(this,arguments);
 Promise.resolve(p).then(function(ok){ if(!ok) return; FL.me=null; FL.odul=false;

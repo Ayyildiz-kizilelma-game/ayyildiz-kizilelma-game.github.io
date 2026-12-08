@@ -99,7 +99,7 @@ function lbZafer(){ if(LB.zafer||!lbOn()) return Promise.resolve(false); LB.zafe
     .then(function(a){ const L=(a[0]||[]).slice().sort(function(x,y){ return y.tp-x.tp; }), w=L[0], mine=a[1];
       if(!w||!(w.tp>0)||(L[1]&&L[1].tp===w.tp)) return false;   /* no winner on a tie */
       if(!mine||!(mine.tp>0)||mine.unit!==w.unit) return false;
-      stSet('ayy-lb-zafer',key); careerAdd(LB_ODUL,null,'Birlik zaferi'); toast('🏆 Geçen hafta '+lbUnit(w.unit)+' kazandı! Birlik zaferi: +'+LB_ODUL+' TP','#ffd27a'); return true; })
+      stSet('ayy-lb-zafer',key); (typeof akCareer==='function'?akCareer:function(f){ return f(); })(function(){ careerAdd(LB_ODUL,null,'Birlik zaferi'); }); toast('🏆 Geçen hafta '+lbUnit(w.unit)+' kazandı! Birlik zaferi: +'+LB_ODUL+' TP','#ffd27a'); return true; })
     .catch(function(e){ LB.zafer=false; console.warn('[AyYildiz] birlik ödülü denetlenemedi',e&&e.message||e); return false; }); }
 accAfterLogin=HOOK.wrap('accAfterLogin','ag/siralama#lbLogin',function(next){ return function(){ const p=next.apply(this,arguments);
   Promise.resolve(p).then(function(ok){ if(!ok) return; LB.me=null; setTimeout(function(){ lbFlush(); },3000);

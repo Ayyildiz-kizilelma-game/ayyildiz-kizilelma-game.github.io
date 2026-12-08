@@ -18,7 +18,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 - **Sıralama (V2.68):** Kariyer → Sıralama: haftalık ve toplam TP, yarış rekorları, birlik yarışı (bulutta, Pazartesi başlayan haftalar).
 - **Sezonlar (V2.69):** Kariyer → Harekât Kartı; ilk sezon "Çanakkale Geçilmez" 18 Mart 2027'de, o güne kadar Hazırlık Dönemi. Günlük ödül ve Harekât'ta kaldığın yerden devam.
 - **Filolar (V2.70):** Kariyer → Filo; en çok 30 pilot, haftalık filo hedefi, sıralamada etiket.
-- **Gece Görev Paketi (V2.71):** beş gece görevi, ilk görev ücretsiz; satın alma V2.98'de.
+- **Gece Görev Paketi (V2.71):** beş gece görevi, ilk görev ücretsiz; satın alma V2.99'de.
 - **Gerçekçi uçuş (V2.72):** Ayarlar → Uçuş → Uçuş modeli: Arcade / Gerçekçi.
 - **Tıklanabilir kokpit (V2.73):** KAAN, Hürjet, Hürkuş kokpitinde iniş takımı, MASTER ARM, fırlatma kolu, flare, silah seçimi, gece görüş; harita ölçeği.
 - **Kokpitler 2.0 (V2.74):** her insanlı uçak ve helikopterin kendi kokpiti; İHA'larda sensör ve yer kontrol istasyonu görünümü.
@@ -90,7 +90,8 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V2.95 | Oyun denemesi: bellek sızıntısı (düşman uçakları ve hedefler ekran kartında kalıyordu), 3. halkanın sırt arkasında kalması, sonuç ekranında VURULAN ve ATIŞ sayıları (8 Aralık) | ✅ |
 | V2.96 | Çok oyunculu: "Boş yerleri yapay zekâ ile doldur" açıksa maçta ayrılan oyuncunun yerine bot geçer (oyuncu isteği, 8 Aralık) | ✅ |
 | V2.97 | Bulut kaydı: bölüm bölüm birleştirme (yeni cihazın buluttaki kaydı silmesi ve iki cihazın birbirinin ilerlemesini silmesi giderildi); uçuş okulu, yıldızlar, boyalar, kendi görevler, yarış ve helikopter rekorları da bulutta (8 Aralık) | ✅ |
-| V2.98 | Gelir yolu 3 — Google Play satın alımları (Play Billing) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
+| V2.98 | Mağaza ve ödüller denemesi: hızlı oyunda alınan sezon, filo ve birlik ödüllerinin TP'si kayboluyordu; hızlı oyun sezon puanı veriyordu (8 Aralık) | ✅ |
+| V2.99 | Gelir yolu 3 — Google Play satın alımları (Play Billing) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**
 - Her model, Defence Turk sayfasındaki fotoğraflara bakılarak ve gerçek ölçülerle yeniden yapılır. Fotoğraflar oyuna konmaz, yalnız görsel kaynak olarak kullanılır; sayısal veriler atıfla kullanılır.

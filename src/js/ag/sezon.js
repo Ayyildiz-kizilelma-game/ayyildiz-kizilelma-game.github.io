@@ -68,7 +68,7 @@ function szState(){ const p=accProfile(), st=p.stats||(p.stats={}); let z=st.sez
 function szLevel(z){ const S=SEZONLAR.find(function(s){ return s.id===z.id; }); return Math.min(S?S.lv:0,Math.floor((z.sp||0)/SZ_SP)); }
 function szOwns(k){ const st=accProfile().stats||{}; return (st.koz||[]).indexOf(k)>=0; }
 function szGive(rw,st,quiet){ if(!rw) return '';
-  if(rw.tp){ careerAdd(rw.tp,null,'Sezon ödülü'); return '+'+rw.tp+' TP'; }
+  if(rw.tp){ const f=function(){ careerAdd(rw.tp,null,'Sezon ödülü'); }; if(typeof akCareer==='function') akCareer(f); else f(); return '+'+rw.tp+' TP'; }   /* V2.98: counts in quick play too */
   const k=rw.boya||rw.emb; if(st.koz.indexOf(k)<0) st.koz.push(k);
   const P=rw.boya&&PSCHEMES.find(function(s){ return s.id===rw.boya; }), E=rw.emb&&EMBLEMS.find(function(e){ return e[0]===rw.emb; });
   return P?'Kaplama: '+P.n:E?'Amblem '+E[1]:''; }
@@ -91,8 +91,8 @@ function szAddSP(n,why){ const z=szState(), S=szCur(); if(!S||!(n>0)) return 0; 
   const lv=szLevel(z); if(lv>lv0) setTimeout(function(){ toast('🎖 Sezon seviyesi '+lv+(szClaimable()?' · ödülün Harekât Kartı\'nda':''),'#ffd27a'); },600); return n; }
 function szTaskCheck(){ const L=szTasks(), z=szState(); L.forEach(function(t){ if(!t.done&&t.v>=t.need){ z.h.done.push(t.id); szAddSP(SZ_TASK_SP); toast('✅ Sezon görevi: '+t.txt+'  +'+SZ_TASK_SP+' SP','#7dffb0'); } }); }
 /* every TP counts as SP (2× on the national day); season rewards themselves do not */
-careerAdd=HOOK.wrap('careerAdd','ag/sezon#szAdd',function(next){ return function(xp,patch,why){ const r=next.apply(this,arguments);
-  try{ if(szCur()){ if(xp>0&&!/^Sezon/.test(why||'')) szAddSP(xp*(szBayram(SZ.now)?2:1)); szTaskCheck(); } }catch(e){ console.warn('sezon',e); } return r; }; },careerAdd);
+careerAdd=HOOK.wrap('careerAdd','ag/sezon#szAdd',function(next){ return function(xp,patch,why){ const x0=accProfile().xp||0, r=next.apply(this,arguments), got=(accProfile().xp||0)>x0;   /* V2.98: only TP that really counted (not quick play) */
+  try{ if(szCur()){ if(xp>0&&got&&!/^Sezon/.test(why||'')) szAddSP(xp*(szBayram(SZ.now)?2:1)); szTaskCheck(); } }catch(e){ console.warn('sezon',e); } return r; }; },careerAdd);
 /* ---- paints and emblems: locked until earned; other seasons' rewards stay hidden until owned */
 function szPaintHidden(P){ return !!(P&&P.sz&&!szOwns(P.id)&&(!szCur()||P.sz!==szCur().id)); }
 paintSet=HOOK.wrap('paintSet','ag/sezon#_szPaint',function(next){ return function(id,sid){ const P=PSCHEMES.find(function(s){ return s.id===sid; });

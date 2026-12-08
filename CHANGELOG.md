@@ -1,6 +1,9 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.98 — 2026-12-08
+- Ödüller: hızlı oyunda kayıp TP
+
 ## V2.97 — 2026-12-08 · Bulut kaydı: veri kaybı düzeltmesi
 - **Yeni cihaz eski kaydı silmiyor:** yeni bir telefonda oyun açılıp sonra aynı hesapla giriş yapılınca, telefonun boş kaydı buluttaki rekorların, mühimmat ayarlarının ve boyaların üstüne yazılıyordu. Artık bulut ve cihaz **birleştiriliyor**: iki taraftaki kayıtlar korunur; aynı kayıtta, o bölümde en son kim değişiklik yaptıysa onunki geçerli olur.
 - **İki cihaz aynı anda açıkken** birinin kaydı ötekinin ilerlemesini silmiyor: göndermeden önce buluttaki son hâl okunup birleştiriliyor.
