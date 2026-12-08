@@ -1442,3 +1442,6 @@ canvas.ckrain{ pointer-events:none; }
 
 /* V3.01: phone held upright — the top buttons wrap instead of running off the screen */
 @media (orientation:portrait){ .ttop{ flex-wrap:wrap; right:max(10px,calc(env(safe-area-inset-right,0px) + 8px)); gap:6px; } .ttop button{ padding:0 10px; } }
+
+/* V3.05: gamepad focus ring in dialogs */
+html.padf .modal :focus{ outline:2px solid var(--hud,#b8ecff)!important; outline-offset:3px; box-shadow:0 0 0 4px rgba(184,236,255,.18); }

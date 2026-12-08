@@ -337,7 +337,7 @@ function ckpUpdate(dt){ const kind=ckpKind(); CKP.on=!!kind; try{ ckpBtn(kind); 
   const H=CKP.head, on=ckpHeadOn(); let ty=0,tp=0,tdy=0;
   if(on&&!heli&&state==='play'){ tdy=-clamp((S.g||1)-1,-1,7)*0.012; ty=-(S.rollIn||0)*0.12-(S.yawIn||0)*0.08; tp=-(S.pitchIn||0)*0.03; }
   const k=1-Math.exp(-dt*4); H.y+=(ty-H.y)*k; H.p+=(tp-H.p)*k; H.dy+=(tdy-H.dy)*(1-Math.exp(-dt*6));
-  let shake=0; if(on&&state==='play'&&!heli){ shake=clamp((S.speed-CUR.vTop*0.85)/(CUR.vTop*0.5),0,1)*0.004+(typeof WX!=='undefined'?Math.max(0,WX.cur.turb-0.08)*(typeof turbK==='function'?turbK():0.35)*0.006:0); }
+  let shake=0; if(on&&state==='play'&&!heli&&!SETTINGS.rm){   /* V3.05: 'Hareketi azalt' turns the shake off, as the setting says */ shake=clamp((S.speed-CUR.vTop*0.85)/(CUR.vTop*0.5),0,1)*0.004+(typeof WX!=='undefined'?Math.max(0,WX.cur.turb-0.08)*(typeof turbK==='function'?turbK():0.35)*0.006:0); }
   const sx=shake?Math.sin(T*37)*shake:0, sy=shake?Math.sin(T*29+1)*shake:0;
   if(heli){ CKP.cam.position.set(0,0,0); ckE.set((WALK.pitch||0)-0.12,(WALK.cy||0)+(S2.door?-Math.PI/2:0),0);
     /* seat position: T129 pilot sits one metre behind and above the gunner; the T625 door gunner in the cabin, looking out of the left door */

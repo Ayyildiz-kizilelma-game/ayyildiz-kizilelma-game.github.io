@@ -77,9 +77,14 @@ const PADNAV={cd:0};
 function uiTopModal(){ const L=Array.prototype.slice.call(document.querySelectorAll('.modal:not(.hidden)')); return L[L.length-1]||null; }
 function uiFocusables(root){ return Array.prototype.slice.call(root.querySelectorAll('button:not([disabled]),input:not([disabled]):not([type=hidden]),select,label.tgl,[tabindex="0"]')).filter(function(e){ const r=e.getBoundingClientRect(); return r.width>0&&r.height>0&&!e.closest('.hidden'); }); }
 function uiNavMove(dir){
-  const m=uiTopModal(); if(!m) return; const L=uiFocusables(m); if(!L.length) return; let cur=document.activeElement; if(!m.contains(cur)||L.indexOf(cur)<0){ L[0].focus(); return; }
+  const m=uiTopModal(); if(!m) return; const L=uiFocusables(m); if(!L.length) return; let cur=document.activeElement; if(!m.contains(cur)||L.indexOf(cur)<0){ padFocusShow(); L[0].focus(); return; }
   const a=cur.getBoundingClientRect(), ax0=a.left+a.width/2, ay0=a.top+a.height/2; let best=null, bs=1e9;
   L.forEach(function(e){ if(e===cur) return; const r=e.getBoundingClientRect(), x=r.left+r.width/2, y=r.top+r.height/2, dx=x-ax0, dy=y-ay0;
     const ok=dir==='r'?dx>4:dir==='l'?dx<-4:dir==='d'?dy>4:dy<-4; if(!ok) return; const main=dir==='r'||dir==='l'?Math.abs(dx):Math.abs(dy), off=dir==='r'||dir==='l'?Math.abs(dy):Math.abs(dx), sc=main+off*2.2; if(sc<bs){ bs=sc; best=e; } });
-  if(best){ best.focus(); try{ best.scrollIntoView({block:'nearest'}); }catch(e){} if(typeof sndPlay==='function') sndPlay('ui_hover'); }
+  if(best){ padFocusShow(); best.focus(); try{ best.scrollIntoView({block:'nearest'}); }catch(e){} if(typeof sndPlay==='function') sndPlay('ui_hover'); }
 }
+
+/* V3.05: the element chosen with the gamepad shows a ring. Browsers draw the focus ring only after keyboard use, so after a
+   mouse click or a touch the gamepad moved an invisible focus around dialogs. The ring stays until the mouse or touch is used. */
+function padFocusShow(){ try{ document.documentElement.classList.add('padf'); }catch(e){} }
+document.addEventListener('pointerdown',function(){ try{ document.documentElement.classList.remove('padf'); }catch(e){} },true);

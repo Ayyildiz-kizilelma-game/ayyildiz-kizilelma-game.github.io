@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.05 — 2026-12-09 · Oyun kolu, gece ve erişilebilirlik denemesi
+Sanal bir Xbox kumandasıyla giriş ekranından uçuşa, uçuşta kontrol, ateş, duraklatma ve kumandanın çıkarılması; gece uçuşu ve yürüyüşü; erişilebilirlik ayarları denendi. Bulunanlar:
+- **Pencerelerde kolla seçilen yer görünmüyordu:** fare ya da dokunmayla bir kez tıklandıktan sonra tarayıcı odak halkasını çizmiyor, kolla ayarlarda gezerken nerede olduğun belli olmuyordu. Artık kolla seçilen düğmenin çevresinde açık mavi bir halka var; fare ya da dokunma kullanılınca kaybolur.
+- **"Hareketi azalt" kokpit sarsıntısını kapatmıyordu:** ayar açıklaması kamera sarsıntısının kapandığını söylüyordu, ama kokpit görünümünde yüksek hızda ve türbülansta kamera yine sarsılıyordu. Artık kapanıyor (hız bulanıklığı ve araç sarsıntısı zaten kapanıyordu).
+- Doğru çalıştığı görülenler: giriş penceresinde kolla "Misafir olarak oyna"ya gidip seçme, B ile pencere kapatma, ana menüde gezinme ve uçuşa başlama; uçuşta çubuk, gaz, ateş; Start ile duraklatma, A ile devam; uçuşta kumanda çıkarılınca kumanda girdisi sıfırlanıyor. Gece uçuşunda göstergeler okunaklı. Büyük yazı, yüksek karşıtlık ve renk körlüğü ayarları hatasız uygulanıyor, küçük ekranda menü taşmıyor.
+- Google Play satın alımları V3.06'ya kaydı.
+
 ## V3.04 — 2026-12-09 · Kötü bağlantıda çok oyunculu
 Üç oyunculu maçta bağlantısı sessizce kopan oyuncu, 8 saniyelik gecikme ve ev sahibinin çıkması denendi. Bulunanlar:
 - **Bağlantısı sessizce kopan oyuncu maçta hayalet olarak kalıyordu:** Wi-Fi gidince ya da uygulama kapanınca "ayrıldı" haberi gelmezse, o oyuncunun uçağı herkesin ekranında dümdüz uçmaya devam ediyor (30 saniyede ~6 km), listeden hiç çıkmıyordu. Kopan oyuncu da yalnız uçtuğunu fark etmiyordu. Artık:
