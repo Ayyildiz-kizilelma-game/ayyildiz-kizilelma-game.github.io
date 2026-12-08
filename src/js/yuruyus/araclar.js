@@ -33,15 +33,27 @@ function vehFire(){
   if(K.weapon==='water'){ VFX.spray=0.25; return; }
   if(c.cd>0) return; const big=K.weapon==='cannon'; c.cd=big?2.4:0.11;
   vehMuzzle(c,vM,vD); const el=big?0.035:0.02, sp=big?240:420, sh={p:vM.clone(),v:vD.clone().multiplyScalar(sp*Math.cos(el)),life:big?6:3,big:big};
-  sh.v.y=sp*Math.sin(el)+(-WALK.pitch*sp*0.35);
+  sh.v.y=sp*Math.sin(el)+(-WALK.pitch*sp*0.35); vehAim(sh);
   const m=new THREE.Mesh(new THREE.SphereGeometry(big?0.18:0.08,6,4),new THREE.MeshBasicMaterial({color:0xffd27a})); m.position.copy(sh.p); scene.add(m); sh.m=m; VFX.shells.push(sh);
   if(big){ explode(vM.clone(),6,1.2); c.bp=-0.05; rumble(160,0.6,0.5); } sndPlay(big?'boom':'gun',{vol:big?0.45:0.8,pitch:big?1.4:0.8});
 }
+/* V3.02: range finder — vehicle guns have no sight, and a shot aimed at a target overflew it. When the gun points
+   within 3° of a mission or ground target (up to 1.5 km), the shell gets the elevation that reaches it. */
+function vehAim(sh){ const p=sh.p, hs=Math.hypot(sh.v.x,sh.v.z); if(!(hs>1)) return null; const dx=sh.v.x/hs, dz=sh.v.z/hs; let best=null, ba=0.052;
+  const look=function(o){ if(!o||!o.alive||!o.pos) return; const ox=o.pos.x-p.x, oz=o.pos.z-p.z, d=Math.hypot(ox,oz); if(d<8||d>1500) return;
+    const a=Math.acos(clamp((ox*dx+oz*dz)/d,-1,1)); if(a<ba){ ba=a; best={o:o,d:d}; } };
+  if(typeof HTGT!=='undefined') HTGT.forEach(look); if(typeof gtargets!=='undefined') gtargets.forEach(look); if(!best) return null;
+  const o=best.o, t=best.d/hs, ty=o.pos.y+(o.hy||0); sh.v.x=(o.pos.x-p.x)/t; sh.v.z=(o.pos.z-p.z)/t; sh.v.y=(ty-p.y+0.5*9.8*t*t)/t; return o; }
 function vehWeaponsStep(dt){
   VEHS.forEach(function(c){ if(c.cd>0) c.cd-=dt; });
   for(let i=VFX.shells.length-1;i>=0;i--){ const s=VFX.shells[i]; s.life-=dt; s.v.y-=9.8*dt; const ox=s.p.x, oz=s.p.z; s.p.addScaledVector(s.v,dt); s.m.position.copy(s.p);
     let hit=s.life<=0||s.p.y<=Math.max(0,groundH(s.p.x,s.p.z));
     for(let k=0;k<gtargets.length&&!hit;k++){ const o=gtargets[k]; if(!o.alive) continue; if(Math.hypot(o.pos.x-s.p.x,o.pos.z-s.p.z)<(o.r||10)&&s.p.y<o.pos.y+(o.r||10)){ hit=true; } }
+    /* V3.02: mission targets (tank range trucks, sea rafts, the smuggler boat) stop a shell that reaches them; before, it flew through and burst far behind */
+    if(!hit&&typeof HTGT!=='undefined') for(let k=0;k<HTGT.length&&!hit;k++){ const o=HTGT[k]; if(!o.alive||!o.pos) continue; const r=(o.r||6)+(s.big?1:0.5);
+      const sx=s.p.x-ox, sz=s.p.z-oz, L2=sx*sx+sz*sz, u=L2>0?clamp(((o.pos.x-ox)*sx+(o.pos.z-oz)*sz)/L2,0,1):1;   /* along this step: a fast shell moves ~20 m per frame */
+      const cx=ox+sx*u, cz=oz+sz*u, cy=s.p.y-s.v.y*dt*(1-u);
+      if(Math.hypot(o.pos.x-cx,o.pos.z-cz)<r&&cy<o.pos.y+r*0.6&&cy>o.pos.y-r){ hit=true; s.p.set(cx,cy,cz); } }
     for(let k=0;k<AP.obst.length&&!hit;k++){ const b=AP.obst[k]; if(!b.air&&s.p.x>b.x0&&s.p.x<b.x1&&s.p.z>b.z0&&s.p.z<b.z1&&s.p.y<b.y1) hit=true; }
     if(hit){ scene.remove(s.m); s.m.geometry.dispose(); VFX.shells.splice(i,1); if(s.life<=0) continue;
       explode(s.p.clone(),s.big?36:6,s.big?6:1.4);

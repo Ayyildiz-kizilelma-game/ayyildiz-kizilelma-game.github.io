@@ -75,8 +75,11 @@ misGo=HOOK.wrap('misGo','gorev/dinamik-gorevler#_dynGo',function(_dynGo){ return
   if(D.uav&&UAVS.indexOf(selectedId)<0){ selectedId='aksungur'; if(typeof setAircraft==='function') setAircraft('aksungur'); toast('İHA keşfi: Aksungur seçildi','#b8ecff'); }
   DYN.cur=D; MISSIONS.dyn.name=D.name; MISSIONS.dyn.desc=D.desc; MISSIONS.dyn.limit=D.lim; BMETA.dyn={xp:D.xp,dur:D.dur}; selectMission('dyn'); preFlight('missions'); }; },misGo);
 /* convoy: start in a truck */
+/* V3.02: the previous mission's vehicle is taken away when a new vehicle mission starts (each start used to leave one more tank or truck in the world) */
+const DYNCAR={c:null};
 function dynCarStart(M){ if(HM.on) hmClean(); closeModals(); startWalk(); hmClean();
-  const sp=callSpot(M.spot[0],M.spot[1],4.5)||[M.spot[0],M.spot[1]], c=vehNew(M.car,sp[0],sp[1],M.spot[2]); c.called=true; WALK.car=c; WALK.mode='car'; c.v=0; WALK.cy=0;
+  if(DYNCAR.c){ try{ callRemove(DYNCAR.c); }catch(e){} DYNCAR.c=null; }
+  const sp=callSpot(M.spot[0],M.spot[1],4.5)||[M.spot[0],M.spot[1]], c=vehNew(M.car,sp[0],sp[1],M.spot[2]); c.called=true; DYNCAR.c=c; WALK.car=c; WALK.mode='car'; c.v=0; WALK.cy=0;
   Object.assign(HM,{on:true,id:M.id,M:M,H:null,i:0,t:0,score:0,kills:0,ended:false,crate:null}); M.setup(); hmBeacon();
   if(typeof radioSay==='function') radioSay({w:'kule',t:'{cs}, konvoy görevi başladı. '+M.obj[0].n+'.'},null,{force:true}); }
 hmStart=HOOK.wrap('hmStart','gorev/dinamik-gorevler#_dynHmStart',function(_dynHmStart){ return function(id){ const M=hmById(id); if(M&&M.car) return dynCarStart(M); return _dynHmStart(id); }; },hmStart);

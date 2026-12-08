@@ -1,6 +1,17 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.02 — 2026-12-09 · Kara ve deniz görevleri denemesi
+Yedi kara ve deniz görevi baştan sona iki kez oynandı, araç ve gemi silahlarıyla gerçek atış yapıldı. Bulunanlar:
+- **Araç ve gemi silahları hedefi ıskalıyordu:** nişangâh olmadığı için hedefe doğru çevrilen top ve makineli mermisi hedefin üstünden geçip çok arkaya düşüyordu; hızlı mermi de bir karede ~20 m gittiği için hedefin "içinden" geçiyordu. Pars ile poligon, korvet topçu atışı ve kaçakçı takibi bu yüzden çok zordu. Artık:
+  - silah bir hedefe 3° içinde çevrilmişse mesafe ölçer mermiye o hedefe varacak açıyı verir (1,5 km'ye kadar),
+  - mermi yol boyunca hedefe çarpıyor mu diye bakılır.
+  Hedefe çevrilmemiş silah yine ıskalar.
+- **Her araç görevi dünyada bir tank ya da kamyon bırakıyordu:** görevler arka arkaya oynandıkça üste araçlar birikiyordu. Artık yeni araç görevi başlayınca öncekinin aracı kaldırılır.
+- Kara ve deniz görevlerinin sonunda TP bildirimi "Helikopter görevi" yerine "Kara görevi" / "Deniz görevi" yazıyor.
+- Doğru çalıştığı görülenler: yedi görevin hepsi kazanılabiliyor, kontrol noktaları araçla ve gemiyle sayılıyor, iki tur sonunda sahnede nesne birikmiyor; helikopterin hareketli gemi güvertesine inişi ve gemiyle birlikte gitmesi çalışıyor.
+- Google Play satın alımları V3.03'e kaydı.
+
 ## V3.01 — 2026-12-08 · Telefonda dokunmatik kontroller denemesi
 Telefon ekranı taklit edilerek gerçek çoklu dokunmayla (çubuk + gaz + ateş aynı anda) uçuş, yürüyüş, duraklatma ve dört ekran boyu denendi. Bulunanlar:
 - **Telefon dik tutulunca silah çubuğu kontrollerin altında kalıyordu:** TOP/HGK/BZD düğmeleri yön çubuğu ve dümen düğmelerinin altına giriyordu. Artık yer yoksa silah çubuğu kontrollerin üstüne, ekranın ortasına çıkar.

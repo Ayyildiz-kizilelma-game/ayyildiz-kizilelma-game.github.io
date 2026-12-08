@@ -217,7 +217,7 @@ function hmEnd(win,why){
   if(HM.ended) return; HM.ended=true; const M=HM.M, t=Math.round(HM.t), xp=win?M.xp+Math.max(0,Math.round((M.lim-HM.t)/4)):0;
   if(HM.beacon){ scene.remove(HM.beacon); HM.beacon=null; }
   let best=null; try{ const R=JSON.parse(stGet('ayy-hrec')||'{}'); best=R[M.id]; if(win&&(!best||t<best)){ R[M.id]=t; stSet('ayy-hrec',JSON.stringify(R)); } }catch(e){}
-  if(win&&typeof careerAdd==='function') try{ careerAdd(xp,{heliMis:1},'Helikopter görevi: '+M.n); }catch(e){}
+  if(win&&typeof careerAdd==='function') try{ careerAdd(xp,{heliMis:1},(M.boat?'Deniz görevi: ':M.car?'Kara görevi: ':'Helikopter görevi: ')+M.n); }catch(e){}
   if(typeof musSting==='function') try{ musSting(win?'victory':'defeat'); }catch(e){}
   if(typeof radioSay==='function') radioSay({w:'kule',t:win?'Görev tamamlandı. Tebrikler {cs}, üsse dönebilirsin.':'Görev başarısız: '+why+'.'},null,{force:true});
   const el=$('hmEnd'); if(el){ $('hmEndT').textContent=win?'GÖREV TAMAMLANDI':'GÖREV BAŞARISIZ'; $('hmEndT').className=win?'ok':'bad';

@@ -65,7 +65,7 @@ function boatStep(dt){
 }
 function boatFire(b){ if(b.cd>0) return; const big=b.K.gun==='cannon'; b.cd=big?2.2:0.12;
   const yaw=b.h+WALK.cy; vD.set(-Math.sin(yaw),0,-Math.cos(yaw)); vM.set(b.x,big?8:3,b.z).addScaledVector(vD,b.L*(big?0.32:0.3));
-  const sp=big?260:420, sh={p:vM.clone(),v:vD.clone().multiplyScalar(sp),life:big?6:3,big:big}; sh.v.y=sp*(0.02-WALK.pitch*0.35);
+  const sp=big?260:420, sh={p:vM.clone(),v:vD.clone().multiplyScalar(sp),life:big?6:3,big:big}; sh.v.y=sp*(0.02-WALK.pitch*0.35); if(typeof vehAim==='function') vehAim(sh);
   const m=new THREE.Mesh(new THREE.SphereGeometry(big?0.2:0.08,6,4),new THREE.MeshBasicMaterial({color:0xffd27a})); m.position.copy(sh.p); scene.add(m); sh.m=m; VFX.shells.push(sh);
   sndPlay(big?'boom':'gun',{vol:big?0.45:0.8,pitch:big?1.4:0.8}); if(big) explode(vM.clone(),6,1.2); }
 const bV=new THREE.Vector3(), bV2=new THREE.Vector3();
