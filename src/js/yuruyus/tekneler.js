@@ -34,6 +34,10 @@ function deckAt(x,z,y){ for(let i=0;i<SHIPDECKS.length;i++){ const d=SHIPDECKS[i
   const F=heliFloor; heliFloor=function(H){ const f=F.apply(this,arguments), d=deckAt(H.x,H.z,H.y); if(d&&d.y>f.y){ return {y:d.y,water:false,deck:d}; } return f; };
   const S=heliStep; heliStep=function(dt){ const H=HELI.cur;
     if(H&&H.ground){ const d=deckAt(H.x,H.z,H.y+0.5); if(d&&d.mover&&d.px!=null){ H.x+=d.x-d.px; H.z+=d.z-d.pz; H.y=d.y; if(d.mover.dh) H.h+=d.mover.dh; } }
+    /* V3.03: over a moving ship's deck, low down, the helicopter keeps pace with the ship (as a pilot matching its speed would);
+       before, a hover drifted off the 7.5 m deck circle as it came down, fell through the ship and crashed into the sea */
+    else if(H&&!H.ground) SHIPDECKS.forEach(function(d){ if(!d.mover||d.px==null) return; const k=Math.hypot(H.x-d.x,H.z-d.z), r=d.r;
+      const w=clamp(1-(k-r)/(r*1.5),0,1)*clamp((d.y+30-H.y)/20,0,1); if(w>0){ H.x+=(d.x-d.px)*w; H.z+=(d.z-d.pz)*w; } });
     return S.apply(this,arguments); };
 })();
 /* ---- driving */

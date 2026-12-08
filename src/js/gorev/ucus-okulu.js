@@ -45,8 +45,12 @@ const LESSONS=[
    steps:[{t:'Topla (Boşluk) bir kamyonu vur',ok:function(){ return gtargets.filter(function(o){ return !o.alive; }).length>=1; }},{t:'Seçili silahla (X) bir hedef daha vur',ok:function(){ return gtargets.filter(function(o){ return !o.alive; }).length>=2; }},
      {t:'Son kamyonu da imha et',ok:function(){ return gtargets.every(function(o){ return !o.alive; }); }},{t:'Flare at (Z)',ok:function(){ return flaresLeft<SCH.fl; },enter:function(){ SCH.fl=flaresLeft; }}]},
   {id:'gemi',n:'Gemiye iniş',veh:'heli',ac:'t625',lic:'heli',xp:220,d:'Rıhtımdaki fırkateynin, ardından açıkta seyreden devriye korvetinin helikopter güvertesine in.',spot:[-1720,-3360,Math.PI/2],
-   steps:[{t:'Rıhtımdaki fırkateynin helikopter güvertesine in',ok:function(H){ const d=H.ground&&deckAt(H.x,H.z,H.y+0.6); return !!d&&!d.mover; }},{t:'Kalk',ok:function(H){ return !H.ground; }},
-     {t:'Açıktaki devriye korvetinin hareketli güvertesine in',ok:function(H){ const d=H.ground&&deckAt(H.x,H.z,H.y+0.6); return !!d&&!!d.mover&&!d.mover.K; }}]}];
+   steps:[{t:'Rıhtımdaki fırkateynin helikopter güvertesine in',deck:function(H){ return schDeck(H,function(d){ return !d.mover; }); },ok:function(H){ const d=H.ground&&deckAt(H.x,H.z,H.y+0.6); schWrongDeck(d,function(d){ return !d.mover; },'Bu rıhtımdaki fırkateyn değil — turuncu işaretli güverteye in'); return !!d&&!d.mover; }},{t:'Kalk',ok:function(H){ return !H.ground; }},
+     {t:'Açıktaki devriye korvetinin hareketli güvertesine in',deck:function(H){ return schDeck(H,function(d){ return d.mover&&!d.mover.K; }); },ok:function(H){ const d=H.ground&&deckAt(H.x,H.z,H.y+0.6); schWrongDeck(d,function(d){ return d.mover&&!d.mover.K; },'Bu rıhtımdaki korvet — açıkta seyreden devriye korvetine in (turuncu işaret)'); return !!d&&!!d.mover&&!d.mover.K; }}]}];
+/* V3.03: the ship to land on is marked with an orange column that follows it; landing on the wrong ship says so
+   (the moored Ada-class corvette near the quay was easy to take for the patrol corvette, and nothing happened) */
+function schDeck(H,f){ let best=null, bd=1e12; SHIPDECKS.forEach(function(d){ if(!f(d)) return; const k=Math.hypot(d.x-H.x,d.z-H.z); if(k<bd){ bd=k; best=d; } }); return best; }
+function schWrongDeck(d,f,msg){ if(!d||f(d)){ return; } const nw=performance.now(); if(!(SCH.wrongT!=null&&nw-SCH.wrongT<6000)){ SCH.wrongT=nw; toast(msg,'#ffc24a'); } }
 const LIC={pilot:{n:'Pilot sertifikası',ids:['kalkis','tur','inis','ruzgar']},heli:{n:'Helikopter sertifikası',ids:['hover','sapan','gemi']},silah:{n:'Silah sertifikası',ids:['silah']}};
 function schState(){ try{ return JSON.parse(stGet('ayy-school')||'{}'); }catch(e){ return {}; } }
 function schDone(){ const s=schState(); return LESSONS.filter(function(L){ return s[L.id]; }).length; }
@@ -74,7 +78,7 @@ function schStart(id){
   schSay('Merhaba {cs}. Bugünkü ders: '+L.n+'. '+L.d);
 }
 function schSay(t){ if(typeof radioSay==='function') radioSay({w:'egitmen',t:t},null,{force:true}); else toast(t,'#7dffb0'); }
-function schStop(){ if(SCH.mark){ scene.remove(SCH.mark); SCH.mark=null; } if(SCH.crate){ const c=SCH.crate; HELI.list.forEach(function(H){ if(H.sling&&H.sling.o===c){ scene.remove(H.sling.line); H.sling=null; } }); scene.remove(c.g); const i=CRATES.indexOf(c); if(i>=0) CRATES.splice(i,1); SCH.crate=null; }
+function schStop(){ if(SCH.bc){ scene.remove(SCH.bc); SCH.bc.geometry.dispose(); SCH.bc=null; } if(SCH.mark){ scene.remove(SCH.mark); SCH.mark=null; } if(SCH.crate){ const c=SCH.crate; HELI.list.forEach(function(H){ if(H.sling&&H.sling.o===c){ scene.remove(H.sling.line); H.sling=null; } }); scene.remove(c.g); const i=CRATES.indexOf(c); if(i>=0) CRATES.splice(i,1); SCH.crate=null; }
   if(SCH.wx){ WX.dir=SCH.wx.dir; SCH.wx=null; } if(typeof DYN!=='undefined') dynClear(); SCH.on=false; }
 /* wind override while a crosswind lesson runs */
 wxTarget=HOOK.wrap('wxTarget','gorev/ucus-okulu#_schWx',function(_schWx){ return function(){ const t=_schWx(); if(SCH.on&&SCH.cur&&SCH.cur.wind) return Object.assign({},t,{wind:SCH.cur.wind.wind,turb:SCH.cur.wind.turb}); return t; }; },wxTarget);
@@ -88,6 +92,8 @@ function schStep(dt){
   if(!st) return;
   if(SCH.entered!==SCH.i){ SCH.entered=SCH.i; SCH.hold=0; if(st.enter) st.enter(H); if(st.wp){ if(typeof dynMark==='function'){ DYN.marks.forEach(function(g){ scene.remove(g); }); DYN.marks=[]; dynMark(st.wp[0],st.wp[1],st.wp[2]); } }
     if(SCH.i>0) schSay((['Güzel.','Çok iyi.','Harika.','Aynen böyle.'])[SCH.i%4]+' Şimdi: '+st.t+'.'); else setTimeout(function(){ if(SCH.on&&SCH.cur===L&&SCH.i===0) schSay('İlk adım: '+st.t+'.'); },3500); }
+  if(st.deck&&H){ const d=st.deck(H); if(d){ if(!SCH.bc){ SCH.bc=callBeacon(d.x,d.z); } SCH.bc.position.set(d.x,d.y+45,d.z); SCH.bc.material.opacity=0.22+0.1*Math.sin(SCH.t*5); } }
+  else if(SCH.bc){ scene.remove(SCH.bc); SCH.bc.geometry.dispose(); SCH.bc=null; }
   let ok=st.wp?(!S.onGround&&Math.hypot(S.pos.x-st.wp[0],S.pos.z-st.wp[1])<st.wp[2]):st.ok(H);
   if(st.hold){ SCH.hold=ok?SCH.hold+dt:Math.max(0,SCH.hold-dt*2); ok=SCH.hold>=st.hold; }
   if(ok){ try{ sndPlay('ui_ok'); }catch(e){} toast('✓ '+st.t,'#7dffb0'); SCH.i++; if(SCH.i>=L.steps.length){ const pass=!L.pass||L.pass(); schEnd(pass,pass?null:'Yük hasar gördü'); } }

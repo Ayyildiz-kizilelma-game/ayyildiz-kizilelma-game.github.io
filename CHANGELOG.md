@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.03 — 2026-12-09 · Helikopter belgesi: gemiye iniş dersi
+Oyuncu bildirdi: helikopter belgesinin son dersi (Gemiye iniş) geçilemiyordu. Bulunanlar:
+- **Hareketli korvete inerken helikopter gemiden kayıp denize düşüyordu:** korvet saniyede 6 m gidiyor, iniş yeri ise 7,5 m yarıçaplı. Helikopter güvertenin üstünde asılı dururken gemi altından kayıp gidiyor, helikopter güverte dairesinin dışında kalınca geminin içinden geçip denize çarpıyordu. Artık hareketli bir geminin güvertesine yakın ve alçaktayken helikopter gemiyle aynı hızda kalır (pilotun gemiyle hız eşlemesi gibi); dikey inen helikopter güverteye konar.
+- **Hangi gemiye inileceği belli değildi:** rıhtımın yanında duran Ada sınıfı korvet de "korvet"ti ama ona inmek sayılmıyordu ve hiçbir şey olmuyordu. Artık inilecek geminin güvertesinde gemiyle birlikte giden turuncu bir işaret var; yanlış gemiye inince "Bu rıhtımdaki korvet — açıkta seyreden devriye korvetine in" uyarısı çıkar.
+- Google Play satın alımları V3.04'e kaydı.
+
 ## V3.02 — 2026-12-09 · Kara ve deniz görevleri denemesi
 Yedi kara ve deniz görevi baştan sona iki kez oynandı, araç ve gemi silahlarıyla gerçek atış yapıldı. Bulunanlar:
 - **Araç ve gemi silahları hedefi ıskalıyordu:** nişangâh olmadığı için hedefe doğru çevrilen top ve makineli mermisi hedefin üstünden geçip çok arkaya düşüyordu; hızlı mermi de bir karede ~20 m gittiği için hedefin "içinden" geçiyordu. Pars ile poligon, korvet topçu atışı ve kaçakçı takibi bu yüzden çok zordu. Artık:
