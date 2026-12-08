@@ -151,7 +151,7 @@ return out; };
  
 (function(){ if(typeof window==='undefined'||!window.addEventListener) return; ['keydown','keyup'].forEach(function(t){ [true,false].forEach(function(cap){ const key=t+(cap?':c':':b');
 INPUT.h[key]=INPUT.h[key]||[]; INPUT.real[key]=function(e){ INPUT.dispatch(key,e); }; window.addEventListener(t,INPUT.real[key],cap); }); }); })();
-const GAME_VERSION='V2.99', GAME_DATE='2026-12-08';
+const GAME_VERSION='V3.00', GAME_DATE='2026-12-08';
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
 const D2R = Math.PI/180, R2D = 180/Math.PI;
@@ -11135,7 +11135,7 @@ function edNextId(m){ return m.items.reduce(function(a,i){ return Math.max(a,i.i
  
 function cusEncode(m){ const j=JSON.stringify({v:1,n:m.n,d:m.d,ac:m.ac,lim:m.lim,wx:m.wx,tod:m.tod,items:m.items.map(function(i){ const o={t:i.t,x:Math.round(i.x),z:Math.round(i.z)}; if(i.type) o.ty=i.type; if(i.alt!=null) o.a=Math.round(i.alt); if(i.h) o.h=Math.round(i.h*100)/100; if(i.stage>1) o.s=i.stage; if(i.r) o.r=i.r; return o; })});
 return 'AYG1.'+btoa(unescape(encodeURIComponent(j))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
-function cusDecode(code){ try{ code=String(code).trim(); if(code.charAt(0)==='{'){ const m=JSON.parse(code); return cusNorm(m); }
+function cusDecode(code){ try{ code=String(code).trim(); if(code.charAt(0)!=='{') code=code.replace(/\s+/g,'');     if(code.charAt(0)==='{'){ const m=JSON.parse(code); return cusNorm(m); }
 const b=code.replace(/^AYG1\./,'').replace(/-/g,'+').replace(/_/g,'/'); const j=JSON.parse(decodeURIComponent(escape(atob(b+'==='.slice((b.length+3)%4))))); return cusNorm(j); }catch(e){ return null; } }
 function cusNorm(j){ if(!j||!Array.isArray(j.items)) return null; let k=1; return {v:1,id:'c'+Date.now().toString(36)+Math.floor(Math.random()*99),n:String(j.n||'Görev').slice(0,60),d:String(j.d||'').slice(0,400),ac:AIRCRAFT[j.ac]?j.ac:'any',lim:Math.max(0,Math.min(3600,+j.lim||0)),wx:WX_P[j.wx]?j.wx:'clear',tod:TOD.presets[j.tod]?j.tod:'day',
 items:j.items.slice(0,80).filter(function(i){ return ED_T[i.t]; }).map(function(i){ return {id:k++,t:i.t,x:+i.x||0,z:+i.z||0,type:i.ty||i.type||(i.t==='gt'?'truck':undefined),alt:i.a!=null?+i.a:i.alt,h:+i.h||0,stage:Math.max(1,Math.min(5,+(i.s||i.stage)||1)),r:i.r}; })}; }
@@ -11195,7 +11195,7 @@ $('edSet').addEventListener('input',function(e){ const k=e.target.dataset.s; if(
 $('edZin').addEventListener('click',function(){ ED.scale=Math.min(0.3,ED.scale*1.4); edDraw(); }); $('edZout').addEventListener('click',function(){ ED.scale=Math.max(0.005,ED.scale/1.4); edDraw(); });
 $('edBack').addEventListener('click',edClose);
 $('edSave').addEventListener('click',function(){ const m=ED.m, i=CUS.local.findIndex(function(x){ return x.id===m.id; }); if(i>=0) CUS.local[i]=JSON.parse(JSON.stringify(m)); else CUS.local.unshift(JSON.parse(JSON.stringify(m))); cusSave(); toast('Görev kaydedildi: '+m.n,'#7dffb0'); });
-$('edTry').addEventListener('click',function(){ $('edSave').click(); edClose(); cusPlay(ED.m); });
+$('edTry').addEventListener('click',function(){ if(!cusHasGoal(ED.m)){ cusPlay(ED.m); return; } $('edSave').click(); edClose(); cusPlay(ED.m); });
 $('edCode').addEventListener('click',function(){ const c=cusEncode(ED.m); $('edIO').value=c; try{ navigator.clipboard&&navigator.clipboard.writeText(c); toast('Görev kodu kopyalandı','#7dffb0'); }catch(err){} });
 $('edFile').addEventListener('click',function(){ try{ const b=new Blob([JSON.stringify(ED.m,null,1)],{type:'application/json'}), a=document.createElement('a'); a.href=URL.createObjectURL(b); a.download=(ED.m.n||'gorev').replace(/[^\wçğıöşüÇĞİÖŞÜ-]+/g,'_')+'.json'; document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); },500); }catch(err){ toast('Dosya kaydedilemedi','#ff8a7a'); } });
 $('edImp').addEventListener('click',function(){ const m=cusDecode($('edIO').value); if(!m){ toast('Kod çözülemedi','#ff8a7a'); return; } ED.m=m; ED.sel=null; edRender(); toast('Görev içe aktarıldı: '+m.n,'#7dffb0'); });
@@ -11210,7 +11210,7 @@ ACC.sb.from('content').upsert({id:'mis_'+m.id,kind:'mission',path:null,meta:{m:m
 .catch(function(e){ toast('Yayınlanamadı: '+(e&&e.message||e),'#ff8a7a'); }); }
 accContent=HOOK.wrap('accContent','gorev/gorev-editoru#_cusContent',function(_cusContent){ return function(){ return Promise.resolve(_cusContent()).then(function(){ CUS.pub=(ADM.content||[]).filter(function(c){ return c.kind==='mission'&&c.meta&&c.meta.m; }).map(function(c){ const m=cusNorm(c.meta.m)||{}; m.id=c.id; m.pub=true; return m; }); }); }; },accContent);
  
-boardAll=HOOK.wrap('boardAll','gorev/gorev-editoru#_cAll',function(_cAll){ return function(){ return _cAll().concat([{id:'c_new',kind:'cnew',name:'＋ Yeni görev oluştur',desc:'Görev editörünü aç: hedefleri, düşmanları, noktaları ve aşamaları haritaya yerleştir.'}]).concat(CUS.pub.concat(CUS.local).map(function(m){ return {id:m.id,kind:'cus',name:(m.pub?'★ ':'')+m.n,desc:m.d,C:m}; })); }; },boardAll);
+boardAll=HOOK.wrap('boardAll','gorev/gorev-editoru#_cAll',function(_cAll){ return function(){ return _cAll().concat([{id:'c_new',kind:'cnew',name:'＋ Yeni görev oluştur',desc:'Görev editörünü aç: hedefleri, düşmanları, noktaları ve aşamaları haritaya yerleştir.'}]).concat(CUS.pub.concat(CUS.local.filter(function(m){ return m&&!m.del; })).map(function(m){ return {id:m.id,kind:'cus',name:(m.pub?'★ ':'')+m.n,desc:m.d,C:m}; })); }; },boardAll);
 bMeta=HOOK.wrap('bMeta','gorev/gorev-editoru#_cMeta',function(_cMeta){ return function(e){ if(e.kind==='cnew') return {cat:'ozel',diff:1,dur:0,xp:0,obj:['Haritaya hedef ve nokta koy','Aşama ver: aşama 2, aşama 1 bitince belirir','Kod ya da dosya ile paylaş'],thr:['—'],load:null,area:[0,0,12000]};
 if(e.kind!=='cus') return _cMeta(e); const m=e.C, st=m.items.find(function(i){ return i.t==='st'; }), stages=Math.max.apply(null,m.items.filter(function(i){ return i.t!=='st'; }).map(function(i){ return i.stage||1; }).concat([1]));
 const cnt={}; m.items.forEach(function(i){ if(i.t!=='st') cnt[i.t]=(cnt[i.t]||0)+1; });
@@ -11220,11 +11220,23 @@ renderMissions=HOOK.wrap('renderMissions','gorev/gorev-editoru#_cRender',functio
 const e=boardList()[misSel]; if(!e) return; const ac=$('btnMisAc');
 if(e.kind==='cnew'){ $('btnMisGo').textContent='✎ Editörü aç'; ac.disabled=true; ac.textContent='Görev editörü'; }
 else if(e.kind==='cus'){ $('btnMisGo').textContent='▶ Göreve başla'; ac.disabled=false; ac.textContent=e.C.pub?'Kopyasını düzenle':'✎ Düzenle'; ac.dataset.edit='1'; }
-else delete ac.dataset.edit; }; },renderMissions);
+else delete ac.dataset.edit;
+cusDelBtn(e); }; },renderMissions);
+ 
+function cusDelBtn(e){ const b=$('btnMisDel'); if(!b) return;
+if(!b._on){ b._on=true;
+b.addEventListener('click',function(){ const x=boardList()[misSel]; if(!x||x.kind!=='cus'||x.C.pub) return;
+if(b.dataset.sure!==x.id){ b.dataset.sure=x.id; b.textContent='Silinsin mi? Tekrar bas'; b.classList.add('danger'); return; }
+cusDelete(x.id); }); }
+const own=!!e&&e.kind==='cus'&&!e.C.pub; b.classList.toggle('hidden',!own); if(!own||b.dataset.sure!==e.id){ delete b.dataset.sure; b.textContent='🗑 Sil'; b.classList.remove('danger'); } }
+function cusDelete(id){ const i=CUS.local.findIndex(function(x){ return x&&x.id===id; }); if(i<0) return false; const n=CUS.local[i].n;
+CUS.local[i]={id:id, del:true, t:Date.now()}; cusSave(); misSel=Math.max(0,misSel-1); toast('Görev silindi: '+n,'#7dffb0'); try{ renderMissions(); }catch(e){} return true; }
 (function(){ const ac=$('btnMisAc'); if(ac) ac.addEventListener('click',function(ev){ const e=boardList()[misSel]; if(!e||e.kind!=='cus') return; ev.stopImmediatePropagation(); const m=JSON.parse(JSON.stringify(e.C)); if(m.pub){ m.id='c'+Date.now().toString(36); delete m.pub; } edOpen(m); },true); })();
 misGo=HOOK.wrap('misGo','gorev/gorev-editoru#_cGo',function(_cGo){ return function(){ const e=boardList()[misSel]; if(!e) return _cGo(); if(e.kind==='cnew') return edOpen(null); if(e.kind==='cus') return cusPlay(e.C); return _cGo(); }; },misGo);
  
-function cusPlay(m){ CUS.cur=JSON.parse(JSON.stringify(m)); MISSIONS.cus.name=m.n; MISSIONS.cus.desc=m.d; MISSIONS.cus.limit=m.lim||0; BMETA.cus={xp:Math.min(400,100+m.items.length*15),dur:Math.round((m.lim||600)/60)};
+function cusHasGoal(m){ return !!(m&&m.items&&m.items.some(function(i){ return i.t!=='st'; })); }
+ 
+function cusPlay(m){ if(!cusHasGoal(m)){ toast('Görevde hedef yok: haritaya en az bir hedef, düşman ya da nokta koy','#ffc24a'); return false; } CUS.cur=JSON.parse(JSON.stringify(m)); MISSIONS.cus.name=m.n; MISSIONS.cus.desc=m.d; MISSIONS.cus.limit=m.lim||0; BMETA.cus={xp:Math.min(400,100+m.items.length*15),dur:Math.round((m.lim||600)/60)};
 if(m.ac!=='any'&&AIRCRAFT[m.ac]){ selectedId=m.ac; setAircraft(m.ac); } selectMission('cus'); const st=m.items.find(function(i){ return i.t==='st'; });
 closeModals(); startGame(st?'air':'runway'); if(st){ S.pos.set(st.x,Math.max(0,terrainH(st.x,st.z))+(st.alt||600),st.z); S.q.setFromAxisAngle(UP,-(st.h||0)); S.speed=Math.max(CUR.airV,120); S.throttle=0.75; S.gear=false; S.onGround=false; S.taxi=false; S.clearance=true; camQ.copy(S.q); camSnap=true; } }
 function cusRestore(){ if(CUS.keep){ SETTINGS.wx=CUS.keep.wx; WX.kind=CUS.keep.wx==='auto'?WX.kind:CUS.keep.wx; SETTINGS.tod=CUS.keep.tod; todReset(); CUS.keep=null; } }
@@ -12478,7 +12490,7 @@ else if(k==='ayy-hrec'){ const o=Object.assign({},a); Object.keys(b).forEach(fun
 else if(k==='ayy-race'){ const o=JSON.parse(JSON.stringify(a)); Object.keys(b).forEach(function(i){ if(!o[i]){ o[i]=b[i]; return; }
 const seen={}, all=(o[i].board||[]).concat(b[i].board||[]).filter(function(e){ const key=e.n+'|'+e.t+'|'+e.d; if(seen[key]) return false; seen[key]=1; return true; });
 o[i]=Object.assign({},lw?o[i]:b[i],lw?b[i]:o[i]); o[i].board=all.sort(function(x,y){ return x.t-y.t; }).slice(0,5); }); m.ls[k]=o; }
-else if(k==='ayy-cmis'){ const by={}; (a||[]).forEach(function(x){ if(x&&x.id) by[x.id]=x; }); (b||[]).forEach(function(x){ if(x&&x.id&&(lw||!by[x.id])) by[x.id]=x; });
+else if(k==='ayy-cmis'){ const by={}; (a||[]).forEach(function(x){ if(x&&x.id) by[x.id]=x; }); (b||[]).forEach(function(x){ if(x&&x.id&&(x.del||lw||!by[x.id])&&!(by[x.id]&&by[x.id].del)) by[x.id]=x; });    
 m.ls[k]=Object.keys(by).map(function(i){ return by[i]; }); }
 else m.ls[k]=bbUnion(a,b,lw); });
 Object.keys(l.ts||{}).forEach(function(s){ m.ts[s]=Math.max(m.ts[s]||0,l.ts[s]||0); });

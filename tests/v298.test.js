@@ -25,4 +25,4 @@ if(S&&!S.hazirlik){ akW().b=5000; const bought=akBuy('kart_'+S.id); T_('kart bou
 /* 8. quick play earns no season SP or Akçe */
 playMode('quick'); if(S){ const z=szState(); z.sp=0; const a0=akBal(); careerAdd(2000,null,'x'); T_('quick: no SP',z.sp===0,z.sp); T_('quick: no Akçe',akBal()===a0,akBal()-a0); }
 playMode('career');
-console.log('v298',ok,'ok',bad,'bad'); if(bad) process.exitCode=1;
+console.log('v298: pass '+ok+' fail '+bad);

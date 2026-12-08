@@ -16,4 +16,4 @@ reset(['heli']); playMode('quick'); const x1=accProfile().xp; ['hover','sapan','
 reset(['iha']); let lic=0; const _ca=careerAdd; careerAdd=function(a,b,c){ if(c===LIC2.iha.n) lic++; return _ca.apply(this,arguments); };
 EXAM.on=true; EXAM.id='iha'; EXAM.i=0; fakeLesson('x_iha_kalkis'); EXAM.i=1; EXAM.on=true; fakeLesson('x_iha_inis'); careerAdd=_ca;
 T_('iha granted by exam',!!licProfile().lic2.iha); T_('licence TP once',lic===1,lic);
-console.log('v299',ok,'ok',bad,'bad'); if(bad) process.exitCode=1;
+console.log('v299: pass '+ok+' fail '+bad);

@@ -1,6 +1,15 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.00 — 2026-12-08 · Görev editörü denemesi
+Görev kurma, kaydetme, kodla paylaşma ve başka cihazda açma denendi. Bulunanlar:
+- **Kendi görevini silemiyordun:** listede silme yoktu. Artık görev seçiliyken "🗑 Sil" düğmesi var; yanlışlıkla silinmesin diye iki kez basmak gerekir. Yönetici yayınları silinmez.
+- **Silinen görev başka cihazdan geri gelmesin:** silinen görev hesapta küçük bir işaret olarak kalır; bulut birleştirmede silme her iki yönde de kazanır.
+- **Hedefsiz görev bedava TP veriyordu:** yalnız başlangıç noktası olan bir görev açılır açılmaz "başarılı" bitiyor ve TP veriyordu. Artık hedef, düşman ya da nokta yoksa görev başlamaz ve uyarı çıkar.
+- **Mesajlaşma uygulamasında satırlara bölünen görev kodu açılmıyordu:** kodun içindeki boşluk ve satır sonları artık yok sayılıyor.
+- Doğru çalıştığı görülenler: kod ve dosya ile paylaşma Türkçe adlarla ve aşamalarla birlikte doğru açılıyor; kaydedilen görev buluta gidiyor (V2.97).
+- Google Play satın alımları V3.01'e kaydı.
+
 ## V2.99 — 2026-12-08 · Kariyer ve belgeler denemesi
 Uçuş okulu dersleri, belge sınavları ve kilitlerin açılması denendi. Bulunanlar:
 - **Ön koşulu bekleyen belge kendiliğinden gelmiyordu:** Jet pilotluğu aşamaları Temel pilotluktan önce geçildiyse, Temel pilotluk alındığında Jet pilotluğu verilmiyordu; bütün aşamalar yeniden uçulmalıydı. Artık ön koşul gelince bekleyen belge hemen verilir (Tank sürücülüğü ve Savaş pilotluğu için de).

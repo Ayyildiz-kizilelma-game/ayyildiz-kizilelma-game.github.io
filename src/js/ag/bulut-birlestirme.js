@@ -50,7 +50,7 @@ function bbMerge(c,l){
     else if(k==='ayy-race'){ const o=JSON.parse(JSON.stringify(a)); Object.keys(b).forEach(function(i){ if(!o[i]){ o[i]=b[i]; return; }
         const seen={}, all=(o[i].board||[]).concat(b[i].board||[]).filter(function(e){ const key=e.n+'|'+e.t+'|'+e.d; if(seen[key]) return false; seen[key]=1; return true; });
         o[i]=Object.assign({},lw?o[i]:b[i],lw?b[i]:o[i]); o[i].board=all.sort(function(x,y){ return x.t-y.t; }).slice(0,5); }); m.ls[k]=o; }
-    else if(k==='ayy-cmis'){ const by={}; (a||[]).forEach(function(x){ if(x&&x.id) by[x.id]=x; }); (b||[]).forEach(function(x){ if(x&&x.id&&(lw||!by[x.id])) by[x.id]=x; });
+    else if(k==='ayy-cmis'){ const by={}; (a||[]).forEach(function(x){ if(x&&x.id) by[x.id]=x; }); (b||[]).forEach(function(x){ if(x&&x.id&&(x.del||lw||!by[x.id])&&!(by[x.id]&&by[x.id].del)) by[x.id]=x; });   /* V3.00: a deletion wins on either side */
         m.ls[k]=Object.keys(by).map(function(i){ return by[i]; }); }
     else m.ls[k]=bbUnion(a,b,lw); });
   Object.keys(l.ts||{}).forEach(function(s){ m.ts[s]=Math.max(m.ts[s]||0,l.ts[s]||0); });
