@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.99 — 2026-12-08 · Kariyer ve belgeler denemesi
+Uçuş okulu dersleri, belge sınavları ve kilitlerin açılması denendi. Bulunanlar:
+- **Ön koşulu bekleyen belge kendiliğinden gelmiyordu:** Jet pilotluğu aşamaları Temel pilotluktan önce geçildiyse, Temel pilotluk alındığında Jet pilotluğu verilmiyordu; bütün aşamalar yeniden uçulmalıydı. Artık ön koşul gelince bekleyen belge hemen verilir (Tank sürücülüğü ve Savaş pilotluğu için de).
+- **Hızlı oyunda geçilen dersin belge TP'si kayboluyordu:** belge veriliyor ama TP'si hesaba geçmiyordu. Artık her zaman kariyere yazılıyor.
+- Doğru çalıştığı görülenler: sınavla alınan belgenin TP'si bir kez veriliyor, belge alınınca araç kilidi açılıyor (KAAN için hem rütbe hem Savaş pilotluğu gerekiyor), eksik belgede doğru uyarı çıkıyor.
+- Google Play satın alımları V3.00'a kaydı.
+
 ## V2.98 — 2026-12-08 · Mağaza ve ödüller denemesi
 Akçe harcama, ikmal sandığı, günlük ödül serisi ve Harekât Kartı denendi. Bulunanlar:
 - **Hızlı oyunda alınan ödül kayboluyordu:** son oyun hızlı oyunsa, Harekât Kartı'ndan alınan TP ödülleri, haftalık filo ödülü ve birlik zaferi "alındı" sayılıyor ama TP hesaba geçmiyordu. Artık her zaman kariyere yazılıyor.

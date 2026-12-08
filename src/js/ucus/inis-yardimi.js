@@ -100,7 +100,15 @@ function licStepDone(key){ const p=licProfile(), pr=Object.assign({},licProg());
   LIC2_ORDER.forEach(function(k){ const L=LIC2[k], keys=L.steps.map(licStepKey); if(keys.indexOf(key)<0) return; const a=(pr[k]||[]).slice(); if(a.indexOf(key)<0) a.push(key); pr[k]=a;
     if(!p.lic2[k]&&keys.every(function(x){ return a.indexOf(x)>=0; })&&(!L.need||p.lic2[L.need])) granted=granted||k; });
   accSetProfile({stats:Object.assign({},licProfile().stats,{licp:pr})});
-  if(granted&&!(EXAM.on&&EXAM.id===granted)){ licGrant(granted); const L=LIC2[granted]; try{ careerAdd(L.xp,null,L.n); }catch(e){} setTimeout(function(){ toast('🎖 '+L.n+' aldın! Yeni araçlar açıldı.','#ffd27a'); },1400); } }
+  if(granted&&!(EXAM.on&&EXAM.id===granted)) licGive(granted); }
+/* V2.99: a licence is given with its TP even after quick play; then any licence that only waited for it follows
+   (jet stages flown before Temel pilotluk give Jet pilotluğu once Temel pilotluk comes) */
+function licGive(k){ licGrant(k); const L=LIC2[k], f=function(){ careerAdd(L.xp,null,L.n); }; try{ if(typeof akCareer==='function') akCareer(f); else f(); }catch(e){}
+  setTimeout(function(){ toast('🎖 '+L.n+' aldın! Yeni araçlar açıldı.','#ffd27a'); },1400);
+  licChain(k); }
+function licChain(k){ const p=licProfile(), pr=licProg(); LIC2_ORDER.forEach(function(j){ const J=LIC2[j]; if(p.lic2[j]||J.need!==k||(EXAM.on&&EXAM.id===j)) return; const a=pr[j]||[];
+    if(J.steps.map(licStepKey).every(function(x){ return a.indexOf(x)>=0; })) licGive(j); }); }
+examPass=HOOK.wrap('examPass','ucus/inis-yardimi#_lfPass',function(_lfPass){ return function(){ const k=EXAM.id; const r=_lfPass.apply(this,arguments); try{ licChain(k); }catch(e){} return r; }; },examPass);
 schEnd=HOOK.wrap('schEnd','ucus/inis-yardimi#_lfSch',function(_lfSch){ return function(ok,why){ const L=SCH.cur; _lfSch(ok,why); if(ok&&L) try{ licStepDone('l:'+L.id); }catch(e){} }; },schEnd);
 raceFinish=HOOK.wrap('raceFinish','ucus/inis-yardimi#_lfRace',function(_lfRace){ return function(){ const R=RACE.def, t=RACE.t; _lfRace(); if(R&&(!R.lim||t<=R.lim)) try{ licStepDone('r:'+R.id); }catch(e){} }; },raceFinish);
 examStart=HOOK.wrap('examStart','ucus/inis-yardimi#_lfStart',function(_lfStart){ return function(k){ _lfStart(k); if(!EXAM.on||EXAM.id!==k) return; const L=LIC2[k], a=licProg()[k]||[]; if(licProfile().lic2[k]) return;

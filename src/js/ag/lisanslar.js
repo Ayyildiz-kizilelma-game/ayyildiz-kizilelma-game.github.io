@@ -53,7 +53,7 @@ function examNext(){ EXAM.i++; const L=LIC2[EXAM.id]; ['missionEnd','hmEnd'].for
   if(EXAM.i>=L.steps.length){ examPass(); return; } setTimeout(function(){ if(EXAM.on) examStep(); },1600); }
 function examFail(why){ const L=LIC2[EXAM.id]; EXAM.on=false; toast('✗ '+L.n+' sınavı başarısız'+(why?': '+why:'')+' — tekrar deneyebilirsin','#ff6a5a'); }
 function examPass(){ const k=EXAM.id, L=LIC2[k], p=licProfile(); EXAM.on=false; const first=!p.lic2[k]; licGrant(k);
-  if(first) try{ careerAdd(L.xp,null,L.n); }catch(e){}
+  if(first) try{ const f=function(){ careerAdd(L.xp,null,L.n); }; if(typeof akCareer==='function') akCareer(f); else f(); }catch(e){}
   toast('🎖 '+L.n+' aldın! Yeni araçlar açıldı.','#ffd27a'); if(typeof radioSay==='function') radioSay({w:'egitmen',t:'Tebrikler {cs}, '+L.n.toLocaleLowerCase('tr-TR')+' belgen hazır.'},null,{force:true});
   setTimeout(function(){ licOpen(k); },1800); }
 schEnd=HOOK.wrap('schEnd','ag/lisanslar#_licSchEnd',function(_licSchEnd){ return function(ok,why){ const L=SCH.cur, ex=EXAM.on&&L&&LIC2[EXAM.id].steps[EXAM.i]&&LIC2[EXAM.id].steps[EXAM.i].les===L.id; _licSchEnd(ok,why); if(!ex) return; if(ok) examNext(); else examFail(why||'aşama tamamlanamadı'); }; },schEnd);
