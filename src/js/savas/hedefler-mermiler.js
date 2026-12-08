@@ -3,7 +3,7 @@ const targets=[];
 const tgtGeo=new THREE.IcosahedronGeometry(18,1), tgtMat=new THREE.MeshPhongMaterial({color:0xd0141f, emissive:0x35060a, flatShading:true, shininess:50});
 const bandGeo=new THREE.TorusGeometry(25,1.6,8,32), bandMat=new THREE.MeshBasicMaterial({color:0xffffff});
 function spawnTargets(){
-  while(targets.length){ const t=targets.pop(); scene.remove(t.g); }
+  while(targets.length){ const t=targets.pop(); scene.remove(t.g); freeGeo(t.g); }
   kills=0;
   for(let i=0;i<8;i++){
     let cx,cz,rad,y;

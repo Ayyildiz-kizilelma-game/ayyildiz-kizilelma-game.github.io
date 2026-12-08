@@ -12,9 +12,9 @@ const MORDER=['free','dogfight','rings','strike','air','recon'];
 let missionId='free', M={id:'free',t:0,started:false,done:false,scanIdx:0,scanT:0};
 const MS={rings:true,air:true,ground:true,recon:false};
 const reconPts=[];
-function clearAir(){ while(targets.length){ scene.remove(targets.pop().g); } kills=0; }
-function clearGround(){ while(gtargets.length){ scene.remove(gtargets.pop().g); } }
-function clearRecon(){ while(reconPts.length){ scene.remove(reconPts.pop().g); } }
+function clearAir(){ while(targets.length){ const g=targets.pop().g; scene.remove(g); freeGeo(g); } kills=0; }   /* V2.94: geometriler ekran kartından da silinir */
+function clearGround(){ while(gtargets.length){ const g=gtargets.pop().g; scene.remove(g); freeGeo(g); } }
+function clearRecon(){ while(reconPts.length){ const g=reconPts.pop().g; scene.remove(g); freeGeo(g); } }
 function updateReconVisuals(){
   reconPts.forEach(function(o,i){
     o.g.visible=!o.done; const cur=(i===M.scanIdx);

@@ -151,7 +151,7 @@ return out; };
  
 (function(){ if(typeof window==='undefined'||!window.addEventListener) return; ['keydown','keyup'].forEach(function(t){ [true,false].forEach(function(cap){ const key=t+(cap?':c':':b');
 INPUT.h[key]=INPUT.h[key]||[]; INPUT.real[key]=function(e){ INPUT.dispatch(key,e); }; window.addEventListener(t,INPUT.real[key],cap); }); }); })();
-const GAME_VERSION='V2.94', GAME_DATE='2026-12-08';
+const GAME_VERSION='V2.95', GAME_DATE='2026-12-08';
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
 const D2R = Math.PI/180, R2D = 180/Math.PI;
@@ -4756,6 +4756,9 @@ const y=Math.max(p[1], terrainH(p[0],p[2])+150);
 const mesh=new THREE.Mesh(ringGeo,ringNextMat); mesh.position.set(p[0],y,p[2]); mesh.visible=false; scene.add(mesh);
 rings.push({pos:mesh.position, n:new THREE.Vector3(), r:120, mesh});
 });
+for(let pass=0;pass<2;pass++) rings.forEach((r,i)=>{ const pv=rings[(i+rings.length-1)%rings.length].pos, dx=r.pos.x-pv.x, dz=r.pos.z-pv.z, L=Math.hypot(dx,dz); let need=r.pos.y;
+for(let f=0.35;f<=1.0001;f+=0.025){ const g=Math.max(0,terrainH(pv.x+dx*f,pv.z+dz*f))+80; need=Math.max(need,(g-pv.y*(1-f))/f); }
+if(need>r.pos.y) r.pos.y=Math.min(need,r.pos.y+450); });
 rings.forEach((r,i)=>{ r.n.copy(rings[(i+1)%rings.length].pos).sub(r.pos).normalize(); r.mesh.lookAt(r.pos.clone().add(r.n)); });
 function updateRingVisuals(){
 rings.forEach((r,i)=>{
@@ -4787,7 +4790,7 @@ const targets=[];
 const tgtGeo=new THREE.IcosahedronGeometry(18,1), tgtMat=new THREE.MeshPhongMaterial({color:0xd0141f, emissive:0x35060a, flatShading:true, shininess:50});
 const bandGeo=new THREE.TorusGeometry(25,1.6,8,32), bandMat=new THREE.MeshBasicMaterial({color:0xffffff});
 function spawnTargets(){
-while(targets.length){ const t=targets.pop(); scene.remove(t.g); }
+while(targets.length){ const t=targets.pop(); scene.remove(t.g); freeGeo(t.g); }
 kills=0;
 for(let i=0;i<8;i++){
 let cx,cz,rad,y;
@@ -5074,7 +5077,7 @@ const o={type:type,g:g,pos:new THREE.Vector3(x,h+2,z),hp:cfg.hp,alive:true,r:cfg
 gtargets.push(o); return o;
 }
 function spawnGround(){
-while(gtargets.length){ const o=gtargets.pop(); scene.remove(o.g); }
+while(gtargets.length){ const o=gtargets.pop(); scene.remove(o.g); freeGeo(o.g); }
 const rnd=mulberry32((Date.now()&0xffff)+11), taken=[];
 ['radar','radar','radar','depot','depot','bunker','bunker','sam','sam','sam'].forEach(function(type){ const st=gSite(rnd,taken); if(st) addGround(type,st[0],st[1]); });
 const cv=gSite(rnd,taken);
@@ -5365,9 +5368,9 @@ const MORDER=['free','dogfight','rings','strike','air','recon'];
 let missionId='free', M={id:'free',t:0,started:false,done:false,scanIdx:0,scanT:0};
 const MS={rings:true,air:true,ground:true,recon:false};
 const reconPts=[];
-function clearAir(){ while(targets.length){ scene.remove(targets.pop().g); } kills=0; }
-function clearGround(){ while(gtargets.length){ scene.remove(gtargets.pop().g); } }
-function clearRecon(){ while(reconPts.length){ scene.remove(reconPts.pop().g); } }
+function clearAir(){ while(targets.length){ const g=targets.pop().g; scene.remove(g); freeGeo(g); } kills=0; }    
+function clearGround(){ while(gtargets.length){ const g=gtargets.pop().g; scene.remove(g); freeGeo(g); } }
+function clearRecon(){ while(reconPts.length){ const g=reconPts.pop().g; scene.remove(g); freeGeo(g); } }
 function updateReconVisuals(){
 reconPts.forEach(function(o,i){
 o.g.visible=!o.done; const cur=(i===M.scanIdx);
@@ -7764,7 +7767,10 @@ tgt:null,retT:0,lockT:0,evT:0,bank:0,safeT:0,firing:false,ghostT:0,kind:'air',la
 np:new THREE.Vector3(),nq:new THREE.Quaternion(),nT:-1,spawn:o.spawn||null};
 ACT.push(a); return a;
 }
-function removeActor(a){ scene.remove(a.g); untrackModel(a.mdl); const i=ACT.indexOf(a); if(i>=0) ACT.splice(i,1); if(lockTgt===a){ lockTgt=null; lockT=0; } }
+ 
+function freeGeo(g){ try{ g.traverse(function(o){ if(o.geometry&&o.geometry.dispose) o.geometry.dispose();
+(Array.isArray(o.material)?o.material:(o.material?[o.material]:[])).forEach(function(m){ if(m&&m.map&&m.map.isCanvasTexture&&m.map.dispose) m.map.dispose(); }); }); }catch(e){} }    
+function removeActor(a){ scene.remove(a.g); freeGeo(a.g); untrackModel(a.mdl); const i=ACT.indexOf(a); if(i>=0) ACT.splice(i,1); if(lockTgt===a){ lockTgt=null; lockT=0; } }
 function aiClear(){ while(ACT.length) removeActor(ACT[ACT.length-1]); wingSpawned=false; DF.wave=0; DF.next=0; DF.downs=0; abul.forEach(function(b){ b.on=false; b.m.visible=false; }); }
 function orientActor(a){
 const f=a.fwd; aV1.crossVectors(f,UPV); if(aV1.lengthSq()<1e-6) aV1.set(1,0,0); aV1.normalize(); aV2.crossVectors(aV1,f).normalize();
@@ -7950,7 +7956,7 @@ function actorDown(a,byId){
 a.alive=false; a.hp=0; a.g.visible=false; a.tgt=null; explode(a.pos,70,9);
 if(lockTgt===a){ lockTgt=null; lockT=0; }
 const byMe=(byId===NET.myId);
-if(byMe){ score+=150; noteScore(); toast(a.name+' düşürüldü  +150','#ffb25a'); rumble(240,0.6,0.9); }
+if(byMe){ score+=150; noteScore(); toast(a.name+' düşürüldü  +150','#ffb25a'); rumble(240,0.6,0.9); DF.downs++; }    
 else if(a.team===myTeam()) toast(a.name+' düştü','#ffc24a');
 else if(byId&&byId!=='BASE'){ const k=actById(byId); toast((k?k.name:'Takım arkadaşın')+' → '+a.name+' düşürdü','#7dffb0'); }
 if(NET.on&&NET.host) netKill(a.id,byId);
@@ -10648,13 +10654,16 @@ setupMission=HOOK.wrap('setupMission','gorev/gorev-panosu#_bSetup',function(_bSe
  
 const B_STAT={shots:0,minHp:100};
 fire=HOOK.wrap('fire','gorev/gorev-panosu#_bFire',function(_bFire){ return function(){ B_STAT.shots++; return _bFire(); }; },fire);
+ 
+launchMissile=HOOK.wrap('launchMissile','gorev/gorev-panosu#_bMis',function(_bMis){ return function(){ const r=_bMis.apply(this,arguments); if(r!==false) B_STAT.shots++; return r; }; },launchMissile);
+dropBomb=HOOK.wrap('dropBomb','gorev/gorev-panosu#_bBomb',function(_bBomb){ return function(){ const r=_bBomb.apply(this,arguments); if(r!==false) B_STAT.shots++; return r; }; },dropBomb);
 damagePlayer=HOOK.wrap('damagePlayer','gorev/gorev-panosu#_bDmg',function(_bDmg){ return function(d,r){ _bDmg(d,r); B_STAT.minHp=Math.min(B_STAT.minHp,S.hp); }; },damagePlayer);
 function bStarsFor(ok){ if(!ok) return 0; let n=1; const lim=MISSIONS[M.id].limit, bm=BMETA[M.id]||{dur:8};
 if(lim?M.t<lim*0.6:M.t<(bm.dur||8)*60*0.6) n++; if(B_STAT.minHp>=70) n++; return Math.min(3,n); }
 endMission=HOOK.wrap('endMission','gorev/gorev-panosu#_bEnd',function(_bEnd){ return function(ok,tm){ const was=M.done; const r=_bEnd.apply(this,arguments); if(was) return r;
 const st=bStarsFor(ok), bm=BMETA[M.id]||{xp:150}, xp=ok?Math.max(150,(bm.xp||150)+(st-1)*40):0;
 if(ok){ bSetStars(M.id,st); if(xp>150&&typeof careerAdd==='function') try{ careerAdd(xp-150,null); }catch(e){} }
-const el=$('mendStats'); if(el){ el.innerHTML=(ok?starsHTML(st):'')+'<ul><li><small>SÜRE</small><b>'+fmtT(tm!=null?tm:M.t)+'</b></li><li><small>PUAN</small><b>'+score+'</b></li><li><small>VURULAN</small><b>'+(kills+gtargets.filter(function(o){ return !o.alive; }).length)+'</b></li><li><small>ATIŞ</small><b>'+B_STAT.shots+'</b></li><li><small>EN DÜŞÜK CAN</small><b>%'+Math.round(B_STAT.minHp)+'</b></li><li><small>ÖDÜL</small><b>'+(ok?'+'+xp+' TP':'—')+'</b></li></ul>'+(ok?'<p class="hint">'+(st<3?(st<2?'Daha hızlı bitir ve az hasar al: ':'')+(B_STAT.minHp<70?'Hasarı %30\'un altında tut.':'Süreyi %60\'ın altında bitir.'):'Kusursuz görev!')+'</p>':''); }
+const el=$('mendStats'); if(el){ el.innerHTML=(ok?starsHTML(st):'')+'<ul><li><small>SÜRE</small><b>'+fmtT(tm!=null?tm:M.t)+'</b></li><li><small>PUAN</small><b>'+score+'</b></li><li><small>VURULAN</small><b>'+(kills+gtargets.filter(function(o){ return !o.alive; }).length+(DF.downs||0))+'</b></li><li><small>ATIŞ</small><b>'+B_STAT.shots+'</b></li><li><small>EN DÜŞÜK CAN</small><b>%'+Math.round(B_STAT.minHp)+'</b></li><li><small>ÖDÜL</small><b>'+(ok?'+'+xp+' TP':'—')+'</b></li></ul>'+(ok?'<p class="hint">'+(st<3?(st<2?'Daha hızlı bitir ve az hasar al: ':'')+(B_STAT.minHp<70?'Hasarı %30\'un altında tut.':'Süreyi %60\'ın altında bitir.'):'Kusursuz görev!')+'</p>':''); }
 return r; }; },endMission);
  
 if(typeof hmEnd==='function'){ hmEnd=HOOK.wrap('hmEnd','gorev/gorev-panosu#_bHm',function(_bHm){ return function(win,why){ const was=HM.ended; _bHm(win,why); if(was||!win) return; const st=1+(HM.t<HM.M.lim*0.5?1:0)+(HM.H&&HM.H.crashT<=0&&!(HM.crate&&HM.crate.broken)?1:0); bSetStars(HM.id,Math.min(3,st)); const s=$('hmEndS'); if(s) s.innerHTML=starsHTML(Math.min(3,st))+s.innerHTML; }; },hmEnd); }

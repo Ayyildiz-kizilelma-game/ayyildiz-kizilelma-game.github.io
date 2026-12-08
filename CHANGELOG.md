@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.95 — 2026-12-08 · Savaş, görev, iniş ve uzun oyun denemesi
+Bütün görevler baştan sona, savaş (füze, bomba, flare), iniş, iki oyunculu oda ve 14 art arda uçuş denendi. Bulunanlar:
+- **Bellek sızıntısı giderildi:** görevden çıkan düşman ve bot uçakları ile yeniden kurulan hedefler ekran kartında kalıyordu (her uçuşta ~65–115 geometri ve 4 doku). Uzun oyunda, özellikle telefonda, bellek giderek doluyordu. Artık 14 uçuş boyunca sayı sabit.
+- **Halka parkuru:** 3. halka bir sırtın arkasında kalıyordu; bir önceki halkadan düz uçan oyuncu halkaya varmadan yere çarpıyordu. Halkalar, aradaki yolda yerden en az 80 m boşluk kalacak kadar yükseltildi.
+- **Sonuç ekranı — VURULAN:** it dalaşında bütün düşmanlar düşürülse de "VURULAN 0" yazıyordu. Düşürülen uçaklar artık sayılıyor.
+- **Sonuç ekranı — ATIŞ:** yalnız top mermileri sayılıyordu; füze ve bombayla bitirilen görevde "ATIŞ 0" çıkıyordu. Füze ve bomba da sayılıyor.
+- Google Play satın alımları V2.96'ya kaydı.
+
 ## V2.94 — 2026-12-08 · Canlı deneme düzeltmeleri
 Canlı sitede ve 28 aracın hepsiyle otomatik taramada bulunanlar:
 - **Ekran kartı hatası giderildi:** Gelişmiş görsel çevre görüntüsünü çekerken su o görüntünün kendisini yansıtıyordu ("feedback loop"); bazı çizimler atlanıyor, boşa iş yapılıyordu. Çekim sırasında suyun yansıması kısa süre kapatılıyor.

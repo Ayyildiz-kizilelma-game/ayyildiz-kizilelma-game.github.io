@@ -86,13 +86,16 @@ setupMission=HOOK.wrap('setupMission','gorev/gorev-panosu#_bSetup',function(_bSe
 /* ---- end report */
 const B_STAT={shots:0,minHp:100};
 fire=HOOK.wrap('fire','gorev/gorev-panosu#_bFire',function(_bFire){ return function(){ B_STAT.shots++; return _bFire(); }; },fire);
+/* V2.94: füze ve bomba da atış sayılır (yalnız füzeyle bitirilen görevde sonuç ekranı "ATIŞ 0" yazıyordu) */
+launchMissile=HOOK.wrap('launchMissile','gorev/gorev-panosu#_bMis',function(_bMis){ return function(){ const r=_bMis.apply(this,arguments); if(r!==false) B_STAT.shots++; return r; }; },launchMissile);
+dropBomb=HOOK.wrap('dropBomb','gorev/gorev-panosu#_bBomb',function(_bBomb){ return function(){ const r=_bBomb.apply(this,arguments); if(r!==false) B_STAT.shots++; return r; }; },dropBomb);
 damagePlayer=HOOK.wrap('damagePlayer','gorev/gorev-panosu#_bDmg',function(_bDmg){ return function(d,r){ _bDmg(d,r); B_STAT.minHp=Math.min(B_STAT.minHp,S.hp); }; },damagePlayer);
 function bStarsFor(ok){ if(!ok) return 0; let n=1; const lim=MISSIONS[M.id].limit, bm=BMETA[M.id]||{dur:8};
   if(lim?M.t<lim*0.6:M.t<(bm.dur||8)*60*0.6) n++; if(B_STAT.minHp>=70) n++; return Math.min(3,n); }
 endMission=HOOK.wrap('endMission','gorev/gorev-panosu#_bEnd',function(_bEnd){ return function(ok,tm){ const was=M.done; const r=_bEnd.apply(this,arguments); if(was) return r;
   const st=bStarsFor(ok), bm=BMETA[M.id]||{xp:150}, xp=ok?Math.max(150,(bm.xp||150)+(st-1)*40):0;
   if(ok){ bSetStars(M.id,st); if(xp>150&&typeof careerAdd==='function') try{ careerAdd(xp-150,null); }catch(e){} }
-  const el=$('mendStats'); if(el){ el.innerHTML=(ok?starsHTML(st):'')+'<ul><li><small>SÜRE</small><b>'+fmtT(tm!=null?tm:M.t)+'</b></li><li><small>PUAN</small><b>'+score+'</b></li><li><small>VURULAN</small><b>'+(kills+gtargets.filter(function(o){ return !o.alive; }).length)+'</b></li><li><small>ATIŞ</small><b>'+B_STAT.shots+'</b></li><li><small>EN DÜŞÜK CAN</small><b>%'+Math.round(B_STAT.minHp)+'</b></li><li><small>ÖDÜL</small><b>'+(ok?'+'+xp+' TP':'—')+'</b></li></ul>'+(ok?'<p class="hint">'+(st<3?(st<2?'Daha hızlı bitir ve az hasar al: ':'')+(B_STAT.minHp<70?'Hasarı %30\'un altında tut.':'Süreyi %60\'ın altında bitir.'):'Kusursuz görev!')+'</p>':''); }
+  const el=$('mendStats'); if(el){ el.innerHTML=(ok?starsHTML(st):'')+'<ul><li><small>SÜRE</small><b>'+fmtT(tm!=null?tm:M.t)+'</b></li><li><small>PUAN</small><b>'+score+'</b></li><li><small>VURULAN</small><b>'+(kills+gtargets.filter(function(o){ return !o.alive; }).length+(DF.downs||0))+'</b></li><li><small>ATIŞ</small><b>'+B_STAT.shots+'</b></li><li><small>EN DÜŞÜK CAN</small><b>%'+Math.round(B_STAT.minHp)+'</b></li><li><small>ÖDÜL</small><b>'+(ok?'+'+xp+' TP':'—')+'</b></li></ul>'+(ok?'<p class="hint">'+(st<3?(st<2?'Daha hızlı bitir ve az hasar al: ':'')+(B_STAT.minHp<70?'Hasarı %30\'un altında tut.':'Süreyi %60\'ın altında bitir.'):'Kusursuz görev!')+'</p>':''); }
   return r; }; },endMission);
 /* helicopter missions get stars too */
 if(typeof hmEnd==='function'){ hmEnd=HOOK.wrap('hmEnd','gorev/gorev-panosu#_bHm',function(_bHm){ return function(win,why){ const was=HM.ended; _bHm(win,why); if(was||!win) return; const st=1+(HM.t<HM.M.lim*0.5?1:0)+(HM.H&&HM.H.crashT<=0&&!(HM.crate&&HM.crate.broken)?1:0); bSetStars(HM.id,Math.min(3,st)); const s=$('hmEndS'); if(s) s.innerHTML=starsHTML(Math.min(3,st))+s.innerHTML; }; },hmEnd); }

@@ -10,6 +10,11 @@ RING_PTS.forEach(p=>{
   const mesh=new THREE.Mesh(ringGeo,ringNextMat); mesh.position.set(p[0],y,p[2]); mesh.visible=false; scene.add(mesh);
   rings.push({pos:mesh.position, n:new THREE.Vector3(), r:120, mesh});
 });
+/* V2.94: bir önceki halkadan düz uçan oyuncu arada bir sırta çarpmasın — halkayı, yol boyunca yerden en az 80 m boşluk kalacak kadar yükselt
+   (3. halka bir sırtın arkasında kalıyordu: düz çizgi yerin 55 m altından geçiyordu; 4. halkada boşluk 18 m idi) */
+for(let pass=0;pass<2;pass++) rings.forEach((r,i)=>{ const pv=rings[(i+rings.length-1)%rings.length].pos, dx=r.pos.x-pv.x, dz=r.pos.z-pv.z, L=Math.hypot(dx,dz); let need=r.pos.y;
+  for(let f=0.35;f<=1.0001;f+=0.025){ const g=Math.max(0,terrainH(pv.x+dx*f,pv.z+dz*f))+80; need=Math.max(need,(g-pv.y*(1-f))/f); }
+  if(need>r.pos.y) r.pos.y=Math.min(need,r.pos.y+450); });
 rings.forEach((r,i)=>{ r.n.copy(rings[(i+1)%rings.length].pos).sub(r.pos).normalize(); r.mesh.lookAt(r.pos.clone().add(r.n)); });
 function updateRingVisuals(){
   rings.forEach((r,i)=>{

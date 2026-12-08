@@ -28,7 +28,10 @@ function makeActor(o){
     np:new THREE.Vector3(),nq:new THREE.Quaternion(),nT:-1,spawn:o.spawn||null};
   ACT.push(a); return a;
 }
-function removeActor(a){ scene.remove(a.g); untrackModel(a.mdl); const i=ACT.indexOf(a); if(i>=0) ACT.splice(i,1); if(lockTgt===a){ lockTgt=null; lockT=0; } }
+/* V2.94: kaldırılan yapay zekâ uçağının geometrileri ekran kartından da silinir (her uçuşta ~200 parça birikiyordu; ortak parça varsa three.js gerekirse yeniden yükler) */
+function freeGeo(g){ try{ g.traverse(function(o){ if(o.geometry&&o.geometry.dispose) o.geometry.dispose();
+  (Array.isArray(o.material)?o.material:(o.material?[o.material]:[])).forEach(function(m){ if(m&&m.map&&m.map.isCanvasTexture&&m.map.dispose) m.map.dispose(); }); }); }catch(e){} }   /* çizilmiş yazı/işaret dokuları da (uçuş başına 4 doku birikiyordu) */
+function removeActor(a){ scene.remove(a.g); freeGeo(a.g); untrackModel(a.mdl); const i=ACT.indexOf(a); if(i>=0) ACT.splice(i,1); if(lockTgt===a){ lockTgt=null; lockT=0; } }
 function aiClear(){ while(ACT.length) removeActor(ACT[ACT.length-1]); wingSpawned=false; DF.wave=0; DF.next=0; DF.downs=0; abul.forEach(function(b){ b.on=false; b.m.visible=false; }); }
 function orientActor(a){
   const f=a.fwd; aV1.crossVectors(f,UPV); if(aV1.lengthSq()<1e-6) aV1.set(1,0,0); aV1.normalize(); aV2.crossVectors(aV1,f).normalize();
@@ -224,7 +227,7 @@ function actorDown(a,byId){
   a.alive=false; a.hp=0; a.g.visible=false; a.tgt=null; explode(a.pos,70,9);
   if(lockTgt===a){ lockTgt=null; lockT=0; }
   const byMe=(byId===NET.myId);
-  if(byMe){ score+=150; noteScore(); toast(a.name+' düşürüldü  +150','#ffb25a'); rumble(240,0.6,0.9); }
+  if(byMe){ score+=150; noteScore(); toast(a.name+' düşürüldü  +150','#ffb25a'); rumble(240,0.6,0.9); DF.downs++; }   /* V2.94: sonuç ekranında VURULAN'a eklenir */
   else if(a.team===myTeam()) toast(a.name+' düştü','#ffc24a');
   else if(byId&&byId!=='BASE'){ const k=actById(byId); toast((k?k.name:'Takım arkadaşın')+' → '+a.name+' düşürdü','#7dffb0'); }
   if(NET.on&&NET.host) netKill(a.id,byId);

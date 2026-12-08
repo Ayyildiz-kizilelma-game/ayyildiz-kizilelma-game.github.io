@@ -47,7 +47,7 @@ function addGround(type,x,z,mv){
   gtargets.push(o); return o;
 }
 function spawnGround(){
-  while(gtargets.length){ const o=gtargets.pop(); scene.remove(o.g); }
+  while(gtargets.length){ const o=gtargets.pop(); scene.remove(o.g); freeGeo(o.g); }
   const rnd=mulberry32((Date.now()&0xffff)+11), taken=[];
   ['radar','radar','radar','depot','depot','bunker','bunker','sam','sam','sam'].forEach(function(type){ const st=gSite(rnd,taken); if(st) addGround(type,st[0],st[1]); });
   const cv=gSite(rnd,taken);
