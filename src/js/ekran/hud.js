@@ -53,6 +53,8 @@ function hudWeapons(cx,h,tch){
   let bw=tch?Math.max(60*sc,56):60*sc, bh=tch?Math.max(44*sc,42):44*sc, gap=6*sc; const fw=tch?0:72*sc;
   let ccx=cx, y=h-(tch?14+bh/sc:62)*sc;
   if(tch&&TLAY.ok){ ccx=(TLAY.L+TLAY.R)/2; const avail=TLAY.R-TLAY.L; const need=list.length*(bw+gap)-gap; if(need>avail){ const f=avail/need; bw*=f; gap*=f; } y=h-bh-12; }
+  /* V3.01: no room between the stick and the right-hand buttons (portrait phone): the bar goes above them, across the screen */
+  else if(tch&&TLAY.top>0){ ccx=(TLAY.W||cx*2)/2; const avail=(TLAY.W||cx*2)-24, need=list.length*(bw+gap)-gap; if(need>avail){ const f=avail/need; bw*=f; gap*=f; } y=TLAY.top-bh-22; }
   const total=list.length*(bw+gap)-(fw?0:gap)+fw;
   let x=ccx-total/2; WBOX=[];
   const armK=tch?TOUCH.arm:selW;

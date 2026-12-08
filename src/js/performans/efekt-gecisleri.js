@@ -27,5 +27,5 @@ renderFrame=HOOK.wrap('renderFrame','performans/efekt-gecisleri#_mc17RF',functio
 /* sustained quality: stop climbing back after repeated step-downs */
 perfLadder=HOOK.wrap('perfLadder','performans/efekt-gecisleri#_sq17Lad',function(_sq17Lad){ return function(){ if(PERF2.lock&&PERF2.good>=11) PERF2.good=0; const b=PERF2.lvl; _sq17Lad(); const now=performance.now();
   if(PERF2.lvl>b){ PERF2.ups=(PERF2.ups||[]).filter(function(t){ return now-t<300000; }); PERF2.ups.push(now);
-    if(PERF2.ups.length>=3&&!PERF2.lock){ PERF2.lock=true; toast('Cihaz ısındığı için kalite bu oturumda sabitlendi (menüye dönünce sıfırlanır)','#b8ecff'); } } }; },perfLadder);
+    if(PERF2.ups.length>=3&&!PERF2.lock){ PERF2.lock=true; if(!(PERF2.toldT!=null&&performance.now()-PERF2.toldT<20000)) toast('Cihaz ısındığı için kalite bu oturumda sabitlendi (menüye dönünce sıfırlanır)','#b8ecff'); } } }; },perfLadder);
 enterTitle=HOOK.wrap('enterTitle','performans/efekt-gecisleri#_sq17Title',function(_sq17Title){ return function(){ PERF2.lock=false; PERF2.ups=[]; return _sq17Title.apply(this,arguments); }; },enterTitle);

@@ -102,7 +102,7 @@ function perfLadder(){
   if(!SETTINGS.autoPerf||(state!=='play'&&state!=='walk')){ PERF2.bad=PERF2.good=0; return; }
   const lo=DEV.mobile?32:38, atMin=(SETTINGS.res&&SETTINGS.res!=='auto')||PERF.scale<=perfMin()+0.001;
   if(PERF.fps<lo&&atMin){ PERF2.bad++; PERF2.good=0; } else if(PERF.fps>55){ PERF2.good++; PERF2.bad=0; } else { PERF2.bad=Math.max(0,PERF2.bad-1); PERF2.good=0; }
-  if(PERF2.bad>=4&&PERF2.lvl<3){ PERF2.lvl++; PERF2.bad=0; applyQuality(); if(PERF2.told<PERF2.lvl){ PERF2.told=PERF2.lvl; toast(PERF_LVL_TXT[PERF2.lvl]+' (Ayarlar → Grafik)','#b8ecff'); } }
+  if(PERF2.bad>=4&&PERF2.lvl<3){ PERF2.lvl++; PERF2.bad=0; applyQuality(); if(PERF2.told<PERF2.lvl){ PERF2.told=PERF2.lvl; const nw=performance.now(); if(!(PERF2.toldT!=null&&nw-PERF2.toldT<20000)){ PERF2.toldT=nw; toast(PERF_LVL_TXT[PERF2.lvl]+' (Ayarlar → Grafik)','#b8ecff'); } }   /* V3.01: one line, not a stack of steps */ }
   else if(PERF2.good>=12&&PERF2.lvl>0){ PERF2.lvl--; PERF2.good=0; applyQuality(); }
 }
 perfStep=HOOK.wrap('perfStep','performans/optimizasyon-1#_p2Step',function(_p2Step){ return function(dt){ const before=PERF.n; _p2Step(dt); if(PERF.n===0&&before>0){ perfLadder();

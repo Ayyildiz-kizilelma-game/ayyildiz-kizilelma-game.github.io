@@ -60,7 +60,7 @@ function updateTouchUI(){
   const gb=$('tGearB'), gk=(S.gear?'d':'u')+(air?'a':'g'); if(gb&&gb.dataset.k!==gk){ gb.dataset.k=gk; gb.innerHTML='<b>'+(S.gear?'▼':'▲')+'</b>TEKER<br>'+(S.gear?'AÇIK':'KAPALI'); gb.classList.toggle('down',S.gear); gb.classList.toggle('up',!S.gear); gb.classList.toggle('lock',!air&&S.gear); gb.setAttribute('aria-label','İniş takımı '+(S.gear?'açık — kaldır':'kapalı — indir')); }
   /* reading element positions forces a layout: measured twice a second (and at once after a resize), not in every frame */
   if(--TUI.lay<=0||TUI.w!==window.innerWidth||TUI.h!==window.innerHeight){ TUI.lay=30; TUI.w=window.innerWidth; TUI.h=window.innerHeight;
-    const sr=$('tStick').getBoundingClientRect(), rr=$('tRight').getBoundingClientRect(); TLAY.L=sr.right+10; TLAY.R=rr.left-10; TLAY.ok=TLAY.R>TLAY.L; }
+    const sr=$('tStick').getBoundingClientRect(), rr=$('tRight').getBoundingClientRect(); TLAY.L=sr.right+10; TLAY.R=rr.left-10; TLAY.ok=TLAY.R>TLAY.L; TLAY.top=Math.min(sr.top,rr.top); TLAY.W=window.innerWidth; }
   const wk=WPANEL?(WPANEL.x+','+WPANEL.y+','+WPANEL.w+','+WPANEL.h):'-'; if(TUI.wk!==wk){ TUI.wk=wk; const wpn=$('tWpn'); if(WPANEL){ wpn.style.left=WPANEL.x+'px'; wpn.style.top=(WPANEL.y-8)+'px'; wpn.style.width=WPANEL.w+'px'; wpn.style.height=(WPANEL.h+12)+'px'; wpn.style.display=''; } else wpn.style.display='none'; }
 }
 

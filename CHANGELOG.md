@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.01 — 2026-12-08 · Telefonda dokunmatik kontroller denemesi
+Telefon ekranı taklit edilerek gerçek çoklu dokunmayla (çubuk + gaz + ateş aynı anda) uçuş, yürüyüş, duraklatma ve dört ekran boyu denendi. Bulunanlar:
+- **Telefon dik tutulunca silah çubuğu kontrollerin altında kalıyordu:** TOP/HGK/BZD düğmeleri yön çubuğu ve dümen düğmelerinin altına giriyordu. Artık yer yoksa silah çubuğu kontrollerin üstüne, ekranın ortasına çıkar.
+- **Dik tutulunca üst düğmeler ekrandan taşıyordu** (DUMAN ve işaret düğmesine erişilemiyordu). Artık iki satıra iner.
+- **Yavaş cihazda arka arkaya dört performans mesajı** ekranın ortasında üst üste çıkıyordu. Artık 20 saniyede bir mesaj.
+- Doğru çalıştığı görülenler: çubuk, gaz ve ateş aynı anda basılıyken üçü de çalışıyor; tek parmak kalkınca yalnız o bırakılıyor; parmak çubuktan ekran dışına kayıp kalksa da çubuk sıfırlanıyor; bildirim perdesi gibi kesintide her şey bırakılıyor; dümen, silah seçimi, duraklatma ve yürüme çubuğu çalışıyor; 740×360 küçük telefon ve tablette düğmeler çakışmıyor, ekran dışına taşmıyor.
+- Google Play satın alımları V3.02'ye kaydı.
+
 ## V3.00 — 2026-12-08 · Görev editörü denemesi
 Görev kurma, kaydetme, kodla paylaşma ve başka cihazda açma denendi. Bulunanlar:
 - **Kendi görevini silemiyordun:** listede silme yoktu. Artık görev seçiliyken "🗑 Sil" düğmesi var; yanlışlıkla silinmesin diye iki kez basmak gerekir. Yönetici yayınları silinmez.

@@ -1439,3 +1439,6 @@ canvas.ckrain{ pointer-events:none; }
   #hangarUI .hinfo.dopen .hst,#hangarUI .hinfo.dopen .hk{ display:none; } #hangarUI .hinfo.dopen h2{ font-size:20px; margin:0; } #hangarUI .hdrawer .desc{ font-size:13px; }
   #hangarUI .hdrawer .pchips span{ display:inline; }
 }
+
+/* V3.01: phone held upright — the top buttons wrap instead of running off the screen */
+@media (orientation:portrait){ .ttop{ flex-wrap:wrap; right:max(10px,calc(env(safe-area-inset-right,0px) + 8px)); gap:6px; } .ttop button{ padding:0 10px; } }
