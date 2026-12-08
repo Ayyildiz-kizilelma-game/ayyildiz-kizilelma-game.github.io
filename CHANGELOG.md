@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.97 — 2026-12-08 · Bulut kaydı: veri kaybı düzeltmesi
+- **Yeni cihaz eski kaydı silmiyor:** yeni bir telefonda oyun açılıp sonra aynı hesapla giriş yapılınca, telefonun boş kaydı buluttaki rekorların, mühimmat ayarlarının ve boyaların üstüne yazılıyordu. Artık bulut ve cihaz **birleştiriliyor**: iki taraftaki kayıtlar korunur; aynı kayıtta, o bölümde en son kim değişiklik yaptıysa onunki geçerli olur.
+- **İki cihaz aynı anda açıkken** birinin kaydı ötekinin ilerlemesini silmiyor: göndermeden önce buluttaki son hâl okunup birleştiriliyor.
+- **Artık buluta da gidenler:** uçuş okulu dersleri, görev yıldızları, boya seçimleri, kendi kurduğun görevler, yarış ve helikopter rekorları. Önceden yalnız o cihazda kalıyordu. Birleşimde ders → ikisinden biri geçtiyse geçti, yıldız → en yüksek, helikopter rekoru → en iyi süre, yarış tablosu → iki tablonun en iyi 5'i.
+- Misafirken alınan belgeler, var olan bir hesaba giriş yapınca hesaba eklenir.
+- Google Play satın alımları V2.98'e kaydı.
+
 ## V2.96 — 2026-12-08 · Çok oyunculu: ayrılanın yerine bot
 - Oda kurarken "Boş yerleri yapay zekâ ile doldur" seçiliyse, maç sırasında oyundan ayrılan oyuncunun yerine aynı takımda, aynı yerde ve aynı uçakla bir bot geçer. Takım eksik kalmaz; herkes "… yerini aldı" mesajını görür.
 - Seçenek kapalıysa (botsuz oda) ayrılanın yeri boş kalır.

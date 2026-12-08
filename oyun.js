@@ -151,7 +151,7 @@ return out; };
  
 (function(){ if(typeof window==='undefined'||!window.addEventListener) return; ['keydown','keyup'].forEach(function(t){ [true,false].forEach(function(cap){ const key=t+(cap?':c':':b');
 INPUT.h[key]=INPUT.h[key]||[]; INPUT.real[key]=function(e){ INPUT.dispatch(key,e); }; window.addEventListener(t,INPUT.real[key],cap); }); }); })();
-const GAME_VERSION='V2.96', GAME_DATE='2026-12-08';
+const GAME_VERSION='V2.97', GAME_DATE='2026-12-08';
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
 const D2R = Math.PI/180, R2D = 180/Math.PI;
@@ -12437,6 +12437,76 @@ el.innerHTML=h.slice(0,j)+navBtn('c_lic','Ehliyet ve Sertifikalar',n+' / '+LIC2_
 NAV_D.c_lic=['KARİYER','Ehliyet ve Sertifikalar','Kariyerde her araç için belge gerekir: araç ehliyeti, tank sürücülüğü, kaptanlık, İHA, temel, jet ve savaş pilotluğu, helikopter pilotluğu. Uygulamalı sınavı geç, belgeyi al, aracı kullan.',[],'Belgeleri aç'];
 titleAct=HOOK.wrap('titleAct','ag/lisanslar#_licAct',function(_licAct){ return function(act){ if(state!=='menu') return; if(act==='c_lic'){ playMode('career'); return licOpen(); } return _licAct(act); }; },titleAct);
 Object.keys(LIC2).forEach(function(k){ MEDALS.push(['lic2_'+k,LIC2[k].n,LIC2[k].d,function(){ return !!licProfile().lic2[k]; }]); });
+const SYNC_KEYS=['ayy-school','ayy-stars','ayy-paint','ayy-cmis','ayy-race','ayy-hrec'];
+const SEC={t:{}};
+try{ SEC.t=JSON.parse(stGet('ayy-sec-t')||'{}')||{}; }catch(e){ SEC.t={}; }
+function secTouch(s){ SEC.t[s]=Date.now(); try{ stSet('ayy-sec-t',JSON.stringify(SEC.t)); }catch(e){} }
+ 
+saveSettings=HOOK.wrap('saveSettings','ag/bulut-birlestirme#_sS',function(n){ return function(){ const r=n.apply(this,arguments); if(!SEC.quiet) secTouch('settings'); return r; }; },saveSettings);
+saveRecords=HOOK.wrap('saveRecords','ag/bulut-birlestirme#_sR',function(n){ return function(){ const r=n.apply(this,arguments); if(!SEC.quiet) secTouch('rec'); return r; }; },saveRecords);
+saveLoadouts=HOOK.wrap('saveLoadouts','ag/bulut-birlestirme#_sL',function(n){ return function(){ const r=n.apply(this,arguments); if(!SEC.quiet) secTouch('load'); return r; }; },saveLoadouts);
+ctrlSave=HOOK.wrap('ctrlSave','ag/bulut-birlestirme#_sC',function(n){ return function(){ const r=n.apply(this,arguments); if(!SEC.quiet) secTouch('ctrl'); return r; }; },ctrlSave);
+livSave=HOOK.wrap('livSave','ag/bulut-birlestirme#_sV',function(n){ return function(){ const r=n.apply(this,arguments); if(!SEC.quiet) secTouch('liv'); return r; }; },livSave);
+sndSave=HOOK.wrap('sndSave','ag/bulut-birlestirme#_sN',function(n){ return function(){ const r=n.apply(this,arguments); if(!SEC.quiet) secTouch('snd'); return r; }; },sndSave);
+ 
+stSet=HOOK.wrap('stSet','ag/bulut-birlestirme#_stS',function(n){ return function(k,v){ const old=stGet(k); const r=n.apply(this,arguments);
+if(!SEC.quiet&&SYNC_KEYS.indexOf(k)>=0&&old!==String(v)){ secTouch('ls:'+k); try{ accDirty(); }catch(e){} } return r; }; },stSet);
+function bbParse(s,d){ try{ const v=JSON.parse(s); return v==null?d:v; }catch(e){ return d; } }
+accPayload=HOOK.wrap('accPayload','ag/bulut-birlestirme#_aP',function(n){ return function(){ const p=n.apply(this,arguments); p.v=2; p.ts=Object.assign({},SEC.t); p.ls={};
+SYNC_KEYS.forEach(function(k){ const s=stGet(k); if(s!=null) p.ls[k]=bbParse(s,null); }); return p; }; },accPayload);
+accApply=HOOK.wrap('accApply','ag/bulut-birlestirme#_aA',function(n){ return function(d){ SEC.quiet=true;
+try{ n.apply(this,arguments);
+if(d&&d.ls) Object.keys(d.ls).forEach(function(k){ if(SYNC_KEYS.indexOf(k)<0||d.ls[k]==null) return; try{ stSet(k,JSON.stringify(d.ls[k])); }catch(e){} });
+ 
+if(d&&d.ls){ try{ if(d.ls['ayy-paint']&&typeof PAINT!=='undefined'){ Object.keys(PAINT).forEach(function(k){ delete PAINT[k]; }); Object.assign(PAINT,d.ls['ayy-paint']); } }catch(e){}
+try{ if(d.ls['ayy-cmis']&&typeof CUS!=='undefined') CUS.local=d.ls['ayy-cmis'].slice(); }catch(e){} }
+if(d&&d.ts){ Object.keys(d.ts).forEach(function(s){ SEC.t[s]=Math.max(SEC.t[s]||0,d.ts[s]||0); }); try{ stSet('ayy-sec-t',JSON.stringify(SEC.t)); }catch(e){} }
+} finally { SEC.quiet=false; } }; },accApply);
+ 
+function bbUnion(a,b,bWins){     const o=Object.assign({},bWins?a:b); Object.assign(o,bWins?b:a); return o; }    
+function bbMerge(c,l){
+const ct=function(s){ return (c.ts&&c.ts[s])||(c.ts?0:(c.t||0)); }, lt=function(s){ return (l.ts&&l.ts[s])||0; };
+const m=JSON.parse(JSON.stringify(c)); m.v=2; m.ts=Object.assign({},c.ts||{});
+const pick=function(s){ return lt(s)>ct(s); };    
+['settings','ctrl','snd'].forEach(function(s){ if(pick(s)&&l[s]!=null) m[s]=JSON.parse(JSON.stringify(l[s])); });
+[['rec','rec'],['load','load'],['liv','liv']].forEach(function(p){ m[p[0]]=bbUnion(c[p[0]]||{},l[p[0]]||{},pick(p[1])); });
+m.ls=Object.assign({},c.ls||{}); const L=l.ls||{};
+SYNC_KEYS.forEach(function(k){ const a=(c.ls||{})[k], b=L[k], lw=pick('ls:'+k); if(b==null) return; if(a==null){ m.ls[k]=b; return; }
+if(k==='ayy-school'){ const o=Object.assign({},a); Object.keys(b).forEach(function(i){ if(b[i]) o[i]=b[i]; }); m.ls[k]=o; }
+else if(k==='ayy-stars'){ const o=Object.assign({},a); Object.keys(b).forEach(function(i){ o[i]=Math.max(o[i]||0,b[i]||0); }); m.ls[k]=o; }
+else if(k==='ayy-hrec'){ const o=Object.assign({},a); Object.keys(b).forEach(function(i){ o[i]=(o[i]==null)?b[i]:Math.min(o[i],b[i]); }); m.ls[k]=o; }
+else if(k==='ayy-race'){ const o=JSON.parse(JSON.stringify(a)); Object.keys(b).forEach(function(i){ if(!o[i]){ o[i]=b[i]; return; }
+const seen={}, all=(o[i].board||[]).concat(b[i].board||[]).filter(function(e){ const key=e.n+'|'+e.t+'|'+e.d; if(seen[key]) return false; seen[key]=1; return true; });
+o[i]=Object.assign({},lw?o[i]:b[i],lw?b[i]:o[i]); o[i].board=all.sort(function(x,y){ return x.t-y.t; }).slice(0,5); }); m.ls[k]=o; }
+else if(k==='ayy-cmis'){ const by={}; (a||[]).forEach(function(x){ if(x&&x.id) by[x.id]=x; }); (b||[]).forEach(function(x){ if(x&&x.id&&(lw||!by[x.id])) by[x.id]=x; });
+m.ls[k]=Object.keys(by).map(function(i){ return by[i]; }); }
+else m.ls[k]=bbUnion(a,b,lw); });
+Object.keys(l.ts||{}).forEach(function(s){ m.ts[s]=Math.max(m.ts[s]||0,l.ts[s]||0); });
+m.t=Date.now(); return m; }
+ 
+accPull=function(){
+if(!ACC.sb||!ACC.user) return Promise.resolve(); ACC.pulling=true;
+return ACC.sb.from('saves').select('data,updated_at').eq('user_id',ACC.user.id).maybeSingle().then(function(r){ ACC.pulling=false;
+if(r.error) throw r.error; const d=r.data&&r.data.data;
+if(!d) return accPush(true);
+const m=bbMerge(d,accPayload()); accApply(m); return accPush(true);
+}).catch(function(e){ ACC.pulling=false; console.warn('çekme',e); }); };
+accAfterLogin=HOOK.wrap('accAfterLogin','ag/bulut-birlestirme#_aAL',function(n){ return function(){ let guest=null; try{ const lp=lpCur(); guest=Object.assign({},(lp.stats||{}).lic2||{},lp.lic2||{}); }catch(e){}
+return Promise.resolve(n.apply(this,arguments)).then(function(r){ try{ if(ACC.prof&&guest&&Object.keys(guest).length){ const st=ACC.prof.stats||{}, have=st.lic2||{}, add=Object.keys(guest).filter(function(k){ return !have[k]; });
+if(add.length){ const o=Object.assign({},have); add.forEach(function(k){ o[k]=guest[k]; }); accSetProfile({lic2:o, stats:Object.assign({},st,{lic2:o})}); } } }catch(e){} return r; }); }; },accAfterLogin);
+accPush=function(now){
+if(!ACC.sb||!ACC.user||!ACC.prof) return Promise.resolve(false);
+if(!now&&typeof navigator!=='undefined'&&navigator.onLine===false) return Promise.resolve(false);
+if(ACC.pushing) return ACC.pushing;
+const run=ACC.sb.from('saves').select('data,updated_at').eq('user_id',ACC.user.id).maybeSingle().then(function(r){
+if(r.error) throw r.error; const d=r.data&&r.data.data; let p=accPayload();
+if(d){ const m=bbMerge(d,p); const loc=Object.assign({},m); delete loc.settings; delete loc.ctrl; delete loc.snd; accApply(loc); p=m; }
+try{ stSet('ayy-save-t',String(p.t)); }catch(e){}
+return ACC.sb.from('saves').upsert({user_id:ACC.user.id,data:p,updated_at:new Date().toISOString()});
+}).then(function(r){ if(r&&r.error) throw r.error; ACC.lastPush=Date.now(); ACC.dirtyT=0; ACC.status='online'; accChip(); return true; })
+.catch(function(e){ ACC.status='offline'; ACC.err=e&&e.message||String(e); accChip(); return false; })
+.then(function(v){ ACC.pushing=null; return v; });
+ACC.pushing=run; return run; };
 const PERF2={lvl:0, bad:0, good:0, told:0, t:0, cap:0, capLast:0, split:0, splitMid:0, tr:0, inst:[], ii:0, ib:0};
 const PERF_LVL_TXT=['','Akıcılık için gölgeler ve efektler geçici olarak kapatıldı','Akıcılık için uzak ayrıntı azaltıldı','Akıcılık için en hafif görüntüye geçildi'];
  

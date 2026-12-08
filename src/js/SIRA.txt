@@ -114,6 +114,7 @@ ucus/kokpit.js
 kontrol/telefon.js
 ekran/menu-duzeltmeleri.js
 ag/lisanslar.js
+ag/bulut-birlestirme.js
 performans/optimizasyon-1.js
 ag/giris-oyuncu-karti.js
 ucus/inis-yardimi.js

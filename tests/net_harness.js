@@ -69,6 +69,7 @@ class FakePeer{ constructor(id){ this.id=id||('anon'+(++anon)); this.h={}; if(bu
     queue.push(()=>{ t.emit('connection',c2); c.open=c2.open=true; c2.emit('open'); c.emit('open'); }); return c; }
   destroy(){ if(bus[this.id]===this) delete bus[this.id]; (this.conns||[]).forEach(c=>c.close()); } }
 function pump(){ let n=0; while(queue.length&&n<100000){ queue.shift()(); n++; } return n; }
+const SHARED={};   /* testlerin ortak kullandığı nesneler (ör. sahte bulut sunucusu) */
 function mkGame(name){
 const els={};
 function el(id){return els[id]||(els[id]=new Proxy({id,style:{},classList:{add(){},remove(){},toggle(){},contains(c){return c==='hidden'}},dataset:{},children:[],textContent:'',innerHTML:'',value:'',checked:false,
@@ -85,7 +86,7 @@ const ctx={Peer:FakePeer,THREE,document:doc,window:win,navigator:win.navigator,l
  requestAnimationFrame:()=>0,AudioContext:class{constructor(){return mk()}},Image:class{},innerWidth:1280,innerHeight:720,devicePixelRatio:1,matchMedia:win.matchMedia,Float32Array,Uint8Array,Map,Set,JSON,Date,
  fetch:()=>Promise.reject(),URL:{createObjectURL(){return''}},Blob:class{},FileReader:class{}};
 ctx.window=Object.assign(ctx,{addEventListener:win.addEventListener,removeEventListener(){},cancelAnimationFrame(){}});
-ctx.self=ctx;ctx.globalThis=ctx;
+ctx.self=ctx;ctx.globalThis=ctx;ctx.__SHARED=SHARED;
 vm.createContext(ctx);
 // strip animation loop auto-start if needed
 /* V2.31: names the game uses all the time, bound once inside its own scope. In a vm context every global lookup goes through
@@ -101,4 +102,4 @@ return ctx;
 
 const A=mkGame('A'), B=mkGame('B'), C=mkGame('C');
 const tests=fs.readFileSync(process.argv[3],'utf8');
-new Function('A','B','C','pump','console',tests)(A.__X,B.__X,C.__X,pump,console);
+const __r=new Function('A','B','C','pump','console','SHARED',tests)(A.__X,B.__X,C.__X,pump,console,SHARED); if(__r&&__r.then) __r.catch(e=>{ console.log('FAIL test hatası',e&&e.stack||e); });
