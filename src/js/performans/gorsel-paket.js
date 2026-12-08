@@ -24,7 +24,9 @@ function gvCapture(){ try{
   if(!GVP.cube){ GVP.cube=new THREE.WebGLCubeRenderTarget(sz,{type:THREE.HalfFloatType}); GVP.cc=new THREE.CubeCamera(2,90000,GVP.cube); }
   if(!GVP.pm) GVP.pm=new THREE.PMREMGenerator(renderer);
   const pv=planeGroup?planeGroup.visible:true; if(planeGroup) planeGroup.visible=false; const cv=GVP.cloud?GVP.cloud.visible:false; if(GVP.cloud) GVP.cloud.visible=false;
-  GVP.cc.position.copy(camera.position); GVP.cc.update(renderer,scene);
+  /* V2.94: çekim sırasında su kendi çekilen görüntüsünü yansıtmasın (ekran kartı "feedback loop" hatası, atlanan çizimler) */
+  const wm=GVP.water, we=wm?wm.envMap:null; if(wm) wm.envMap=null;
+  try{ GVP.cc.position.copy(camera.position); GVP.cc.update(renderer,scene); } finally { if(wm) wm.envMap=we; }
   if(planeGroup) planeGroup.visible=pv; if(GVP.cloud) GVP.cloud.visible=cv;
   const old=GVP.envRT; GVP.envRT=GVP.pm.fromCubemap(GVP.cube.texture); GVP.env=GVP.envRT.texture; if(old) old.dispose();
   GVP.envAt=camera.position.clone(); GVP.envT=0; GVP.envH=(typeof TOD!=='undefined'?TOD.h:0);

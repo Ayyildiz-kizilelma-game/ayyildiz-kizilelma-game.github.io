@@ -47,8 +47,9 @@ function dmgStep(dt){
   /* warning tone */
   if((S.efire>0||S.fuel<0.08&&fuelMul()>0||engineDead())&&!S.onGround){ DMG.warnT-=dt; if(DMG.warnT<=0){ DMG.warnT=1.1; if(typeof beep==='function') beep(620,0.18,0.05); } }
   /* refuel: stopped on a runway with the throttle closed */
-  if(S.onGround&&S.speed<0.6&&S.throttle<0.05&&S.fuel<1&&landZone(S.pos.x,S.pos.z)){ S.fuel=Math.min(1,S.fuel+0.05*dt*3); if(!DMG.refuelMsg){ DMG.refuelMsg=true; toast('Yakıt ikmali yapılıyor…','#7dffb0'); } if(S.fuel>=1){ toast('Yakıt dolu','#7dffb0'); } }
-  else DMG.refuelMsg=false;
+  /* V2.94: ikmal yalnız depo %97'nin altındayken başlar; "Yakıt dolu" bir kez yazılır (rölantide azıcık yakıt yanınca art arda 3 kez çıkıyordu) */
+  if(S.onGround&&S.speed<0.6&&S.throttle<0.05&&S.fuel<1&&(DMG.refuelMsg||S.fuel<0.97)&&landZone(S.pos.x,S.pos.z)){ S.fuel=Math.min(1,S.fuel+0.05*dt*3); if(!DMG.refuelMsg){ DMG.refuelMsg=true; toast('Yakıt ikmali yapılıyor…','#7dffb0'); } if(S.fuel>=1){ toast('Yakıt dolu','#7dffb0'); DMG.refuelMsg=false; } }
+  else if(S.fuel<1||!S.onGround||S.throttle>=0.05) DMG.refuelMsg=false;
 }
 const _dmgUpdate=update; update=function(dt){
   if(EJ.on){ ejStep(dt); return; }

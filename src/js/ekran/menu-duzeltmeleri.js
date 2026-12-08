@@ -68,7 +68,10 @@ menuCam=HOOK.wrap('menuCam','ekran/menu-duzeltmeleri#_m3MenuCam',function(_m3Men
 const LASTV={v:null}; try{ const s=stGet('ayy-lastv'); if(s) LASTV.v=JSON.parse(s); }catch(e){}
 function lastSet(v){ LASTV.v=v; try{ stSet('ayy-lastv',JSON.stringify(v)); }catch(e){} }
 function lastName(v){ v=v||LASTV.v; if(!v) return AIRCRAFT.kaan.name; if(v.t==='ac') return (AIRCRAFT[v.id]||AIRCRAFT.kaan).name; if(v.t==='heli') return HELI_DEF[v.id].name; const h=hvOf(v.t,v.id); return h?h[1]:'—'; }
-function vehStart(v){ if(v.g==='kara'){ startWalk(); const c=vehNew(v.id,HG.X0+9,896,Math.PI/2); c.called=true; WALK.car=c; WALK.mode='car'; c.v=0; WALK.cy=0; WALK.pos.set(c.x,groundH(c.x,c.z)+1.7,c.z); toast(c.K.n+' — W/S gaz-fren · A/D direksiyon · E in','#b8ecff'); }
+/* V2.94: hangardan başlatılan önceki kara aracı silinir; yoksa her başlatışta yenisi eklenip aynı yerde üst üste doğuyordu */
+let VSTART_CAR=null;
+function vehStart(v){ if(v.g==='kara'){ startWalk(); if(VSTART_CAR){ try{ if(typeof callRemove==='function') callRemove(VSTART_CAR); else { const i=VEHS.indexOf(VSTART_CAR); if(i>=0) VEHS.splice(i,1); scene.remove(VSTART_CAR.mesh); } }catch(e){} VSTART_CAR=null; }
+  const c=vehNew(v.id,HG.X0+9,896,Math.PI/2); VSTART_CAR=c; c.called=true; WALK.car=c; WALK.mode='car'; c.v=0; WALK.cy=0; WALK.pos.set(c.x,groundH(c.x,c.z)+1.7,c.z); toast(c.K.n+' — W/S gaz-fren · A/D direksiyon · E in','#b8ecff'); }
   else { startWalk(); buildBoats(); let b=BOATS.find(function(x){ return x.id===v.id&&x.id!=='anadolu'; });
     if(!b){ const K=BOAT_KINDS[v.id], sh=K.build(), g=new THREE.Group(); g.add(bakeGroup(sh.group)); scene.add(g); b={id:v.id,K:K,g:g,L:sh.L||12,B:sh.B||Math.max(3,(sh.L||12)*0.18),x:HV_SEA[0],z:HV_SEA[1],h:Math.PI/2,v:0,th:0,yr:0,cd:0,bob:0,deck:sh.deck||null}; BOATS.push(b); boatPlace(b,0);
       if(b.deck){ const d=b.deck; SHIPDECKS.push({x:b.x,z:b.z,y:d.y,r:d.r,local:new THREE.Vector3(0,d.y,d.z),g:g,mover:b,name:K.n+' güvertesi'}); } }

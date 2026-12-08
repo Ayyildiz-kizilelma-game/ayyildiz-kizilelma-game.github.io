@@ -3,7 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="V2.93">
+<meta name="game-version" content="V2.94">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ay Yıldız: Hedef Kızıl Elma</title>
 <meta name="theme-color" content="#a10d1c">
@@ -6407,7 +6407,7 @@ return out; };
  
 (function(){ if(typeof window==='undefined'||!window.addEventListener) return; ['keydown','keyup'].forEach(function(t){ [true,false].forEach(function(cap){ const key=t+(cap?':c':':b');
 INPUT.h[key]=INPUT.h[key]||[]; INPUT.real[key]=function(e){ INPUT.dispatch(key,e); }; window.addEventListener(t,INPUT.real[key],cap); }); }); })();
-const GAME_VERSION='V2.93', GAME_DATE='2026-12-07';
+const GAME_VERSION='V2.94', GAME_DATE='2026-12-08';
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
 const D2R = Math.PI/180, R2D = 180/Math.PI;
@@ -14749,8 +14749,9 @@ if(S.leak>0&&!S.onGround){ DMG.lT=(DMG.lT||0)-dt; if(DMG.lT<=0){ DMG.lT=0.08; dm
  
 if((S.efire>0||S.fuel<0.08&&fuelMul()>0||engineDead())&&!S.onGround){ DMG.warnT-=dt; if(DMG.warnT<=0){ DMG.warnT=1.1; if(typeof beep==='function') beep(620,0.18,0.05); } }
  
-if(S.onGround&&S.speed<0.6&&S.throttle<0.05&&S.fuel<1&&landZone(S.pos.x,S.pos.z)){ S.fuel=Math.min(1,S.fuel+0.05*dt*3); if(!DMG.refuelMsg){ DMG.refuelMsg=true; toast('Yakıt ikmali yapılıyor…','#7dffb0'); } if(S.fuel>=1){ toast('Yakıt dolu','#7dffb0'); } }
-else DMG.refuelMsg=false;
+ 
+if(S.onGround&&S.speed<0.6&&S.throttle<0.05&&S.fuel<1&&(DMG.refuelMsg||S.fuel<0.97)&&landZone(S.pos.x,S.pos.z)){ S.fuel=Math.min(1,S.fuel+0.05*dt*3); if(!DMG.refuelMsg){ DMG.refuelMsg=true; toast('Yakıt ikmali yapılıyor…','#7dffb0'); } if(S.fuel>=1){ toast('Yakıt dolu','#7dffb0'); DMG.refuelMsg=false; } }
+else if(S.fuel<1||!S.onGround||S.throttle>=0.05) DMG.refuelMsg=false;
 }
 const _dmgUpdate=update; update=function(dt){
 if(EJ.on){ ejStep(dt); return; }
@@ -18485,7 +18486,10 @@ if(Math.abs(50-lastFov)>0.05){ camera.fov=50; lastFov=50; camera.updateProjectio
 const LASTV={v:null}; try{ const s=stGet('ayy-lastv'); if(s) LASTV.v=JSON.parse(s); }catch(e){}
 function lastSet(v){ LASTV.v=v; try{ stSet('ayy-lastv',JSON.stringify(v)); }catch(e){} }
 function lastName(v){ v=v||LASTV.v; if(!v) return AIRCRAFT.kaan.name; if(v.t==='ac') return (AIRCRAFT[v.id]||AIRCRAFT.kaan).name; if(v.t==='heli') return HELI_DEF[v.id].name; const h=hvOf(v.t,v.id); return h?h[1]:'—'; }
-function vehStart(v){ if(v.g==='kara'){ startWalk(); const c=vehNew(v.id,HG.X0+9,896,Math.PI/2); c.called=true; WALK.car=c; WALK.mode='car'; c.v=0; WALK.cy=0; WALK.pos.set(c.x,groundH(c.x,c.z)+1.7,c.z); toast(c.K.n+' — W/S gaz-fren · A/D direksiyon · E in','#b8ecff'); }
+ 
+let VSTART_CAR=null;
+function vehStart(v){ if(v.g==='kara'){ startWalk(); if(VSTART_CAR){ try{ if(typeof callRemove==='function') callRemove(VSTART_CAR); else { const i=VEHS.indexOf(VSTART_CAR); if(i>=0) VEHS.splice(i,1); scene.remove(VSTART_CAR.mesh); } }catch(e){} VSTART_CAR=null; }
+const c=vehNew(v.id,HG.X0+9,896,Math.PI/2); VSTART_CAR=c; c.called=true; WALK.car=c; WALK.mode='car'; c.v=0; WALK.cy=0; WALK.pos.set(c.x,groundH(c.x,c.z)+1.7,c.z); toast(c.K.n+' — W/S gaz-fren · A/D direksiyon · E in','#b8ecff'); }
 else { startWalk(); buildBoats(); let b=BOATS.find(function(x){ return x.id===v.id&&x.id!=='anadolu'; });
 if(!b){ const K=BOAT_KINDS[v.id], sh=K.build(), g=new THREE.Group(); g.add(bakeGroup(sh.group)); scene.add(g); b={id:v.id,K:K,g:g,L:sh.L||12,B:sh.B||Math.max(3,(sh.L||12)*0.18),x:HV_SEA[0],z:HV_SEA[1],h:Math.PI/2,v:0,th:0,yr:0,cd:0,bob:0,deck:sh.deck||null}; BOATS.push(b); boatPlace(b,0);
 if(b.deck){ const d=b.deck; SHIPDECKS.push({x:b.x,z:b.z,y:d.y,r:d.r,local:new THREE.Vector3(0,d.y,d.z),g:g,mover:b,name:K.n+' güvertesi'}); } }
@@ -21636,7 +21640,9 @@ const sz=DEV.mobile?128:256;
 if(!GVP.cube){ GVP.cube=new THREE.WebGLCubeRenderTarget(sz,{type:THREE.HalfFloatType}); GVP.cc=new THREE.CubeCamera(2,90000,GVP.cube); }
 if(!GVP.pm) GVP.pm=new THREE.PMREMGenerator(renderer);
 const pv=planeGroup?planeGroup.visible:true; if(planeGroup) planeGroup.visible=false; const cv=GVP.cloud?GVP.cloud.visible:false; if(GVP.cloud) GVP.cloud.visible=false;
-GVP.cc.position.copy(camera.position); GVP.cc.update(renderer,scene);
+ 
+const wm=GVP.water, we=wm?wm.envMap:null; if(wm) wm.envMap=null;
+try{ GVP.cc.position.copy(camera.position); GVP.cc.update(renderer,scene); } finally { if(wm) wm.envMap=we; }
 if(planeGroup) planeGroup.visible=pv; if(GVP.cloud) GVP.cloud.visible=cv;
 const old=GVP.envRT; GVP.envRT=GVP.pm.fromCubemap(GVP.cube.texture); GVP.env=GVP.envRT.texture; if(old) old.dispose();
 GVP.envAt=camera.position.clone(); GVP.envT=0; GVP.envH=(typeof TOD!=='undefined'?TOD.h:0);

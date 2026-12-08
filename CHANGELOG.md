@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.94 — 2026-12-08 · Canlı deneme düzeltmeleri
+Canlı sitede ve 28 aracın hepsiyle otomatik taramada bulunanlar:
+- **Ekran kartı hatası giderildi:** Gelişmiş görsel çevre görüntüsünü çekerken su o görüntünün kendisini yansıtıyordu ("feedback loop"); bazı çizimler atlanıyor, boşa iş yapılıyordu. Çekim sırasında suyun yansıması kısa süre kapatılıyor.
+- **Kara araçları birikmiyor:** hangardan art arda kara aracı başlatınca öncekiler silinmiyor, yenisi aynı yere, öncekilerin içine doğuyordu. Artık önceki araç kaldırılıyor.
+- **"Yakıt dolu" bir kez:** pistte rölantide beklerken "Yakıt dolu" art arda üç kez çıkıyordu. İkmal artık depo %97'nin altındayken başlıyor, mesaj bir kez yazılıyor.
+- Google Play satın alımları V2.95'e kaydı.
+
 ## V2.93 — 2026-12-07 · Hangar: bilgiler düğmelerle açılır
 - **Sade hangar:** açıklama, boya listesi ve değer çubukları artık hep açık durmuyor. Her zaman görünen yalnız aracın türü, adı ve temel değerleri; uçak arkada rahatça görünüyor.
 - **Düğmeler:** Ayrıntılar (açıklama, gerçek veriler, hız/manevra/itki) · Boya · Silahlar · Görevler (varsa) · Karşılaştır · Kanatları katla (varsa). Her biri tek bir çekmece açar; aynı düğmeye yeniden basınca kapanır. Uçak değiştirince açık çekmece açık kalır.
