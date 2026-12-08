@@ -17,7 +17,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 5. **Sesli ve yazılı sohbet** (🧪 denenmeli) — Yazılı sohbet 29 Ekim'de doğrulandı. Sesli sohbet mikrofon ve gerçek bağlantı istiyor; yalnız iki gerçek cihazla denenebilir.
 6. **Google Play paketi** (🔧 iyileştirilmeli) — Kalan: Play Console hesabı ve kapalı test (12 kişi, 14 gün). Google ile girişin gerçek telefonda denenmesi.
 7. **Reklamlar ve tanıtım** (🔧 iyileştirilmeli) — Şimdilik tanıtım kartları (gelir yok). Gerçek reklam için AdMob hesabı ve kimlikleri gerekiyor; Unity sürümünde Unity Ads de seçenek.
-8. **Mağaza** (🔧 iyileştirilmeli) — V2.83: kaplama paketleri, tek boyalar, Gece Görev Paketi, Harekât Kartı ve uçağı erken açma Akçe ile alınabiliyor. Gerçek ödeme yok: satın alma V2.96 (Google Play) ile gelecek. Yönetici kendine deneme için ürün tanımlayabilir.
+8. **Mağaza** (🔧 iyileştirilmeli) — V2.83: kaplama paketleri, tek boyalar, Gece Görev Paketi, Harekât Kartı ve uçağı erken açma Akçe ile alınabiliyor. Gerçek ödeme yok: satın alma V2.97 (Google Play) ile gelecek. Yönetici kendine deneme için ürün tanımlayabilir.
 9. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
 
 ## Uçuş

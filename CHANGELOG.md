@@ -1,6 +1,11 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V2.96 — 2026-12-08 · Çok oyunculu: ayrılanın yerine bot
+- Oda kurarken "Boş yerleri yapay zekâ ile doldur" seçiliyse, maç sırasında oyundan ayrılan oyuncunun yerine aynı takımda, aynı yerde ve aynı uçakla bir bot geçer. Takım eksik kalmaz; herkes "… yerini aldı" mesajını görür.
+- Seçenek kapalıysa (botsuz oda) ayrılanın yeri boş kalır.
+- Google Play satın alımları V2.97'ye kaydı.
+
 ## V2.95 — 2026-12-08 · Savaş, görev, iniş ve uzun oyun denemesi
 Bütün görevler baştan sona, savaş (füze, bomba, flare), iniş, iki oyunculu oda ve 14 art arda uçuş denendi. Bulunanlar:
 - **Bellek sızıntısı giderildi:** görevden çıkan düşman ve bot uçakları ile yeniden kurulan hedefler ekran kartında kalıyordu (her uçuşta ~65–115 geometri ve 4 doku). Uzun oyunda, özellikle telefonda, bellek giderek doluyordu. Artık 14 uçuş boyunca sayı sabit.

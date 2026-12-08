@@ -68,9 +68,19 @@ function netRoster(){ netBroadcast({t:'roster',roster:NET.roster,mode:NET.mode,b
 function netDrop(conn){
   const id=conn.pid; if(!id||!NET.conns[id]) return; delete NET.conns[id];
   const r=NET.roster.find(function(x){ return x.id===id; }); NET.roster=NET.roster.filter(function(x){ return x.id!==id; });
-  const a=actById(id); if(a) removeActor(a);
-  if(r) toast(r.name+' oyundan ayrıldı','#ffc24a'); netRoster();
+  const a=actById(id), at=a&&a.alive?{p:a.pos.clone(),f:a.fwd.clone()}:null; if(a) removeActor(a);
+  if(r) toast(r.name+' oyundan ayrıldı','#ffc24a');
+  /* V2.96: "Boş yerleri yapay zekâ ile doldur" açıksa maç sırasında ayrılan oyuncunun yerine aynı takımda bir bot geçer */
+  if(r&&NET.host&&NET.started&&!NET.ended&&NET.bots&&r.team!=='red') netBotReplace(r,at);
+  netRoster();
 }
+function netBotReplace(r,at){ NET.botSeq=(NET.botSeq||0)+1;
+  const n=NET.roster.filter(function(x){ return !x.human&&x.team===r.team; }).length+2;
+  const b={id:'BR'+NET.botSeq,name:(NET.mode==='coop'?'Kılıç ':'Bot ')+n,ac:r.ac||'kaan',team:r.team,human:false};
+  NET.roster.push(b); NET.score[b.id]={k:0,d:0};
+  const a=makeActor({id:b.id,name:b.name,team:b.team,ac:b.ac,ai:true,remote:false,human:false,msl:2,flares:8});
+  if(at) placeActor(a,at.p,at.f); else { randAirPos(aV1,6000,8000); aV2.set(-aV1.x,0,-aV1.z).normalize(); placeActor(a,aV1,aV2); }
+  netBroadcast({t:'spawnBot',r:b}); toast(b.name+' yerini aldı','#7dffb0'); }
 // messages (host gets them from clients with "from"; clients get them from the host)
 function netHandle(msg,from){
   switch(msg.t){
@@ -97,6 +107,7 @@ function netHandle(msg,from){
     case 'end': netEnd(msg.text); break;
     case 'lobby': netBackToLobby(true); break;
     case 'spawnRed': netSpawnRed(msg.r); break;
+    case 'spawnBot': if(!actById(msg.r.id)){ const a=makeActor({id:msg.r.id,name:msg.r.name,team:msg.r.team,ac:msg.r.ac,ai:true,remote:true,human:false}); a.alive=false; a.g.visible=false; a.nT=-1; } break;
     case 'radio': if(NET.host&&from!==NET.myId) netBroadcast(msg,from); if(msg.from!==NET.myId) radioRecv(msg); break;
   }
 }
