@@ -1,6 +1,16 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.04 — 2026-12-09 · Kötü bağlantıda çok oyunculu
+Üç oyunculu maçta bağlantısı sessizce kopan oyuncu, 8 saniyelik gecikme ve ev sahibinin çıkması denendi. Bulunanlar:
+- **Bağlantısı sessizce kopan oyuncu maçta hayalet olarak kalıyordu:** Wi-Fi gidince ya da uygulama kapanınca "ayrıldı" haberi gelmezse, o oyuncunun uçağı herkesin ekranında dümdüz uçmaya devam ediyor (30 saniyede ~6 km), listeden hiç çıkmıyordu. Kopan oyuncu da yalnız uçtuğunu fark etmiyordu. Artık:
+  - 5 saniye ses gelmezse "bağlantı zayıf…" uyarısı çıkar,
+  - 20 saniye ses gelmezse ev sahibi oyuncuyu düşürür (bot seçeneği açıksa yerine bot geçer), oyuncu da "Ev sahibiyle bağlantı koptu" mesajıyla menüye döner,
+  - güncelleme gelmeyen uçağın yeri en çok 1,2 saniye ileri tahmin edilir.
+- **Ayrılan oyuncunun uçağı diğer oyuncuların ekranında donmuş kalıyordu.** Artık o da kalkar.
+- Doğru çalıştığı görülenler: 8 saniyelik gecikmeden sonra oyuncu atılmıyor ve uçağı yerine oturuyor; ev sahibi çıkınca herkes "Oda kapandı" ile menüye dönüyor.
+- Google Play satın alımları V3.05'e kaydı.
+
 ## V3.03 — 2026-12-09 · Helikopter belgesi: gemiye iniş dersi
 Oyuncu bildirdi: helikopter belgesinin son dersi (Gemiye iniş) geçilemiyordu. Bulunanlar:
 - **Hareketli korvete inerken helikopter gemiden kayıp denize düşüyordu:** korvet saniyede 6 m gidiyor, iniş yeri ise 7,5 m yarıçaplı. Helikopter güvertenin üstünde asılı dururken gemi altından kayıp gidiyor, helikopter güverte dairesinin dışında kalınca geminin içinden geçip denize çarpıyordu. Artık hareketli bir geminin güvertesine yakın ve alçaktayken helikopter gemiyle aynı hızda kalır (pilotun gemiyle hız eşlemesi gibi); dikey inen helikopter güverteye konar.

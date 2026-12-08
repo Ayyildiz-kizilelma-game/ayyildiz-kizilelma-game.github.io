@@ -247,3 +247,24 @@ function netLeave(silent){
   if(was&&state!=='menu'){ $('missionEnd').classList.add('hidden'); enterTitle(); }
   netShowHome(); if(!silent) netStatus('');
 }
+/* V3.04: a player whose connection dies without a goodbye (Wi-Fi gone, tunnel, app killed) no longer stays in the match as a
+   ghost flying straight forever. The host drops a client silent for 20 s (its bot takes over if bots are on); a client that
+   hears nothing from the host for 20 s leaves with a message. A warning shows after 5 s. */
+const NET_WARN=5, NET_CUT=20;
+netHostData=HOOK.wrap('netHostData','ag/cevrimici#seen',function(next){ return function(conn,msg){ if(conn&&conn.pid){ NET.seen=NET.seen||{}; NET.seen[conn.pid]=T; } return next.apply(this,arguments); }; },netHostData);
+netHandle=HOOK.wrap('netHandle','ag/cevrimici#hseen',function(next){ return function(msg,from){ if(!NET.host&&from==='H'){ if(NET.lag){ NET.lag=false; toast('Ev sahibiyle bağlantı geri geldi','#7dffb0'); } NET.hseen=T; } return next.apply(this,arguments); }; },netHandle);
+netBeginMatch=HOOK.wrap('netBeginMatch','ag/cevrimici#seen0',function(next){ return function(){ const r=next.apply(this,arguments); NET.seen={}; NET.warned={}; NET.hseen=T; NET.lag=false; Object.keys(NET.conns||{}).forEach(function(id){ NET.seen[id]=T; }); return r; }; },netBeginMatch);
+netStep=HOOK.wrap('netStep','ag/cevrimici#watch',function(next){ return function(dt){ next.apply(this,arguments);
+  if(!NET.on||!NET.started||NET.ended) return;
+  if(NET.host){ NET.seen=NET.seen||{}; NET.warned=NET.warned||{};
+    Object.keys(NET.conns).forEach(function(id){ const c=NET.conns[id], s=NET.seen[id]; if(s==null){ NET.seen[id]=T; return; } const q=T-s, r=NET.roster.find(function(x){ return x.id===id; });
+      if(q>NET_CUT){ toast((r?r.name:'Bir oyuncu')+' bağlantısı koptu','#ffc24a'); try{ c.close(); }catch(e){} netDrop(c); delete NET.seen[id]; delete NET.warned[id]; }
+      else if(q>NET_WARN&&!NET.warned[id]){ NET.warned[id]=true; toast((r?r.name:'Bir oyuncu')+': bağlantı zayıf…','#ffc24a'); }
+      else if(q<1&&NET.warned[id]) NET.warned[id]=false; }); }
+  else if(NET.hseen!=null){ const q=T-NET.hseen;
+    if(q>NET_CUT){ netLeave(); toast('Ev sahibiyle bağlantı koptu','#ffc24a'); netStatus('Ev sahibiyle bağlantı koptu',true); }
+    else if(q>NET_WARN&&!NET.lag){ NET.lag=true; toast('Ev sahibiyle bağlantı zayıf…','#ffc24a'); } } }; },netStep);
+/* V3.04: a player who left (or was dropped) also disappears on the other players' screens; before, a frozen plane stayed */
+netHandle=HOOK.wrap('netHandle','ag/cevrimici#rosterPrune',function(next){ return function(msg,from){ const r=next.apply(this,arguments);
+  if(msg&&msg.t==='roster'&&!NET.host&&NET.started){ const ids={}; (NET.roster||[]).forEach(function(x){ ids[x.id]=1; }); ACT.slice().forEach(function(a){ if(a.remote&&!ids[a.id]) removeActor(a); }); }
+  return r; }; },netHandle);

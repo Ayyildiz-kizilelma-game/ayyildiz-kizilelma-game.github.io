@@ -257,7 +257,7 @@ function actorsStep(dt){
   for(let i=0;i<ACT.length;i++){ const a=ACT[i];
     if(!a.alive){ if(localAuth(a)&&a.respawnT>0){ a.respawnT-=dt; if(a.respawnT<=0) respawnActor(a); } continue; }
     if(a.remote){
-      if(a.nT>=0){ a.np.addScaledVector(aV1.set(0,0,-1).applyQuaternion(a.nq),a.nspd*dt); const k=1-Math.exp(-9*dt); a.pos.lerp(a.np,k); a.q.slerp(a.nq,k); fwdOf(a.q,a.fwd); a.speed=a.nspd; }
+      if(a.nT>=0){ if(T-a.nT<1.2) a.np.addScaledVector(aV1.set(0,0,-1).applyQuaternion(a.nq),a.nspd*dt);   /* V3.04: guess ahead at most 1.2 s after the last update */ const k=1-Math.exp(-9*dt); a.pos.lerp(a.np,k); a.q.slerp(a.nq,k); fwdOf(a.q,a.fwd); a.speed=a.nspd; }
       if(a.firing){ a.ghostT-=dt; if(a.ghostT<=0){ a.ghostT=0.08; aiGun(a,true); } }
     }
     else aiBrain(a,dt);

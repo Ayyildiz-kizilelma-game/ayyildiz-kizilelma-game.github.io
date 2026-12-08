@@ -151,7 +151,7 @@ return out; };
  
 (function(){ if(typeof window==='undefined'||!window.addEventListener) return; ['keydown','keyup'].forEach(function(t){ [true,false].forEach(function(cap){ const key=t+(cap?':c':':b');
 INPUT.h[key]=INPUT.h[key]||[]; INPUT.real[key]=function(e){ INPUT.dispatch(key,e); }; window.addEventListener(t,INPUT.real[key],cap); }); }); })();
-const GAME_VERSION='V3.03', GAME_DATE='2026-12-08';
+const GAME_VERSION='V3.04', GAME_DATE='2026-12-08';
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
 const D2R = Math.PI/180, R2D = 180/Math.PI;
@@ -7986,7 +7986,7 @@ plyEnt();
 for(let i=0;i<ACT.length;i++){ const a=ACT[i];
 if(!a.alive){ if(localAuth(a)&&a.respawnT>0){ a.respawnT-=dt; if(a.respawnT<=0) respawnActor(a); } continue; }
 if(a.remote){
-if(a.nT>=0){ a.np.addScaledVector(aV1.set(0,0,-1).applyQuaternion(a.nq),a.nspd*dt); const k=1-Math.exp(-9*dt); a.pos.lerp(a.np,k); a.q.slerp(a.nq,k); fwdOf(a.q,a.fwd); a.speed=a.nspd; }
+if(a.nT>=0){ if(T-a.nT<1.2) a.np.addScaledVector(aV1.set(0,0,-1).applyQuaternion(a.nq),a.nspd*dt);     const k=1-Math.exp(-9*dt); a.pos.lerp(a.np,k); a.q.slerp(a.nq,k); fwdOf(a.q,a.fwd); a.speed=a.nspd; }
 if(a.firing){ a.ghostT-=dt; if(a.ghostT<=0){ a.ghostT=0.08; aiGun(a,true); } }
 }
 else aiBrain(a,dt);
@@ -8276,6 +8276,24 @@ $('btnMRetry').disabled=false; $('btnMRetry').textContent='Tekrar dene'; $('btnM
 if(was&&state!=='menu'){ $('missionEnd').classList.add('hidden'); enterTitle(); }
 netShowHome(); if(!silent) netStatus('');
 }
+const NET_WARN=5, NET_CUT=20;
+netHostData=HOOK.wrap('netHostData','ag/cevrimici#seen',function(next){ return function(conn,msg){ if(conn&&conn.pid){ NET.seen=NET.seen||{}; NET.seen[conn.pid]=T; } return next.apply(this,arguments); }; },netHostData);
+netHandle=HOOK.wrap('netHandle','ag/cevrimici#hseen',function(next){ return function(msg,from){ if(!NET.host&&from==='H'){ if(NET.lag){ NET.lag=false; toast('Ev sahibiyle bağlantı geri geldi','#7dffb0'); } NET.hseen=T; } return next.apply(this,arguments); }; },netHandle);
+netBeginMatch=HOOK.wrap('netBeginMatch','ag/cevrimici#seen0',function(next){ return function(){ const r=next.apply(this,arguments); NET.seen={}; NET.warned={}; NET.hseen=T; NET.lag=false; Object.keys(NET.conns||{}).forEach(function(id){ NET.seen[id]=T; }); return r; }; },netBeginMatch);
+netStep=HOOK.wrap('netStep','ag/cevrimici#watch',function(next){ return function(dt){ next.apply(this,arguments);
+if(!NET.on||!NET.started||NET.ended) return;
+if(NET.host){ NET.seen=NET.seen||{}; NET.warned=NET.warned||{};
+Object.keys(NET.conns).forEach(function(id){ const c=NET.conns[id], s=NET.seen[id]; if(s==null){ NET.seen[id]=T; return; } const q=T-s, r=NET.roster.find(function(x){ return x.id===id; });
+if(q>NET_CUT){ toast((r?r.name:'Bir oyuncu')+' bağlantısı koptu','#ffc24a'); try{ c.close(); }catch(e){} netDrop(c); delete NET.seen[id]; delete NET.warned[id]; }
+else if(q>NET_WARN&&!NET.warned[id]){ NET.warned[id]=true; toast((r?r.name:'Bir oyuncu')+': bağlantı zayıf…','#ffc24a'); }
+else if(q<1&&NET.warned[id]) NET.warned[id]=false; }); }
+else if(NET.hseen!=null){ const q=T-NET.hseen;
+if(q>NET_CUT){ netLeave(); toast('Ev sahibiyle bağlantı koptu','#ffc24a'); netStatus('Ev sahibiyle bağlantı koptu',true); }
+else if(q>NET_WARN&&!NET.lag){ NET.lag=true; toast('Ev sahibiyle bağlantı zayıf…','#ffc24a'); } } }; },netStep);
+ 
+netHandle=HOOK.wrap('netHandle','ag/cevrimici#rosterPrune',function(next){ return function(msg,from){ const r=next.apply(this,arguments);
+if(msg&&msg.t==='roster'&&!NET.host&&NET.started){ const ids={}; (NET.roster||[]).forEach(function(x){ ids[x.id]=1; }); ACT.slice().forEach(function(a){ if(a.remote&&!ids[a.id]) removeActor(a); }); }
+return r; }; },netHandle);
  
 function netNameVal(){ const v=($('netName').value||'').trim().slice(0,16)||'Pilot'; try{ stSet('kaan-sim-name',v); }catch(e){} return v; }
 function netModeSel(){ const b=$('netMode').querySelector('[aria-pressed="true"]'); return (b&&NET_MODES[b.dataset.m])?b.dataset.m:'coop'; }

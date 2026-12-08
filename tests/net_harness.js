@@ -60,7 +60,9 @@ const THREE=new Proxy({Matrix4:M4,Vector3:V3,Quaternion:Q,Euler:E,Group:Obj,Scen
 const SRC=fs.readFileSync(process.argv[2]||'/tmp/sim.js','utf8');
 const queue=[]; const bus={}; let anon=0;
 class FakeConn{ constructor(p){this.p=p;this.h={};this.open=false;} on(e,f){this.h[e]=f} emit(e,...a){ if(this.h[e]) this.h[e](...a); }
-  send(m){ const o=this.other, s=JSON.stringify(m); if(!o) return; queue.push(()=>o.emit('data',JSON.parse(s))); }
+  send(m){ const o=this.other, s=JSON.stringify(m); if(!o) return; const f=()=>o.emit('data',JSON.parse(s));
+    const v=SHARED.net&&SHARED.net(this.p.id,o.p.id);   /* bozuk ağ denemesi: 'drop' kaybolur, 'hold' bekletilir (SHARED.held) */
+    if(v==='drop') return; if(v==='hold'){ (SHARED.held=SHARED.held||[]).push(f); return; } queue.push(f); }
   close(){ const o=this.other; this.open=false; if(o){ o.open=false; queue.push(()=>o.emit('close')); } } }
 class FakePeer{ constructor(id){ this.id=id||('anon'+(++anon)); this.h={}; if(bus[this.id]){ queue.push(()=>this.emit('error',{type:'unavailable-id'})); return; } bus[this.id]=this; this.conns=[]; queue.push(()=>this.emit('open',this.id)); }
   on(e,f){ this.h[e]=f; } emit(e,...a){ if(this.h[e]) this.h[e](...a); }
