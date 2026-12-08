@@ -18,7 +18,7 @@ function akFmt(n){ return Math.round(n||0).toLocaleString('tr-TR'); }
 /* the wallet; a new one starts with 200 plus a "birikim" for what the pilot already played (TP / 20, at most 1 500) */
 function akW(){ const p=accProfile(), st=p.stats||(p.stats={}); let w=st.akce;
   if(!w||typeof w!=='object'){ const bir=Math.min(1500,Math.floor((p.xp||0)/20)); w=st.akce={b:200+bir, top:200+bir, k:0, al:[], boya:[], ucak:[], ilk:200+bir}; }
-  ['al','boya','ucak'].forEach(function(k){ if(!Array.isArray(w[k])) w[k]=[]; }); if(!(w.b>=0)) w.b=0; return w; }
+  ['al','boya','ucak'].forEach(function(k){ if(!Array.isArray(w[k])) w[k]=[]; }); if(typeof w.b!=='number'||!isFinite(w.b)) w.b=0; return w; }   /* V3.06: a balance below 0 after two devices spent at once is kept (paid back by earnings), not reset to 0 */
 function akBal(){ return akW().b; }
 function akSave(){ try{ if(typeof careerSave==='function') careerSave(); }catch(e){} try{ akUiRefresh(); }catch(e){} try{ if(typeof usRender==='function'&&state==='menu') usRender(); }catch(e){} }
 /* toasts are gathered for a moment so a landing + task + medal show one line */

@@ -3,7 +3,7 @@ let ok=0,bad=0; function T(n,c,i){ if(c){ok++;} else {bad++; console.log('FAIL',
 const DB={profiles:{}, saves:{}}; let SESSION={A:null,B:null,C:null};
 const USER={id:'u-1',email:'pilot@test'};
 function q(table,dev){ const st={table,op:'select',filt:{},row:null};
-  const b={ select(){ if(st.op==='select') st.op='select'; st.ret=true; return b; }, eq(k,v){ st.filt[k]=v; return b; }, order(){ return b; }, limit(){ return b; },
+  const b={ select(){ if(st.op==='select') st.op='select'; st.ret=true; return b; }, eq(k,v){ st.filt[k]=v; return b; }, is(k,v){ st.filt[k]=null; return b; }, order(){ return b; }, limit(){ return b; },
     update(r){ st.op='update'; st.row=r; return b; }, upsert(r){ st.op='upsert'; st.row=r; return b; }, insert(r){ st.op='insert'; st.row=r; return b; },
     maybeSingle(){ st.one=true; return b; }, single(){ st.one=true; return b; },
     then(res,rej){ return Promise.resolve().then(()=>run()).then(res,rej); } };
@@ -11,8 +11,9 @@ function q(table,dev){ const st={table,op:'select',filt:{},row:null};
   function run(){ const T=DB[table]; if(!T) return {data:st.one?null:[],error:null};
     if(st.op==='select'){ const r=T[key()]; return {data:r?JSON.parse(JSON.stringify(r)):null,error:null}; }
     if(st.op==='insert'){ const row=Object.assign({role:'player',banned:false},JSON.parse(JSON.stringify(st.row))); T[key()]=row; return {data:JSON.parse(JSON.stringify(row)),error:null}; }
-    if(st.op==='update'){ const k=key(); if(T[k]){ /* veritabanında olmayan sütunlar yazılmaz */ const cols=table==='profiles'?['callsign','unit','emblem','xp','rank','stats','role','banned']:null;
-        Object.keys(st.row).forEach(c=>{ if(!cols||cols.includes(c)) T[k][c]=JSON.parse(JSON.stringify(st.row[c])); }); } return {data:null,error:null}; }
+    if(st.op==='update'){ const k=key(); if(T[k]&&('stats->>_v' in st.filt)){ const cur=T[k].stats&&T[k].stats._v; const want=st.filt['stats->>_v']; if(want===null?cur!=null:String(cur)!==want) return {data:[],error:null}; }
+      if(T[k]){ /* veritabanında olmayan sütunlar yazılmaz */ const cols=table==='profiles'?['callsign','unit','emblem','xp','rank','stats','role','banned']:null;
+        Object.keys(st.row).forEach(c=>{ if(!cols||cols.includes(c)) T[k][c]=JSON.parse(JSON.stringify(st.row[c])); }); } return {data:st.ret?(T[k]?[{id:k}]:[]):null,error:null}; }
     if(st.op==='upsert'){ T[key()]=JSON.parse(JSON.stringify(st.row)); return {data:null,error:null}; } }
   return b; }
 function client(dev){ return { auth:{ onAuthStateChange(){ return {data:{subscription:{unsubscribe(){}}}}; }, getSession(){ return Promise.resolve({data:{session:SESSION[dev]?{user:USER}:null}}); },

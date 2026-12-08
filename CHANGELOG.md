@@ -1,6 +1,17 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.06 — 2026-12-09 · İki cihazda aynı anda oynama: Akçe ve TP artık birbirini silmiyor
+- **Sorun:** aynı hesap iki cihazda açıkken (ör. telefon ve bilgisayar) her cihaz profili buluta kendi kopyasıyla yazıyordu; son yazan kazanıyor, ötekinin kazandığı ya da harcadığı Akçe, TP, düşürme sayıları, madalyalar, hatta yeni belgeler siliniyordu.
+- **Çözüm:** profil her gönderimde önce buluttan okunuyor ve bu cihazın son gördüğü hâle göre üç yönlü birleştiriliyor:
+  - sayaçlar (TP, Akçe, düşürme, uçuş süresi…) iki cihazın değişikliklerini toplar,
+  - listeler (madalyalar, alınan paketler, boyalar, uçaklar, amblemler) birleşir; belge tarihleri ve ikmal zamanlayıcısı ileride olanı alır,
+  - günlük ödül serisi ve sezon ileride olan cihazı izler; rütbe birleşik TP'den hesaplanır.
+- **Aynı anda yazma:** profil bir sürüm numarasıyla yazılır; o arada başka cihaz yazdıysa okuyup yeniden birleştirir. Sunucu bu denetimi kabul etmezse profil yine birleştirilmiş olarak yazılır.
+- Gönderim sürerken kazanılan TP ve Akçe de kaybolmaz; yeniden girişte eski kayıt iki kez sayılmaz.
+- İki cihaz aynı anda harcayıp bakiye eksiye düşerse eksi bakiye korunur ve kazançla kapanır (önceden sıfıra çekilip bedava Akçe doğabilirdi).
+- Google Play satın alımları V3.07'ye kaydı.
+
 ## V3.05 — 2026-12-09 · Oyun kolu, gece ve erişilebilirlik denemesi
 Sanal bir Xbox kumandasıyla giriş ekranından uçuşa, uçuşta kontrol, ateş, duraklatma ve kumandanın çıkarılması; gece uçuşu ve yürüyüşü; erişilebilirlik ayarları denendi. Bulunanlar:
 - **Pencerelerde kolla seçilen yer görünmüyordu:** fare ya da dokunmayla bir kez tıklandıktan sonra tarayıcı odak halkasını çizmiyor, kolla ayarlarda gezerken nerede olduğun belli olmuyordu. Artık kolla seçilen düğmenin çevresinde açık mavi bir halka var; fare ya da dokunma kullanılınca kaybolur.

@@ -151,7 +151,7 @@ return out; };
  
 (function(){ if(typeof window==='undefined'||!window.addEventListener) return; ['keydown','keyup'].forEach(function(t){ [true,false].forEach(function(cap){ const key=t+(cap?':c':':b');
 INPUT.h[key]=INPUT.h[key]||[]; INPUT.real[key]=function(e){ INPUT.dispatch(key,e); }; window.addEventListener(t,INPUT.real[key],cap); }); }); })();
-const GAME_VERSION='V3.05', GAME_DATE='2026-12-08';
+const GAME_VERSION='V3.06', GAME_DATE='2026-12-08';
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
 const D2R = Math.PI/180, R2D = 180/Math.PI;
@@ -12560,6 +12560,60 @@ return ACC.sb.from('saves').upsert({user_id:ACC.user.id,data:p,updated_at:new Da
 .catch(function(e){ ACC.status='offline'; ACC.err=e&&e.message||String(e); accChip(); return false; })
 .then(function(v){ ACC.pushing=null; return v; });
 ACC.pushing=run; return run; };
+const PP={busy:false, again:false};
+function ppKey(){ return 'ayy-prof-base-'+(ACC.user&&ACC.user.id||'x'); }
+function ppGetBase(){ try{ const s=stGet(ppKey()); return s?JSON.parse(s):null; }catch(e){ return null; } }
+function ppSetBase(o){ try{ stSet(ppKey(),JSON.stringify(o)); }catch(e){} }
+function ppPick(p){ return JSON.parse(JSON.stringify({callsign:p.callsign,unit:p.unit,emblem:p.emblem,xp:p.xp||0,rank:p.rank||0,stats:p.stats||{}})); }
+function ppEq(a,b){ return JSON.stringify(a)===JSON.stringify(b); }
+function ppCl(v){ return v===undefined?undefined:JSON.parse(JSON.stringify(v)); }
+const PP_MAX=/^stats\.(lic2\.[^.]+|ikmal\.hazir)$/;
+const PP_SKIP=/^stats\._v$/;
+const PP_ONE=/^stats\.(akce|ikmal|sezon|gunluk)$/;    
+function ppM3(c,l,b,path){
+if(PP_SKIP.test(path)) return ppCl(c);
+if(ppEq(l,b)) return ppCl(c); if(ppEq(c,b)||ppEq(c,l)) return ppCl(l);
+if(c===undefined) return ppCl(l); if(l===undefined) return b===undefined?ppCl(c):(ppEq(c,b)?undefined:ppCl(c));
+if(path==='stats.gunluk') return String((l&&l.son)||'')>=String((c&&c.son)||'')?ppCl(l):ppCl(c);
+if(path==='stats.sezon'&&c&&l&&c.id!==l.id) return String(l.id||'')>=String(c.id||'')?ppCl(l):ppCl(c);
+if(path==='stats.sezon.h') return ppCl(l);
+if(b===undefined&&PP_ONE.test(path)) return ppCl(l);
+if(typeof c==='number'&&typeof l==='number'){ if(PP_MAX.test(path)) return Math.max(c,l); return c+(l-(typeof b==='number'?b:0)); }
+if(Array.isArray(c)&&Array.isArray(l)){ const out=c.slice(), seen={}; c.forEach(function(x){ seen[JSON.stringify(x)]=1; }); const gone={};
+(Array.isArray(b)?b:[]).forEach(function(x){ const k=JSON.stringify(x); if(l.every(function(y){ return JSON.stringify(y)!==k; })) gone[k]=1; });
+l.forEach(function(x){ const k=JSON.stringify(x); if(!seen[k]){ seen[k]=1; out.push(ppCl(x)); } });
+return out.filter(function(x){ return !gone[JSON.stringify(x)]; }); }
+if(c&&l&&typeof c==='object'&&typeof l==='object'&&!Array.isArray(c)&&!Array.isArray(l)){ const o={}, bb=(b&&typeof b==='object')?b:{};
+Object.keys(c).concat(Object.keys(l)).forEach(function(k){ if(k in o) return; const v=ppM3(c[k],l[k],bb[k],path?path+'.'+k:k); if(v!==undefined) o[k]=v; }); return o; }
+return ppCl(l); }
+function ppMerge(c,l,b){ const m=ppM3(ppPick(c),ppPick(l),b?ppPick(b):ppPick(c),''); m.xp=Math.max(0,Math.round(m.xp||0)); m.rank=typeof rankOf==='function'?rankOf(m.xp):Math.max(c.rank||0,l.rank||0); return m; }
+ 
+function ppApplyLocal(m,snap){ const p=ACC.prof; if(!p) return; const now=ppPick(p), fin=ppM3(m,now,snap,''); fin.xp=Math.max(0,Math.round(fin.xp||0)); fin.rank=typeof rankOf==='function'?rankOf(fin.xp):fin.rank;
+['callsign','unit','emblem','xp','rank'].forEach(function(k){ if(fin[k]!==undefined) p[k]=fin[k]; }); p.stats=fin.stats||{};
+if(fin.stats&&fin.stats.lic2) p.lic2=Object.assign({},p.lic2||{},fin.stats.lic2);
+try{ if(typeof akUiRefresh==='function') akUiRefresh(); }catch(e){} try{ accChip(); }catch(e){} }
+ 
+accPushProfile=function(){ if(!ACC.sb||!ACC.prof) return Promise.resolve(false); if(PP.busy){ PP.again=true; return PP.busy; }
+const id=ACC.prof.id, snap=ppPick(ACC.prof); let tries=0;
+const attempt=function(){ tries++;
+return Promise.resolve(ACC.sb.from('profiles').select('callsign,unit,emblem,xp,rank,stats').eq('id',id).maybeSingle()).then(function(r){
+if(r&&r.error) throw r.error; const c=r&&r.data; if(!c) return false;
+const base=PP.fresh?null:ppGetBase(); const m=ppMerge(c,snap,base||c); const v0=(c.stats&&c.stats._v)||0; m.stats._v=v0+1;
+const row={callsign:m.callsign,unit:m.unit,emblem:m.emblem,xp:m.xp,rank:m.rank,stats:m.stats};
+let q=ACC.sb.from('profiles').update(row).eq('id',id);
+if(!PP.plain){ q=v0?q.eq('stats->>_v',String(v0)):q.is('stats->>_v',null); q=q.select('id'); }
+return Promise.resolve(q).then(function(w){
+ 
+if(w&&w.error&&!PP.plain){ PP.plain=true; console.warn('profil sürüm denetimi kullanılamadı, düz yazılıyor',w.error.message||w.error); return Promise.resolve(ACC.sb.from('profiles').update(row).eq('id',id)); }
+return w; }).then(function(w){ if(w&&w.error) throw w.error;
+if(w&&Array.isArray(w.data)&&!w.data.length){ if(tries<4) return attempt(); throw new Error('profil yazılamadı: başka cihaz yazıyor'); }
+PP.fresh=false; ppSetBase(m); if(ACC.prof&&ACC.prof.id===id) ppApplyLocal(m,snap); return true; }); }); };
+PP.busy=attempt().catch(function(e){ console.warn('profil',e&&e.message||e); return false; })
+.then(function(v){ PP.busy=false; if(PP.again){ PP.again=false; accPushProfile(); } return v; });
+return PP.busy; };
+ 
+accAfterLogin=HOOK.wrap('accAfterLogin','ag/profil-birlestirme#_ppLogin',function(next){ return function(){ PP.fresh=true; const r=next.apply(this,arguments);
+return Promise.resolve(r).then(function(v){ try{ if(ACC.prof&&PP.fresh){ PP.fresh=false; ppSetBase(ppPick(ACC.prof)); } }catch(e){} return v; }); }; },accAfterLogin);
 const PERF2={lvl:0, bad:0, good:0, told:0, t:0, cap:0, capLast:0, split:0, splitMid:0, tr:0, inst:[], ii:0, ib:0};
 const PERF_LVL_TXT=['','Akıcılık için gölgeler ve efektler geçici olarak kapatıldı','Akıcılık için uzak ayrıntı azaltıldı','Akıcılık için en hafif görüntüye geçildi'];
  
@@ -15782,7 +15836,7 @@ function akFmt(n){ return Math.round(n||0).toLocaleString('tr-TR'); }
  
 function akW(){ const p=accProfile(), st=p.stats||(p.stats={}); let w=st.akce;
 if(!w||typeof w!=='object'){ const bir=Math.min(1500,Math.floor((p.xp||0)/20)); w=st.akce={b:200+bir, top:200+bir, k:0, al:[], boya:[], ucak:[], ilk:200+bir}; }
-['al','boya','ucak'].forEach(function(k){ if(!Array.isArray(w[k])) w[k]=[]; }); if(!(w.b>=0)) w.b=0; return w; }
+['al','boya','ucak'].forEach(function(k){ if(!Array.isArray(w[k])) w[k]=[]; }); if(typeof w.b!=='number'||!isFinite(w.b)) w.b=0; return w; }    
 function akBal(){ return akW().b; }
 function akSave(){ try{ if(typeof careerSave==='function') careerSave(); }catch(e){} try{ akUiRefresh(); }catch(e){} try{ if(typeof usRender==='function'&&state==='menu') usRender(); }catch(e){} }
  
