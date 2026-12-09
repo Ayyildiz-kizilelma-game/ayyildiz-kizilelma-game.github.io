@@ -17,7 +17,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 5. **Sesli ve yazılı sohbet** (🧪 denenmeli) — Yazılı sohbet 29 Ekim'de doğrulandı. Sesli sohbet mikrofon ve gerçek bağlantı istiyor; yalnız iki gerçek cihazla denenebilir.
 6. **Google Play paketi** (🔧 iyileştirilmeli) — Kalan: Play Console hesabı ve kapalı test (12 kişi, 14 gün). Google ile girişin gerçek telefonda denenmesi.
 7. **Reklamlar ve tanıtım** (🔧 iyileştirilmeli) — Şimdilik tanıtım kartları (gelir yok). Gerçek reklam için AdMob hesabı ve kimlikleri gerekiyor; Unity sürümünde Unity Ads de seçenek.
-8. **Mağaza** (🔧 iyileştirilmeli) — V2.83: kaplama paketleri, tek boyalar, Gece Görev Paketi, Harekât Kartı ve uçağı erken açma Akçe ile alınabiliyor. Gerçek ödeme yok: satın alma V3.12 (Google Play) ile gelecek. Yönetici kendine deneme için ürün tanımlayabilir.
+8. **Mağaza** (🔧 iyileştirilmeli) — V2.83: kaplama paketleri, tek boyalar, Gece Görev Paketi, Harekât Kartı ve uçağı erken açma Akçe ile alınabiliyor. Gerçek ödeme yok: satın alma V3.13 (Google Play) ile gelecek. Yönetici kendine deneme için ürün tanımlayabilir.
 9. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
 
 ## Uçuş
@@ -66,7 +66,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | Özellik | Ne yapar | Nereden | Tuş | Sürüm | Test | Durum |
 |---|---|---|---|---|---|---|
 | **Yürüyüş** | Birinci şahıs yürüme, koşma, zıplama, araçlara ve uçaklara binme. | Hızlı Oyun → Üssü Gez | WASD · Shift · Space · E bin | V1.34 | walk, indoor | ✅ iyi |
-| **Kara araçları** | Arabalar, tanklar, zırhlılar, itfaiye, uçak çekici; her birinin kendi sürüşü, turbo, park etmiş araçlara binme. | Yürürken araca bin · Araç çağır | W/S/A/D · Shift turbo · T araç değiştir | V1.54 | vehicles, land, collide | ✅ iyi |
+| **Kara araçları** | Arabalar, tanklar, zırhlılar, itfaiye, uçak çekici; her birinin kendi sürüşü, turbo, park etmiş araçlara binme. V3.12: kara üssünde Kara Araçları Sergi Hangarı — hangarda seçilen kara aracı döner platformda, yanlarda sergi araçları. | Yürürken araca bin · Araç çağır · Hangar → Kara | W/S/A/D · Shift turbo · T araç değiştir | V1.54 | vehicles, land, collide | ✅ iyi |
 | **Deniz araçları** | Hücumbot, korvet, TCG Anadolu; makine telgrafı, dümen, gemi topları, helikopter güvertesi, kıyıya yanaşma. | Marina ve deniz üssü · Araç çağır | W/S hız · A/D dümen · Space top | V1.70 | boats, naval, groundsea | ✅ iyi |
 | **Araç çağırma** | Kara, hava ve deniz aracını bulunduğun yere teslim ettirme (lojistik telsizi). | Yürürken | G araç çağır | V1.71 | call | ✅ iyi |
 | **Helikopterler** | T129 ATAK ve T625 Gökbey: askı yükü, asker taşıma, kapı silahı, askı yardımı. | Hangar · üslerdeki helikopterler | R/F kolektif · B kanca · J askı yardımı | V1.55 | heli, heliops | ✅ iyi |

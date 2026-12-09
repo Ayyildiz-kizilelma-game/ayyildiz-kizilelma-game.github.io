@@ -113,6 +113,7 @@ ucus/gercekci-ucus.js
 ucus/kokpit.js
 kontrol/telefon.js
 ekran/menu-duzeltmeleri.js
+dunya/kara-sergi.js
 ag/lisanslar.js
 ag/bulut-birlestirme.js
 ag/profil-birlestirme.js

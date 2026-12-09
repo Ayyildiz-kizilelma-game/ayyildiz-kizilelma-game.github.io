@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.12 — 2026-12-09 · Kara Araçları Sergi Hangarı
+Oyuncu önerisi: kara araçları için kara üssünde bir hangar olsun, araçlar orada sergilensin.
+- **Kara Araçları Sergi Hangarı:** kara üssünün doğusunda, iç yola bakan açık kapılı hangar; kapı üstünde tabela, önünde asfalt alan ve aydınlatma.
+- **Döner platform:** hangarda kara aracı seçince kamera bu hangara gidiyor; seçilen araç ortadaki kırmızı halkalı platformda duruyor.
+- **Sergi alanları:** yanlarda ipli bölmelerde Pars, Kirpi, Fırtına ve Korkut bilgi tabelalarıyla; arka duvarda Türk bayrağı, BOZKURTLAR ve HEDEF KIZIL ELMA pankartları, tezgâh ve raflar.
+- Üssü gezerken hangarın içine yürüyerek girilebiliyor; duvarlar geçilmiyor, kapı açık.
+- Google Play satın alımları V3.13'e kaydı.
+
 ## V3.11 — 2026-12-09 · Tasarımlı KAAN hangarda kaybolmuyor
 Oyuncu bildirimi: KAAN'a tasarım yapıldıktan sonra hangarda KAAN seçilince kamera başka bir yere bakıyor, uçak görünmüyordu.
 - **Düzeltme:** tasarım simgeleri (çıkartmalar) uçağın sınır kutusunu yanlış hesaplatıyordu; hangar kamerası da uçağın yerini bu kutudan aldığı için yanlış yere gidiyordu. Çıkartmalar artık uçakla birlikte doğru konumlanıyor; tasarımlı her uçak hangarda yerinde görünüyor.

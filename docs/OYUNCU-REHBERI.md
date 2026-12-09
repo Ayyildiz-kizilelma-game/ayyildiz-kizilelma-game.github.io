@@ -66,7 +66,7 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 ## Kara ve deniz araçları
 
 - **Yürüyüş:** Birinci şahıs yürüme, koşma, zıplama, araçlara ve uçaklara binme. *Nereden:* Hızlı Oyun → Üssü Gez. *Tuş:* WASD · Shift · Space · E bin.
-- **Kara araçları:** Arabalar, tanklar, zırhlılar, itfaiye, uçak çekici; her birinin kendi sürüşü, turbo, park etmiş araçlara binme. *Nereden:* Yürürken araca bin · Araç çağır. *Tuş:* W/S/A/D · Shift turbo · T araç değiştir.
+- **Kara araçları:** Arabalar, tanklar, zırhlılar, itfaiye, uçak çekici; her birinin kendi sürüşü, turbo, park etmiş araçlara binme. V3.12: kara üssünde Kara Araçları Sergi Hangarı — hangarda seçilen kara aracı döner platformda, yanlarda sergi araçları. *Nereden:* Yürürken araca bin · Araç çağır · Hangar → Kara. *Tuş:* W/S/A/D · Shift turbo · T araç değiştir.
 - **Deniz araçları:** Hücumbot, korvet, TCG Anadolu; makine telgrafı, dümen, gemi topları, helikopter güvertesi, kıyıya yanaşma. *Nereden:* Marina ve deniz üssü · Araç çağır. *Tuş:* W/S hız · A/D dümen · Space top.
 - **Araç çağırma:** Kara, hava ve deniz aracını bulunduğun yere teslim ettirme (lojistik telsizi). *Nereden:* Yürürken. *Tuş:* G araç çağır.
 - **Helikopterler:** T129 ATAK ve T625 Gökbey: askı yükü, asker taşıma, kapı silahı, askı yardımı. *Nereden:* Hangar · üslerdeki helikopterler. *Tuş:* R/F kolektif · B kanca · J askı yardımı.

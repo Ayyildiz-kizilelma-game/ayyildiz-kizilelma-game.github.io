@@ -53,7 +53,7 @@ refreshHangarUI=HOOK.wrap('refreshHangarUI','ekran/menu-duzeltmeleri#_m3Ref',fun
 const HVS={key:null,g:null,pos:new THREE.Vector3(),tv:new THREE.Vector3(),up:new THREE.Vector3(),dist:20};
 const HV_SEA=[-2200,-3900];
 function hvShow(){ const key=VSEL?VSEL.g+':'+VSEL.id:null; if(key===HVS.key) return; if(HVS.g){ scene.remove(HVS.g); HVS.g=null; } HVS.key=key; if(!key) return;
-  try{ let g, L=6; if(VSEL.g==='kara'){ const m=carBuild(VSEL.id); g=m.g; L=m.len||6; HVS.pos.set(HANGAR.cx,AIRFIELD_Y+0.25,936); g.position.copy(HVS.pos); g.rotation.y=0.6; }
+  try{ let g, L=6; if(VSEL.g==='kara'){ const m=carBuild(VSEL.id); g=m.g; L=m.len||6; if(typeof KS!=='undefined'&&KS.ok){ HVS.pos.copy(KS.pos); g.rotation.y=KS.rot; } else { HVS.pos.set(HANGAR.cx,AIRFIELD_Y+0.25,936); g.rotation.y=0.6; } g.position.copy(HVS.pos); }   /* V3.11: kara üssündeki sergi hangarı */
     else { const sh=BOAT_KINDS[VSEL.id].build(); g=new THREE.Group(); g.add(bakeGroup(sh.group)); L=sh.L||12; HVS.pos.set(HV_SEA[0],0,HV_SEA[1]); g.position.copy(HVS.pos); g.rotation.y=Math.PI/2; }
     g.traverse(function(o){ o.userData.noCull=true; }); g.userData.noCull=true; scene.add(g); HVS.g=g; HVS.dist=Math.max(9,L*1.5); }catch(e){ console.warn('vitrin',e); } }
 enterHangar=HOOK.wrap('enterHangar','ekran/menu-duzeltmeleri#_m3Enter',function(_m3Enter){ return function(){ _m3Enter(); if(HVS.g){ HVS.g.visible=true; } try{ buildPicker(); }catch(e){} }; },enterHangar);
