@@ -138,3 +138,29 @@ function hcSubBar(){ const el=$('hPaint'); if(!el||!el.querySelector||typeof doc
   Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){ b.hidden=(b.dataset.sub==='tas'&&!hasDs)||(b.dataset.sub==='ser'&&!hasF); });
   if((HC.sub==='tas'&&!hasDs)||(HC.sub==='ser'&&!hasF)) HC.sub='boya'; hcSub(HC.sub); }
 paintUI=HOOK.wrap('paintUI','ekran/hangar-c#_hcSub',function(next){ return function(){ const r=next.apply(this,arguments); try{ if(HC.built) hcSubBar(); }catch(e){ console.warn('boya alt sekme: '+(e&&e.message)); } return r; }; },paintUI);
+/* V3.20 — tasarım atölyesi (P3, oyuncunun seçtiği birleşim): Boya sekmesinde Tasarım ya da Serbest açılınca hangar
+   atölyeye döner: geniş koyu panel, üstte "Atölye · uçak adı", Geri al ve Bitti; hangarın düğmeleri gizlenir, uçak sağda
+   biraz daha yakın ve kenarları kararmış zeminde. Boya alt sekmesine dönünce yeniden düzenleme moduna (P1) geçer. */
+HC.undo={};
+function hcAtelier(on){ const H=$('hangarUI'); if(!H||!H.classList||!HC.built) return; on=!!on; if(on===!!HC.atel) return; HC.atel=on; H.classList.toggle('hcatol',on);
+  if(on){ HC.zBack=MENUV.zoom; MENUV.zoom=Math.max(0.3,MENUV.zoom*0.82); } else if(HC.zBack){ MENUV.zoom=HC.zBack; HC.zBack=0; }
+  let hd=$('hcAtHead'); const panel=$('hcPanel');
+  if(on&&!hd&&panel&&typeof document.createElement==='function'){ hd=document.createElement('div'); hd.id='hcAtHead'; hd.className='hcathead';
+    hd.innerHTML='<button type="button" class="hcb hcatback" aria-label="Boyaya dön"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 18l-6-6 6-6"/></svg></button>'+
+      '<div class="hcatname"><small>ATÖLYE</small><b></b></div><button type="button" class="hcb hcundo">Geri al</button>';
+    hd.querySelector('.hcatback').addEventListener('click',function(){ hcSub('boya'); });
+    hd.querySelector('.hcundo').addEventListener('click',hcUndo);
+    panel.insertBefore(hd,panel.firstChild); }
+  if(on) hcAtName(); }
+function hcAtName(){ const b=document.querySelector&&document.querySelector('#hcAtHead .hcatname b'); if(b){ const A=AIRCRAFT[selectedId]; b.textContent=(A&&(A.n||A.short))||selectedId; }
+  const u=document.querySelector&&document.querySelector('#hcAtHead .hcundo'); if(u) u.disabled=!((HC.undo[selectedId]||[]).length); }
+/* Geri al: tasarımın son hâli (simge, numara, alt yüz, serbest simge) */
+dsSet=HOOK.wrap('dsSet','ekran/hangar-c#_hcUndo',function(next){ return function(id){ try{ const L=HC.undo[id]||(HC.undo[id]=[]); L.push(JSON.stringify(DS.data[id]||null)); if(L.length>30) L.shift(); }catch(e){}
+  const r=next.apply(this,arguments); try{ hcAtName(); }catch(e){} return r; }; },dsSet);
+function hcUndo(){ const id=selectedId, L=HC.undo[id]; if(!L||!L.length) return; let v=null; try{ v=JSON.parse(L.pop()); }catch(e){}
+  DS.data[id]=v||{s:{}}; dsSave(); liveryRefresh(id); paintUI(); hcAtName(); toast('Geri alındı'); }
+hcSub=HOOK.wrap('hcSub','ekran/hangar-c#_hcAtel',function(next){ return function(s){ const r=next.apply(this,arguments);
+  try{ hcAtelier(HC.edit&&typeof HDR!=='undefined'&&HDR.open==='paint'&&(HC.sub==='tas'||HC.sub==='ser')); }catch(e){} return r; }; },hcSub);
+hdrOpen=HOOK.wrap('hdrOpen','ekran/hangar-c#_hcAtel2',function(next){ return function(){ const r=next.apply(this,arguments);
+  try{ hcAtelier(HC.edit&&HDR.open==='paint'&&(HC.sub==='tas'||HC.sub==='ser')); }catch(e){} return r; }; },hdrOpen);
+refreshHangarUI=HOOK.wrap('refreshHangarUI','ekran/hangar-c#_hcAtel3',function(next){ return function(){ const r=next.apply(this,arguments); try{ if(HC.atel) hcAtName(); }catch(e){} return r; }; },refreshHangarUI);

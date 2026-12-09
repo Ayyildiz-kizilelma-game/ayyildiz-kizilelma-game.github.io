@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.20 — 2026-12-09 · Tasarım atölyesi
+Oyuncunun seçtiği birleşimin ikinci adımı: hızlı işler için düzenleme modu (V3.19), uzun tasarım işleri için atölye.
+- **Atölye:** Boya sekmesinde Tasarım ya da Serbest'e geçince hangar atölyeye dönüyor: solda ekranın yarısını kaplayan geniş koyu panel, üstünde "Atölye · uçağın adı"; hangarın üst düğmeleri gizleniyor, uçak sağda biraz daha yakın ve kenarları kararmış zeminde.
+- **Geri al:** tasarımda yaptığın son değişikliği (simge, numara, alt yüz, serbest simge) geri alıyor; 30 adıma kadar.
+- **Dönüş:** sol üstteki ‹ düğmesi Boya'ya (düzenleme moduna), sağ üstteki Bitti hangarın normal görünümüne döndürüyor.
+- Simge düğmeleri atölyede daha da büyük.
+- Google Play satın alımları V3.21'de.
+
 ## V3.19 — 2026-12-09 · Hangar düzenleme modu
 Oyuncu bildirimi: hangarın sol panelindeki Boya / Ayrıntı / Silah penceresi çok küçüktü, her şeye erişmek zordu. Oyuncu iki tasarımın birleşimini seçti; bu sürüm birinci adım.
 - **Düzenleme modu:** Boya ya da Silah sekmesi açılınca alttaki araç şeridi ve sınıf filtresi gizleniyor; panel ekranın yarısına genişliyor ve tam boy oluyor. Uçak sağ yarıda, değişiklikler canlı görünüyor.

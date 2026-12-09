@@ -3,7 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="V3.19">
+<meta name="game-version" content="V3.20">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ay Yıldız: Hedef Kızıl Elma</title>
 <meta name="theme-color" content="#a10d1c">
@@ -1574,8 +1574,28 @@ html.padf .modal :focus{ outline:2px solid var(--hud,#b8ecff)!important; outline
 #hangarUI.hc.hcedit #hPaint .dsf .dfgo{ min-height:48px; font-size:14px; }
 #hangarUI.hc.hcedit #hWpn button,#hangarUI.hc.hcedit #hWpn .row{ min-height:44px; }
 @media (max-width:600px){ #hangarUI.hc.hcedit .hcpanel{ max-height:58vh; } #hangarUI.hc.hcedit .hcdone{ bottom:auto; top:calc(var(--hctop) + 50px); } }
+/* ===== V3.20 — tasarım atölyesi (P3) ===== */
+#hangarUI.hc.hcatol{ --hcpw:clamp(380px,52vw,600px); }
+#hangarUI.hc.hcatol::before{ background:radial-gradient(ellipse 48% 62% at 74% 52%,rgba(6,11,20,0) 0%,rgba(6,11,20,.35) 55%,rgba(6,11,20,.86) 100%); }
+#hangarUI.hc.hcatol .hctop,#hangarUI.hc.hcatol .hctitle,#hangarUI.hc.hcatol .hczoom{ display:none !important; }
+#hangarUI.hc.hcatol .hcpanel{ left:0; top:0; bottom:0; border-radius:0; border:0; border-right:1px solid rgba(255,255,255,.08); background:#0d141e;
+  padding:max(12px,env(safe-area-inset-top)) 14px max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left)); }
+#hangarUI.hc .hcathead{ display:none; }
+#hangarUI.hc.hcatol .hcathead{ display:flex; align-items:center; gap:10px; flex:0 0 auto; }
+#hangarUI.hc.hcatol .hcathead .hcb{ background:rgba(255,255,255,.06); }
+#hangarUI.hc.hcatol .hcathead .hcatback{ width:44px; padding:0; }
+#hangarUI.hc.hcatol .hcatname{ display:flex; flex-direction:column; line-height:1; min-width:0; }
+#hangarUI.hc.hcatol .hcatname small{ font:600 11px Inter,system-ui,sans-serif; letter-spacing:.12em; color:#ff5a64; }
+#hangarUI.hc.hcatol .hcatname b{ font:700 20px "Chakra Petch",system-ui,sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#hangarUI.hc.hcatol .hcundo{ margin-left:auto; }
+#hangarUI.hc.hcatol .hcundo:disabled{ opacity:.4; cursor:default; }
+#hangarUI.hc.hcatol .hcdone{ bottom:auto; top:max(14px,env(safe-area-inset-top)); }
+#hangarUI.hc.hcatol #hPaint .hcsub{ background:#0d141e; }
+#hangarUI.hc.hcatol #hPaint .dsrow.dsic{ grid-template-columns:repeat(auto-fill,minmax(60px,1fr)); }
+#hangarUI.hc.hcatol #hPaint .dsrow.dsic button{ min-height:58px; }
+@media (max-width:600px){ #hangarUI.hc.hcatol .hcpanel{ top:auto; right:0; width:auto; max-height:62vh; border-right:0; border-top:1px solid rgba(255,255,255,.1); border-radius:16px 16px 0 0; } }
 </style>
-<link rel="preload" href="oyun.js?v=V3.19" as="script">
+<link rel="preload" href="oyun.js?v=V3.20" as="script">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2144,6 +2164,6 @@ html.padf .modal :focus{ outline:2px solid var(--hud,#b8ecff)!important; outline
   <p class="vr" id="prepVr"></p>
 </div>
 <script src="vendor/three-r187/three.min.js"></script>
-<script src="oyun.js?v=V3.19"></script>
+<script src="oyun.js?v=V3.20"></script>
 </body>
 </html>

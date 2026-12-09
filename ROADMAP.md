@@ -112,7 +112,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V3.17 | Boya ve tasarım yalnız oyuncunun kendi uçağında; çok oyunculuda herkes ötekinin boyasını ve simgelerini görür (9 Aralık) | ✅ |
 | V3.18 | Tasarım Atölyesi: serbest simge — uçağa dokunarak istediğin yere, boy ve açı ayarlı (10 Aralık) | ✅ |
 | V3.19 | Hangar düzenleme modu (P1): Boya/Silah açılınca panel ekranın yarısı ve tam boy; Boya içinde Boya · Tasarım · Serbest alt sekmeleri (10 Aralık) | ✅ |
-| V3.20 | Tasarım atölyesi (P3): Tasarım ve Serbest için ayrı tam ekran atölye, Geri al | sırada |
+| V3.20 | Tasarım atölyesi (P3): Tasarım ve Serbest açılınca geniş koyu atölye paneli, uçak yakın, Geri al (10 Aralık) | ✅ |
 | V3.21 | Gelir yolu 3 — Google Play satın alımları (Play Billing) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**
