@@ -18,7 +18,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 - **Sıralama (V2.68):** Kariyer → Sıralama: haftalık ve toplam TP, yarış rekorları, birlik yarışı (bulutta, Pazartesi başlayan haftalar).
 - **Sezonlar (V2.69):** Kariyer → Harekât Kartı; ilk sezon "Çanakkale Geçilmez" 18 Mart 2027'de, o güne kadar Hazırlık Dönemi. Günlük ödül ve Harekât'ta kaldığın yerden devam.
 - **Filolar (V2.70):** Kariyer → Filo; en çok 30 pilot, haftalık filo hedefi, sıralamada etiket.
-- **Gece Görev Paketi (V2.71):** beş gece görevi, ilk görev ücretsiz; satın alma V3.09'de.
+- **Gece Görev Paketi (V2.71):** beş gece görevi, ilk görev ücretsiz; satın alma V3.10'de.
 - **Gerçekçi uçuş (V2.72):** Ayarlar → Uçuş → Uçuş modeli: Arcade / Gerçekçi.
 - **Tıklanabilir kokpit (V2.73):** KAAN, Hürjet, Hürkuş kokpitinde iniş takımı, MASTER ARM, fırlatma kolu, flare, silah seçimi, gece görüş; harita ölçeği.
 - **Kokpitler 2.0 (V2.74):** her insanlı uçak ve helikopterin kendi kokpiti; İHA'larda sensör ve yer kontrol istasyonu görünümü.
@@ -101,7 +101,8 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V3.06 | İki cihazda aynı anda oynama: profil (TP, Akçe, istatistik, belgeler) her gönderimde üç yönlü birleştirilir, sürüm numarasıyla yazılır (9 Aralık) | ✅ |
 | V3.07 | Boyalar ve kaplamalar: boya Gelişmiş görselin altına işlenir (uçuşta da görünür), yakın tonlar da boyanır, içe aktarılan modellerin dokuları korunur; emülatör denemesi Google hizmetleri çökünce yeniden dener (9 Aralık) | ✅ |
 | V3.08 | Uçak Tasarım Atölyesi 1: hazır yerlere simge (bayrak, ay yıldız, rozet…; özel simgeler Akçe ile), burun numarası, alt yüz rengi; bulutta (9 Aralık) | ✅ |
-| V3.09 | Gelir yolu 3 — Google Play satın alımları (Play Billing) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
+| V3.09 | Fabrika kaplaması ayrı seçenek; boyalı uçakta fabrika dokusu/işaretleri kalkar; Beyaz (sade) boya; Uçağın adı simgesi (9 Aralık) | ✅ |
+| V3.10 | Gelir yolu 3 — Google Play satın alımları (Play Billing) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**
 - Her model, Defence Turk sayfasındaki fotoğraflara bakılarak ve gerçek ölçülerle yeniden yapılır. Fotoğraflar oyuna konmaz, yalnız görsel kaynak olarak kullanılır; sayısal veriler atıfla kullanılır.

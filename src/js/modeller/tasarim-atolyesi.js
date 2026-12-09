@@ -7,7 +7,7 @@
    Yerler her modelde ışın atılarak bulunur (modelin yanından, üstünden, altından gövdeye doğru), böylece bütün kod modellerinde
    ayrı ayar gerekmeden çalışır. İçe aktarılan (.glb) modellere simge konmaz.
    Veri: 'ayy-tasarim' = { uçakId: { s:{ yer:{i:simge,c:renk,k:boy} }, no:'07', nc:renk, alt:renk } } — Unity sürümü de aynı biçimi okuyabilir.
-   Sonraki adım (V3.09): dokunup serbest yerleştirme. */
+   Sonraki adım (V3.10): dokunup serbest yerleştirme. */
 const DS={data:{}, anch:{}, tex:{}, sel:'kuyruk'};
 try{ DS.data=JSON.parse(stGet('ayy-tasarim')||'{}')||{}; }catch(e){ DS.data={}; }
 function dsSave(){ try{ stSet('ayy-tasarim',JSON.stringify(DS.data)); }catch(e){} }
@@ -19,6 +19,7 @@ function dsStar(x,cx,cy,r,ri,rot){ x.beginPath(); for(let i=0;i<10;i++){ const a
 function dsCrescent(x,cx,cy,r,fg,bg){ x.fillStyle=fg; x.beginPath(); x.arc(cx,cy,r,0,7); x.fill(); x.fillStyle=bg; x.beginPath(); x.arc(cx+r*0.25,cy,r*0.8,0,7); x.fill(); }
 function dsPoly(x,pts,S){ x.beginPath(); pts.forEach(function(p,i){ if(i) x.lineTo(p[0]*S,p[1]*S); else x.moveTo(p[0]*S,p[1]*S); }); x.closePath(); x.fill(); }
 const DS_ICONS=[
+  {id:'ad',n:'Uçağın adı',p:0,col:true,ar:2.4,text:true,draw:function(x,W,H,c){ x.fillStyle=c; x.font='900 '+Math.round(H*0.62)+'px "Arial Black",Arial,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText('Aa',W/2,H*0.55); }},
   {id:'bayrak',n:'Türk bayrağı',p:0,col:false,ar:1.5,draw:function(x,W,H){ x.fillStyle='#e30a17'; x.fillRect(0,0,W,H); const c=W/2.4, r=H*0.25; x.save(); x.fillStyle='#fff'; x.beginPath(); x.arc(c,H/2,r,0,7); x.fill(); x.fillStyle='#e30a17'; x.beginPath(); x.arc(c+r*0.25,H/2,r*0.8,0,7); x.fill(); x.fillStyle='#fff'; dsStar(x,c+r*0.95,H/2,r*0.5,r*0.2,Math.PI); x.restore(); }},
   {id:'hilal',n:'Ay yıldız',p:0,col:true,ar:1,draw:function(x,W,H,c){ x.save(); x.fillStyle=c; x.beginPath(); x.arc(W*0.42,H/2,H*0.36,0,7); x.arc(W*0.51,H/2,H*0.29,0,7,true); x.fill('evenodd'); dsStar(x,W*0.74,H/2,H*0.16,H*0.065,Math.PI); x.restore(); }},
   {id:'rozet',n:'Hava Kuvvetleri rozeti',p:0,col:false,ar:1,draw:function(x,W,H){ [[0.48,'#e30a17'],[0.32,'#ffffff'],[0.17,'#e30a17']].forEach(function(r){ x.fillStyle=r[1]; x.beginPath(); x.arc(W/2,H/2,H*r[0],0,7); x.fill(); }); }},
@@ -35,6 +36,8 @@ const DS_ICONS=[
     x.fillStyle='#fff'; for(let i=0;i<7;i++){ const t=0.12+i*0.12; x.beginPath(); x.moveTo(W*t,H*(0.36+0.04*i)); x.lineTo(W*(t+0.06),H*(0.34+0.04*i)); x.lineTo(W*(t+0.03),H*(0.47)); x.fill(); x.beginPath(); x.moveTo(W*t,H*(0.68-0.03*i)); x.lineTo(W*(t+0.06),H*(0.7-0.03*i)); x.lineTo(W*(t+0.03),H*0.56); x.fill(); }
     x.fillStyle='#111'; x.beginPath(); x.arc(W*0.78,H*0.2,H*0.07,0,7); x.fill(); x.fillStyle='#fff'; x.beginPath(); x.arc(W*0.79,H*0.19,H*0.025,0,7); x.fill(); }}];
 function dsEmb(){ return (typeof EMBLEMS!=='undefined'?EMBLEMS:[]).filter(function(e){ return e[2]&&typeof szOwns==='function'&&szOwns(e[0]); }).map(function(e){ return {id:'e:'+e[0],n:'Sezon amblemi',p:0,col:false,ar:1,glyph:e[1],draw:function(x,W,H){ x.font=Math.round(H*0.78)+'px system-ui,"Segoe UI Emoji","Noto Color Emoji",sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(e[1],W/2,H*0.55); }}; }); }
+/* uçağın kısa adı: 'TUSAŞ KAAN' → KAAN, 'Bayraktar TB2' → TB2 */
+function dsName(id){ const A=AIRCRAFT[id]; return String((A&&(A.short||A.n))||id).trim().split(/\s+/).pop().toLocaleUpperCase('tr').slice(0,10); }
 function dsIcons(){ return DS_ICONS.concat(dsEmb()); }
 function dsIcon(id){ return dsIcons().find(function(i){ return i.id===id; })||null; }
 function dsOwns(id){ const I=dsIcon(id); if(!I) return false; if(!I.p) return true; if(typeof accIsAdmin==='function'&&accIsAdmin()) return true; try{ return (akW().sim||[]).indexOf(id)>=0; }catch(e){ return false; } }
@@ -83,7 +86,7 @@ function dsPlace(g,a,tex,size,dir,slot){ const ar=(tex.userData&&tex.userData.ar
   me.matrixAutoUpdate=false; me.matrix.makeBasis(xa,ya,n).setPosition(a.p.clone().addScaledVector(n,0.02)); g.add(me); }
 function dsApply(m){ if(!m||!m.group||!m.acId) return; const g=m.group, id=m.acId; try{ dsClear(g); }catch(e){}
   const d=DS.data[id]; if(!d||MODELS.skins&&MODELS.skins[id]) return; let A; try{ A=dsAnchors(m); }catch(e){ return; } if(!A||!A.L) return;
-  Object.keys(d.s||{}).forEach(function(slot){ const s=d.s[slot], I=s&&dsIcon(s.i); if(!I||!dsOwns(s.i)) return; const tex=dsTexture(I,s.c);
+  Object.keys(d.s||{}).forEach(function(slot){ const s=d.s[slot], I=s&&dsIcon(s.i); if(!I||!dsOwns(s.i)) return; const tex=I.text?dsTexture(null,s.c||'#111418',dsName(id)):dsTexture(I,s.c);
     const size=A.L*(DS_SIZE[slot]||0.08)*(s.k||1)*(I.id==='kopek'?1.3:1); (A[slot]||[]).forEach(function(a){ dsPlace(g,a,tex,size,!!I.dir,slot); }); });
   if(d.no){ const tex=dsTexture(null,d.nc||'#ffffff',String(d.no).slice(0,4)); (A.no||[]).forEach(function(a){ dsPlace(g,a,tex,A.L*DS_SIZE.no,false,'no'); }); } }
 applyLivery=HOOK.wrap('applyLivery','modeller/tasarim-atolyesi#_dsLiv',function(next){ return function(m){ const id=m&&m.acId, d=id&&DS.data[id];

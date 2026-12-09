@@ -40,7 +40,7 @@ function gvSkinMat(m,P,tex){
   if(m.userData.glow||m.blending===THREE.AdditiveBlending) return null;
   if(m.emissive&&(m.emissive.r+m.emissive.g+m.emissive.b)>0.3) return null;
   const LU=(typeof LIV!=='undefined'&&LIV.uni.get(m))||null;
-  const c0=GVP.mats.get(m); if(c0){ if(LU&&m.color) c0.color.copy(m.color); return c0; }
+  const c0=GVP.mats.get(m); if(c0){ if(LU&&m.color) c0.color.copy(m.color); if(LU&&c0.map!==(m.map||null)){ c0.map=m.map||null; c0.needsUpdate=true; } return c0; }
   /* V3.07: a part with its own texture set (an imported model's normal / roughness / metal maps) keeps it and its own surface;
      before, the skin dropped those maps and drew panel lines over the model's own texture */
   tex=tex||!!(m.normalMap||m.roughnessMap||m.metalnessMap||m.aoMap);

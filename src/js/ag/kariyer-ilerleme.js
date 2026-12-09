@@ -3,7 +3,8 @@
    tasks generated from the date, more statistics (distance, night flying, deck landings, storm landings…) and a page in
    the career screen that lists everything that rank unlocks. Rank locks follow RANK_LOCK rules (cloud accounts). */
 const PSCHEMES=[
-  {id:'std',n:'Standart',r:0,liv:null,sw:'#c3c9ce'},
+  {id:'std',n:'Fabrika',r:0,liv:null,sw:'#c3c9ce'},
+  {id:'beyaz',n:'Beyaz (sade)',r:0,liv:{color:'#eef1f4',gloss:0.45},sw:'#eef1f4'},
   {id:'gri',n:'Deniz grisi',r:1,liv:{color:'#8e979f',gloss:0.3},sw:'#8e979f'},
   {id:'col',n:'Çöl kamuflajı',r:2,liv:{color:'#c9b48a',camo:1,camo2:'#8a7350',camoS:1.4},sw:'#c9b48a'},
   {id:'orman',n:'Orman kamuflajı',r:3,liv:{color:'#6f7a52',camo:1,camo2:'#3f4a2e'},sw:'#6f7a52'},

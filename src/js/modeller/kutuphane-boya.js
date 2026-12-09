@@ -27,6 +27,8 @@ function livMaterial(id,orig){
     LIV.mats[key]=mt;
   }
   mt.color.copy(d.color?new THREE.Color(d.color).multiplyScalar(livShade(orig,livBaseHex.last)):orig.color);
+  /* V3.09: boyalı uçakta fabrika dokusu (KAAN'ın prototip deseni, yazılar) boyanın altından görünmesin: temiz boya */
+  const map=(d.color||d.camo)?null:(orig.map||null); if(mt.map!==map){ mt.map=map; mt.needsUpdate=true; }
   if('roughness' in mt) mt.roughness=d.gloss!=null?clamp(0.85-d.gloss*0.7,0.12,0.9):orig.roughness;
   if('metalness' in mt) mt.metalness=d.gloss!=null?clamp(0.1+d.gloss*0.35,0,0.5):orig.metalness;
   const U=LIV.uni.get(mt); U.uCamoK.value=d.camo||0; U.uCamo2.value.set(d.camo2||'#5d6670'); U.uCamoS.value=d.camoS||1; U.uAltK.value=d.alt?1:0; if(d.alt) U.uAlt.value.set(d.alt);
@@ -61,6 +63,11 @@ function applyLivery(m){
     else if(o.userData.liv0) delete o.userData.liv0;
     if(gp){ if(gp!==want){ o.material=want; delete o.userData.gp0; } }
     else if(o.material!==want) o.material=want; });
+  /* V3.09: fabrika işaretleri (bayrak, logo, model yazısı çıkartmaları) yalnız fabrika boyasında; boyalı uçak temiz,
+     işaretler istenirse Tasarım'dan simge olarak konur */
+  const clean=!!(d&&(d.color||d.camo));
+  m.group.traverse(function(o){ if(!o.isMesh||o.userData.dsDec) return; const mt=o.material; if(!mt||Array.isArray(mt)||!mt.isMeshBasicMaterial||!mt.map||mt.blending!==THREE.NormalBlending) return;
+    if(m.gear&&isChildOf(o,m.gear)) return; if(o.userData.fmVis0==null) o.userData.fmVis0=o.visible; o.visible=clean?false:o.userData.fmVis0; });
 }
 function liveryRefresh(id){ (MODELS.inst[id]||[]).forEach(applyLivery); if(LIB.inst&&LIB.inst.acId===id) applyLivery(LIB.inst); }
 function livSet(id,patch){ const d=Object.assign({},LIV.data[id]||{},patch); LIV.data[id]=d; livSave(); liveryRefresh(id); libRefreshLook(); libRenderList(); }

@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.09 — 2026-12-09 · Fabrika kaplaması ayrı seçenek, boyalı uçak temiz, Beyaz (sade)
+Oyuncu önerisi: boyanan KAAN'da orijinal desen ve yazılar boyanın altından görünüyordu.
+- **"Standart" → "Fabrika":** uçağın gerçek kaplaması (KAAN'ın prototip deseni, KAAN yazısı, kuyruk bayrakları, logolar) artık ayrı bir boya seçeneği.
+- **Boyalı uçak temiz:** başka bir boya seçilince fabrika dokusu ve işaretleri kalkıyor; boya ve kamuflaj olduğu gibi görünüyor (dijital ve orman kamuflajı önceden dokuyla karışıp bulanıktı). Bayrak ve yazılar istenirse Tasarım'dan konuyor.
+- **Yeni boya: Beyaz (sade)** — bedava, işaretsiz beyaz uçak; kendi tasarımın için boş tuval.
+- **Yeni simge: Uçağın adı** — KAAN, TB2, HÜRJET… istediğin yere, istediğin renkte (bedava).
+- Google Play satın alımları V3.10'a kaydı.
+
 ## V3.08 — 2026-12-09 · Uçak Tasarım Atölyesi (1. adım): simgeler, numara, alt yüz rengi
 Hangar → 🎨 Boya'nın altında yeni **Tasarım** bölümü. Her uçağa ayrı:
 - **Hazır yerler:** kuyruk, gövde, burun, kanat üstü, kanat altı — simge iki yana birden konur. Yerler her modelde kendiliğinden bulunur (10 uçağın hepsinde denendi).

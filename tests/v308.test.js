@@ -15,3 +15,9 @@ dsSet('kaan',function(d){ d.s={}; delete d.no; }); T_('empty design removed',!DS
 T_('design follows the account',SYNC_KEYS.indexOf('ayy-tasarim')>=0);
 T_('owned icons merge between devices (list in the wallet)',Array.isArray(akW().sim));
 console.log('v308: pass '+ok+' fail '+bad);
+/* V3.09 eklemeleri */
+(function(){ let ok2=0,bad2=0; const T2=function(n,c,i){ if(c) ok2++; else { bad2++; console.log('FAIL',n,i===undefined?'':JSON.stringify(i)); } };
+  T2('Fabrika first, Beyaz offered free',PSCHEMES[0].id==='std'&&PSCHEMES[0].n==='Fabrika'&&PSCHEMES.some(function(s){ return s.id==='beyaz'&&s.r===0; }));
+  T2('aircraft name icon',dsOwns('ad')&&dsName('kaan')==='KAAN'&&dsName('tb2')==='TB2',[dsName('kaan'),dsName('tb2')]);
+  T2('painted livery drops the factory texture',/d\.color\|\|d\.camo\)\?null/.test(String(livMaterial)));
+  console.log('v309: pass '+ok2+' fail '+bad2); })();
