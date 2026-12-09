@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.18 — 2026-12-09 · Serbest simge
+Oyuncunun seçtiği yolun ikinci adımı: önce hazır yerler (V3.08), şimdi serbest yerleştirme.
+- **Serbest simge:** Hangar → Boya → Tasarım'ın altında "Serbest". Simgeyi ve rengini seç, "Uçağa yerleştir"e bas, sonra hangarda uçağın üstünde istediğin yere dokun.
+- **Boy ve açı:** yerleştirilen simgeyi seçip − / + ile küçült-büyüt, ↺ / ↻ ile 15'er derece çevir, ✕ ile sil. Bir uçakta en çok 8 serbest simge.
+- Simge, hazır yerlerdekiler gibi gövdeye işleniyor; kenardan taşmıyor.
+- Serbest simgeler de buluta kaydediliyor ve çok oyunculuda öteki oyunculara görünüyor (gelen bilgi denetleniyor).
+- Google Play satın alımları V3.19'a kaydı.
+
 ## V3.17 — 2026-12-09 · Tasarımlar çok oyunculuda
 - **Boya ve simgeler yalnız senin uçağında:** önceden seçtiğin boya ve tasarım aynı türdeki bütün uçaklara gidiyordu (düşman KAAN'lar, kanat adamları, üslerde duran uçaklar). Artık yalnız senin uçağında, hangar sırasında ve şeritteki görselde; ötekiler fabrika görünüşünde.
 - **Çok oyunculuda tasarımlar görünür:** odaya girerken ve uçak seçerken boyan ve simgelerin öteki oyunculara gider; sen de onların uçaklarını kendi boya ve simgeleriyle görürsün (Akçe ile alınmış simgeler sende olmasa da görünür).

@@ -8,7 +8,7 @@ const full={userData:{xy:[0,0,1,0,1,1, 0,0,1,1,0,1]}}, half={userData:{xy:[0,0,0
 const cf=dsCover(full), ch=dsCover(half);
 T_('full cover',cf.c>0.99,cf); T_('half cover, centre on the left',Math.abs(ch.c-0.5)<0.05&&ch.x<0.3,ch);
 T_('projection used by placement',/dsDecalGeo\(A,p,xa,ya,n,w\*k,h\*k,flip\)/.test(String(dsPlace)));
-T_('wings mirror, text never flips',/kind==='icon'/.test(String(dsPlace))&&/'text','no'/.test(String(dsApply)));
+T_('wings mirror, text never flips',/kind==='icon'/.test(String(dsPlace))&&/'text','no'/.test(String((HOOK.fns.dsApply&&HOOK.fns.dsApply.base)||dsApply)));
 console.log('v310: pass '+ok+' fail '+bad);
 /* V3.11: çıkartma dünya matrisini kendisi güncellemeli (matrixAutoUpdate kapalı olunca hangar kutusu bozuluyordu) */
 (function(){ const ok=!/matrixAutoUpdate=false/.test(String(dsPlace)); console.log('v311: pass '+(ok?1:0)+' fail '+(ok?0:1)); if(!ok) console.log('FAIL decal matrixAutoUpdate'); })();

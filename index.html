@@ -3,7 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="V3.17">
+<meta name="game-version" content="V3.18">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ay Yıldız: Hedef Kızıl Elma</title>
 <meta name="theme-color" content="#a10d1c">
@@ -1536,8 +1536,15 @@ html.padf .modal :focus{ outline:2px solid var(--hud,#b8ecff)!important; outline
 #hangarUI .hcfade.go{ animation:hcfade .45s ease-out; }
 @keyframes hcfade{ 0%{ opacity:1; } 100%{ opacity:0; } }
 @media (prefers-reduced-motion:reduce){ #hangarUI .hcfade.go{ animation-duration:.01s; } }
+/* V3.18 — serbest simge */
+#hPaint .dsf{ margin-top:10px; padding-top:8px; border-top:1px solid rgba(255,255,255,.1); }
+#hPaint .dsf .dfgo{ flex:1; min-height:40px; font-weight:700; background:rgba(211,19,33,.18); border:1px solid #d31321; }
+#hPaint .dsf .dfgo.on{ background:#d31321; color:#fff; animation:dfpulse 1.2s ease-in-out infinite; }
+#hPaint .dsf .dfdel{ color:#ff8a8a; }
+@keyframes dfpulse{ 50%{ box-shadow:0 0 0 4px rgba(211,19,33,.35); } }
+@media (prefers-reduced-motion:reduce){ #hPaint .dsf .dfgo.on{ animation:none; } }
 </style>
-<link rel="preload" href="oyun.js?v=V3.17" as="script">
+<link rel="preload" href="oyun.js?v=V3.18" as="script">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2106,6 +2113,6 @@ html.padf .modal :focus{ outline:2px solid var(--hud,#b8ecff)!important; outline
   <p class="vr" id="prepVr"></p>
 </div>
 <script src="vendor/three-r187/three.min.js"></script>
-<script src="oyun.js?v=V3.17"></script>
+<script src="oyun.js?v=V3.18"></script>
 </body>
 </html>

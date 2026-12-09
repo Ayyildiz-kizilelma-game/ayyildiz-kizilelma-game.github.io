@@ -18,6 +18,9 @@ function lvClean(v){ if(!v||typeof v!=='object') return null; const o={};
   if(v.d&&typeof v.d==='object'){ const d={s:{}}, S=v.d.s&&typeof v.d.s==='object'?v.d.s:{};
     Object.keys(typeof DS_SIZE!=='undefined'?DS_SIZE:{}).forEach(function(k){ if(k==='no') return; const e=S[k]; if(!e||typeof e.i!=='string'||!/^[a-z0-9:_-]{1,24}$/i.test(e.i)) return;
       const x={i:e.i}; const c=lvHex(e.c); if(c) x.c=c; const kk=lvNum(e.k,0.5,2); if(kk!=null&&e.k!=null) x.k=kk; d.s[k]=x; });
+    if(Array.isArray(v.d.f)){ const F=[]; v.d.f.slice(0,8).forEach(function(e){ if(!e||typeof e.i!=='string'||!/^[a-z0-9:_-]{1,24}$/i.test(e.i)||!Array.isArray(e.p)||!Array.isArray(e.n)) return;   /* V3.18: serbest simgeler */
+      const p=e.p.slice(0,3).map(function(x){ return lvNum(x,-80,80); }), n=e.n.slice(0,3).map(function(x){ return lvNum(x,-1,1); }); if(p.length<3||n.length<3||p.concat(n).some(function(x){ return x==null; })) return;
+      const x={i:e.i,p:p,n:n}; const c=lvHex(e.c); if(c) x.c=c; if(e.k!=null){ const k=lvNum(e.k,0.5,2.5); if(k!=null) x.k=k; } if(e.a!=null){ const a=lvNum(e.a,-180,180); if(a!=null) x.a=a; } F.push(x); }); if(F.length) d.f=F; }
     if(typeof v.d.no==='string'&&/^[0-9A-Za-z]{1,4}$/.test(v.d.no)) d.no=v.d.no; const nc=lvHex(v.d.nc); if(nc) d.nc=nc; const al=lvHex(v.d.alt); if(al) d.alt=al; o.d=d; }
   return o; }
 /* kendi paketim: o uçağın seçili boyası, Özel boya (kütüphane) ve tasarımı */
