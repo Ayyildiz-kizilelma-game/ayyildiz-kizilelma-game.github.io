@@ -11,7 +11,7 @@ dsSet('kaan',function(d){ d.s.kuyruk={i:'bayrak',c:'#ffffff',k:1}; d.no='07'; d.
 const st=JSON.parse(stGet('ayy-tasarim')); T_('saved',st.kaan&&st.kaan.s.kuyruk.i==='bayrak'&&st.kaan.no==='07'&&st.kaan.alt==='#8fb6d8',st);
 T_('belly colour goes to the livery',LIV.data.kaan&&LIV.data.kaan.alt==='#8fb6d8',LIV.data.kaan);
 dsSet('kaan',function(d){ delete d.alt; }); T_('belly colour removed',!(LIV.data.kaan&&LIV.data.kaan.alt));
-dsSet('kaan',function(d){ d.s={}; delete d.no; }); T_('empty design removed',!DS.data.kaan&&!JSON.parse(stGet('ayy-tasarim')).kaan);
+dsSet('kaan',function(d){ d.s={}; delete d.no; }); T_('empty design kept empty (sync)',DS.data.kaan&&!Object.keys(DS.data.kaan.s).length&&!JSON.parse(stGet('ayy-tasarim')).kaan.no);
 T_('design follows the account',SYNC_KEYS.indexOf('ayy-tasarim')>=0);
 T_('owned icons merge between devices (list in the wallet)',Array.isArray(akW().sim));
 console.log('v308: pass '+ok+' fail '+bad);

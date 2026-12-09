@@ -71,7 +71,7 @@ function applyLivery(m){
 }
 function liveryRefresh(id){ (MODELS.inst[id]||[]).forEach(applyLivery); if(LIB.inst&&LIB.inst.acId===id) applyLivery(LIB.inst); }
 function livSet(id,patch){ const d=Object.assign({},LIV.data[id]||{},patch); LIV.data[id]=d; livSave(); liveryRefresh(id); libRefreshLook(); libRenderList(); }
-function livReset(id){ delete LIV.data[id]; livSave(); liveryRefresh(id); libRefreshLook(); libRenderList(); }
+function livReset(id){ LIV.data[id]=null; livSave(); liveryRefresh(id); libRefreshLook(); libRenderList(); }
 function libRefreshLook(){
   const it=LIB.item; if(!it||it.kind!=='ac') return; const d=LIV.data[it.id]||{}, skin=!!MODELS.skins[it.id];
   $('libLookNote').textContent=skin?'Bu uçak içe aktarılmış bir model kullanıyor; boya ayarları yalnızca kod modelinde geçerli. Model sekmesinden kod modeline dönebilirsin.':'Ana boya rengini, kamuflaj desenini ve yüzey parlaklığını değiştir.';

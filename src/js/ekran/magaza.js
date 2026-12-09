@@ -39,7 +39,7 @@ setInterval(function(){ let ch=false; Object.keys(ENT.trial).forEach(function(k)
 function entOwns(pid){ if(ENT.own[pid]||entTrialLeft(pid)>0) return true; return STORE.some(function(s){ return s.icerir&&s.icerir.indexOf(pid)>=0&&ENT.own[s.id]; }); }
 function entSet(list){ const o={}; (list||[]).forEach(function(r){ if(r&&r.product) o[r.product]=r.source||'play'; }); ENT.own=o; entSave(); entTidyPaint(); if(typeof paintUI==='function') paintUI(); magRender(); }
 /* a paint of a pack the player does not own (signed out, refund) goes back to standard */
-function entTidyPaint(){ let ch=false; Object.keys(PAINT).forEach(function(id){ const P=PSCHEMES.find(function(s){ return s.id===PAINT[id]; }); if(P&&P.p&&!entOwns(P.p)){ delete PAINT[id]; delete LIV.data[id]; ch=true; if(typeof liveryRefresh==='function') liveryRefresh(id); } });
+function entTidyPaint(){ let ch=false; Object.keys(PAINT).forEach(function(id){ const P=PSCHEMES.find(function(s){ return s.id===PAINT[id]; }); if(P&&P.p&&!entOwns(P.p)){ PAINT[id]='std'; LIV.data[id]=null; ch=true; if(typeof liveryRefresh==='function') liveryRefresh(id); } });
   if(ch) try{ stSet('ayy-paint',JSON.stringify(PAINT)); }catch(e){} }
 function entPull(){ if(!ACC||!ACC.sb||!ACC.user) return Promise.resolve(); ENT.busy=true;
   return Promise.resolve().then(function(){ return ACC.sb.from('entitlements').select('product,source'); }).then(function(r){ if(r.error) throw r.error; ENT.from='bulut'; entSet(r.data); })

@@ -14,13 +14,14 @@ const PSCHEMES=[
   {id:'altin',n:'Altın',r:11,liv:{color:'#c9a24a',gloss:0.9},sw:'#c9a24a'}];
 const PAINT={}; try{ Object.assign(PAINT,JSON.parse(stGet('ayy-paint')||'{}')); }catch(e){}
 function lockedAt(need){ if(typeof accIsAdmin==='function'&&accIsAdmin()) return false; if(SETTINGS.rankLocks===false) return false; return (accProfile().rank||0)<need; }
-applyLivery=HOOK.wrap('applyLivery','ag/kariyer-ilerleme#_pLiv',function(_pLiv){ return function(m){ const id=m&&m.acId, P=id&&PAINT[id]&&PSCHEMES.find(function(s){ return s.id===PAINT[id]; }); if(P&&P.liv){ LIV.data[id]=P.liv; } return _pLiv(m); }; },applyLivery);
+applyLivery=HOOK.wrap('applyLivery','ag/kariyer-ilerleme#_pLiv',function(_pLiv){ return function(m){ const id=m&&m.acId, P=id&&PAINT[id]&&PSCHEMES.find(function(s){ return s.id===PAINT[id]; }); if(P&&P.liv){ LIV.data[id]=P.liv; } else if(P&&P.id==='std'&&LIV.data[id]){ LIV.data[id]=null; } return _pLiv(m); }; },applyLivery);
 function paintSet(id,sid){ const P=PSCHEMES.find(function(s){ return s.id===sid; }); if(!P) return; if(lockedAt(P.r)){ toast('🔒 '+P.n+' boyası '+rankName(P.r)+' rütbesinde açılır','#ffc24a'); return; }
-  if(sid==='std'){ delete PAINT[id]; delete LIV.data[id]; } else { PAINT[id]=sid; LIV.data[id]=P.liv; }
+  /* V3.16: Fabrika da kayda 'std' olarak yazılır (silinmez): bulut birleştirmesi silinen anahtarı eski boyayla geri getiriyordu */
+  if(sid==='std'){ PAINT[id]='std'; LIV.data[id]=null; } else { PAINT[id]=sid; LIV.data[id]=P.liv; }
   try{ if(typeof livSave==='function') livSave(); }catch(e){}   /* V3.15: Kütüphane'nin eski kaydı ('ayy-livery') da güncellensin: Fabrika seçilince eski boya yeniden açılışta geri gelmesin */
   try{ stSet('ayy-paint',JSON.stringify(PAINT)); }catch(e){} liveryRefresh(id); paintUI(); toast('Boya: '+P.n,'#7dffb0'); }
 function paintUI(){ const el=$('hPaint'); if(!el) return; if(HSEL||!AIRCRAFT[selectedId]){ el.classList.add('hidden'); return; } el.classList.remove('hidden');
-  const LD=LIV.data[selectedId], cur=PAINT[selectedId]||(LD&&(LD.color||LD.camo)?'ozel':'std'), skin=!!(MODELS.skins&&MODELS.skins[selectedId]);
+  const LD=LIV.data[selectedId], cur=(PAINT[selectedId]&&PAINT[selectedId]!=='std')?PAINT[selectedId]:(PAINT[selectedId]!=='std'&&LD&&(LD.color||LD.camo)?'ozel':'std'), skin=!!(MODELS.skins&&MODELS.skins[selectedId]);
   el.innerHTML='<p class="hmh">BOYA'+(skin?' <small>(içe aktarılmış modelde geçerli değil)</small>':'')+'</p><div class="pchips">'+(cur==='ozel'?'<button type="button" class="on" title="Model kütüphanesinde verilen boya · kaldırmak için Fabrika"><i style="background:'+(LD.color||'#888')+'"></i><span>Özel</span></button>':'')+PSCHEMES.map(function(P){ const lk=lockedAt(P.r);
     return '<button type="button" data-p="'+P.id+'" class="'+(cur===P.id?'on':'')+(lk?' lock':'')+'" title="'+P.n+(lk?' · '+rankName(P.r):'')+'"><i style="background:'+P.sw+(P.liv&&P.liv.camo2?';box-shadow:inset -6px -6px 0 '+P.liv.camo2:'')+'"></i><span>'+P.n+(lk?' 🔒':'')+'</span></button>'; }).join('')+'</div>'; }
 (function(){ const el=$('hPaint'); if(el) el.addEventListener('click',function(e){ const b=e.target.closest('button[data-p]'); if(b) paintSet(selectedId,b.dataset.p); }); })();

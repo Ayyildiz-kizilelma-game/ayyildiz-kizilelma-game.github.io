@@ -47,7 +47,7 @@ entOwns=HOOK.wrap('entOwns','ag/akce#_akOwn',function(next){ return function(pid
 /* a single paint bought with Akçe goes through the pack check */
 paintSet=HOOK.wrap('paintSet','ag/akce#_akPaint',function(next){ return function(id,sid){ const P=PSCHEMES.find(function(s){ return s.id===sid; });
   if(P&&P.p&&akOwnsPaint(P.id)){ AK.pass=P.p; try{ return next.apply(this,arguments); } finally{ AK.pass=null; } } return next.apply(this,arguments); }; },paintSet);
-entTidyPaint=function(){ let ch=false; Object.keys(PAINT).forEach(function(id){ const P=PSCHEMES.find(function(s){ return s.id===PAINT[id]; }); if(P&&P.p&&!entOwns(P.p)&&!akOwnsPaint(P.id)){ delete PAINT[id]; delete LIV.data[id]; ch=true; if(typeof liveryRefresh==='function') liveryRefresh(id); } });
+entTidyPaint=function(){ let ch=false; Object.keys(PAINT).forEach(function(id){ const P=PSCHEMES.find(function(s){ return s.id===PAINT[id]; }); if(P&&P.p&&!entOwns(P.p)&&!akOwnsPaint(P.id)){ PAINT[id]='std'; LIV.data[id]=null; ch=true; if(typeof liveryRefresh==='function') liveryRefresh(id); } });
   if(ch) try{ stSet('ayy-paint',JSON.stringify(PAINT)); }catch(e){} };
 paintUI=HOOK.wrap('paintUI','ag/akce#_akPaintUI',function(next){ return function(){ next(); const el=$('hPaint'); if(!el||!el.querySelectorAll) return;
   Array.prototype.forEach.call(el.querySelectorAll('button[data-p]'),function(b){ if(!akOwnsPaint(b.dataset.p)) return; b.classList.remove('buy'); const sp=b.querySelector('span'); if(sp) sp.textContent=sp.textContent.replace(' 🛒',''); }); }; },paintUI);

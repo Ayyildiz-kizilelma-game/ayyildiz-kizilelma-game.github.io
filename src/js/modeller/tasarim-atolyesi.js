@@ -136,7 +136,7 @@ function dsApply(m){ if(!m||!m.group||!m.acId) return; const g=m.group, id=m.acI
 applyLivery=HOOK.wrap('applyLivery','modeller/tasarim-atolyesi#_dsLiv',function(next){ return function(m){ const id=m&&m.acId, d=id&&DS.data[id];
   if(d&&d.alt){ LIV.data[id]=Object.assign({},LIV.data[id]||{},{alt:d.alt}); } else if(id&&LIV.data[id]&&LIV.data[id].alt){ const c=Object.assign({},LIV.data[id]); delete c.alt; if(Object.keys(c).length) LIV.data[id]=c; else delete LIV.data[id]; }
   const r=next.apply(this,arguments); try{ dsApply(m); }catch(e){} return r; }; },applyLivery);
-function dsSet(id,fn){ const d=DS.data[id]||(DS.data[id]={s:{}}); d.s=d.s||{}; fn(d); if(!Object.keys(d.s).length&&!d.no&&!d.alt) delete DS.data[id]; dsSave(); liveryRefresh(id); paintUI(); }
+function dsSet(id,fn){ const d=DS.data[id]||(DS.data[id]={s:{}}); d.s=d.s||{}; fn(d); if(!Object.keys(d.s).length&&!d.no&&!d.alt) DS.data[id]={s:{}};   /* V3.16: boş tasarım silinmez, boş kalır: bulut birleştirmesi eski simgeleri geri getiriyordu */ dsSave(); liveryRefresh(id); paintUI(); }
 /* ---- arayüz: Boya bölmesinin altına "Tasarım" */
 function dsUI(){ const el=$('hPaint'); if(!el||el.classList.contains('hidden')) return; const id=selectedId; if(!AIRCRAFT[id]) return;
   const skin=!!(MODELS.skins&&MODELS.skins[id]); let box=el.querySelector('.dsw'); if(!box){ box=document.createElement('div'); box.className='dsw'; el.appendChild(box); }

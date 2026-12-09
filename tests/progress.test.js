@@ -9,7 +9,7 @@ T('weekly progresses too',X2.weekly.some(function(w){ return w.k===t.k; })?X2.we
 /* achievements */
 careerAdd(0,{landings:100}); T('achievement unlocked',(p.stats.ach||[]).indexOf('land100')>=0); const n=(p.stats.ach||[]).length; careerAdd(0,{landings:1}); T('only once',(p.stats.ach||[]).length===n);
 /* paint */
-selectedId='hurjet'; setAircraft('hurjet'); paintSet('hurjet','col'); T('paint saved',PAINT.hurjet==='col'&&LIV.data.hurjet&&LIV.data.hurjet.color==='#c9b48a'); paintSet('hurjet','std'); T('standard paint',!PAINT.hurjet);
+selectedId='hurjet'; setAircraft('hurjet'); paintSet('hurjet','col'); T('paint saved',PAINT.hurjet==='col'&&LIV.data.hurjet&&LIV.data.hurjet.color==='#c9b48a'); paintSet('hurjet','std'); T('standard paint',PAINT.hurjet==='std'&&!LIV.data.hurjet);   /* V3.16: Fabrika kayda 'std' yazılır */
 /* stats from play */
 selectedId='kaan'; setAircraft('kaan'); missionId='free'; SETTINGS.ai={enemies:0,wing:false,skill:1}; startGame('air'); S.pos.set(3000,1500,3000); S.speed=200; const d0=p.stats.dist||0; for(let i=0;i<20;i++) progStep(0.1); T('distance counted',(p.stats.dist||0)-d0>300,(p.stats.dist||0)-d0);
 /* render */

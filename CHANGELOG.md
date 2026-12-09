@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.16 — 2026-12-09 · Boya ve tasarım buluttan geri dönmüyor
+Oyuncu bildirimi: KAAN'ın boyası değiştirilse de bir süre sonra eski boya geri geliyordu.
+- **Sebep:** hesap kaydı bulutla birleştirilirken bir uçağın boyası "kaldırılınca" (Fabrika) kayıttan siliniyordu; birleştirme silinen satırı buluttaki eski boyayla geri dolduruyordu. Tasarım simgelerinin hepsi kaldırılınca da aynısı oluyordu.
+- **Düzeltme:** Fabrika artık kayda "Fabrika" olarak yazılıyor, boşaltılan tasarım da boş olarak kalıyor; en son yapılan seçim bütün cihazlarda kazanıyor.
+- Bir kez Fabrika'yı (ya da istediğin boyayı) yeniden seçmen yeterli; bundan sonra geri dönmez.
+- Google Play satın alımları V3.17'ye kaydı.
+
 ## V3.15 — 2026-12-09 · Hangar geçişi ve boya düzeltmeleri
 Oyuncu bildirimi: Hava, Deniz ve Kara arasında geçerken kamera üsler arasında uzun yol uçuyordu; boya ve simgeler seçili görünmediği hâlde uçakta kalıyordu.
 - **Geçiş:** Hava / Deniz / Kara düğmesine basınca kamera artık üsler arasında uçmuyor; kısa bir karartmayla doğrudan yeni araca geçiyor.
