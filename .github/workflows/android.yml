@@ -35,6 +35,14 @@ jobs:
           python3 tools/android-hazirla.py www
           cd android-app && npx cap add android && cd ..
           python3 tools/android-hazirla.py yerel "$(cat VERSION)"
+      - name: Gradle önbelleği
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+            ~/.gradle/wrapper
+          key: gradle-${{ runner.os }}-${{ hashFiles('android-app/package-lock.json') }}
+          restore-keys: gradle-${{ runner.os }}-
       - name: İmza anahtarı
         env:
           KS_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
@@ -53,7 +61,8 @@ jobs:
         run: |
           note(){ t=$( { grep -A12 'What went wrong' "$1" | head -n 16; grep -m6 -i 'error:\|e: ' "$1"; tail -n 6 "$1"; } | sed 's/\x1b\[[0-9;]*m//g' | tr -d '\r' | sed ':a;N;$!ba;s/%/%25/g;s/\n/%0A/g'); echo "::error title=$2::$t"; }
           chmod +x gradlew
-          ./gradlew --no-daemon assembleRelease bundleRelease > build.log 2>&1 || { note build.log "gradle"; exit 1; }
+          # Maven deposuna bazen ulaşılamıyor (kotlin-stdlib çözülemedi): bir kez 20 sn bekleyip yeniden dene
+          ./gradlew --no-daemon assembleRelease bundleRelease > build.log 2>&1 || { grep -q 'Could not resolve' build.log && { echo "::warning::bağımlılık indirilemedi, yeniden deneniyor"; sleep 20; ./gradlew --no-daemon assembleRelease bundleRelease > build.log 2>&1; }; } || { note build.log "gradle"; exit 1; }
           APK=app/build/outputs/apk/release/app-release.apk; AAB=app/build/outputs/bundle/release/app-release.aab
           ls -la "$APK" "$AAB"
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -n 1)
