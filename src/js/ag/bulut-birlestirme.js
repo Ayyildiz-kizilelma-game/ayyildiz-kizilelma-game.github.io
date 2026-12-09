@@ -30,7 +30,8 @@ accApply=HOOK.wrap('accApply','ag/bulut-birlestirme#_aA',function(n){ return fun
   try{ n.apply(this,arguments);
     if(d&&d.ls) Object.keys(d.ls).forEach(function(k){ if(SYNC_KEYS.indexOf(k)<0||d.ls[k]==null) return; try{ stSet(k,JSON.stringify(d.ls[k])); }catch(e){} });
     /* bellekte tutulanları da tazele */
-    if(d&&d.ls){ try{ if(d.ls['ayy-paint']&&typeof PAINT!=='undefined'){ Object.keys(PAINT).forEach(function(k){ delete PAINT[k]; }); Object.assign(PAINT,d.ls['ayy-paint']); } }catch(e){}
+    if(d&&d.ls){ try{ if(d.ls['ayy-tasarim']&&typeof DS!=='undefined'){ DS.data=JSON.parse(JSON.stringify(d.ls['ayy-tasarim'])); DS.anch={}; Object.keys(MODELS.inst||{}).forEach(function(k){ try{ liveryRefresh(k); }catch(e){} }); } }catch(e){}
+      try{ if(d.ls['ayy-paint']&&typeof PAINT!=='undefined'){ Object.keys(PAINT).forEach(function(k){ delete PAINT[k]; }); Object.assign(PAINT,d.ls['ayy-paint']); } }catch(e){}
       try{ if(d.ls['ayy-cmis']&&typeof CUS!=='undefined') CUS.local=d.ls['ayy-cmis'].slice(); }catch(e){} }
     if(d&&d.ts){ Object.keys(d.ts).forEach(function(s){ SEC.t[s]=Math.max(SEC.t[s]||0,d.ts[s]||0); }); try{ stSet('ayy-sec-t',JSON.stringify(SEC.t)); }catch(e){} }
   } finally { SEC.quiet=false; } }; },accApply);

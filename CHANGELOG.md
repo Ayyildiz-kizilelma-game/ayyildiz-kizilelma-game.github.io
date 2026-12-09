@@ -1,6 +1,17 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.08 — 2026-12-09 · Uçak Tasarım Atölyesi (1. adım): simgeler, numara, alt yüz rengi
+Hangar → 🎨 Boya'nın altında yeni **Tasarım** bölümü. Her uçağa ayrı:
+- **Hazır yerler:** kuyruk, gövde, burun, kanat üstü, kanat altı — simge iki yana birden konur. Yerler her modelde kendiliğinden bulunur (10 uçağın hepsinde denendi).
+- **Hazır simgeler:** Türk bayrağı, ay yıldız, Hava Kuvvetleri rozeti, yıldız, ok başı, şimşek bedava; kalkan, bozkurt, kartal 150 Akçe; köpekbalığı ağzı (yalnız burun) 300 Akçe. Sahip olunan sezon amblemleri de simge olarak kullanılabilir. Kendi resmi yükleme yok (oyuncu kararı).
+- **Renk ve boy:** renk alan simgelerde 6 renk; − / + ile üç boy.
+- **Numara:** burnun iki yanına en çok 4 karakter (beyaz, kırmızı, siyah).
+- **Alt yüz rengi:** boyanan ana renk parçalarında aşağı bakan yüzler.
+- Tasarım hesapla birlikte bulutta; satın alınan simgeler cüzdanda (iki cihazda birleşir).
+- Sonraki adım: dokunup serbest yerleştirme, boyut ve açı ayarı.
+- Google Play satın alımları V3.09'a kaydı.
+
 ## V3.07 — 2026-12-09 · Boyalar ve kaplamalar düzgün çalışıyor; telefona güncelleme yeniden gidiyor
 Oyuncu bildirdi: modellerin kaplamaları ve boyaları düzgün çalışmıyordu. Bulunanlar:
 - **Boya uçuşta hiç görünmüyordu, hangarda yarım kalıyordu:** "Gelişmiş görsel" (metal kaplama, panel çizgileri) uçağın malzemelerini kendi kopyalarıyla değiştiriyordu; boya bu kopyalara işlenmiyor, kamuflaj deseni de kayboluyordu. Artık boya kaplamanın altındaki malzemeye uygulanıyor, kaplama boyalı malzemeden yeniden kuruluyor; kamuflaj ve panel çizgileri birlikte görünüyor.

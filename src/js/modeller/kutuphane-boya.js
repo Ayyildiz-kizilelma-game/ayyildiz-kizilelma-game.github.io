@@ -21,7 +21,7 @@ function livShade(orig,base){ if(base==null) return 1; const b=new THREE.Color(b
 function livMaterial(id,orig){
   const key=id+'|'+orig.uuid; let mt=LIV.mats[key]; const d=LIV.data[id]||{};
   if(!mt){ mt=orig.clone(); mt.userData=Object.assign({},orig.userData);
-    const U={uCamoK:{value:0}, uCamo2:{value:new THREE.Color()}, uCamoS:{value:1}}; LIV.uni.set(mt,U); mt.userData.liv=true;
+    const U={uCamoK:{value:0}, uCamo2:{value:new THREE.Color()}, uCamoS:{value:1}, uAltK:{value:0}, uAlt:{value:new THREE.Color()}}; LIV.uni.set(mt,U); mt.userData.liv=true;
     mt.onBeforeCompile=function(sh){ livPatch(sh,U); };
     mt.customProgramCacheKey=function(){ return 'ayy-livery'; };
     LIV.mats[key]=mt;
@@ -29,13 +29,13 @@ function livMaterial(id,orig){
   mt.color.copy(d.color?new THREE.Color(d.color).multiplyScalar(livShade(orig,livBaseHex.last)):orig.color);
   if('roughness' in mt) mt.roughness=d.gloss!=null?clamp(0.85-d.gloss*0.7,0.12,0.9):orig.roughness;
   if('metalness' in mt) mt.metalness=d.gloss!=null?clamp(0.1+d.gloss*0.35,0,0.5):orig.metalness;
-  const U=LIV.uni.get(mt); U.uCamoK.value=d.camo||0; U.uCamo2.value.set(d.camo2||'#5d6670'); U.uCamoS.value=d.camoS||1;
+  const U=LIV.uni.get(mt); U.uCamoK.value=d.camo||0; U.uCamo2.value.set(d.camo2||'#5d6670'); U.uCamoS.value=d.camoS||1; U.uAltK.value=d.alt?1:0; if(d.alt) U.uAlt.value.set(d.alt);
   return mt;
 }
 /* V3.07: the camouflage shader as its own step, so the "Gelişmiş görsel" aircraft skin can carry it too */
 function livPatch(sh,U){ Object.assign(sh.uniforms,U);
-      sh.vertexShader='varying vec3 vLivP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vLivP=position;');
-      sh.fragmentShader='varying vec3 vLivP; uniform float uCamoK; uniform vec3 uCamo2; uniform float uCamoS;\n'+
+      sh.vertexShader='varying vec3 vLivP; varying vec3 vLivN;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vLivP=position; vLivN=normal;');
+      sh.fragmentShader='varying vec3 vLivP; varying vec3 vLivN; uniform float uCamoK; uniform vec3 uCamo2; uniform float uCamoS; uniform float uAltK; uniform vec3 uAlt;\n'+
         'float lvh(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }\n'+
         'float lvn(vec2 p){ vec2 i=floor(p), f=fract(p); f=f*f*(3.0-2.0*f); return mix(mix(lvh(i),lvh(i+vec2(1,0)),f.x),mix(lvh(i+vec2(0,1)),lvh(i+vec2(1,1)),f.x),f.y); }\n'+
         sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+
@@ -43,7 +43,9 @@ function livPatch(sh,U){ Object.assign(sh.uniforms,U);
         '  if(uCamoK<1.5){ float n=lvn(q*0.42)*0.65+lvn(q*1.1)*0.35; k=smoothstep(0.5,0.54,n); }'+
         '  else if(uCamoK<2.5){ vec2 c=floor(q*2.2); float n=lvh(c)*0.5+lvn(c*0.21)*0.5; k=step(0.52,n); }'+
         '  else { float n=sin((q.x*0.9+q.y*0.55+lvn(q*0.5)*2.2)*1.6); k=smoothstep(0.15,0.25,n); }'+
-        '  diffuseColor.rgb=mix(diffuseColor.rgb,uCamo2,k); }');
+        '  diffuseColor.rgb=mix(diffuseColor.rgb,uCamo2,k); }'+
+        /* V3.08: alt yüz rengi — aşağı bakan yüzler (tasarım atölyesi) */
+        ' if(uAltK>0.5){ float kb=smoothstep(-0.25,-0.55,normalize(vLivN).y); diffuseColor.rgb=mix(diffuseColor.rgb,uAlt,kb); }');
 }
 function applyLivery(m){
   if(!m||!m.group||!m.acId) return; const id=m.acId, d=LIV.data[id], base=livBaseHex(m);

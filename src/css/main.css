@@ -1445,3 +1445,12 @@ canvas.ckrain{ pointer-events:none; }
 
 /* V3.05: gamepad focus ring in dialogs */
 html.padf .modal :focus{ outline:2px solid var(--hud,#b8ecff)!important; outline-offset:3px; box-shadow:0 0 0 4px rgba(184,236,255,.18); }
+/* V3.08: Uçak Tasarım Atölyesi (hangar → Boya) */
+.dsw{ margin-top:10px; max-width:460px; } .dsw .hmh{ margin:0 0 4px; font:700 11px "Chakra Petch",system-ui,sans-serif; letter-spacing:.12em; color:var(--amber,#ffb25a); } .dsw .hmh small{ font-weight:500; letter-spacing:0; color:#9fb3c4; }
+.dsrow{ display:flex; flex-wrap:wrap; align-items:center; gap:5px; margin:4px 0; } .dsrow span,.dsrow label{ font:600 11px system-ui,sans-serif; color:#cfdbe5; }
+.dsrow button{ min-width:34px; height:34px; padding:0 9px; border-radius:9px; border:1px solid rgba(184,236,255,.22); background:rgba(8,15,28,.62); color:#dfe9f1; font:600 11px system-ui,sans-serif; position:relative; }
+.dsrow button.on{ border-color:#ffb25a; color:#ffb25a; box-shadow:0 0 0 1px #ffb25a inset; }
+.dsrow button.sw{ width:26px; min-width:26px; height:26px; padding:0; border-radius:50%; } .dsrow button.sw.on{ box-shadow:0 0 0 2px #ffb25a; }
+.dsic button{ width:46px; height:46px; padding:0; display:flex; align-items:center; justify-content:center; } .dsic img{ width:34px; height:34px; object-fit:contain; pointer-events:none; }
+.dsic button.buy{ opacity:.75; } .dsic button em{ position:absolute; right:1px; bottom:0; font:700 8px system-ui; font-style:normal; color:#ffd27a; background:rgba(0,0,0,.6); border-radius:4px; padding:0 2px; }
+.dsrow input{ width:58px; height:28px; margin-left:4px; border-radius:7px; border:1px solid rgba(184,236,255,.3); background:rgba(8,15,28,.7); color:#fff; font:700 13px "Chakra Petch",system-ui; text-align:center; text-transform:uppercase; }
