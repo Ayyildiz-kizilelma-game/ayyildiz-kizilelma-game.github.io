@@ -27,7 +27,7 @@ function netHost(){
   netLib(function(){
     netReset(); NET.on=true; NET.host=true; NET.myId='H'; NET.room=netCode(); netStatus('Oda açılıyor…');
     const peer=new window.Peer(NET_PREFIX+NET.room,{debug:0}); NET.peer=peer;
-    peer.on('open',function(){ NET.roster=[{id:'H',name:NET.name,ac:selectedId,team:'blue',human:true}]; netStatus('Oda hazır. Kodu arkadaşlarına gönder.'); netShowLobby(); });
+    peer.on('open',function(){ NET.roster=[{id:'H',name:NET.name,ac:selectedId,team:'blue',human:true,lv:lvPack(selectedId)}]; netStatus('Oda hazır. Kodu arkadaşlarına gönder.'); netShowLobby(); });
     peer.on('error',function(e){ if(e&&e.type==='unavailable-id'){ netStatus('Kod kullanımda, yenisi deneniyor…'); peer.destroy(); NET.on=false; setTimeout(netHost,300); } else netStatus('Bağlantı hatası: '+(e&&e.type||e),true); });
     peer.on('connection',function(conn){
       conn.on('data',function(msg){ netHostData(conn,msg); });
@@ -57,7 +57,7 @@ function netHostData(conn,msg){
     if(NET.started){ netSend(conn,{t:'deny',why:'Maç başlamış, bitmesini bekle'}); return; }
     if(NET.roster.filter(function(r){ return r.human; }).length>=NET_MAX){ netSend(conn,{t:'deny',why:'Oda dolu ('+NET_MAX+' oyuncu)'}); return; }
     const id='P'+(++NET.seq); conn.pid=id; NET.conns[id]=conn;
-    NET.roster.push({id:id,name:String(msg.name||'Pilot').slice(0,16),ac:AIRCRAFT[msg.ac]?msg.ac:'kaan',team:netAutoTeam(),human:true});
+    NET.roster.push({id:id,name:String(msg.name||'Pilot').slice(0,16),ac:AIRCRAFT[msg.ac]?msg.ac:'kaan',team:netAutoTeam(),human:true,lv:lvClean(msg.lv)});
     netSend(conn,{t:'welcome',id:id,mode:NET.mode,bots:NET.bots,room:NET.room}); netRoster(); return;
   }
   if(!conn.pid) return;
@@ -87,7 +87,7 @@ function netHandle(msg,from){
     case 'welcome': NET.myId=msg.id; NET.mode=msg.mode; NET.bots=msg.bots; netStatus('Odaya katıldın. Ev sahibi başlatınca maç başlayacak.'); netShowLobby(); break;
     case 'deny': netStatus(msg.why,true); netLeave(true); break;
     case 'roster': NET.roster=msg.roster; NET.mode=msg.mode; NET.bots=msg.bots; netRenderLobby(); break;
-    case 'pick': if(NET.host){ const r=NET.roster.find(function(x){ return x.id===from; }); if(r){ if(msg.ac&&AIRCRAFT[msg.ac]) r.ac=msg.ac; if(msg.team&&NET.mode==='team') r.team=msg.team; netRoster(); } } break;
+    case 'pick': if(NET.host){ const r=NET.roster.find(function(x){ return x.id===from; }); if(r){ if(msg.ac&&AIRCRAFT[msg.ac]) r.ac=msg.ac; if(msg.lv!==undefined) r.lv=lvClean(msg.lv); if(msg.team&&NET.mode==='team') r.team=msg.team; netRoster(); } } break;
     case 'start': netBeginMatch(msg); break;
     case 's': if(NET.host){ msg.id=from; NET.last[from]=msg; netApplyState(msg); } break;
     case 'S': msg.list.forEach(function(st){ if(st.id!==NET.myId) netApplyState(st); }); NET.timeLeft=msg.tl; NET.wave=msg.wv||0; break;

@@ -19,7 +19,7 @@ function livBaseHex(m){
 function livNear(hex,base){ if(base==null) return false; if(hex===base) return true; const d=Math.max(Math.abs((hex>>16&255)-(base>>16&255)),Math.abs((hex>>8&255)-(base>>8&255)),Math.abs((hex&255)-(base&255))); return d<=24; }
 function livShade(orig,base){ if(base==null) return 1; const b=new THREE.Color(base), lb=b.r*0.3+b.g*0.59+b.b*0.11, c=orig.color, lc=c.r*0.3+c.g*0.59+c.b*0.11; return lb>0.01?clamp(lc/lb,0.8,1.2):1; }
 function livMaterial(id,orig){
-  const key=id+'|'+orig.uuid; let mt=LIV.mats[key]; const d=LIV.data[id]||{};
+  const key=id+'|'+(LIV.vk||'')+'|'+orig.uuid;   /* V3.17: kendi uçağım, fabrika ve öteki oyuncular ayrı boyalı malzeme */ let mt=LIV.mats[key]; const d=LIV.data[id]||{};
   if(!mt){ mt=orig.clone(); mt.userData=Object.assign({},orig.userData);
     const U={uCamoK:{value:0}, uCamo2:{value:new THREE.Color()}, uCamoS:{value:1}, uAltK:{value:0}, uAlt:{value:new THREE.Color()}}; LIV.uni.set(mt,U); mt.userData.liv=true;
     mt.onBeforeCompile=function(sh){ livPatch(sh,U); };

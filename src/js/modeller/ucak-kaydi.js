@@ -70,7 +70,7 @@ try{ const sv0=stGet('kaan-sim-aircraft'); if(sv0&&AIRCRAFT[sv0]) selectedId=sv0
 function setAircraft(id){
   const def=AIRCRAFT[id]; if(!def) return;
   if(planeGroup) scene.remove(planeGroup);
-  if(!modelCache[id]) modelCache[id]=buildModel(id);
+  if(!modelCache[id]) modelCache[id]=mplOwn(buildModel(id));
   model=modelCache[id]; planeGroup=model.group; scene.add(planeGroup);
   if(!model.tip){ const bb=new THREE.Box3().setFromObject(model.group); model.tip=[bb.max.x,(bb.min.y+bb.max.y)/2,bb.min.z+(bb.max.z-bb.min.z)*0.62]; model.tail=bb.max.z*0.85; model.ext=[(bb.max.x-bb.min.x)/2,(bb.max.z-bb.min.z)/2]; }
   CUR=def; activeId=id; lastFov=0;

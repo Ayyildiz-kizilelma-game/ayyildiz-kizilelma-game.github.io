@@ -65,7 +65,7 @@ const HCT={cache:{}, q:[], busy:false, W:240, H:120, scene:null};
 function hctKey(c){ if(c.dataset.id) return 'ac:'+c.dataset.id; if(c.dataset.heli) return 'heli:'+c.dataset.heli; if(c.dataset.v) return pickGrp+':'+c.dataset.v; return null; }
 function hctSig(key){ const p=key.split(':'); if(p[0]!=='ac') return ''; try{ return JSON.stringify([(typeof LIV!=='undefined'&&LIV.data[p[1]])||0,(typeof DS!=='undefined'&&DS.data[p[1]])||0]); }catch(e){ return ''; } }
 function hctBuild(key){ const p=key.split(':'), id=p[1];
-  if(p[0]==='ac'){ const m=buildModel(id); return {g:m.group, done:function(){ try{ untrackModel(m); }catch(e){} }}; }
+  if(p[0]==='ac'){ const m=mplOwn(buildModel(id)); return {g:m.group, done:function(){ try{ untrackModel(m); }catch(e){} }}; }
   if(p[0]==='heli'){ const m=heliBuild(id); return {g:m.g}; }
   if(p[0]==='kara'){ const m=carBuild(id); return {g:m.g}; }
   if(p[0]==='deniz'){ const sh=BOAT_KINDS[id].build(); return {g:sh.group, clip:true}; }

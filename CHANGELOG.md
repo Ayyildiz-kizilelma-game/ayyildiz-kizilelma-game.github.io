@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.17 — 2026-12-09 · Tasarımlar çok oyunculuda
+- **Boya ve simgeler yalnız senin uçağında:** önceden seçtiğin boya ve tasarım aynı türdeki bütün uçaklara gidiyordu (düşman KAAN'lar, kanat adamları, üslerde duran uçaklar). Artık yalnız senin uçağında, hangar sırasında ve şeritteki görselde; ötekiler fabrika görünüşünde.
+- **Çok oyunculuda tasarımlar görünür:** odaya girerken ve uçak seçerken boyan ve simgelerin öteki oyunculara gider; sen de onların uçaklarını kendi boya ve simgeleriyle görürsün (Akçe ile alınmış simgeler sende olmasa da görünür).
+- Gelen bilgiler denetleniyor: yalnız oyundaki boyalar, renkler, simgeler ve yerler kabul ediliyor.
+- Google Play satın alımları V3.18'e kaydı.
+
 ## V3.16 — 2026-12-09 · Boya ve tasarım buluttan geri dönmüyor
 Oyuncu bildirimi: KAAN'ın boyası değiştirilse de bir süre sonra eski boya geri geliyordu.
 - **Sebep:** hesap kaydı bulutla birleştirilirken bir uçağın boyası "kaldırılınca" (Fabrika) kayıttan siliniyordu; birleştirme silinen satırı buluttaki eski boyayla geri dolduruyordu. Tasarım simgelerinin hepsi kaldırılınca da aynısı oluyordu.

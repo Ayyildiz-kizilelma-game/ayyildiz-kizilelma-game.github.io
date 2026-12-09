@@ -180,7 +180,7 @@ function buildHangar(){
     const def=AIRCRAFT[id], x=HANGAR.cx+(i-(AC_ORDER.length-1)/2)*HANGAR.step;
     const l1=new THREE.Mesh(lg,lineMat); l1.position.set(x,gy+0.27,HANGAR.z-18); scene.add(l1);
     const l2=new THREE.Mesh(cg,lineMat); l2.position.set(x,gy+0.27,HANGAR.z-27); scene.add(l2);
-    const model=buildModel(id), g=model.group;
+    const model=mplOwn(buildModel(id)), g=model.group;
     g.position.set(x,gy+def.gearOff,HANGAR.z); g.userData.id=id; scene.add(g);
     const label=makeLabel(def.short); label.position.set(x,gy+def.gearOff+def.cam[0]*1.1+1.5,HANGAR.z); scene.add(label);
     const bb=new THREE.Box3().setFromObject(g); displays[id]={model:model,g:g,label:label,x:x,ox:(bb.min.x+bb.max.x)/2-x,oz:(bb.min.z+bb.max.z)/2-HANGAR.z,len:bb.max.z-bb.min.z};

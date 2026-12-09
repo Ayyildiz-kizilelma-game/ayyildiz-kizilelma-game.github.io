@@ -17,7 +17,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 5. **Sesli ve yazılı sohbet** (🧪 denenmeli) — Yazılı sohbet 29 Ekim'de doğrulandı. Sesli sohbet mikrofon ve gerçek bağlantı istiyor; yalnız iki gerçek cihazla denenebilir.
 6. **Google Play paketi** (🔧 iyileştirilmeli) — Kalan: Play Console hesabı ve kapalı test (12 kişi, 14 gün). Google ile girişin gerçek telefonda denenmesi.
 7. **Reklamlar ve tanıtım** (🔧 iyileştirilmeli) — Şimdilik tanıtım kartları (gelir yok). Gerçek reklam için AdMob hesabı ve kimlikleri gerekiyor; Unity sürümünde Unity Ads de seçenek.
-8. **Mağaza** (🔧 iyileştirilmeli) — V2.83: kaplama paketleri, tek boyalar, Gece Görev Paketi, Harekât Kartı ve uçağı erken açma Akçe ile alınabiliyor. Gerçek ödeme yok: satın alma V3.17 (Google Play) ile gelecek. Yönetici kendine deneme için ürün tanımlayabilir.
+8. **Mağaza** (🔧 iyileştirilmeli) — V2.83: kaplama paketleri, tek boyalar, Gece Görev Paketi, Harekât Kartı ve uçağı erken açma Akçe ile alınabiliyor. Gerçek ödeme yok: satın alma V3.18 (Google Play) ile gelecek. Yönetici kendine deneme için ürün tanımlayabilir.
 9. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
 
 ## Uçuş
@@ -130,7 +130,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 
 | Özellik | Ne yapar | Nereden | Tuş | Sürüm | Test | Durum |
 |---|---|---|---|---|---|---|
-| **Çevrimiçi oda** | Sunucusuz P2P oda (en çok 4 kişi): işbirliği, takım savaşı, herkes herkese; boş yerleri botlar doldurur. | Ana menü → Çok Oyunculu | — | V1.24 | net, net_ffa | 🧪 denenmeli |
+| **Çevrimiçi oda** | Sunucusuz P2P oda (en çok 4 kişi): işbirliği, takım savaşı, herkes herkese; boş yerleri botlar doldurur. V3.17: herkes ötekinin boyasını ve tasarım simgelerini görür; boya ve simgeler yalnız oyuncunun kendi uçağında (düşmanlar ve üslerdeki uçaklar fabrika görünüşünde). | Ana menü → Çok Oyunculu | — | V1.24 | net, net_ffa | 🧪 denenmeli |
 | **Karma çok oyunculu ve üs ele geçirme** | Uçak, araç ve gemiler aynı maçta; üs ele geçirme modu; kule görevlisi rolü. | Çok Oyunculu → mod | — | V1.83 | net_mix | 🧪 denenmeli |
 | **Sesli ve yazılı sohbet** | Bas-konuş sesli sohbet, yazılı sohbet, oyuncu çıkarma. | Çok oyunculu maçta | I bas-konuş · / sohbet | V1.62 | net, comms | 🧪 denenmeli |
 

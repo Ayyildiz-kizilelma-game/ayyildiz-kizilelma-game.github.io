@@ -23,7 +23,7 @@ function netRenderLobby(){
   $('btnNetGo').classList.toggle('hidden',!NET.host); $('netWait').classList.toggle('hidden',NET.host);
 }
 function netPick(ac,team){
-  if(NET.host){ const r=NET.roster.find(function(x){ return x.id===NET.myId; }); if(r){ if(ac) r.ac=ac; if(team) r.team=team; } netRoster(); }
+  if(NET.host){ const r=NET.roster.find(function(x){ return x.id===NET.myId; }); if(r){ if(ac) r.ac=ac; if(team) r.team=team; r.lv=lvPack(r.ac); } netRoster(); }
   else netSend(NET.hconn,{t:'pick',ac:ac,team:team});
 }
 (function(){

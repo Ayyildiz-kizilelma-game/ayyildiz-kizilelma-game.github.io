@@ -120,7 +120,7 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 
 ## Çok oyunculu
 
-- **Çevrimiçi oda:** Sunucusuz P2P oda (en çok 4 kişi): işbirliği, takım savaşı, herkes herkese; boş yerleri botlar doldurur. *Nereden:* Ana menü → Çok Oyunculu.
+- **Çevrimiçi oda:** Sunucusuz P2P oda (en çok 4 kişi): işbirliği, takım savaşı, herkes herkese; boş yerleri botlar doldurur. V3.17: herkes ötekinin boyasını ve tasarım simgelerini görür; boya ve simgeler yalnız oyuncunun kendi uçağında (düşmanlar ve üslerdeki uçaklar fabrika görünüşünde). *Nereden:* Ana menü → Çok Oyunculu.
 - **Karma çok oyunculu ve üs ele geçirme:** Uçak, araç ve gemiler aynı maçta; üs ele geçirme modu; kule görevlisi rolü. *Nereden:* Çok Oyunculu → mod.
 - **Sesli ve yazılı sohbet:** Bas-konuş sesli sohbet, yazılı sohbet, oyuncu çıkarma. *Nereden:* Çok oyunculu maçta. *Tuş:* I bas-konuş · / sohbet.
 
