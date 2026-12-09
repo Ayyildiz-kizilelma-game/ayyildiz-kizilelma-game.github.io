@@ -1,6 +1,15 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.19 — 2026-12-09 · Hangar düzenleme modu
+Oyuncu bildirimi: hangarın sol panelindeki Boya / Ayrıntı / Silah penceresi çok küçüktü, her şeye erişmek zordu. Oyuncu iki tasarımın birleşimini seçti; bu sürüm birinci adım.
+- **Düzenleme modu:** Boya ya da Silah sekmesi açılınca alttaki araç şeridi ve sınıf filtresi gizleniyor; panel ekranın yarısına genişliyor ve tam boy oluyor. Uçak sağ yarıda, değişiklikler canlı görünüyor.
+- **Bitti:** sağ alttaki Bitti düğmesi Ayrıntı'ya ve normal görünüme döndürüyor.
+- **Boya alt sekmeleri:** Boya sekmesinin içi Boya · Tasarım · Serbest diye ayrıldı; uzun kaydırma bitti. Son seçtiğin alt sekme hatırlanıyor.
+- Boya, simge ve renk düğmeleri büyüdü; parmakla dokunmak kolaylaştı.
+- Sırada: Tasarım ve Serbest için ayrı tam ekran atölye (V3.20).
+- Google Play satın alımları V3.21'e kaydı.
+
 ## V3.18 — 2026-12-09 · Serbest simge
 Oyuncunun seçtiği yolun ikinci adımı: önce hazır yerler (V3.08), şimdi serbest yerleştirme.
 - **Serbest simge:** Hangar → Boya → Tasarım'ın altında "Serbest". Simgeyi ve rengini seç, "Uçağa yerleştir"e bas, sonra hangarda uçağın üstünde istediğin yere dokun.

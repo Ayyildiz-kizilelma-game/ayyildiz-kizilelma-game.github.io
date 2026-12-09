@@ -53,7 +53,8 @@ function hcFree(){ const W=window.innerWidth||1, Hh=window.innerHeight||1; let x
   const p=HC.open&&$('hcPanel'), bar=document.querySelector&&document.querySelector('#hangarUI .dock2');
   if(p&&p.getBoundingClientRect){ const r=p.getBoundingClientRect(); if(r.width>0&&r.right<W*0.6) x0=r.right; }
   if(bar&&bar.getBoundingClientRect){ const r=bar.getBoundingClientRect(); if(r.height>0&&r.top>Hh*0.4) y1=r.top; }
-  return {nx:((x0+W)/2)/W*2-1, ny:1-(y1/2)/Hh*2}; }
+  const y0=Math.min(90,Hh*0.16);   /* sol üst düğmeler ve başlık: araç onların altında ortalansın */
+  return {nx:((x0+W)/2)/W*2-1, ny:1-((y0+y1)/2)/Hh*2}; }
 menuCam=HOOK.wrap('menuCam','ekran/hangar-c#_hcCam',function(next){ return function(dt){ const r=next.apply(this,arguments);
   if(!HC.built||state!=='menu'||menuMode!=='hangar') return r;
   try{ const f=hcFree(), t=Math.tan(camera.fov*D2R/2); camera.rotateY(Math.atan(f.nx*t*camera.aspect)); camera.rotateX(-Math.atan(f.ny*t)); camera.updateMatrixWorld(); }catch(e){}
@@ -114,3 +115,26 @@ menuCam=HOOK.wrap('menuCam','ekran/hangar-c#_hcJump',function(next){ return func
   if(state==='menu'&&menuMode==='hangar'){ const g=(typeof VSEL!=='undefined'&&VSEL)?VSEL.g:((typeof HSEL!=='undefined'&&HSEL)?'heli':'hava');
     if(HC.lastG&&g!==HC.lastG){ MENUV.init=false; try{ hcFade(); }catch(e){} } HC.lastG=g; } else HC.lastG=null;
   return next.apply(this,arguments); }; },menuCam);
+/* V3.19 — düzenleme modu (P1, oyuncu seçimi): Boya ya da Silah açılınca alt şerit ve sınıf filtresi gizlenir, panel
+   ekranın yarısına genişler ve tam boy olur; uçak sağ yarıda canlı görünür. "Bitti" Ayrıntı'ya döner.
+   Boya sekmesinin içi üç alt sekme: Boya · Tasarım · Serbest. */
+HC.sub=(function(){ try{ return stGet('ayy-hc-sub')||'boya'; }catch(e){ return 'boya'; } })();
+function hcEdit(on){ const H=$('hangarUI'); if(!H||!H.classList) return; on=!!on&&HC.built; HC.edit=on; H.classList.toggle('hcedit',on);
+  let d=$('hcDone'); if(on&&!d&&typeof document.createElement==='function'){ d=document.createElement('button'); d.type='button'; d.id='hcDone'; d.className='hcdone ui';
+    d.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>Bitti';
+    d.addEventListener('click',function(){ hdrOpen('det'); }); H.appendChild(d); } }
+hdrOpen=HOOK.wrap('hdrOpen','ekran/hangar-c#_hcEdit',function(next){ return function(k){ const r=next.apply(this,arguments);
+  try{ if(HC.built) hcEdit(HDR.open==='paint'||HDR.open==='wpn'); if(HDR.open==='paint') hcSub(HC.sub); }catch(e){} return r; }; },hdrOpen);
+const HC_SUBS=[['boya','Boya'],['tas','Tasarım'],['ser','Serbest']];
+function hcSub(s){ const el=$('hPaint'); if(!el||!el.classList) return; if(!HC_SUBS.some(function(x){ return x[0]===s; })) s='boya'; HC.sub=s; try{ stSet('ayy-hc-sub',s); }catch(e){}
+  HC_SUBS.forEach(function(x){ el.classList.toggle('sub-'+x[0],x[0]===s); });
+  Array.prototype.forEach.call(el.querySelectorAll('.hcsub button'),function(b){ const on=b.dataset.sub===s; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); }); }
+function hcSubBar(){ const el=$('hPaint'); if(!el||!el.querySelector||typeof document.createElement!=='function') return; let bar=el.querySelector('.hcsub');
+  const hasDs=!!el.querySelector('.dsw .dsrow'), hasF=!!el.querySelector('.dsf');
+  if(!bar){ bar=document.createElement('div'); bar.className='hcsub'; bar.setAttribute('role','tablist'); bar.setAttribute('aria-label','Boya bölümü');
+    bar.innerHTML=HC_SUBS.map(function(x){ return '<button type="button" role="tab" data-sub="'+x[0]+'">'+x[1]+'</button>'; }).join('');
+    bar.addEventListener('click',function(e){ const b=e.target.closest('button[data-sub]'); if(b) hcSub(b.dataset.sub); }); }
+  el.insertBefore(bar,el.firstChild);
+  Array.prototype.forEach.call(bar.querySelectorAll('button'),function(b){ b.hidden=(b.dataset.sub==='tas'&&!hasDs)||(b.dataset.sub==='ser'&&!hasF); });
+  if((HC.sub==='tas'&&!hasDs)||(HC.sub==='ser'&&!hasF)) HC.sub='boya'; hcSub(HC.sub); }
+paintUI=HOOK.wrap('paintUI','ekran/hangar-c#_hcSub',function(next){ return function(){ const r=next.apply(this,arguments); try{ if(HC.built) hcSubBar(); }catch(e){ console.warn('boya alt sekme: '+(e&&e.message)); } return r; }; },paintUI);

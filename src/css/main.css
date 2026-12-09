@@ -1525,3 +1525,34 @@ html.padf .modal :focus{ outline:2px solid var(--hud,#b8ecff)!important; outline
 #hPaint .dsf .dfdel{ color:#ff8a8a; }
 @keyframes dfpulse{ 50%{ box-shadow:0 0 0 4px rgba(211,19,33,.35); } }
 @media (prefers-reduced-motion:reduce){ #hPaint .dsf .dfgo.on{ animation:none; } }
+/* ===== V3.19 — düzenleme modu (P1) ve Boya alt sekmeleri ===== */
+#hangarUI.hc.hcedit{ --hcpw:clamp(360px,48vw,620px); }
+#hangarUI.hc.hcedit .dock2,#hangarUI.hc.hcedit .hcpanel .clsrow,#hangarUI.hc.hcedit .hcpanel .hcextra{ display:none !important; }
+#hangarUI.hc.hcedit .hcpanel{ bottom:max(12px,env(safe-area-inset-bottom)); background:rgba(8,13,20,.92); }
+#hangarUI.hc.hcedit .hcpanel .hbtns .hb{ min-height:40px; font-size:14px; font-weight:700; }
+#hangarUI.hc .hcdone{ display:none; }
+#hangarUI.hc.hcedit .hcdone{ position:absolute; right:max(16px,env(safe-area-inset-right)); bottom:max(14px,env(safe-area-inset-bottom)); height:46px; padding:0 20px; border:0; border-radius:12px;
+  background:#d31321; color:#fff; font:700 15px "Chakra Petch",system-ui,sans-serif; display:inline-flex; align-items:center; gap:8px; pointer-events:auto; cursor:pointer; z-index:3; box-shadow:0 6px 18px rgba(0,0,0,.35); }
+#hangarUI.hc .hcdone svg{ width:16px; height:16px; }
+#hangarUI.hc.hcclosed .hcdone{ display:none; }
+/* alt sekmeler */
+#hPaint .hcsub{ display:flex; gap:6px; margin:0 0 10px; position:sticky; top:0; z-index:1; padding:2px 0 6px; background:rgba(8,13,20,.96); }
+#hPaint .hcsub button{ flex:1; min-height:38px; border-radius:999px; border:1px solid rgba(255,255,255,.16); background:transparent; color:#c6d3df; font:600 13px Inter,system-ui,sans-serif; cursor:pointer; }
+#hPaint .hcsub button.on{ background:rgba(255,178,90,.16); border-color:#ffb25a; color:#ffd9a8; }
+#hPaint .hcsub button[hidden]{ display:none; }
+#hPaint.sub-boya .dsw{ display:none !important; }
+#hPaint.sub-tas > :not(.hcsub):not(.dsw),#hPaint.sub-ser > :not(.hcsub):not(.dsw){ display:none !important; }
+#hPaint.sub-tas .dsw .dsf{ display:none !important; }
+#hPaint.sub-ser .dsw > :not(.dsf){ display:none !important; }
+#hPaint.sub-ser .dsf{ margin-top:0; padding-top:0; border-top:0; }
+/* düzenleme modunda büyük dokunma alanları */
+#hangarUI.hc.hcedit #hPaint .pchips{ display:grid; grid-template-columns:repeat(auto-fill,minmax(84px,1fr)); gap:8px; }
+#hangarUI.hc.hcedit #hPaint .pchips button{ min-height:76px; }
+#hangarUI.hc.hcedit #hPaint .dsrow{ gap:6px; }
+#hangarUI.hc.hcedit #hPaint .dsrow.dsic{ display:grid; grid-template-columns:repeat(auto-fill,minmax(54px,1fr)); }
+#hangarUI.hc.hcedit #hPaint .dsrow.dsic button{ min-height:52px; }
+#hangarUI.hc.hcedit #hPaint .dsrow button{ min-height:40px; min-width:40px; }
+#hangarUI.hc.hcedit #hPaint .dsrow button.sw{ width:36px; height:36px; min-width:36px; min-height:36px; }
+#hangarUI.hc.hcedit #hPaint .dsf .dfgo{ min-height:48px; font-size:14px; }
+#hangarUI.hc.hcedit #hWpn button,#hangarUI.hc.hcedit #hWpn .row{ min-height:44px; }
+@media (max-width:600px){ #hangarUI.hc.hcedit .hcpanel{ max-height:58vh; } #hangarUI.hc.hcedit .hcdone{ bottom:auto; top:calc(var(--hctop) + 50px); } }
