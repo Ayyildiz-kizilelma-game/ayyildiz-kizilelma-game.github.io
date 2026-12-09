@@ -17,10 +17,11 @@ function lockedAt(need){ if(typeof accIsAdmin==='function'&&accIsAdmin()) return
 applyLivery=HOOK.wrap('applyLivery','ag/kariyer-ilerleme#_pLiv',function(_pLiv){ return function(m){ const id=m&&m.acId, P=id&&PAINT[id]&&PSCHEMES.find(function(s){ return s.id===PAINT[id]; }); if(P&&P.liv){ LIV.data[id]=P.liv; } return _pLiv(m); }; },applyLivery);
 function paintSet(id,sid){ const P=PSCHEMES.find(function(s){ return s.id===sid; }); if(!P) return; if(lockedAt(P.r)){ toast('🔒 '+P.n+' boyası '+rankName(P.r)+' rütbesinde açılır','#ffc24a'); return; }
   if(sid==='std'){ delete PAINT[id]; delete LIV.data[id]; } else { PAINT[id]=sid; LIV.data[id]=P.liv; }
+  try{ if(typeof livSave==='function') livSave(); }catch(e){}   /* V3.15: Kütüphane'nin eski kaydı ('ayy-livery') da güncellensin: Fabrika seçilince eski boya yeniden açılışta geri gelmesin */
   try{ stSet('ayy-paint',JSON.stringify(PAINT)); }catch(e){} liveryRefresh(id); paintUI(); toast('Boya: '+P.n,'#7dffb0'); }
 function paintUI(){ const el=$('hPaint'); if(!el) return; if(HSEL||!AIRCRAFT[selectedId]){ el.classList.add('hidden'); return; } el.classList.remove('hidden');
-  const cur=PAINT[selectedId]||'std', skin=!!(MODELS.skins&&MODELS.skins[selectedId]);
-  el.innerHTML='<p class="hmh">BOYA'+(skin?' <small>(içe aktarılmış modelde geçerli değil)</small>':'')+'</p><div class="pchips">'+PSCHEMES.map(function(P){ const lk=lockedAt(P.r);
+  const LD=LIV.data[selectedId], cur=PAINT[selectedId]||(LD&&(LD.color||LD.camo)?'ozel':'std'), skin=!!(MODELS.skins&&MODELS.skins[selectedId]);
+  el.innerHTML='<p class="hmh">BOYA'+(skin?' <small>(içe aktarılmış modelde geçerli değil)</small>':'')+'</p><div class="pchips">'+(cur==='ozel'?'<button type="button" class="on" title="Model kütüphanesinde verilen boya · kaldırmak için Fabrika"><i style="background:'+(LD.color||'#888')+'"></i><span>Özel</span></button>':'')+PSCHEMES.map(function(P){ const lk=lockedAt(P.r);
     return '<button type="button" data-p="'+P.id+'" class="'+(cur===P.id?'on':'')+(lk?' lock':'')+'" title="'+P.n+(lk?' · '+rankName(P.r):'')+'"><i style="background:'+P.sw+(P.liv&&P.liv.camo2?';box-shadow:inset -6px -6px 0 '+P.liv.camo2:'')+'"></i><span>'+P.n+(lk?' 🔒':'')+'</span></button>'; }).join('')+'</div>'; }
 (function(){ const el=$('hPaint'); if(el) el.addEventListener('click',function(e){ const b=e.target.closest('button[data-p]'); if(b) paintSet(selectedId,b.dataset.p); }); })();
 refreshHangarUI=HOOK.wrap('refreshHangarUI','ag/kariyer-ilerleme#_pRefresh',function(_pRefresh){ return function(){ _pRefresh(); paintUI(); }; },refreshHangarUI);

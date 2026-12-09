@@ -1513,3 +1513,8 @@ html.padf .modal :focus{ outline:2px solid var(--hud,#b8ecff)!important; outline
 #hangarUI .strip .chip.hcimg svg{ display:none; }
 #hangarUI .strip .chip.hcimg span,#hangarUI .strip .chip.hcimg small{ position:relative; text-shadow:0 1px 3px rgba(0,0,0,.8); }
 #hangarUI.hc{ --hcbar:clamp(64px,14vh,88px); }
+/* V3.15 — Hava/Deniz/Kara geçişinde kısa karartma */
+#hangarUI .hcfade{ position:absolute; inset:0; background:#060b14; opacity:0; pointer-events:none; z-index:1; }
+#hangarUI .hcfade.go{ animation:hcfade .45s ease-out; }
+@keyframes hcfade{ 0%{ opacity:1; } 100%{ opacity:0; } }
+@media (prefers-reduced-motion:reduce){ #hangarUI .hcfade.go{ animation-duration:.01s; } }

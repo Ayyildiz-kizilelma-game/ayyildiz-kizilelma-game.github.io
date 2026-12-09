@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.15 — 2026-12-09 · Hangar geçişi ve boya düzeltmeleri
+Oyuncu bildirimi: Hava, Deniz ve Kara arasında geçerken kamera üsler arasında uzun yol uçuyordu; boya ve simgeler seçili görünmediği hâlde uçakta kalıyordu.
+- **Geçiş:** Hava / Deniz / Kara düğmesine basınca kamera artık üsler arasında uçmuyor; kısa bir karartmayla doğrudan yeni araca geçiyor.
+- **Boya:** model kütüphanesinden verilmiş eski bir boya, Boya sekmesinde "Fabrika" seçili görünürken uçakta kalıyordu. Artık böyle bir boya "Özel" olarak seçili görünüyor; Fabrika'ya basınca tamamen siliniyor ve oyun yeniden açılınca geri gelmiyor.
+- **Şerit görseli:** boya ya da simge değişince alttaki şeritteki uçak görseli de hemen yenileniyor (önce eski boyalı/simgeli görsel kalıyordu).
+- Google Play satın alımları V3.16'ya kaydı.
+
 ## V3.14 — 2026-12-09 · Hangar şeridinde araç görselleri
 Oyuncu isteği: hangarın altındaki seçim şeridinde uçak simgesi yerine uçağın görseli olsun.
 - **Gerçek görseller:** şeritteki her uçak, helikopter, kara ve deniz aracı artık kendi 3B modelinin küçük görseliyle görünüyor.

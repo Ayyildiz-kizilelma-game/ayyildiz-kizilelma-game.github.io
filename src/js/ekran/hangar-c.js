@@ -104,3 +104,13 @@ function hctPump(){ if(HCT.busy||!HCT.q.length) return; HCT.busy=true;
     try{ const url=hctRender(key); HCT.cache[key]=url?{sig:sig,url:url}:{sig:sig,fail:true}; }catch(e){ HCT.cache[key]={sig:sig,fail:true}; console.warn('araç görseli '+key+': '+e.message); }
     hctApply(); },70); }
 buildPicker=HOOK.wrap('buildPicker','ekran/hangar-c#_hctPick',function(next){ return function(){ const r=next.apply(this,arguments); try{ if(typeof document.createElement==='function'&&typeof renderer!=='undefined'&&renderer.domElement&&renderer.domElement.getContext) hctApply(); }catch(e){} return r; }; },buildPicker);
+/* V3.15: boya ya da tasarım değişince şeritteki görsel de hemen yenilensin */
+liveryRefresh=HOOK.wrap('liveryRefresh','ekran/hangar-c#_hctLiv',function(next){ return function(){ const r=next.apply(this,arguments); try{ if(state==='menu'&&menuMode==='hangar'&&typeof renderer!=='undefined'&&renderer.domElement&&renderer.domElement.getContext) setTimeout(hctApply,0); }catch(e){} return r; }; },liveryRefresh);
+/* V3.15: Hava / Deniz / Kara arasında kamera binlerce metre uçmasın: kısa bir karartmayla doğrudan yeni yere geçer */
+function hcFade(){ const H=$('hangarUI'); if(!H||typeof document.createElement!=='function'||typeof H.appendChild!=='function') return; let f=$('hcFade');
+  if(!f){ f=document.createElement('div'); f.id='hcFade'; f.className='hcfade'; f.setAttribute('aria-hidden','true'); H.appendChild(f); }
+  f.classList.remove('go'); void f.offsetWidth; f.classList.add('go'); }
+menuCam=HOOK.wrap('menuCam','ekran/hangar-c#_hcJump',function(next){ return function(dt){
+  if(state==='menu'&&menuMode==='hangar'){ const g=(typeof VSEL!=='undefined'&&VSEL)?VSEL.g:((typeof HSEL!=='undefined'&&HSEL)?'heli':'hava');
+    if(HC.lastG&&g!==HC.lastG){ MENUV.init=false; try{ hcFade(); }catch(e){} } HC.lastG=g; } else HC.lastG=null;
+  return next.apply(this,arguments); }; },menuCam);
