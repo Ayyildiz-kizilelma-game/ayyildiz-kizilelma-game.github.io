@@ -3,7 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="V3.06">
+<meta name="game-version" content="V3.07">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ay Yıldız: Hedef Kızıl Elma</title>
 <meta name="theme-color" content="#a10d1c">
@@ -6413,7 +6413,7 @@ return out; };
  
 (function(){ if(typeof window==='undefined'||!window.addEventListener) return; ['keydown','keyup'].forEach(function(t){ [true,false].forEach(function(cap){ const key=t+(cap?':c':':b');
 INPUT.h[key]=INPUT.h[key]||[]; INPUT.real[key]=function(e){ INPUT.dispatch(key,e); }; window.addEventListener(t,INPUT.real[key],cap); }); }); })();
-const GAME_VERSION='V3.06', GAME_DATE='2026-12-08';
+const GAME_VERSION='V3.07', GAME_DATE='2026-12-09';
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
 const D2R = Math.PI/180, R2D = 180/Math.PI;
@@ -15470,7 +15470,7 @@ function libSetBg(i){ LIB.bg=i; const b=LIB_BGS[i]; LIB.scene.background=LIB.bgT
 function libOrbit(dx,dy){ LIB.yaw-=dx*0.007; LIB.pitch=clamp(LIB.pitch+dy*0.005,-0.15,1.45); LIB.idle=0; }
 function libZoom(f){ LIB.dist=clamp(LIB.dist*f,LIB.dist0*0.25,LIB.dist0*3); LIB.idle=0; }
  
-const LIV={data:{}, base:{}, mats:{}};
+const LIV={data:{}, base:{}, mats:{}, uni:new WeakMap()};    
 try{ LIV.data=JSON.parse(stGet('ayy-livery')||'{}')||{}; }catch(e){ LIV.data={}; }
 function livSave(){ try{ stSet('ayy-livery',JSON.stringify(LIV.data)); }catch(e){} }
 const LIV_COLORS=['#c3c9ce','#8e979f','#5d6670','#2f363d','#c9b48a','#6f7a52','#3f5a78','#e9ecef'];
@@ -15478,17 +15478,30 @@ function meshArea(g){ const p=g.attributes.position, ix=g.index, a=new THREE.Vec
 for(let i=0;i<n;i+=3){ const i0=ix?ix.getX(i):i, i1=ix?ix.getX(i+1):i+1, i2=ix?ix.getX(i+2):i+2; a.fromBufferAttribute(p,i0); b.fromBufferAttribute(p,i1); c.fromBufferAttribute(p,i2); s+=b.sub(a).cross(c.sub(a)).length()*0.5; } return s; }
  
 function livBaseHex(m){
-const id=m.acId; if(LIV.base[id]!=null) return LIV.base[id];
-const area={}; m.group.traverse(function(o){ if(!o.isMesh) return; const mt=o.userData.liv0||o.material; if(!mt||Array.isArray(mt)||!mt.color||mt.transparent||mt.isMeshBasicMaterial) return;
+const id=m.acId; if(LIV.base[id]!=null) return (livBaseHex.last=LIV.base[id]);
+const area={}; m.group.traverse(function(o){ if(!o.isMesh) return; const mt=o.userData.liv0||o.userData.gp0||o.material; if(!mt||Array.isArray(mt)||!mt.color||mt.transparent||mt.isMeshBasicMaterial) return;
 if(m.gear&&isChildOf(o,m.gear)) return; const k=mt.color.getHex(); o.scale; area[k]=(area[k]||0)+meshArea(o.geometry)*o.scale.x*o.scale.z; });
 let best=null, bv=0; for(const k in area) if(area[k]>bv){ bv=area[k]; best=+k; }
-LIV.base[id]=best; return best;
+LIV.base[id]=best; return (livBaseHex.last=best);
 }
+function livNear(hex,base){ if(base==null) return false; if(hex===base) return true; const d=Math.max(Math.abs((hex>>16&255)-(base>>16&255)),Math.abs((hex>>8&255)-(base>>8&255)),Math.abs((hex&255)-(base&255))); return d<=24; }
+function livShade(orig,base){ if(base==null) return 1; const b=new THREE.Color(base), lb=b.r*0.3+b.g*0.59+b.b*0.11, c=orig.color, lc=c.r*0.3+c.g*0.59+c.b*0.11; return lb>0.01?clamp(lc/lb,0.8,1.2):1; }
 function livMaterial(id,orig){
 const key=id+'|'+orig.uuid; let mt=LIV.mats[key]; const d=LIV.data[id]||{};
 if(!mt){ mt=orig.clone(); mt.userData=Object.assign({},orig.userData);
-const U={uCamoK:{value:0}, uCamo2:{value:new THREE.Color()}, uCamoS:{value:1}}; mt.userData.livU=U;
-mt.onBeforeCompile=function(sh){ Object.assign(sh.uniforms,U);
+const U={uCamoK:{value:0}, uCamo2:{value:new THREE.Color()}, uCamoS:{value:1}}; LIV.uni.set(mt,U); mt.userData.liv=true;
+mt.onBeforeCompile=function(sh){ livPatch(sh,U); };
+mt.customProgramCacheKey=function(){ return 'ayy-livery'; };
+LIV.mats[key]=mt;
+}
+mt.color.copy(d.color?new THREE.Color(d.color).multiplyScalar(livShade(orig,livBaseHex.last)):orig.color);
+if('roughness' in mt) mt.roughness=d.gloss!=null?clamp(0.85-d.gloss*0.7,0.12,0.9):orig.roughness;
+if('metalness' in mt) mt.metalness=d.gloss!=null?clamp(0.1+d.gloss*0.35,0,0.5):orig.metalness;
+const U=LIV.uni.get(mt); U.uCamoK.value=d.camo||0; U.uCamo2.value.set(d.camo2||'#5d6670'); U.uCamoS.value=d.camoS||1;
+return mt;
+}
+ 
+function livPatch(sh,U){ Object.assign(sh.uniforms,U);
 sh.vertexShader='varying vec3 vLivP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vLivP=position;');
 sh.fragmentShader='varying vec3 vLivP; uniform float uCamoK; uniform vec3 uCamo2; uniform float uCamoS;\n'+
 'float lvh(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }\n'+
@@ -15499,22 +15512,18 @@ sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n'+
 '  else if(uCamoK<2.5){ vec2 c=floor(q*2.2); float n=lvh(c)*0.5+lvn(c*0.21)*0.5; k=step(0.52,n); }'+
 '  else { float n=sin((q.x*0.9+q.y*0.55+lvn(q*0.5)*2.2)*1.6); k=smoothstep(0.15,0.25,n); }'+
 '  diffuseColor.rgb=mix(diffuseColor.rgb,uCamo2,k); }');
-};
-mt.customProgramCacheKey=function(){ return 'ayy-livery'; };
-LIV.mats[key]=mt;
-}
-mt.color.copy(d.color?new THREE.Color(d.color):orig.color);
-if('roughness' in mt) mt.roughness=d.gloss!=null?clamp(0.85-d.gloss*0.7,0.12,0.9):orig.roughness;
-if('metalness' in mt) mt.metalness=d.gloss!=null?clamp(0.1+d.gloss*0.35,0,0.5):orig.metalness;
-const U=mt.userData.livU; U.uCamoK.value=d.camo||0; U.uCamo2.value.set(d.camo2||'#5d6670'); U.uCamoS.value=d.camoS||1;
-return mt;
 }
 function applyLivery(m){
 if(!m||!m.group||!m.acId) return; const id=m.acId, d=LIV.data[id], base=livBaseHex(m);
-m.group.traverse(function(o){ if(!o.isMesh) return; const orig=o.userData.liv0||o.material; if(!orig||Array.isArray(orig)||!orig.color) return;
+m.group.traverse(function(o){ if(!o.isMesh||o.userData.bakedMesh) return; const gp=o.userData.gp0, cur=gp||o.material, orig=o.userData.liv0||cur; if(!orig||Array.isArray(orig)||!orig.color) return;
 if(m.skin&&isChildOf(o,m.skin)) return;
-if(!d||orig.color.getHex()!==base||(m.gear&&isChildOf(o,m.gear))){ if(o.userData.liv0){ o.material=o.userData.liv0; delete o.userData.liv0; } return; }
-o.userData.liv0=orig; o.material=livMaterial(id,orig); });
+let want=orig;
+const own=function(k){ return Object.prototype.hasOwnProperty.call(orig,k); }, hx=orig.color.getHex();
+ 
+if(!(!d||!livNear(hx,base)||(hx!==base&&(own('onBeforeCompile')||own('customProgramCacheKey')||orig.emissiveMap||(orig.emissive&&orig.emissive.getHex()!==0)))||orig.transparent||orig.isMeshBasicMaterial||(m.gear&&isChildOf(o,m.gear)))){ o.userData.liv0=orig; want=livMaterial(id,orig); }
+else if(o.userData.liv0) delete o.userData.liv0;
+if(gp){ if(gp!==want){ o.material=want; delete o.userData.gp0; } }
+else if(o.material!==want) o.material=want; });
 }
 function liveryRefresh(id){ (MODELS.inst[id]||[]).forEach(applyLivery); if(LIB.inst&&LIB.inst.acId===id) applyLivery(LIB.inst); }
 function livSet(id,patch){ const d=Object.assign({},LIV.data[id]||{},patch); LIV.data[id]=d; livSave(); liveryRefresh(id); libRefreshLook(); libRenderList(); }
@@ -19789,7 +19798,7 @@ const r=bs.radius*o.matrixWorld.getMaxScaleOnAxis(); if(r>2500) return false; o.
 return true; }
 function mrgMatKey(m){ const c=function(x){ return x&&x.getHexString?x.getHexString():''; }; return [m.type,c(m.color),c(m.emissive),m.map?m.map.uuid:'',m.emissiveMap?m.emissiveMap.uuid:'',m.vertexColors?1:0,m.flatShading?1:0,m.side,m.alphaTest||0,m.fog?1:0,m.polygonOffset?(m.polygonOffsetFactor+':'+m.polygonOffsetUnits):'',m.shininess||'',m.emissiveIntensity==null?'':m.emissiveIntensity,m.opacity].join(':'); }
  
-function mrgVC(m){ return !m.map&&!m.emissiveMap&&!m.alphaMap&&!m.normalMap&&(m.isMeshLambertMaterial||m.isMeshPhongMaterial||m.isMeshStandardMaterial); }
+function mrgVC(m){ return !Object.prototype.hasOwnProperty.call(m,'onBeforeCompile')&&!m.map&&!m.emissiveMap&&!m.alphaMap&&!m.normalMap&&(m.isMeshLambertMaterial||m.isMeshPhongMaterial||m.isMeshStandardMaterial); }
  
 function mrgMatSig(m){ const c=m.color, e=m.emissive; return (c?c.r*7.13+c.g*13.37+c.b*29.71:0)+(e?e.r*37.91+e.g*53.17+e.b*71.39:0)+(m.opacity==null?1:m.opacity)*97.73+(m.emissiveIntensity==null?0:m.emissiveIntensity)*113.9+(m.map?m.map.id*0.0013:0)+(m.emissiveMap?m.emissiveMap.id*0.0007:0)+(m.side||0)*0.31+(m.alphaTest||0)*3.7+(m.shininess||0)*0.011; }
 function mrgGroupKey(m){ if(!mrgVC(m)) return mrgMatKey(m); const c=function(x){ return x&&x.getHexString?x.getHexString():''; }; return ['VC',m.type,c(m.emissive),m.flatShading?1:0,m.side,m.fog?1:0,m.polygonOffset?(m.polygonOffsetFactor+':'+m.polygonOffsetUnits):'',m.shininess||'',m.roughness==null?'':m.roughness,m.metalness==null?'':m.metalness].join(':'); }
@@ -21859,19 +21868,26 @@ if(planeGroup) planeGroup.traverse(function(o){ if(o.isMesh&&o.userData.gp0){ (A
 if(GVP.water&&GVP.on){ GVP.water.envMap=gvWaterEnv(); GVP.water.needsUpdate=true; }
 }catch(e){ gvWarn('yansıma',e); } }
  
-function gvSkinMat(m,P){
+function gvSkinMat(m,P,tex){
 if(!m||m.userData.gp2||m.isMeshBasicMaterial||m.isShaderMaterial||m.isPointsMaterial||m.isSpriteMaterial||m.isLineBasicMaterial) return null;
 if(m.userData.glow||m.blending===THREE.AdditiveBlending) return null;
 if(m.emissive&&(m.emissive.r+m.emissive.g+m.emissive.b)>0.3) return null;
-const c0=GVP.mats.get(m); if(c0) return c0;
+const LU=(typeof LIV!=='undefined'&&LIV.uni.get(m))||null;
+const c0=GVP.mats.get(m); if(c0){ if(LU&&m.color) c0.color.copy(m.color); return c0; }
+tex=tex||!!(m.normalMap||m.roughnessMap||m.metalnessMap||m.aoMap);
 const cam=(m.transparent&&m.opacity<0.95); const c=m.color?m.color.clone():new THREE.Color(1,1,1); const lum=c.r*0.3+c.g*0.55+c.b*0.15;
 const s=new THREE.MeshStandardMaterial({color:c,map:m.map||null,vertexColors:!!m.vertexColors,transparent:m.transparent,opacity:m.opacity,side:m.side,
 emissive:m.emissive?m.emissive.clone():new THREE.Color(0),emissiveMap:m.emissiveMap||null,emissiveIntensity:m.emissiveIntensity||1,alphaTest:m.alphaTest||0,
 polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits,depthWrite:m.depthWrite,flatShading:!!m.flatShading});
 s.envMap=GVP.env; s.userData.gp2=true; s.name=(m.name||'')+'·gp';
+['normalMap','roughnessMap','metalnessMap','aoMap','bumpMap','alphaMap','lightMap'].forEach(function(k){ if(m[k]) s[k]=m[k]; });
+if(m.normalScale) s.normalScale.copy(m.normalScale); if(m.aoMapIntensity!=null) s.aoMapIntensity=m.aoMapIntensity; if(m.bumpScale!=null) s.bumpScale=m.bumpScale;
+if(tex&&!cam){ s.metalness=m.metalness!=null?m.metalness:0.3; s.roughness=m.roughness!=null?m.roughness:0.5; s.envMapIntensity=1.2;
+if(LU){ s.onBeforeCompile=function(sh){ livPatch(sh,LU); }; s.customProgramCacheKey=function(){ return 'gp2tex+liv'; }; }
+GVP.mats.set(m,s); return s; }
 if(cam){ s.metalness=0.2; s.roughness=0.03; s.envMapIntensity=2.6; s.color.setRGB(0.62,0.52,0.25); s.opacity=Math.max(0.55,m.opacity); }
 else { s.metalness=lum>0.7?0.25:0.38; s.roughness=0.4; s.envMapIntensity=1.7;
-s.onBeforeCompile=function(sh){ sh.uniforms.uInv=GVP.inv; sh.uniforms.uP={value:P};
+s.onBeforeCompile=function(sh){ if(LU) livPatch(sh,LU); sh.uniforms.uInv=GVP.inv; sh.uniforms.uP={value:P};
 sh.vertexShader='uniform mat4 uInv; varying vec3 vOp; varying vec3 vOn;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vec4 gq=modelMatrix*vec4(transformed,1.0); vOp=(uInv*gq).xyz; vOn=normalize(mat3(uInv)*(mat3(modelMatrix)*objectNormal));');
 sh.fragmentShader='uniform float uP; varying vec3 vOp; varying vec3 vOn; float gMask; float gGrime;\n'+GV_N3+
 'vec2 glines(vec2 q, vec2 cell){ vec2 g=q/cell; float sh=0.5*step(0.5,fract(floor(g.y)*0.5)); vec2 f=abs(fract(g+vec2(sh,0.0))-0.5); vec2 w=fwidth(g)*1.2+0.004; vec2 l=vec2(1.0)-smoothstep(vec2(0.5)-w,vec2(0.5),f); return vec2(max(l.x,l.y), gh21(floor(g+vec2(sh,0.0)))); }\n'+
@@ -21879,13 +21895,14 @@ sh.fragmentShader='uniform float uP; varying vec3 vOp; varying vec3 vOn; float g
 sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n vec3 an=abs(normalize(vOn)); vec3 tw=pow(an,vec3(4.0)); tw/=dot(tw,vec3(1.0)); vec2 cl=vec2(uP*1.3,uP);\n vec2 lx=glines(vOp.zy,cl), ly=glines(vOp.xz,cl.yx), lz=glines(vOp.xy,cl);\n float ln=lx.x*tw.x+ly.x*tw.y+lz.x*tw.z; float pid=lx.y*tw.x+ly.y*tw.y+lz.y*tw.z;\n float rv=grivets(vOp.zy,cl)*tw.x+grivets(vOp.xz,cl.yx)*tw.y+grivets(vOp.xy,cl)*tw.z;\n float n1=gfbm(vOp.xz*0.9+vOp.y*0.3), n2=gfbm(vec2(vOp.x*2.5,vOp.z*0.18)), n3=gfbm(vOp.xz*6.0);\n float streak=smoothstep(0.55,0.85,n2)*0.55; float grime=smoothstep(0.45,0.9,n1)*0.5+streak*smoothstep(0.0,-1.0,vOn.y)*0.6+streak*0.35;\n gGrime=grime; gMask=ln;\n diffuseColor.rgb*=1.0+(pid-0.5)*0.09; diffuseColor.rgb*=1.0-ln*0.42-rv*0.18;\n diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.62,0.6,0.57),clamp(grime,0.0,1.0)*0.55); diffuseColor.rgb*=0.94+0.12*n3;')
 .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=clamp(roughnessFactor*(0.75+gGrime*0.9)+gMask*0.25,0.08,1.0);')
 .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n metalnessFactor*=1.0-gGrime*0.5;'); };
-s.customProgramCacheKey=function(){ return 'gp2skin'; }; }
+s.customProgramCacheKey=function(){ return LU?'gp2skin+liv':'gp2skin'; }; }
 GVP.mats.set(m,s); return s; }
 function gvScanPlane(){ if(!planeGroup) return 0; let n=0;
 let P=1.5; try{ const sz=new THREE.Box3().setFromObject(planeGroup).getSize(new THREE.Vector3()); if(sz.x>0) P=Math.max(0.4,Math.max(sz.x,sz.z)/15); }catch(e){}
+let skin=null; try{ (MODELS.inst[selectedId]||[]).forEach(function(mm){ if(mm.group===planeGroup&&mm.skin) skin=mm.skin; }); }catch(e){}
 planeGroup.traverse(function(o){ if(!o.isMesh||!o.material||o.userData.gp0) return;
-const arr=Array.isArray(o.material)?o.material:[o.material]; let any=false;
-const yeni=arr.map(function(m){ const s=gvSkinMat(m,P); if(s){ any=true; return s; } return m; });
+const arr=Array.isArray(o.material)?o.material:[o.material]; let any=false, tex=!!skin&&isChildOf(o,skin);
+const yeni=arr.map(function(m){ const s=gvSkinMat(m,P,tex); if(s){ any=true; return s; } return m; });
 if(!any) return; o.userData.gp0=o.material; o.material=Array.isArray(o.material)?yeni:yeni[0]; n++; });
 return n; }
 function gvRestorePlane(g){ g=g||planeGroup; if(!g) return; g.traverse(function(o){ if(o.isMesh&&o.userData.gp0){ o.material=o.userData.gp0; delete o.userData.gp0; } }); }

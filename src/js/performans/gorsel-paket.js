@@ -35,19 +35,28 @@ function gvCapture(){ try{
 }catch(e){ gvWarn('yansıma',e); } }
 
 /* ---- uçak kaplaması */
-function gvSkinMat(m,P){
+function gvSkinMat(m,P,tex){
   if(!m||m.userData.gp2||m.isMeshBasicMaterial||m.isShaderMaterial||m.isPointsMaterial||m.isSpriteMaterial||m.isLineBasicMaterial) return null;
   if(m.userData.glow||m.blending===THREE.AdditiveBlending) return null;
   if(m.emissive&&(m.emissive.r+m.emissive.g+m.emissive.b)>0.3) return null;
-  const c0=GVP.mats.get(m); if(c0) return c0;
+  const LU=(typeof LIV!=='undefined'&&LIV.uni.get(m))||null;
+  const c0=GVP.mats.get(m); if(c0){ if(LU&&m.color) c0.color.copy(m.color); return c0; }
+  /* V3.07: a part with its own texture set (an imported model's normal / roughness / metal maps) keeps it and its own surface;
+     before, the skin dropped those maps and drew panel lines over the model's own texture */
+  tex=tex||!!(m.normalMap||m.roughnessMap||m.metalnessMap||m.aoMap);
   const cam=(m.transparent&&m.opacity<0.95); const c=m.color?m.color.clone():new THREE.Color(1,1,1); const lum=c.r*0.3+c.g*0.55+c.b*0.15;
   const s=new THREE.MeshStandardMaterial({color:c,map:m.map||null,vertexColors:!!m.vertexColors,transparent:m.transparent,opacity:m.opacity,side:m.side,
     emissive:m.emissive?m.emissive.clone():new THREE.Color(0),emissiveMap:m.emissiveMap||null,emissiveIntensity:m.emissiveIntensity||1,alphaTest:m.alphaTest||0,
     polygonOffset:m.polygonOffset,polygonOffsetFactor:m.polygonOffsetFactor,polygonOffsetUnits:m.polygonOffsetUnits,depthWrite:m.depthWrite,flatShading:!!m.flatShading});
   s.envMap=GVP.env; s.userData.gp2=true; s.name=(m.name||'')+'·gp';
+  ['normalMap','roughnessMap','metalnessMap','aoMap','bumpMap','alphaMap','lightMap'].forEach(function(k){ if(m[k]) s[k]=m[k]; });
+  if(m.normalScale) s.normalScale.copy(m.normalScale); if(m.aoMapIntensity!=null) s.aoMapIntensity=m.aoMapIntensity; if(m.bumpScale!=null) s.bumpScale=m.bumpScale;
+  if(tex&&!cam){ s.metalness=m.metalness!=null?m.metalness:0.3; s.roughness=m.roughness!=null?m.roughness:0.5; s.envMapIntensity=1.2;
+    if(LU){ s.onBeforeCompile=function(sh){ livPatch(sh,LU); }; s.customProgramCacheKey=function(){ return 'gp2tex+liv'; }; }
+    GVP.mats.set(m,s); return s; }
   if(cam){ s.metalness=0.2; s.roughness=0.03; s.envMapIntensity=2.6; s.color.setRGB(0.62,0.52,0.25); s.opacity=Math.max(0.55,m.opacity); }
   else { s.metalness=lum>0.7?0.25:0.38; s.roughness=0.4; s.envMapIntensity=1.7;
-    s.onBeforeCompile=function(sh){ sh.uniforms.uInv=GVP.inv; sh.uniforms.uP={value:P};
+    s.onBeforeCompile=function(sh){ if(LU) livPatch(sh,LU); sh.uniforms.uInv=GVP.inv; sh.uniforms.uP={value:P};
       sh.vertexShader='uniform mat4 uInv; varying vec3 vOp; varying vec3 vOn;\n'+sh.vertexShader.replace('#include <project_vertex>','#include <project_vertex>\n vec4 gq=modelMatrix*vec4(transformed,1.0); vOp=(uInv*gq).xyz; vOn=normalize(mat3(uInv)*(mat3(modelMatrix)*objectNormal));');
       sh.fragmentShader='uniform float uP; varying vec3 vOp; varying vec3 vOn; float gMask; float gGrime;\n'+GV_N3+
         'vec2 glines(vec2 q, vec2 cell){ vec2 g=q/cell; float sh=0.5*step(0.5,fract(floor(g.y)*0.5)); vec2 f=abs(fract(g+vec2(sh,0.0))-0.5); vec2 w=fwidth(g)*1.2+0.004; vec2 l=vec2(1.0)-smoothstep(vec2(0.5)-w,vec2(0.5),f); return vec2(max(l.x,l.y), gh21(floor(g+vec2(sh,0.0)))); }\n'+
@@ -55,13 +64,14 @@ function gvSkinMat(m,P){
         sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n vec3 an=abs(normalize(vOn)); vec3 tw=pow(an,vec3(4.0)); tw/=dot(tw,vec3(1.0)); vec2 cl=vec2(uP*1.3,uP);\n vec2 lx=glines(vOp.zy,cl), ly=glines(vOp.xz,cl.yx), lz=glines(vOp.xy,cl);\n float ln=lx.x*tw.x+ly.x*tw.y+lz.x*tw.z; float pid=lx.y*tw.x+ly.y*tw.y+lz.y*tw.z;\n float rv=grivets(vOp.zy,cl)*tw.x+grivets(vOp.xz,cl.yx)*tw.y+grivets(vOp.xy,cl)*tw.z;\n float n1=gfbm(vOp.xz*0.9+vOp.y*0.3), n2=gfbm(vec2(vOp.x*2.5,vOp.z*0.18)), n3=gfbm(vOp.xz*6.0);\n float streak=smoothstep(0.55,0.85,n2)*0.55; float grime=smoothstep(0.45,0.9,n1)*0.5+streak*smoothstep(0.0,-1.0,vOn.y)*0.6+streak*0.35;\n gGrime=grime; gMask=ln;\n diffuseColor.rgb*=1.0+(pid-0.5)*0.09; diffuseColor.rgb*=1.0-ln*0.42-rv*0.18;\n diffuseColor.rgb=mix(diffuseColor.rgb,diffuseColor.rgb*vec3(0.62,0.6,0.57),clamp(grime,0.0,1.0)*0.55); diffuseColor.rgb*=0.94+0.12*n3;')
         .replace('#include <roughnessmap_fragment>','#include <roughnessmap_fragment>\n roughnessFactor=clamp(roughnessFactor*(0.75+gGrime*0.9)+gMask*0.25,0.08,1.0);')
         .replace('#include <metalnessmap_fragment>','#include <metalnessmap_fragment>\n metalnessFactor*=1.0-gGrime*0.5;'); };
-    s.customProgramCacheKey=function(){ return 'gp2skin'; }; }
+    s.customProgramCacheKey=function(){ return LU?'gp2skin+liv':'gp2skin'; }; }
   GVP.mats.set(m,s); return s; }
 function gvScanPlane(){ if(!planeGroup) return 0; let n=0;
   let P=1.5; try{ const sz=new THREE.Box3().setFromObject(planeGroup).getSize(new THREE.Vector3()); if(sz.x>0) P=Math.max(0.4,Math.max(sz.x,sz.z)/15); }catch(e){}
+  let skin=null; try{ (MODELS.inst[selectedId]||[]).forEach(function(mm){ if(mm.group===planeGroup&&mm.skin) skin=mm.skin; }); }catch(e){}
   planeGroup.traverse(function(o){ if(!o.isMesh||!o.material||o.userData.gp0) return;
-    const arr=Array.isArray(o.material)?o.material:[o.material]; let any=false;
-    const yeni=arr.map(function(m){ const s=gvSkinMat(m,P); if(s){ any=true; return s; } return m; });
+    const arr=Array.isArray(o.material)?o.material:[o.material]; let any=false, tex=!!skin&&isChildOf(o,skin);
+    const yeni=arr.map(function(m){ const s=gvSkinMat(m,P,tex); if(s){ any=true; return s; } return m; });
     if(!any) return; o.userData.gp0=o.material; o.material=Array.isArray(o.material)?yeni:yeni[0]; n++; });
   return n; }
 function gvRestorePlane(g){ g=g||planeGroup; if(!g) return; g.traverse(function(o){ if(o.isMesh&&o.userData.gp0){ o.material=o.userData.gp0; delete o.userData.gp0; } }); }

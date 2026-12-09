@@ -1,5 +1,5 @@
 /* ------------------------------------------------------------------ livery: base colour, camouflage, gloss (code-built aircraft) */
-const LIV={data:{}, base:{}, mats:{}};
+const LIV={data:{}, base:{}, mats:{}, uni:new WeakMap()};   /* uni: material → camouflage uniforms (V3.07: not in userData — a material copy turned them into plain numbers) */
 try{ LIV.data=JSON.parse(stGet('ayy-livery')||'{}')||{}; }catch(e){ LIV.data={}; }
 function livSave(){ try{ stSet('ayy-livery',JSON.stringify(LIV.data)); }catch(e){} }
 const LIV_COLORS=['#c3c9ce','#8e979f','#5d6670','#2f363d','#c9b48a','#6f7a52','#3f5a78','#e9ecef'];
@@ -7,17 +7,33 @@ function meshArea(g){ const p=g.attributes.position, ix=g.index, a=new THREE.Vec
   for(let i=0;i<n;i+=3){ const i0=ix?ix.getX(i):i, i1=ix?ix.getX(i+1):i+1, i2=ix?ix.getX(i+2):i+2; a.fromBufferAttribute(p,i0); b.fromBufferAttribute(p,i1); c.fromBufferAttribute(p,i2); s+=b.sub(a).cross(c.sub(a)).length()*0.5; } return s; }
 /* the paint colour of a code model = the opaque material colour covering the most surface */
 function livBaseHex(m){
-  const id=m.acId; if(LIV.base[id]!=null) return LIV.base[id];
-  const area={}; m.group.traverse(function(o){ if(!o.isMesh) return; const mt=o.userData.liv0||o.material; if(!mt||Array.isArray(mt)||!mt.color||mt.transparent||mt.isMeshBasicMaterial) return;
+  const id=m.acId; if(LIV.base[id]!=null) return (livBaseHex.last=LIV.base[id]);
+  const area={}; m.group.traverse(function(o){ if(!o.isMesh) return; const mt=o.userData.liv0||o.userData.gp0||o.material; if(!mt||Array.isArray(mt)||!mt.color||mt.transparent||mt.isMeshBasicMaterial) return;
     if(m.gear&&isChildOf(o,m.gear)) return; const k=mt.color.getHex(); o.scale; area[k]=(area[k]||0)+meshArea(o.geometry)*o.scale.x*o.scale.z; });
   let best=null, bv=0; for(const k in area) if(area[k]>bv){ bv=area[k]; best=+k; }
-  LIV.base[id]=best; return best;
+  LIV.base[id]=best; return (livBaseHex.last=best);
 }
+/* V3.07: parts in a shade close to the main colour (the second grey of the TB2's tail booms, the Hürjet's white wings and
+   fuselage sections, KAAN's lighter panels) take the paint too, keeping their lighter or darker shade; before, only the
+   single most-used colour changed and a painted aircraft was left half grey */
+function livNear(hex,base){ if(base==null) return false; if(hex===base) return true; const d=Math.max(Math.abs((hex>>16&255)-(base>>16&255)),Math.abs((hex>>8&255)-(base>>8&255)),Math.abs((hex&255)-(base&255))); return d<=24; }
+function livShade(orig,base){ if(base==null) return 1; const b=new THREE.Color(base), lb=b.r*0.3+b.g*0.59+b.b*0.11, c=orig.color, lc=c.r*0.3+c.g*0.59+c.b*0.11; return lb>0.01?clamp(lc/lb,0.8,1.2):1; }
 function livMaterial(id,orig){
   const key=id+'|'+orig.uuid; let mt=LIV.mats[key]; const d=LIV.data[id]||{};
   if(!mt){ mt=orig.clone(); mt.userData=Object.assign({},orig.userData);
-    const U={uCamoK:{value:0}, uCamo2:{value:new THREE.Color()}, uCamoS:{value:1}}; mt.userData.livU=U;
-    mt.onBeforeCompile=function(sh){ Object.assign(sh.uniforms,U);
+    const U={uCamoK:{value:0}, uCamo2:{value:new THREE.Color()}, uCamoS:{value:1}}; LIV.uni.set(mt,U); mt.userData.liv=true;
+    mt.onBeforeCompile=function(sh){ livPatch(sh,U); };
+    mt.customProgramCacheKey=function(){ return 'ayy-livery'; };
+    LIV.mats[key]=mt;
+  }
+  mt.color.copy(d.color?new THREE.Color(d.color).multiplyScalar(livShade(orig,livBaseHex.last)):orig.color);
+  if('roughness' in mt) mt.roughness=d.gloss!=null?clamp(0.85-d.gloss*0.7,0.12,0.9):orig.roughness;
+  if('metalness' in mt) mt.metalness=d.gloss!=null?clamp(0.1+d.gloss*0.35,0,0.5):orig.metalness;
+  const U=LIV.uni.get(mt); U.uCamoK.value=d.camo||0; U.uCamo2.value.set(d.camo2||'#5d6670'); U.uCamoS.value=d.camoS||1;
+  return mt;
+}
+/* V3.07: the camouflage shader as its own step, so the "Gelişmiş görsel" aircraft skin can carry it too */
+function livPatch(sh,U){ Object.assign(sh.uniforms,U);
       sh.vertexShader='varying vec3 vLivP;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vLivP=position;');
       sh.fragmentShader='varying vec3 vLivP; uniform float uCamoK; uniform vec3 uCamo2; uniform float uCamoS;\n'+
         'float lvh(vec2 p){ return fract(sin(dot(p,vec2(127.1,311.7)))*43758.5453); }\n'+
@@ -28,22 +44,21 @@ function livMaterial(id,orig){
         '  else if(uCamoK<2.5){ vec2 c=floor(q*2.2); float n=lvh(c)*0.5+lvn(c*0.21)*0.5; k=step(0.52,n); }'+
         '  else { float n=sin((q.x*0.9+q.y*0.55+lvn(q*0.5)*2.2)*1.6); k=smoothstep(0.15,0.25,n); }'+
         '  diffuseColor.rgb=mix(diffuseColor.rgb,uCamo2,k); }');
-    };
-    mt.customProgramCacheKey=function(){ return 'ayy-livery'; };
-    LIV.mats[key]=mt;
-  }
-  mt.color.copy(d.color?new THREE.Color(d.color):orig.color);
-  if('roughness' in mt) mt.roughness=d.gloss!=null?clamp(0.85-d.gloss*0.7,0.12,0.9):orig.roughness;
-  if('metalness' in mt) mt.metalness=d.gloss!=null?clamp(0.1+d.gloss*0.35,0,0.5):orig.metalness;
-  const U=mt.userData.livU; U.uCamoK.value=d.camo||0; U.uCamo2.value.set(d.camo2||'#5d6670'); U.uCamoS.value=d.camoS||1;
-  return mt;
 }
 function applyLivery(m){
   if(!m||!m.group||!m.acId) return; const id=m.acId, d=LIV.data[id], base=livBaseHex(m);
-  m.group.traverse(function(o){ if(!o.isMesh) return; const orig=o.userData.liv0||o.material; if(!orig||Array.isArray(orig)||!orig.color) return;
+  /* V3.07: with "Gelişmiş görsel" on, a part shows a converted skin material (userData.gp0 keeps the one under it). The paint is
+     applied to the material under the skin, and the skin is dropped so it is rebuilt from the painted material (before, the
+     skin kept the old colour: paint did not show in flight, and only half the plane changed in the hangar). */
+  m.group.traverse(function(o){ if(!o.isMesh||o.userData.bakedMesh) return; const gp=o.userData.gp0, cur=gp||o.material, orig=o.userData.liv0||cur; if(!orig||Array.isArray(orig)||!orig.color) return;
     if(m.skin&&isChildOf(o,m.skin)) return;
-    if(!d||orig.color.getHex()!==base||(m.gear&&isChildOf(o,m.gear))){ if(o.userData.liv0){ o.material=o.userData.liv0; delete o.userData.liv0; } return; }
-    o.userData.liv0=orig; o.material=livMaterial(id,orig); });
+    let want=orig;
+    const own=function(k){ return Object.prototype.hasOwnProperty.call(orig,k); }, hx=orig.color.getHex();
+    /* a near shade with a shader of its own (engine nozzle heat, lights) is left alone: changing it broke that shader */
+    if(!(!d||!livNear(hx,base)||(hx!==base&&(own('onBeforeCompile')||own('customProgramCacheKey')||orig.emissiveMap||(orig.emissive&&orig.emissive.getHex()!==0)))||orig.transparent||orig.isMeshBasicMaterial||(m.gear&&isChildOf(o,m.gear)))){ o.userData.liv0=orig; want=livMaterial(id,orig); }
+    else if(o.userData.liv0) delete o.userData.liv0;
+    if(gp){ if(gp!==want){ o.material=want; delete o.userData.gp0; } }
+    else if(o.material!==want) o.material=want; });
 }
 function liveryRefresh(id){ (MODELS.inst[id]||[]).forEach(applyLivery); if(LIB.inst&&LIB.inst.acId===id) applyLivery(LIB.inst); }
 function livSet(id,patch){ const d=Object.assign({},LIV.data[id]||{},patch); LIV.data[id]=d; livSave(); liveryRefresh(id); libRefreshLook(); libRenderList(); }

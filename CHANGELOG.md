@@ -1,6 +1,15 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.07 — 2026-12-09 · Boyalar ve kaplamalar düzgün çalışıyor; telefona güncelleme yeniden gidiyor
+Oyuncu bildirdi: modellerin kaplamaları ve boyaları düzgün çalışmıyordu. Bulunanlar:
+- **Boya uçuşta hiç görünmüyordu, hangarda yarım kalıyordu:** "Gelişmiş görsel" (metal kaplama, panel çizgileri) uçağın malzemelerini kendi kopyalarıyla değiştiriyordu; boya bu kopyalara işlenmiyor, kamuflaj deseni de kayboluyordu. Artık boya kaplamanın altındaki malzemeye uygulanıyor, kaplama boyalı malzemeden yeniden kuruluyor; kamuflaj ve panel çizgileri birlikte görünüyor.
+- **Uçağın yarısı gri kalıyordu:** yalnız en çok kullanılan tek renk boyanıyordu (TB2'nin kuyruk kirişleri, Hürjet'in kanatları ve beyaz gövde parçaları, KAAN'ın açık gri panelleri boyanmıyordu). Artık ana renge yakın tonlar da boyanıyor, kendi açıklık/koyuluklarını koruyarak. Motor ağzı ve ışık gibi kendi gölgelendiricisi olan parçalara dokunulmuyor.
+- **İçe aktarılan modellerin kaplamaları bozuluyordu:** "Gelişmiş görsel", içe aktarılan (.glb) modellerin normal, pürüzlülük ve metal dokularını atıp üstüne panel çizgisi çiziyordu. Artık modelin kendi dokuları ve yüzeyi korunuyor.
+- **Boyalı uçakta görüntü hatası:** boyalı parçalar performans için renkleriyle birleştirilince kamuflaj ayarları sayıya dönüşüyor ve çizim hatası veriyordu. Düzeldi.
+- **Telefona güncelleme gitmiyordu:** her sürüm önce sanal bir Android telefonda deneniyor; o telefonun Google hizmetleri sık sık çöküp oyunu da kapattığı için deneme "başarısız" sayılıyor ve hızlı güncelleme telefonlara gönderilmiyordu (son giden V3.04). Artık bu durumda oyun bir kez daha açılıp yeniden deneniyor.
+- Google Play satın alımları V3.08'e kaydı.
+
 ## V3.06 — 2026-12-09 · İki cihazda aynı anda oynama: Akçe ve TP artık birbirini silmiyor
 - **Sorun:** aynı hesap iki cihazda açıkken (ör. telefon ve bilgisayar) her cihaz profili buluta kendi kopyasıyla yazıyordu; son yazan kazanıyor, ötekinin kazandığı ya da harcadığı Akçe, TP, düşürme sayıları, madalyalar, hatta yeni belgeler siliniyordu.
 - **Çözüm:** profil her gönderimde önce buluttan okunuyor ve bu cihazın son gördüğü hâle göre üç yönlü birleştiriliyor:

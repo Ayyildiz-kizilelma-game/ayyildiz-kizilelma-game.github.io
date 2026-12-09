@@ -16,6 +16,14 @@ t0=$(date +%s)
 for i in $(seq 1 60); do sleep 3; adb logcat -d -s Capacitor/Console:* 2>/dev/null | grep -q "uygulama kabuğu" && break; done
 sleep 25
 adb exec-out screencap -p > "$OUT/1-acilis.png"
+# V3.07: the emulator's own Google services sometimes crash and Android closes every app that uses them ("depends on provider
+# … in dying proc"). That is the emulator, not the game: open the game once more and check again instead of failing the release
+# (V2.93–V3.06 had several such runs, and phones got no quick update).
+emu_reopen(){ if ! adb shell pidof -s "$PKG" >/dev/null 2>&1 && adb logcat -d 2>/dev/null | grep -q "Killing .*$PKG.*dying proc"; then
+  echo "::warning title=Emülatör::Google hizmetleri çöktü ve uygulamayı kapattı (emülatör sorunu) — uygulama yeniden açılıyor"
+  adb logcat -c; sleep 10; adb shell monkey -p "$PKG" -c android.intent.category.LAUNCHER 1 > /dev/null 2>&1
+  for i in $(seq 1 60); do sleep 3; adb logcat -d -s Capacitor/Console:* 2>/dev/null | grep -q "uygulama kabuğu" && break; done; sleep 20; fi; }
+emu_reopen
 PID=$(adb shell pidof -s "$PKG" | tr -d '\r'); [ -n "$PID" ] && note "uygulama çalışıyor (pid $PID, $(( $(date +%s)-t0 )) sn)" || err "uygulama açık değil (çöktü mü?)"
 # V2.81: "tanıtım" mode (no AdMob account): no ad notice and no ads to wait for; the app just has to keep running
 HOUSE=0; adb logcat -d -s Capacitor/Console:* 2>/dev/null | grep -q "tanıtım modu" && HOUSE=1
@@ -69,6 +77,7 @@ if ! adb logcat -d -s Capacitor/Console:* 2>/dev/null | grep -q "reklam hazır: 
   adb exec-out screencap -p > "$OUT/5-ikinci-yeniden.png"
 fi
 fi
+emu_reopen
 PID2=$(adb shell pidof -s "$PKG" | tr -d '\r'); [ -n "$PID2" ] || err "uygulama açık değil"
 adb logcat -d > "$OUT/logcat.txt"; adb logcat -d -b crash > "$OUT/crash.txt"
 grep -a -i "AndroidRuntime\|FATAL\|$PKG\|Capacitor\|Ads \|UserMessaging\|ActivityManager.*ayyildiz\|ActivityTaskManager.*ayyildiz\|lowmemory\|am_kill" "$OUT/logcat.txt" | grep -v "Registering plugin" | tail -n 400 > "$OUT/kayit.txt"
