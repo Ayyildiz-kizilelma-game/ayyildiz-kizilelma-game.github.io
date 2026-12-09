@@ -63,7 +63,7 @@ function dsAnchors(m){ const id=m.acId; if(DS.anch[id]) return DS.anch[id];
   const cast=function(o,d){ const wo=new THREE.Vector3(o[0],o[1],o[2]).applyMatrix4(M), wd=new THREE.Vector3(d[0],d[1],d[2]).transformDirection(M); rc.set(wo,wd); rc.far=1e4;
     const hs=[]; meshes.forEach(function(o){ try{ o.raycast(rc,hs); }catch(e){} }); hs.sort(function(a,b){ return a.distance-b.distance; }); const h=hs[0];   /* katmanı kapalı (pişirilmiş, gizli vitrin) parçalar da sayılsın */ if(!h||!h.face) return null; const p=h.point.clone().applyMatrix4(Mi), n=h.face.normal.clone().transformDirection(h.object.matrixWorld).applyMatrix3(nm).normalize();
     if(n.dot(new THREE.Vector3(-d[0],-d[1],-d[2]))<0) n.negate(); return {p:p,n:n}; };
-  const side1=function(f,yf,maxOff){ const out=[]; [-1,1].forEach(function(s){ for(let k=0;k<yf.length;k++){ const h=cast([cx+s*(Wd/2+2),box.min.y+Hh*yf[k],zAt(f)],[-s,0,0]); if(h&&Math.abs(h.p.x-cx)<maxOff&&Math.abs(h.n.y)<0.75){ out.push(h); break; } } }); return out; };
+  const side1=function(f,yf,maxOff){ const out=[]; [-1,1].forEach(function(s){ for(let k=0;k<yf.length;k++){ const h=cast([cx+s*(Wd/2+2),box.min.y+Hh*yf[k],zAt(f)],[-s,0,0]); if(h&&Math.abs(h.p.x-cx)<maxOff&&Math.abs(h.n.y)<0.75&&Math.abs(h.n.z)<0.45){ out.push(h); break; }   /* hava alığı ağzı gibi öne bakan yüzleri atla */ } }); return out; };
   /* gövdede kanat ya da hava alığı yoksa en yakın boş yeri dene */
   const side=function(fs,maxOff){ for(let i=0;i<fs.length;i++){ const o=side1(fs[i],yf(fs[i]),maxOff); if(o.length===2) return o; } return []; };
   const fuseY=function(f){ const t=cast([cx,box.max.y+2,zAt(f)],[0,-1,0]), b=cast([cx,box.min.y-2,zAt(f)],[0,1,0]); return (t&&b)?{top:t.p.y,bot:b.p.y}:null; };
@@ -71,24 +71,68 @@ function dsAnchors(m){ const id=m.acId; if(DS.anch[id]) return DS.anch[id];
   const wing=function(up){ const out=[]; [-1,1].forEach(function(s){ const x=cx+s*Wd*0.3; const hits=[]; for(let f=0.25;f<=0.9;f+=0.025){ const h=cast([x,up?box.max.y+2:box.min.y-2,zAt(f)],[0,up?-1:1,0]); if(h&&Math.abs(h.n.y)>0.6) hits.push(h); }
     if(hits.length) out.push(hits[Math.floor(hits.length/2)]); }); return out; };
   const tail=function(){ for(const f of [0.9,0.86,0.82,0.93,0.78]){ for(const y of [0.82,0.72,0.62,0.9,0.52]){ const out=[]; [-1,1].forEach(function(s){ const h=cast([cx+s*(Wd/2+2),box.min.y+Hh*y,zAt(f)],[-s,0,0]); if(h&&Math.abs(h.n.y)<0.8&&Math.abs(h.p.x-cx)<Wd*0.3) out.push(h); }); if(out.length===2) return out; } } return []; };
-  const A={L:L, W:Wd, kuyruk:tail(), govde:side([0.4,0.34,0.46,0.3,0.55],Wd*0.2), burun:side([0.1,0.13,0.07],Wd*0.12), no:side([0.2,0.24,0.17],Wd*0.15), kanatU:wing(true), kanatA:wing(false)};
+  const A={L:L, W:Wd, cx:cx, M:meshes.map(function(o){ return {o:o, mm:new THREE.Matrix4().multiplyMatrices(Mi,o.matrixWorld)}; }), kuyruk:tail(), govde:side([0.4,0.34,0.46,0.3,0.55],Wd*0.2), burun:side([0.14,0.17,0.11],Wd*0.14), no:side([0.23,0.26,0.2],Wd*0.16), kanatU:wing(true), kanatA:wing(false)};
   return (DS.anch[id]=A); }
 const DS_SIZE={kuyruk:0.07, govde:0.075, burun:0.07, no:0.04, kanatU:0.085, kanatA:0.085};
 function dsClear(g){ const rm=[]; g.traverse(function(o){ if(o.userData.dsDec) rm.push(o); }); rm.forEach(function(o){ o.parent.remove(o); o.geometry.dispose(); if(o.material) o.material.dispose(); }); }
-function dsPlace(g,a,tex,size,dir,slot){ const ar=(tex.userData&&tex.userData.ar)||1, h=size, w=size*ar;
-  const n=a.n.clone().normalize(), up=(slot==='kanatU'||slot==='kanatA')?new THREE.Vector3(0,0,-1):new THREE.Vector3(0,1,0);
+/* Çıkartmayı gövdeye işle: yüzeydeki üçgenleri çıkartma kutusuna kırp (DecalGeometry benzeri) */
+function dsSurf(A){ if(A._s) return A._s; const v=new THREE.Vector3(); A._s=A.M.map(function(e){ const g=e.o.geometry, pa=g.attributes.position, pos=new Float32Array(pa.count*3);
+    for(let i=0;i<pa.count;i++){ v.fromBufferAttribute(pa,i).applyMatrix4(e.mm); pos[i*3]=v.x; pos[i*3+1]=v.y; pos[i*3+2]=v.z; }
+    const bb=new THREE.Box3(); bb.setFromArray(pos); return {pos:pos, idx:g.index?g.index.array:null, n:pa.count, bb:bb}; }); return A._s; }
+function dsClip(poly,ax,lim,sg){ const out=[]; for(let i=0;i<poly.length;i++){ const a=poly[i], b=poly[(i+1)%poly.length], da=sg*a[ax]-lim, db=sg*b[ax]-lim;
+    if(da<=0) out.push(a); if((da<=0)!==(db<=0)){ const t=da/(da-db); out.push([a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]); } } return out; }
+function dsDecalGeo(A,p,xa,ya,n,w,h,flip){ const S=dsSurf(A), dF=Math.max(w,h)*0.25+0.05, dB=Math.max(w,h)*0.6+0.1, R=Math.hypot(w,h)/2+dB;
+  const box=new THREE.Box3(p.clone().subScalar(R),p.clone().addScalar(R)), P=[], N=[], U=[], XY=[], a=new THREE.Vector3(), b=new THREE.Vector3(), c=new THREE.Vector3(), fn=new THREE.Vector3(), t=new THREE.Vector3();
+  const loc=function(q){ t.subVectors(q,p); return [t.dot(xa),t.dot(ya),t.dot(n)]; };
+  S.forEach(function(s){ if(!s.bb.intersectsBox(box)) return; const tc=s.idx?s.idx.length:s.n, ps=s.pos;
+    for(let k=0;k<tc;k+=3){ const i0=s.idx?s.idx[k]:k, i1=s.idx?s.idx[k+1]:k+1, i2=s.idx?s.idx[k+2]:k+2;
+      a.fromArray(ps,i0*3); b.fromArray(ps,i1*3); c.fromArray(ps,i2*3);
+      if(a.distanceTo(p)>R&&b.distanceTo(p)>R&&c.distanceTo(p)>R) continue;
+      fn.subVectors(c,b).cross(t.subVectors(a,b)).normalize(); let d=fn.dot(n); if(d<0){ fn.negate(); d=-d; }   /* sarım yönü parçaya göre değişebilir */
+      if(d<0.3) continue;   /* yan ya da arka yüzü boyama */
+      let poly=[loc(a),loc(b),loc(c)];
+      poly=dsClip(poly,0,w/2,1); if(poly.length) poly=dsClip(poly,0,w/2,-1); if(poly.length) poly=dsClip(poly,1,h/2,1); if(poly.length) poly=dsClip(poly,1,h/2,-1);
+      if(poly.length) poly=dsClip(poly,2,dF,1); if(poly.length) poly=dsClip(poly,2,dB,-1); if(poly.length<3) continue;
+      for(let q=1;q<poly.length-1;q++){ [poly[0],poly[q],poly[q+1]].forEach(function(v){ const z=v[2]+0.012;
+        P.push(p.x+xa.x*v[0]+ya.x*v[1]+n.x*z, p.y+xa.y*v[0]+ya.y*v[1]+n.y*z, p.z+xa.z*v[0]+ya.z*v[1]+n.z*z); N.push(fn.x,fn.y,fn.z);
+        const u=v[0]/w+0.5; U.push(flip?1-u:u, v[1]/h+0.5); XY.push(u, v[1]/h+0.5); }); } } });
+  if(P.length<9) return null; const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2)); g.userData.xy=XY; return g; }
+/* çıkartma kutusunun ne kadarı yüzeye oturdu (0..1) ve oturan kısmın ortası */
+function dsCover(g){ const t=g.userData.xy, G=12; let n=0, sx=0, sy=0;
+  for(let i=0;i<G;i++) for(let j=0;j<G;j++){ const x=(i+0.5)/G, y=(j+0.5)/G; let hit=false;
+    for(let k=0;k<t.length&&!hit;k+=6){ const ax=t[k],ay=t[k+1],bx=t[k+2],by=t[k+3],cx=t[k+4],cy=t[k+5];
+      const d1=(x-bx)*(ay-by)-(ax-bx)*(y-by), d2=(x-cx)*(by-cy)-(bx-cx)*(y-cy), d3=(x-ax)*(cy-ay)-(cx-ax)*(y-ay);
+      hit=!(((d1<0)||(d2<0)||(d3<0))&&((d1>0)||(d2>0)||(d3>0))); }
+    if(hit){ n++; sx+=x; sy+=y; } }
+  return {c:n/(G*G), x:n?sx/n:0.5, y:n?sy/n:0.5}; }
+/* kind: 'text' (yazı, hiç çevrilmez) | 'dir' (ağız: ileri baksın) | 'icon' (iki yan ayna simetrisi) */
+function dsPlace(g,a,tex,size,kind,slot,A){ const ar=(tex.userData&&tex.userData.ar)||1, h=size, w=size*ar, wingS=(slot==='kanatU'||slot==='kanatA');
+  const n=a.n.clone().normalize(), up=wingS?new THREE.Vector3(0,0,-1):new THREE.Vector3(0,1,0);
   let xa=new THREE.Vector3().crossVectors(up,n); if(xa.lengthSq()<1e-4) xa.set(1,0,0); xa.normalize(); const ya=new THREE.Vector3().crossVectors(n,xa).normalize();
-  const flip=dir&&xa.z<0;   /* ağız ileri (−Z) baksın */
+  let flip=false;
+  if(kind==='dir') flip=xa.z<0;   /* ağız ileri (−Z) baksın */
+  else if(kind==='icon') flip=wingS?(A&&a.p.x<A.cx):(xa.z>0);   /* kanatlar ayna görüntüsü; yanlarda simgenin sağı burna baksın */
   const mt=new THREE.MeshStandardMaterial({map:tex, transparent:true, alphaTest:0.04, depthWrite:false, polygonOffset:true, polygonOffsetFactor:-4, polygonOffsetUnits:-4, roughness:0.55, metalness:0.1, side:THREE.FrontSide});
   mt.userData.gp2=true; mt.userData.dsDec=true;
-  const geo=new THREE.PlaneGeometry(w,h); if(flip){ const uv=geo.attributes.uv; for(let i=0;i<uv.count;i++) uv.setX(i,1-uv.getX(i)); }
-  const me=new THREE.Mesh(geo,mt); me.userData.dsDec=true; me.userData.noBake=true; me.renderOrder=2; me.castShadow=false; me.receiveShadow=true;
-  me.matrixAutoUpdate=false; me.matrix.makeBasis(xa,ya,n).setPosition(a.p.clone().addScaledVector(n,0.02)); g.add(me); }
+  /* yüzeye sığmazsa ortala ve küçült: simge gövdeden taşmasın, kesik de görünmesin */
+  let geo=null; try{ if(A&&A.M){
+    const fit=function(p){ let k=1, best=null; for(let it=0;it<7;it++){ const gg=dsDecalGeo(A,p,xa,ya,n,w*k,h*k,flip); if(!gg) break; const cv=dsCover(gg);
+        if(best) best.g.dispose(); best={g:gg,k:k}; if(cv.c>=0.94) break;
+        p.addScaledVector(xa,(cv.x-0.5)*w*k*0.8).addScaledVector(ya,(cv.y-0.5)*h*k*0.8); k*=cv.c<0.6?0.75:0.87; } return best; };
+    let r=fit(a.p.clone());
+    /* çok küçüldüyse (hava alığı, kanat kökü) biraz ileri/geri kaydırıp daha geniş yer ara */
+    if(r&&r.k<0.6&&!wingS) [0.7,-0.7,1.4,-1.4].forEach(function(o){ if(r.k>=0.6) return; const q=fit(a.p.clone().addScaledVector(xa,o*w)); if(q&&q.k>r.k){ r.g.dispose(); r=q; } else if(q) q.g.dispose(); });
+    geo=r?r.g:null; } }catch(e){ geo=null; }
+  const me=new THREE.Mesh(geo||new THREE.PlaneGeometry(w,h),mt); me.userData.dsDec=true; me.userData.noBake=true; me.userData.dsProj=!!geo; me.renderOrder=2; me.castShadow=false; me.receiveShadow=true;
+  me.matrixAutoUpdate=false;
+  if(geo){ me.matrix.identity(); }
+  else { if(flip){ const uv=me.geometry.attributes.uv; for(let i=0;i<uv.count;i++) uv.setX(i,1-uv.getX(i)); } me.matrix.makeBasis(xa,ya,n).setPosition(a.p.clone().addScaledVector(n,0.02)); }
+  g.add(me); }
 function dsApply(m){ if(!m||!m.group||!m.acId) return; const g=m.group, id=m.acId; try{ dsClear(g); }catch(e){}
   const d=DS.data[id]; if(!d||MODELS.skins&&MODELS.skins[id]) return; let A; try{ A=dsAnchors(m); }catch(e){ return; } if(!A||!A.L) return;
   Object.keys(d.s||{}).forEach(function(slot){ const s=d.s[slot], I=s&&dsIcon(s.i); if(!I||!dsOwns(s.i)) return; const tex=I.text?dsTexture(null,s.c||'#111418',dsName(id)):dsTexture(I,s.c);
-    const size=A.L*(DS_SIZE[slot]||0.08)*(s.k||1)*(I.id==='kopek'?1.3:1); (A[slot]||[]).forEach(function(a){ dsPlace(g,a,tex,size,!!I.dir,slot); }); });
-  if(d.no){ const tex=dsTexture(null,d.nc||'#ffffff',String(d.no).slice(0,4)); (A.no||[]).forEach(function(a){ dsPlace(g,a,tex,A.L*DS_SIZE.no,false,'no'); }); } }
+    const size=A.L*(DS_SIZE[slot]||0.08)*(s.k||1)*(I.id==='kopek'?1.3:1); (A[slot]||[]).forEach(function(a){ dsPlace(g,a,tex,size,I.text?'text':(I.dir?'dir':'icon'),slot,A); }); });
+  if(d.no){ const tex=dsTexture(null,d.nc||'#ffffff',String(d.no).slice(0,4)); (A.no||[]).forEach(function(a){ dsPlace(g,a,tex,A.L*DS_SIZE.no,'text','no',A); }); } }
 applyLivery=HOOK.wrap('applyLivery','modeller/tasarim-atolyesi#_dsLiv',function(next){ return function(m){ const id=m&&m.acId, d=id&&DS.data[id];
   if(d&&d.alt){ LIV.data[id]=Object.assign({},LIV.data[id]||{},{alt:d.alt}); } else if(id&&LIV.data[id]&&LIV.data[id].alt){ const c=Object.assign({},LIV.data[id]); delete c.alt; if(Object.keys(c).length) LIV.data[id]=c; else delete LIV.data[id]; }
   const r=next.apply(this,arguments); try{ dsApply(m); }catch(e){} return r; }; },applyLivery);

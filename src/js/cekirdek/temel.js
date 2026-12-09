@@ -1,4 +1,4 @@
-const GAME_VERSION='V3.09', GAME_DATE='2026-12-09';
+const GAME_VERSION='V3.10', GAME_DATE='2026-12-09';
 const $ = id => document.getElementById(id);
 const clamp = (v,a,b) => Math.min(b, Math.max(a,v));
 const D2R = Math.PI/180, R2D = 180/Math.PI;
