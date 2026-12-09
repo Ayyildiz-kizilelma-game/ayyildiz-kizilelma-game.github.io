@@ -178,5 +178,6 @@ ses/muzik-gecis.js
 ses/muzik-4.js
 ekran/hangar-dugmeleri.js
 modeller/tasarim-atolyesi.js
+ekran/hangar-c.js
 performans/modul-maliyeti.js
 cekirdek/ana-dongu.js

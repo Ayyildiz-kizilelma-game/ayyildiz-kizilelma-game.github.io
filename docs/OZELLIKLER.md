@@ -17,14 +17,14 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 5. **Sesli ve yazılı sohbet** (🧪 denenmeli) — Yazılı sohbet 29 Ekim'de doğrulandı. Sesli sohbet mikrofon ve gerçek bağlantı istiyor; yalnız iki gerçek cihazla denenebilir.
 6. **Google Play paketi** (🔧 iyileştirilmeli) — Kalan: Play Console hesabı ve kapalı test (12 kişi, 14 gün). Google ile girişin gerçek telefonda denenmesi.
 7. **Reklamlar ve tanıtım** (🔧 iyileştirilmeli) — Şimdilik tanıtım kartları (gelir yok). Gerçek reklam için AdMob hesabı ve kimlikleri gerekiyor; Unity sürümünde Unity Ads de seçenek.
-8. **Mağaza** (🔧 iyileştirilmeli) — V2.83: kaplama paketleri, tek boyalar, Gece Görev Paketi, Harekât Kartı ve uçağı erken açma Akçe ile alınabiliyor. Gerçek ödeme yok: satın alma V3.13 (Google Play) ile gelecek. Yönetici kendine deneme için ürün tanımlayabilir.
+8. **Mağaza** (🔧 iyileştirilmeli) — V2.83: kaplama paketleri, tek boyalar, Gece Görev Paketi, Harekât Kartı ve uçağı erken açma Akçe ile alınabiliyor. Gerçek ödeme yok: satın alma V3.14 (Google Play) ile gelecek. Yönetici kendine deneme için ürün tanımlayabilir.
 9. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
 
 ## Uçuş
 
 | Özellik | Ne yapar | Nereden | Tuş | Sürüm | Test | Durum |
 |---|---|---|---|---|---|---|
-| **Uçak seçimi ve hangar** | On Türk uçağı ve İHA arasından seçim; hangarda 3B inceleme. V2.93: bilgiler düğmelerle açılır (Ayrıntılar, Boya, Silahlar, Görevler, Karşılaştır); kilitli araçta Belgeyi al. | Hızlı Oyun → Serbest Uçuş / Sürüş · Kariyer → Hangar | — | V1.24 | picker, menu3 | ✅ iyi |
+| **Uçak seçimi ve hangar** | On Türk uçağı ve İHA arasından seçim; hangarda 3B inceleme. V2.93: bilgiler düğmelerle açılır (Ayrıntılar, Boya, Silahlar, Görevler, Karşılaştır); kilitli araçta Belgeyi al. V3.13: tam ekran inceleme — solda açılıp kapanan bilgi paneli (Ayrıntı, Boya, Silah, Görev sekmeleri), sol üstte Hava/Deniz/Kara, sağda yakınlaştırma, altta araç şeridi. | Hızlı Oyun → Serbest Uçuş / Sürüş · Kariyer → Hangar | — | V1.24 | picker, menu3 | ✅ iyi |
 | **Uçuş modeli** | Gaz, art yakıcı, fren, iniş takımı; uçağa göre gerçek hız, tırmanma ve servis tavanı. | Her uçuşta | W/S/A/D · Q/E · R/F · Shift · B · G | V1.02 | features, realperf | ✅ iyi |
 | **Taksi ve kalkış** | Hangardan piste taksi, otomatik taksi ve taksiyi atlama; kule izni. | Başlangıç yeri: Hangardan | T otomatik taksi · L taksiyi atla | V1.00 | taxi, hangar_taxi, airport | ✅ iyi |
 | **Gerçekçi uçuş modeli** | Ayarlar → Uçuş → Uçuş modeli: Gerçekçi seçilince uçağın gerçek bir hız vektörü olur: hücum açısına bağlı taşıma ve stol (15°), sürükleme ve sert dönüşte enerji kaybı, tam yerçekimi, gerçek G sınırları (savaş uçağı 9, Hürjet 8, Hürkuş 7, İHA'lar 3–4,5). Kumanda G ister; KAAN, Kızılelma, Hürjet ve İHA'larda hücum açısı sınırlayıcı var, Hürkuş stola girebilir. İnsanlı uçaklarda 6,5 G üstünde görüş kararır (G-LOC). Göstergede α, G ve STALL uyarısı. | Ayarlar → Uçuş → Uçuş modeli | — | V2.72 | v272 | ✅ iyi |

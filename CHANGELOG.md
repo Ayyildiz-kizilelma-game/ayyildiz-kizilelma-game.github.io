@@ -1,6 +1,17 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.13 — 2026-12-09 · Hangar C yerleşimi: tam ekran inceleme
+Oyuncu seçimi: hangar ekranı için C yerleşimi (tam ekran inceleme).
+- **Araç büyük ve ortada:** kamera aracı, panelin ve alt şeridin dışında kalan boş alanın ortasına çeviriyor; uçaklar biraz daha yakından başlıyor.
+- **Sol panel:** Ayrıntı · Boya · Silah · Görev sekmeleri; değerler iki sütunlu kartlarda, açıklama ve performans çubukları altında. Sınıf filtresi panelin üstünde.
+- **Bilgiyi gizle:** panel tek düğmeyle kapanıyor, araç tam ekran kalıyor; tercih hatırlanıyor.
+- **Sol üst:** Ana menü, panel düğmesi ve Hava / Deniz / Kara geçişi (takım adları üzerine gelince görünür).
+- **Sağ:** araç türü ve adı üstte, altında + / − yakınlaştırma.
+- **Alt şerit:** araçlar ve sağda Oyuna başla (kilitliyse Belgeyi al).
+- Telefon dik tutulunca panel alttan açılıyor.
+- Google Play satın alımları V3.14'e kaydı.
+
 ## V3.12 — 2026-12-09 · Kara Araçları Sergi Hangarı
 Oyuncu önerisi: kara araçları için kara üssünde bir hangar olsun, araçlar orada sergilensin.
 - **Kara Araçları Sergi Hangarı:** kara üssünün doğusunda, iç yola bakan açık kapılı hangar; kapı üstünde tabela, önünde asfalt alan ve aydınlatma.
