@@ -1,6 +1,11 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.11 — 2026-12-09 · Tasarımlı KAAN hangarda kaybolmuyor
+Oyuncu bildirimi: KAAN'a tasarım yapıldıktan sonra hangarda KAAN seçilince kamera başka bir yere bakıyor, uçak görünmüyordu.
+- **Düzeltme:** tasarım simgeleri (çıkartmalar) uçağın sınır kutusunu yanlış hesaplatıyordu; hangar kamerası da uçağın yerini bu kutudan aldığı için yanlış yere gidiyordu. Çıkartmalar artık uçakla birlikte doğru konumlanıyor; tasarımlı her uçak hangarda yerinde görünüyor.
+- Google Play satın alımları V3.12'ye kaydı.
+
 ## V3.10 — 2026-12-09 · Simgeler gövdeye işlenir, kanatlarda ayna görüntüsü
 Oyuncu önerisi: kanatlardaki simgeler iki tarafta da aynı yöne bakıyordu; kuyruk ve burundaki simgeler gövdeden dışarı taşıyordu.
 - **Simgeler gövdeye işleniyor:** simge artık düz bir kart değil, uçağın yüzeyine yapışan bir çıkartma; kuyruk, burun ve gövdenin eğrisini izliyor, kenardan dışarı taşmıyor.

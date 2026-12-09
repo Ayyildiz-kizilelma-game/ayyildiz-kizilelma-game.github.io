@@ -124,9 +124,9 @@ function dsPlace(g,a,tex,size,kind,slot,A){ const ar=(tex.userData&&tex.userData
     if(r&&r.k<0.6&&!wingS) [0.7,-0.7,1.4,-1.4].forEach(function(o){ if(r.k>=0.6) return; const q=fit(a.p.clone().addScaledVector(xa,o*w)); if(q&&q.k>r.k){ r.g.dispose(); r=q; } else if(q) q.g.dispose(); });
     geo=r?r.g:null; } }catch(e){ geo=null; }
   const me=new THREE.Mesh(geo||new THREE.PlaneGeometry(w,h),mt); me.userData.dsDec=true; me.userData.noBake=true; me.userData.dsProj=!!geo; me.renderOrder=2; me.castShadow=false; me.receiveShadow=true;
-  me.matrixAutoUpdate=false;
-  if(geo){ me.matrix.identity(); }
-  else { if(flip){ const uv=me.geometry.attributes.uv; for(let i=0;i<uv.count;i++) uv.setX(i,1-uv.getX(i)); } me.matrix.makeBasis(xa,ya,n).setPosition(a.p.clone().addScaledVector(n,0.02)); }
+  /* V3.11: matrixAutoUpdate kapalıyken dünya matrisi güncellenmiyor, sınır kutusu dünya merkezine uzanıyordu (KAAN hangarda kayboluyordu) */
+  if(!geo){ if(flip){ const uv=me.geometry.attributes.uv; for(let i=0;i<uv.count;i++) uv.setX(i,1-uv.getX(i)); }
+    me.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(xa,ya,n)); me.position.copy(a.p).addScaledVector(n,0.02); }
   g.add(me); }
 function dsApply(m){ if(!m||!m.group||!m.acId) return; const g=m.group, id=m.acId; try{ dsClear(g); }catch(e){}
   const d=DS.data[id]; if(!d||MODELS.skins&&MODELS.skins[id]) return; let A; try{ A=dsAnchors(m); }catch(e){ return; } if(!A||!A.L) return;
