@@ -1508,3 +1508,8 @@ html.padf .modal :focus{ outline:2px solid var(--hud,#b8ecff)!important; outline
   #hangarUI.hc .hctitle{ top:calc(var(--hctop) + 50px); }
   #hangarUI.hc .dock2{ flex-wrap:wrap; } #hangarUI.hc .dock2 .hgo{ flex:1 1 100%; height:48px; }
 }
+/* V3.14 — şeritte araç görseli */
+#hangarUI .strip .chip img.hcth{ position:absolute; left:6px; right:6px; top:3px; width:calc(100% - 12px); height:calc(100% - 33px); min-height:22px; object-fit:contain; pointer-events:none; filter:drop-shadow(0 3px 4px rgba(0,0,0,.45)); }
+#hangarUI .strip .chip.hcimg svg{ display:none; }
+#hangarUI .strip .chip.hcimg span,#hangarUI .strip .chip.hcimg small{ position:relative; text-shadow:0 1px 3px rgba(0,0,0,.8); }
+#hangarUI.hc{ --hcbar:clamp(64px,14vh,88px); }

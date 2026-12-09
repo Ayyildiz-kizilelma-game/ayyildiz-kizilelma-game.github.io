@@ -58,3 +58,49 @@ menuCam=HOOK.wrap('menuCam','ekran/hangar-c#_hcCam',function(next){ return funct
   if(!HC.built||state!=='menu'||menuMode!=='hangar') return r;
   try{ const f=hcFree(), t=Math.tan(camera.fov*D2R/2); camera.rotateY(Math.atan(f.nx*t*camera.aspect)); camera.rotateX(-Math.atan(f.ny*t)); camera.updateMatrixWorld(); }catch(e){}
   return r; }; },menuCam);
+/* V3.14 — alt şeritte simge yerine aracın kendi görseli (oyuncu isteği). Model oyunun kendi çizicisiyle bir kez,
+   sırayla (her adımda bir araç) çizilir; siyah ve beyaz zeminde iki kez çizilip farkından şeffaf zemin çıkarılır.
+   Uçaklarda boya ve tasarım değişince görsel yenilenir. */
+const HCT={cache:{}, q:[], busy:false, W:240, H:120, scene:null};
+function hctKey(c){ if(c.dataset.id) return 'ac:'+c.dataset.id; if(c.dataset.heli) return 'heli:'+c.dataset.heli; if(c.dataset.v) return pickGrp+':'+c.dataset.v; return null; }
+function hctSig(key){ const p=key.split(':'); if(p[0]!=='ac') return ''; try{ return JSON.stringify([(typeof LIV!=='undefined'&&LIV.data[p[1]])||0,(typeof DS!=='undefined'&&DS.data[p[1]])||0]); }catch(e){ return ''; } }
+function hctBuild(key){ const p=key.split(':'), id=p[1];
+  if(p[0]==='ac'){ const m=buildModel(id); return {g:m.group, done:function(){ try{ untrackModel(m); }catch(e){} }}; }
+  if(p[0]==='heli'){ const m=heliBuild(id); return {g:m.g}; }
+  if(p[0]==='kara'){ const m=carBuild(id); return {g:m.g}; }
+  if(p[0]==='deniz'){ const sh=BOAT_KINDS[id].build(); return {g:sh.group, clip:true}; }
+  return null; }
+function hctScene(){ if(HCT.scene) return HCT.scene; const s=new THREE.Scene(); s.add(new THREE.HemisphereLight(0xe4edf5,0x3b3428,1.25)); const d=new THREE.DirectionalLight(0xffffff,1.7); d.position.set(-0.6,1,-0.8); s.add(d);
+  HCT.scene=s; return s; }
+function hctRender(key){ const B=hctBuild(key); if(!B||!B.g) return null; const s=hctScene(), g=B.g, W=HCT.W, H=HCT.H;
+  try{ s.environment=scene.environment||null; }catch(e){}
+  s.add(g); g.position.set(0,0,0); g.rotation.set(0,0,0); g.updateMatrixWorld(true);
+  g.traverse(function(o){ if(o.isSprite||(o.userData&&o.userData.keep)) o.visible=false; o.frustumCulled=false; });
+  const bx=new THREE.Box3().setFromObject(g), c=bx.getCenter(new THREE.Vector3()), r=Math.max(0.5,bx.getSize(new THREE.Vector3()).length()*0.5);
+  const cam=new THREE.PerspectiveCamera(30,W/H,0.05,r*20), dv=new THREE.Vector3(1,0.42,-1).normalize(); cam.position.copy(c).addScaledVector(dv,r*2.05); cam.lookAt(c); cam.updateMatrixWorld(true);
+  const pr=renderer.getPixelRatio(), dc=renderer.domElement, cc=new THREE.Color(), ca=renderer.getClearAlpha(); renderer.getClearColor(cc);
+  const vp=new THREE.Vector4(); renderer.getViewport(vp); const sc=new THREE.Vector4(); renderer.getScissor(sc); const st=renderer.getScissorTest();
+  const clip=renderer.clippingPlanes; if(B.clip) renderer.clippingPlanes=[new THREE.Plane(new THREE.Vector3(0,1,0),0.02)];
+  const shots=[]; [0x000000,0xffffff].forEach(function(bg){ renderer.setViewport(0,0,W/pr,H/pr); renderer.setScissor(0,0,W/pr,H/pr); renderer.setScissorTest(true);
+    renderer.setClearColor(bg,1); renderer.clear(); renderer.render(s,cam);
+    const cv=document.createElement('canvas'); cv.width=W; cv.height=H; const x=cv.getContext('2d'); x.drawImage(dc,0,dc.height-H,W,H,0,0,W,H); shots.push(x.getImageData(0,0,W,H)); });
+  renderer.clippingPlanes=clip; renderer.setScissorTest(st); renderer.setScissor(sc); renderer.setViewport(vp); renderer.setClearColor(cc,ca);
+  try{ renderer.render(scene,camera); }catch(e){}   /* ana görüntüyü hemen geri çiz: ara kare görünmez */
+  s.remove(g); g.traverse(function(o){ if(o.isMesh&&o.geometry) o.geometry.dispose(); }); if(B.done) B.done();
+  const k=shots[0].data, w=shots[1].data, out=document.createElement('canvas'); out.width=W; out.height=H; const ox=out.getContext('2d'), im=ox.createImageData(W,H), d=im.data;
+  for(let i=0;i<d.length;i+=4){ const a=1-((w[i]-k[i])+(w[i+1]-k[i+1])+(w[i+2]-k[i+2]))/765; if(a<=0.01) continue; d[i]=Math.min(255,k[i]/a); d[i+1]=Math.min(255,k[i+1]/a); d[i+2]=Math.min(255,k[i+2]/a); d[i+3]=Math.round(a*255); }
+  ox.putImageData(im,0,0);
+  /* boş kenarları kırp: şeritte araç olabildiğince büyük görünsün */
+  let x0=W,y0=H,x1=-1,y1=-1; for(let y=0;y<H;y++) for(let x=0;x<W;x++){ if(d[(y*W+x)*4+3]>8){ if(x<x0) x0=x; if(x>x1) x1=x; if(y<y0) y0=y; if(y>y1) y1=y; } }
+  if(x1<0) return null; x0=Math.max(0,x0-2); y0=Math.max(0,y0-2); x1=Math.min(W-1,x1+2); y1=Math.min(H-1,y1+2);
+  const cr=document.createElement('canvas'); cr.width=x1-x0+1; cr.height=y1-y0+1; cr.getContext('2d').drawImage(out,x0,y0,cr.width,cr.height,0,0,cr.width,cr.height); return cr.toDataURL('image/png'); }
+function hctApply(){ const box=$('acChips'); if(!box||!box.children) return;
+  Array.prototype.forEach.call(box.children,function(c){ if(!c.dataset) return; const key=hctKey(c); if(!key) return; const sig=hctSig(key), e=HCT.cache[key];
+    if(e&&e.sig===sig&&e.url){ let im=c.querySelector('img.hcth'); if(!im){ im=document.createElement('img'); im.className='hcth'; im.alt=''; im.setAttribute('aria-hidden','true'); c.insertBefore(im,c.firstChild); } if(im.src!==e.url) im.src=e.url; c.classList.add('hcimg'); }
+    else if(HCT.q.indexOf(key)<0&&!(e&&e.fail&&e.sig===sig)) HCT.q.push(key); });
+  hctPump(); }
+function hctPump(){ if(HCT.busy||!HCT.q.length) return; HCT.busy=true;
+  setTimeout(function(){ HCT.busy=false; if(state!=='menu'||menuMode!=='hangar'){ HCT.q.length=0; return; } const key=HCT.q.shift(), sig=hctSig(key);
+    try{ const url=hctRender(key); HCT.cache[key]=url?{sig:sig,url:url}:{sig:sig,fail:true}; }catch(e){ HCT.cache[key]={sig:sig,fail:true}; console.warn('araç görseli '+key+': '+e.message); }
+    hctApply(); },70); }
+buildPicker=HOOK.wrap('buildPicker','ekran/hangar-c#_hctPick',function(next){ return function(){ const r=next.apply(this,arguments); try{ if(typeof document.createElement==='function'&&typeof renderer!=='undefined'&&renderer.domElement&&renderer.domElement.getContext) hctApply(); }catch(e){} return r; }; },buildPicker);

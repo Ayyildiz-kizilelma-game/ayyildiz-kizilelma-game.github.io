@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.14 — 2026-12-09 · Hangar şeridinde araç görselleri
+Oyuncu isteği: hangarın altındaki seçim şeridinde uçak simgesi yerine uçağın görseli olsun.
+- **Gerçek görseller:** şeritteki her uçak, helikopter, kara ve deniz aracı artık kendi 3B modelinin küçük görseliyle görünüyor.
+- **Boya ve tasarım da görünür:** bir uçağı boyayınca ya da simge ekleyince şeritteki görseli de yenileniyor.
+- Görseller hangar açılınca sırayla, birer birer hazırlanıyor; hazır olana kadar eski simge duruyor.
+- Şerit biraz yükseldi; ad ve belge yazısı görselin altında okunuyor.
+- Google Play satın alımları V3.15'e kaydı.
+
 ## V3.13 — 2026-12-09 · Hangar C yerleşimi: tam ekran inceleme
 Oyuncu seçimi: hangar ekranı için C yerleşimi (tam ekran inceleme).
 - **Araç büyük ve ortada:** kamera aracı, panelin ve alt şeridin dışında kalan boş alanın ortasına çeviriyor; uçaklar biraz daha yakından başlıyor.
