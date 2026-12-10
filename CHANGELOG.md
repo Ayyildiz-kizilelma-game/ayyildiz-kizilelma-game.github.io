@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.24 — 2026-12-10 · Müze Mağaza: araç şeridi ve kamera turu
+- **Araç şeridi:** Müze Mağaza'nın altında kaydırılan bir araç şeridi var. Hava, Deniz ya da Kara sekmesindeki bütün araçlar orada.
+- **Kamera turu:** Şeritten bir araç seçince kamera önce o aracın vitrinine gider, sonra platforma döner. Araç platformda büyük hâliyle durur. Vitrine dokunmak da aynı turu yapar. "Hareketi azalt" ayarı açık cihazlarda tur yapılmaz, araç doğrudan gelir.
+- **Tavan düzeltmesi:** Yukarıdan bakınca kamera artık tavanın ve duvarın içine girmiyor; platforma yaklaşıyor.
+- Deniz ve Kara'da sol liste kalktı, araç ekranın ortasında daha geniş görünür. Google Play satın alımları V3.25'e kaydı.
+
 ## V3.23 — 2026-12-10 · Müze Mağaza
 - **Müze Mağaza:** Mağaza artık ayrı, yuvarlak bir salon. Duvar boyunca camlı vitrinlerde 20 küçük model var: 10 uçak ve İHA, 4 gemi, 6 kara aracı.
 - **Platform:** Bir vitrine dokununca o araç ortadaki kırmızı halkalı platforma büyük hâliyle gelir. Parmakla döndürülür, iki parmakla ya da tekerlekle yakınlaşılır.
