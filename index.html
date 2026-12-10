@@ -3,7 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="V3.22">
+<meta name="game-version" content="V3.23">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ay Yıldız: Hedef Kızıl Elma</title>
 <meta name="theme-color" content="#a10d1c">
@@ -1612,8 +1612,66 @@ html.padf .modal :focus{ outline:2px solid var(--hud,#b8ecff)!important; outline
 #cDet.kk.open .chips{ display:flex; grid-column:1/3; grid-row:6; margin:8px 0 0; }
 #cDet.kk.open .s{ display:none; }
 #cDet.kk.open .more{ grid-row:7; }
+/* V3.23: Müze Mağaza — the store hall (3D hall behind, panels on top) */
+body.mzon > *:not(#mzUI):not(#gl):not(canvas):not(#mToast):not(.modal):not(script){ visibility:hidden !important; }
+#mzUI{ position:fixed; inset:0; z-index:60; pointer-events:none; font-family:Inter,system-ui,sans-serif; color:#e8eef5; }
+#mzUI.hidden{ display:none; }
+#mzUI .mzdrag{ position:absolute; inset:0; pointer-events:auto; touch-action:none; cursor:grab; }
+#mzUI .mztop{ position:absolute; left:14px; right:14px; top:max(10px,env(safe-area-inset-top)); display:flex; align-items:center; gap:10px; pointer-events:none; }
+#mzUI .mztop > *{ pointer-events:auto; }
+#mzUI .mzsp{ flex:1; pointer-events:none; }
+#mzUI h2{ margin:0; font:700 20px 'Chakra Petch',Inter,sans-serif; letter-spacing:.08em; text-shadow:0 2px 8px rgba(0,0,0,.6); }
+#mzUI .mzb{ min-width:40px; height:36px; border-radius:10px; border:1px solid rgba(255,255,255,.16); background:rgba(10,16,26,.85); color:#e8eef5; font:700 16px Inter,sans-serif; cursor:pointer; padding:0 12px; }
+#mzUI .mzb.sm{ font-size:12.5px; }
+#mzUI .mzseg{ display:flex; gap:3px; background:rgba(10,16,26,.85); border:1px solid rgba(255,255,255,.12); border-radius:11px; padding:3px; }
+#mzUI .mzseg button{ border:0; background:none; color:#b9c8d6; font:700 12.5px Inter,sans-serif; padding:7px 12px; border-radius:8px; cursor:pointer; }
+#mzUI .mzseg button.on{ background:#e30a17; color:#fff; }
+#mzUI .mzbal{ height:34px; padding:0 12px; border-radius:999px; background:rgba(10,14,20,.85); border:1px solid rgba(201,162,74,.5); display:flex; align-items:center; gap:6px; color:#ffd27a; font:800 13.5px Inter,sans-serif; }
+#mzUI .mzbal .akic{ width:18px; height:18px; }
+#mzUI .mzleft{ position:absolute; left:14px; top:60px; bottom:30px; width:min(262px,32vw); padding:10px; border-radius:14px; background:rgba(10,16,26,.9); border:1px solid rgba(255,255,255,.1); overflow:auto; pointer-events:auto; }
+#mzUI .mzcats{ display:flex; flex-wrap:wrap; gap:4px; margin-bottom:8px; }
+#mzUI .mzcats button{ padding:5px 10px; border-radius:999px; font:700 11.5px Inter,sans-serif; color:#b9c8d6; border:1px solid rgba(255,255,255,.16); background:none; cursor:pointer; }
+#mzUI .mzcats button.on{ background:#fff; color:#0a0f17; border-color:#fff; }
+#mzUI .mzk{ font:800 10px Inter,sans-serif; letter-spacing:.22em; color:#9fb6cf; text-transform:uppercase; margin:2px 4px 6px; }
+#mzUI .mzrow{ display:flex; align-items:center; gap:9px; width:100%; padding:6px 8px; border-radius:10px; border:0; background:none; color:inherit; text-align:left; cursor:pointer; }
+#mzUI .mzrow.on{ background:rgba(227,10,23,.2); box-shadow:inset 3px 0 #e30a17; }
+#mzUI .mzrow > i{ width:34px; height:34px; border-radius:8px; flex:none; border:1px solid rgba(255,255,255,.2); display:grid; place-items:center; font-style:normal; font-size:16px; }
+#mzUI .mzrow > i.ot{ background:#1d2634; }
+#mzUI .mzrow span{ flex:1; min-width:0; }
+#mzUI .mzrow b{ display:block; font-size:12.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#mzUI .mzrow small{ display:block; font-size:10px; color:#8fa3b6; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#mzUI .mzak{ display:inline-flex; align-items:center; gap:3px; color:#ffd27a; font:800 12px Inter,sans-serif; white-space:nowrap; }
+#mzUI .mzak .akic{ width:14px; height:14px; }
+#mzUI .mzgp{ font-size:10px; color:#8fa3b6; white-space:nowrap; }
+#mzUI .mzown{ font:700 10.5px Inter,sans-serif; padding:3px 8px; border-radius:999px; background:#1d6b3a; color:#d8ffe5; white-space:nowrap; }
+#mzUI .mzown.big{ font-size:12.5px; padding:7px 12px; }
+#mzUI .mzcard{ position:absolute; right:14px; bottom:30px; width:min(330px,40vw); padding:11px 13px; border-radius:14px; background:rgba(12,18,28,.92); border:1px solid rgba(255,255,255,.14); pointer-events:auto; }
+#mzUI .mzcard h3{ margin:2px 0 8px; font:700 19px 'Chakra Petch',Inter,sans-serif; letter-spacing:.04em; text-transform:uppercase; }
+#mzUI .mzcard p{ margin:0 0 8px; font-size:12px; line-height:1.45; color:#c9d6e3; }
+#mzUI .mzvar{ display:flex; gap:6px; margin-bottom:8px; }
+#mzUI .mzvar button{ flex:1; padding:5px; border-radius:9px; border:1px solid rgba(255,255,255,.15); background:none; color:#e8eef5; font:600 10.5px Inter,sans-serif; cursor:pointer; }
+#mzUI .mzvar button.on{ border:2px solid #fff; }
+#mzUI .mzvar span{ display:block; height:18px; border-radius:5px; margin-bottom:4px; }
+#mzUI .mzac{ display:flex; align-items:center; gap:8px; font-size:11px; color:#9fb0c2; margin-bottom:9px; }
+#mzUI .mzac select{ flex:1; background:#121b28; color:#e8eef5; border:1px solid #2a3a50; border-radius:8px; padding:5px 8px; font:600 12px Inter,sans-serif; }
+#mzUI .mzact{ display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+#mzUI .mzact .btn{ margin:0; }
+#mzUI .mzact .btn .akic{ width:16px; height:16px; vertical-align:-3px; margin-right:4px; }
+#mzUI .mzeks{ font-size:11px; color:#ffb3b8; }
+#mzUI .mzhint{ position:absolute; left:50%; transform:translateX(-50%); bottom:8px; font:600 11px Inter,sans-serif; color:#e8eef5; background:rgba(0,0,0,.45); padding:4px 10px; border-radius:999px; pointer-events:none; white-space:nowrap; max-width:60vw; overflow:hidden; text-overflow:ellipsis; }
+#mzUI button:focus-visible{ outline:2px solid #ffd27a; outline-offset:2px; }
+@media (max-width:640px){ #mzUI .mzleft{ width:44vw; } #mzUI .mzcard{ width:52vw; } #mzUI .mzhint{ display:none; } }
+body.mzon #odUI{ display:none !important; }   /* the daily-reward window does not pop over the hall */
+#mzUI .mzcard{ width:min(320px,36vw); }
+#mzUI .mzvar button{ padding:4px; font-size:10px; }
+#mzUI .mzvar span{ height:14px; }
+#mzUI .mzac{ margin-bottom:7px; }
+#mzUI .mzact{ flex-wrap:nowrap; }
+#mzUI .mzact .btn{ padding:8px 12px; font-size:13px; white-space:nowrap; }
+#mzUI .mzact .mzeks{ display:none; }
+#mzUI .mzcard .mzneed{ font-size:11px; color:#ffb3b8; margin:6px 0 0; }
 </style>
-<link rel="preload" href="oyun.js?v=V3.22" as="script">
+<link rel="preload" href="oyun.js?v=V3.23" as="script">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2182,6 +2240,6 @@ html.padf .modal :focus{ outline:2px solid var(--hud,#b8ecff)!important; outline
   <p class="vr" id="prepVr"></p>
 </div>
 <script src="vendor/three-r187/three.min.js"></script>
-<script src="oyun.js?v=V3.22"></script>
+<script src="oyun.js?v=V3.23"></script>
 </body>
 </html>

@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.23 — 2026-12-10 · Müze Mağaza
+- **Müze Mağaza:** Mağaza artık ayrı, yuvarlak bir salon. Duvar boyunca camlı vitrinlerde 20 küçük model var: 10 uçak ve İHA, 4 gemi, 6 kara aracı.
+- **Platform:** Bir vitrine dokununca o araç ortadaki kırmızı halkalı platforma büyük hâliyle gelir. Parmakla döndürülür, iki parmakla ya da tekerlekle yakınlaşılır.
+- **Boyayı üstünde dene:** Hava sekmesinde paket ya da tek boya seçince boya platformdaki uçakta hemen görünür. Akçe ile al, 24 saat dene ve Hangarda uygula aynı kartta.
+- **Deniz ve Kara:** Gemiler ve kara araçları platformda incelenir. Bunlara özel bayrak, borda numarası ve kamuflaj ürünleri sonraki adımda (M2) gelecek.
+- Salon açılamazsa eski Mağaza penceresi açılır. Google Play satın alımları V3.24'e kaydı.
+
 ## V3.22 — 2026-12-10 · Telefonda gece görüşü, kilit nedeni, müzik, ince kart
 Telefondaki siyah gece ekranı, başlamayan helikopter bölümü ve müzik cızırtısı düzeldi; menü kartı inceldi.
 - **Gece görüşü telefonda:** gece görevlerinde 3B görüntü simsiyah kalıyordu. Gece görüşü ve termal artık ekrana bir gölgelendirici geçişiyle çiziliyor (eskiden tuvale CSS filtresi uygulanıyordu, telefon bunu siyah gösteriyordu). Gövde altı EO/IR kamerası da aynı yoldan; termal gece karanlık zemini de gösteriyor.
