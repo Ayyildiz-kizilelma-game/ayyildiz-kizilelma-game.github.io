@@ -81,6 +81,9 @@ function mzBuild(){ if(MZ.built) return; const S=new THREE.Scene(); S.background
   const title=new THREE.Mesh(new THREE.PlaneGeometry(30,2.6),new THREE.MeshBasicMaterial({map:mzTxt('AY YILDIZ · MÜZE MAĞAZA',2048,180,96,'#ffffff'),transparent:true})); title.position.set(0,18.6,-(R-3.4)); S.add(title);
   const flag=new THREE.Mesh(new THREE.PlaneGeometry(9,6),new THREE.MeshBasicMaterial({map:mzFlagTex()})); flag.position.set(0,9,-(R-0.9)); S.add(flag);
   MZ.S=S; MZ.P=P; MZ.cam=new THREE.PerspectiveCamera(45,1,0.5,400); MZ.built=true; }
+/* V3.25: one name line for what you are looking at — the vehicle on the platform, or the vitrine during the tour */
+function mzPlaque(kind,id,vit){ const N=MZ.ui&&MZ.ui.querySelector('#mzName'); if(!N) return;
+  N.innerHTML='<small>'+(vit?'Vitrin':(kind==='air'?'Hava':kind==='land'?'Kara':'Deniz')+' · platformda')+'</small><b>'+mzEsc(mzName(kind,id))+'</b>'; }
 /* the vehicle on the platform; for aircraft `sid` is a paint preview (lv package, V3.17) */
 function mzSet(kind,id,sid){ if(!MZ.built) return; if(MZ.cur){ MZ.P.remove(MZ.cur); MZ.cur=null; } MZ.kind=kind; MZ.id=id; MZ.m=null;
   let g=null; try{ if(kind==='air'){ const m=buildModel(id); m.lv=sid&&sid!=='std'?{p:sid}:null; try{ applyLivery(m); }catch(e){} MZ.m=m; g=m.group; } else g=mzGroupOf(mzMake(kind,id)); }catch(e){ console.warn('müze platform',e&&e.message); }
@@ -89,7 +92,7 @@ function mzSet(kind,id,sid){ if(!MZ.built) return; if(MZ.cur){ MZ.P.remove(MZ.cu
   else if(kind==='land') mzFit(g,0); else mzFit(g,26);
   g.position.y+=1.02; g.rotation.y=0.5; wrap.add(g);
   if(kind==='sea'){ g.position.y+=1.4; const cM=new THREE.MeshStandardMaterial({color:0x3a4352,roughness:.6}); [-6,0,6].forEach(function(z){ const c=new THREE.Mesh(new THREE.BoxGeometry(5,1.5,1.2),cM); c.position.set(z*Math.sin(0.5),1.75,z*Math.cos(0.5)); c.rotation.y=0.5+Math.PI/2; wrap.add(c); }); }
-  MZ.P.add(wrap); MZ.cur=wrap; MZ.sid=kind==='air'?(sid||null):null; mzView(kind); }
+  MZ.P.add(wrap); MZ.cur=wrap; mzPlaque(kind,id); MZ.sid=kind==='air'?(sid||null):null; mzView(kind); }
 function mzPreview(sid){ if(MZ.kind!=='air'||!MZ.m) return mzSet('air',MZ.id,sid); MZ.m.lv=sid&&sid!=='std'?{p:sid}:null; try{ applyLivery(MZ.m); }catch(e){} MZ.sid=sid||null; }
 function mzView(k){ const v=MZ_VIEW[k]||MZ_VIEW.air, small=(window.innerHeight||800)<560&&k!=='hall'?1.3:1; MZ.tgt.dist=v.dist*small;   /* phones in landscape: a step back so the vehicle fits between the panels */ MZ.tgt.ty=v.ty; MZ.tgt.pitch=v.pitch!=null?v.pitch:0.22; }
 /* V3.24: vehicle strip along the bottom + camera tour: picking a vehicle flies the camera to its vitrine,
@@ -103,8 +106,9 @@ function mzGo(kind,id,sid){ if(!MZ.built) return; if(MZ.fly) return; if(kind===M
   const v=MZ.vit.find(function(x){ return x.kind===kind&&x.id===id; });
   if(!v||mzCalm()){ mzSet(kind,id,sid||null); mzRender(); return; }
   const p=new THREE.Vector3(); v.v.getWorldPosition(p); const h=Math.hypot(p.x,p.z)||1, nx=p.x/h, nz=p.z/h;
-  MZ.fly={t:0, t0:(typeof performance!=='undefined'?performance.now():Date.now()), kind:kind, id:id, sid:sid||null, set:false, cam:new THREE.Vector3(nx*(h-10),4.6,nz*(h-10)), look:new THREE.Vector3(p.x,2.4,p.z)}; mzStrip(); }
-function mzFlyW(t){ const s=function(x){ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); }; return t<0.9?s(t/0.9):t<1.6?1:1-s((t-1.6)/0.9); }
+  MZ.ui&&MZ.ui.classList.add('mzfly'); mzPlaque(kind,id,true); MZ.fly={t:0, t0:(typeof performance!=='undefined'?performance.now():Date.now()), kind:kind, id:id, sid:sid||null, set:false, cam:new THREE.Vector3(nx*(h-5.6),3.4,nz*(h-5.6)), look:new THREE.Vector3(p.x-nx*1.5,2.35,p.z-nz*1.5)}; mzStrip(); }
+const MZ_FLY={go:1.2, hold:3.6, end:4.7};   /* V3.25: approach 1.2 s, look at the model until 3.6 s, back to the platform by 4.7 s */
+function mzFlyW(t){ const s=function(x){ x=Math.max(0,Math.min(1,x)); return x*x*(3-2*x); }; return t<MZ_FLY.go?s(t/MZ_FLY.go):t<MZ_FLY.hold?1:1-s((t-MZ_FLY.hold)/(MZ_FLY.end-MZ_FLY.hold)); }
 /* frame: ease the camera, turn the platform, draw the hall instead of the world */
 function mzFrame(dt){ const k=Math.min(1,(dt||0.016)*4);
   ['yaw','pitch','dist','ty'].forEach(function(n){ if(MZ.tgt[n]!=null) MZ[n]+=(MZ.tgt[n]-MZ[n])*k; });
@@ -113,14 +117,16 @@ function mzFrame(dt){ const k=Math.min(1,(dt||0.016)*4);
   /* the vehicle sits in the free area right of the product list (like the hangar's C layout, V3.13) */
   const L=MZ.ui&&MZ.ui.querySelector('#mzLeft'), lw=L&&L.getBoundingClientRect?L.getBoundingClientRect().right:0, iw=window.innerWidth||sz.x, shift=lw>0?Math.min(iw*0.22,lw/2):0;
   const Cc=MZ.ui&&MZ.ui.querySelector('#mzCard'), ch=Cc&&Cc.getBoundingClientRect?Cc.getBoundingClientRect().height:0, ih=window.innerHeight||sz.y, up=Math.min(ih*0.09,ch*0.2);   /* and above the product card */
-  if(shift>1||up>1) cam.setViewOffset(sz.x,sz.y,-shift*sz.x/iw,up*sz.y/ih,sz.x,sz.y); else cam.clearViewOffset();
+  const fw=MZ.fly?mzFlyW(MZ.fly.t):0, ko=1-fw;   /* at a vitrine the model sits in the middle of the screen */
+  if((shift>1||up>1)&&ko>0.01) cam.setViewOffset(sz.x,sz.y,-shift*ko*sz.x/iw,up*ko*sz.y/ih,sz.x,sz.y); else cam.clearViewOffset();
   const cp=Math.cos(MZ.pitch), sp=Math.sin(MZ.pitch);
   /* V3.24: the camera stays inside the hall — under the ceiling lights (y ≤ 17) and inside the wall (r ≤ 43); looking from above brings it closer instead of through the ceiling */
   const d=Math.min(MZ.dist, sp>0.01?(17-MZ.ty)/sp:1e9, cp>0.01?43/cp:1e9);
   cam.position.set(Math.sin(MZ.yaw)*cp*d, MZ.ty+sp*d, Math.cos(MZ.yaw)*cp*d);
   const F=MZ.fly; if(F){ F.t=Math.max(F.t+Math.min(0.05,dt||0.016),((typeof performance!=='undefined'?performance.now():Date.now())-F.t0)/1000);   /* by the clock: the tour takes 2.5 s even when frames are slow */ const w=mzFlyW(F.t);
-    if(!F.set&&F.t>=1.25){ F.set=true; mzSet(F.kind,F.id,F.sid); mzRender(); }
-    cam.position.lerp(F.cam,w); const lk=new THREE.Vector3(0,MZ.ty,0).lerp(F.look,w); cam.lookAt(lk); if(F.t>=2.5){ MZ.fly=null; mzStrip(); } }
+    if(F.skip&&F.t<MZ_FLY.hold){ F.t0-=(MZ_FLY.hold-F.t)*1000; F.t=MZ_FLY.hold; } F.skip=false;
+    if(!F.set&&F.t>=MZ_FLY.hold){ F.set=true; mzSet(F.kind,F.id,F.sid); mzRender(); MZ.ui&&MZ.ui.classList.remove('mzfly'); }
+    cam.position.lerp(F.cam,w); const lk=new THREE.Vector3(0,MZ.ty,0).lerp(F.look,w); cam.lookAt(lk); if(F.t>=MZ_FLY.end){ MZ.fly=null; mzStrip(); } }
   else cam.lookAt(0,MZ.ty,0);
   renderer.setRenderTarget(null); renderer.render(MZ.S,cam); }
 renderFrame=HOOK.wrap('renderFrame','ekran/muze-magaza#_mzRF',function(next){ return function(dt){ if(MZ.on&&MZ.built){ try{ mzFrame(dt); return; }catch(e){ console.warn('müze çizim',e&&e.message); } } return next(dt); }; },renderFrame);
@@ -143,7 +149,7 @@ function mzUI(){ let el=$('mzUI'); if(el) return el; el=document.createElement('
     '<div class="mztop"><button type="button" class="mzb" id="mzX" aria-label="Mağazadan çık">‹</button><h2>MAĞAZA</h2><div class="mzseg" id="mzSeg" role="tablist">'+
     '<button type="button" data-k="air" role="tab">✈ Hava</button><button type="button" data-k="sea" role="tab">⚓ Deniz</button><button type="button" data-k="land" role="tab">▣ Kara</button></div>'+
     '<button type="button" class="mzb sm" id="mzHall">Salon</button><span class="mzsp"></span><div class="mzbal" id="mzBal"></div></div>'+
-    '<div class="mzleft" id="mzLeft"></div><div class="mzcard" id="mzCard"></div><div class="mzstrip" id="mzStrip" role="listbox" aria-label="Araçlar"></div>';
+    '<div class="mzname" id="mzName" aria-live="polite"></div><div class="mzleft" id="mzLeft"></div><div class="mzcard" id="mzCard"></div><div class="mzstrip" id="mzStrip" role="listbox" aria-label="Araçlar"></div>';
   document.body.appendChild(el);
   el.querySelector('#mzX').addEventListener('click',mzClose);
   el.querySelector('#mzHall').addEventListener('click',function(){ mzView('hall'); });
@@ -163,16 +169,14 @@ function mzRender(){ const el=MZ.ui; if(!el) return;
   Array.prototype.forEach.call(el.querySelectorAll('#mzSeg button'),function(b){ const on=b.dataset.k===MZ.kind; b.classList.toggle('on',on); b.setAttribute('aria-selected',on?'true':'false'); });
   const bal=el.querySelector('#mzBal'); if(bal) bal.innerHTML=(typeof akIcon==='function'?akIcon():'◐')+'<b>'+(typeof akFmt==='function'?akFmt(akBal()):'')+'</b>';
   const L=el.querySelector('#mzLeft'), C=el.querySelector('#mzCard');
-  mzStrip(); L.classList.toggle('hidden',MZ.kind!=='air');
-  if(MZ.kind!=='air'){ L.innerHTML='';
-    C.innerHTML='<div class="mzk">'+(MZ.kind==='land'?'Kara':'Deniz')+' · platformda</div><h3>'+mzEsc(mzName(MZ.kind,MZ.id))+'</h3><p>'+(MZ.kind==='land'?'Kamuflaj, arma ve plaka':'Bayrak, borda numarası ve gövde deseni')+' ürünleri sonraki adımda bu araçlarda denenecek (Mağaza M2). Şimdilik alttaki şeritten seçip platformda inceleyebilirsin.</p>';
-    return; }
+  mzStrip(); L.classList.toggle('hidden',MZ.kind!=='air'); el.classList.toggle('mzair',MZ.kind==='air'); C.classList.remove('hidden');
+  if(MZ.kind!=='air'){ L.innerHTML=''; C.innerHTML=''; C.classList.add('hidden'); return; }   /* V3.25: ships and land vehicles: only the plaque on the platform (their products come in M2) */
   const cats=[['pk','Paketler'],['tb','Tek boya'],['ot','Diğer']];
   L.innerHTML='<div class="mzcats">'+cats.map(function(c){ return '<button type="button" data-cat="'+c[0]+'" class="'+(MZ.cat===c[0]?'on':'')+'">'+c[1]+'</button>'; }).join('')+'</div>'+
     mzItems().map(function(it){ const n=it.t==='tb'?it.P.n:it.s.ad, sub=it.t==='tb'?((STORE.find(function(s){ return s.id===it.P.p; })||{}).ad||'Tek boya'):it.s.tur;
       return '<button type="button" class="mzrow'+(MZ.pid===it.id?' on':'')+'" data-it="'+mzEsc(it.id)+'">'+mzThumb(it)+'<span><b>'+mzEsc(n)+'</b><small>'+mzEsc(sub)+'</small></span>'+mzPriceHtml(it)+'</button>'; }).join('');
   const it=mzItems().find(function(x){ return x.id===MZ.pid; });
-  if(!it){ C.innerHTML='<div class="mzk">Platformda</div><h3>'+mzEsc(mzName('air',MZ.id))+'</h3><p>Soldan bir ürün seç: boyası bu uçakta hemen görünür. Başka bir uçak için alttaki şeridi kaydır.</p>'; return; }
+  if(!it){ C.innerHTML=''; C.classList.add('hidden'); return; }   /* the vehicle's name is on the platform plaque; the card is for a chosen product */
   C.innerHTML=mzCardHtml(it); }
 function mzAcSel(){ return '<label class="mzac">Denenen <select id="mzAc">'+MZ_AIR.filter(function(id){ return AIRCRAFT[id]; }).map(function(id){ return '<option value="'+id+'"'+(id===MZ.id?' selected':'')+'>'+mzEsc(AIRCRAFT[id].name)+'</option>'; }).join('')+'</select></label>'; }
 function mzCardHtml(it){ const own=mzOwns(it), price=mzPrice(it), bal=akBal();
@@ -199,6 +203,7 @@ function mzInput(el){ const ray=new THREE.Raycaster(), v=new THREE.Vector2();
     if(MZ.pts.size>=2){ const a=Array.from(MZ.pts.values()), d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y); if(MZ.pinch) MZ.tgt.dist=Math.max(12,Math.min(60,MZ.tgt.dist*MZ.pinch/Math.max(1,d))); MZ.pinch=d; return; }
     MZ.drag=true; MZ.tgt.yaw-=dx*0.006; MZ.tgt.pitch=Math.max(0.04,Math.min(0.95,MZ.tgt.pitch+dy*0.004)); });
   const up=function(e){ const p=MZ.pts.get(e.pointerId); MZ.pts.delete(e.pointerId); if(!MZ.pts.size){ MZ.drag=false; MZ.pinch=null; }
+    if(MZ.fly&&p&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<7){ MZ.fly.skip=true; return; }
     if(p&&Math.hypot(e.clientX-p.x0,e.clientY-p.y0)<7&&MZ.pts.size===0){ const r=el.getBoundingClientRect(); v.set((e.clientX-r.left)/r.width*2-1,-((e.clientY-r.top)/r.height)*2+1); ray.setFromCamera(v,MZ.cam);
       const hits=ray.intersectObjects([].concat.apply([],MZ.vit.map(function(x){ return x.hit; })),false); const h=hits.find(function(x){ return x.object.userData.mz; });
       if(h){ const z=h.object.userData.mz; mzGo(z.kind,z.id); } } };
@@ -211,7 +216,7 @@ function mzOpen(focus){ if(mzOff()||state!=='menu') return false; try{ closeModa
     const ac=MZ_AIR.indexOf(selectedId)>=0&&AIRCRAFT[selectedId]?selectedId:'kaan'; MZ.yaw=MZ.tgt.yaw=-0.47; MZ.dist=60; mzSet('air',ac,P?P.id:null); MZ.on=true; mzRender(); };
   if(MZ.built) go(); else { const c=el.querySelector('#mzCard'); if(c) c.innerHTML='<p>Salon hazırlanıyor…</p>'; setTimeout(go,30); }
   document.addEventListener('keydown',mzKey); return true; }
-function mzClose(){ if(MZ.fly){ if(!MZ.fly.set) try{ mzSet(MZ.fly.kind,MZ.fly.id,MZ.fly.sid); }catch(e){} MZ.fly=null; } MZ.on=false; document.body.classList.remove('mzon'); if(MZ.ui) MZ.ui.classList.add('hidden'); document.removeEventListener('keydown',mzKey); MZ.pts.clear(); MZ.drag=false;
+function mzClose(){ MZ.ui&&MZ.ui.classList.remove('mzfly'); if(MZ.fly){ if(!MZ.fly.set) try{ mzSet(MZ.fly.kind,MZ.fly.id,MZ.fly.sid); }catch(e){} MZ.fly=null; } MZ.on=false; document.body.classList.remove('mzon'); if(MZ.ui) MZ.ui.classList.add('hidden'); document.removeEventListener('keydown',mzKey); MZ.pts.clear(); MZ.drag=false;
   if(typeof paintUI==='function') try{ paintUI(); }catch(e){} }
 /* the menu's Mağaza and every "open the store" (hangar cart chips, Akçe) go to the hall while in menus */
 magOpen=HOOK.wrap('magOpen','ekran/muze-magaza#_mzMag',function(next){ return function(focus){ if(!mzOff()&&state==='menu'&&!MZ.on&&mzOpen(focus)) return; return next(focus); }; },magOpen);

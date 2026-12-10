@@ -1664,3 +1664,19 @@ body.mzon #odUI{ display:none !important; }   /* the daily-reward window does no
 #mzUI .mzstrip button i{ font-style:normal; opacity:.7; }
 #mzUI .mzstrip button.on{ background:#e30a17; border-color:#e30a17; color:#fff; }
 #mzUI .mzstrip button.on i{ opacity:1; }
+
+/* V3.25: tour to a vitrine — the panels step aside so the model stays in the middle */
+#mzUI .mzcard.hidden{ display:none; }
+#mzUI .mzleft, #mzUI .mzcard{ transition:opacity .3s ease; }
+#mzUI.mzfly .mzleft, #mzUI.mzfly .mzcard{ opacity:0; pointer-events:none; }
+@media (prefers-reduced-motion: reduce){ #mzUI .mzleft, #mzUI .mzcard{ transition:none; } }
+
+/* V3.25: the vehicle's name, once, above the free area */
+#mzUI .mzname{ position:absolute; top:calc(max(10px,env(safe-area-inset-top)) + 50px); left:50%; transform:translateX(-50%); text-align:center; pointer-events:none; padding:5px 18px 7px; border-radius:12px; background:rgba(10,16,26,.72); border-bottom:3px solid #e30a17; white-space:nowrap; transition:left .3s ease; }
+#mzUI.mzair .mzname{ left:calc(50% + min(131px,16vw) + 7px); }
+#mzUI.mzair.mzfly .mzname{ left:50%; }
+#mzUI .mzname small{ display:block; font:800 9.5px Inter,sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#9fb6cf; }
+#mzUI .mzname b{ display:block; font:700 19px 'Chakra Petch',Inter,sans-serif; letter-spacing:.05em; text-transform:uppercase; color:#fff; }
+#mzUI .mzname:empty{ display:none; }
+@media (max-width:640px){ #mzUI.mzair .mzname{ left:calc(50% + 22vw + 7px); } }
+@media (prefers-reduced-motion: reduce){ #mzUI .mzname{ transition:none; } }
