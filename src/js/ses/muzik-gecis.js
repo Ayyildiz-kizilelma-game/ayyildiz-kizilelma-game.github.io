@@ -23,7 +23,7 @@ musStart=HOOK.wrap('musStart','ses/muzik-gecis#_mgStart',function(next){ return 
 /* the outgoing piece keeps being written while it fades */
 musStep=HOOK.wrap('musStep','ses/muzik-gecis#_mgStep',function(next){ return function(){ const r=next.apply(this,arguments); const o=MG.old; if(!o||!AC) return r;
   const now=AC.currentTime; if(now>o.end+0.1||!o.tick||!(o.bpm>0)){ MG.old=null; return r; }
-  const sd=60/(o.bpm*sndPitch('mus_'+o.name))/4, ahead=Math.min(now+0.22,o.end), keepTr=MUS.tr, keepSp=MUS.sparse; MUS.tr=o.tr; MUS.sparse=o.sparse;
+  const sd=60/(o.bpm*sndPitch('mus_'+o.name))/4, ahead=Math.min(now+(typeof musAhead==='function'?musAhead():0.22),o.end), keepTr=MUS.tr, keepSp=MUS.sparse; MUS.tr=o.tr; MUS.sparse=o.sparse;
   try{ if(o.next<now-0.5) o.next=now+0.02; while(o.next<ahead){ try{ o.tick(o.gain,o.bar%o.bars,o.step,o.next,sd); }catch(e){} o.next+=sd; o.step++; if(o.step>=16){ o.step=0; o.bar++; if(o.bar>=o.bars) o.bar=0; } } }
   finally{ MUS.tr=keepTr; MUS.sparse=keepSp; }
   return r; }; },musStep);

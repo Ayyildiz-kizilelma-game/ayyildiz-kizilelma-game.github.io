@@ -148,7 +148,9 @@ ag/siralama.js
 ag/sezon.js
 ag/gunluk-odul.js
 ag/filo.js
+ekran/kart-kisa.js
 gorev/gece-paketi.js
+gorev/harekat-kilit.js
 ucus/kokpit-dugmeler.js
 ucus/iha-gorunum.js
 ucus/kamera-acilari.js
@@ -182,5 +184,6 @@ modeller/tasarim-atolyesi.js
 modeller/serbest-simge.js
 ekran/hangar-c.js
 ag/cok-oyunculu-tasarim.js
+performans/gorus-gecisi.js
 performans/modul-maliyeti.js
 cekirdek/ana-dongu.js

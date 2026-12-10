@@ -3,7 +3,10 @@ let AC=null, eng=null, noiseBuf=null, master=null;
 function initAudio(){
   if(AC){ if(AC.state==='suspended') AC.resume(); return; }
   try{
-    AC=new (window.AudioContext||window.webkitAudioContext)();
+    /* V3.22: phones get a bigger audio buffer ("balanced"): with the smallest one ("interactive") the generated music
+       crackled and broke up whenever the phone was busy (player report, Samsung). Desktop keeps the low latency. */
+    const ACx=window.AudioContext||window.webkitAudioContext, mob=typeof DEV!=='undefined'&&DEV.mobile;
+    try{ AC=mob?new ACx({latencyHint:'balanced'}):new ACx(); }catch(e){ AC=new ACx(); }
     master=AC.createGain(); master.gain.value=SETTINGS.volume; master.connect(AC.destination); sndBuses();
     const len=AC.sampleRate*2, buf=AC.createBuffer(1,len,AC.sampleRate), d=buf.getChannelData(0); let l=0;
     for(let i=0;i<len;i++){ const w=Math.random()*2-1; l=(l+0.04*w)/1.04; d[i]=l*5; }

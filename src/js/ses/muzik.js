@@ -18,7 +18,7 @@ function musInit(){
   if(!AC||MUS.out) return;
   MUS.out=AC.createGain(); MUS.out.gain.value=1; MUS.out.connect(sndOut('music'));
   /* small generated hall reverb */
-  try{ const len=AC.sampleRate*2.4, ir=AC.createBuffer(2,len,AC.sampleRate); for(let c=0;c<2;c++){ const d=ir.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2); }
+  try{ const mob=typeof DEV!=='undefined'&&DEV.mobile, len=Math.round(AC.sampleRate*(mob?1.1:2.4)), ir=AC.createBuffer(2,len,AC.sampleRate);   /* V3.22: shorter hall on phones (the convolver is the costliest music node) */ for(let c=0;c<2;c++){ const d=ir.getChannelData(c); for(let i=0;i<len;i++) d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2); }
     const cv=AC.createConvolver(); cv.buffer=ir; const wet=AC.createGain(); wet.gain.value=0.32; cv.connect(wet); wet.connect(MUS.out); MUS.verb=cv; }catch(e){ MUS.verb=null; }
 }
 /* ---- instruments (dest = track gain) */
@@ -110,13 +110,16 @@ function musSting(name){
   if(!AC||muted||SETTINGS.music===false||AC.currentTime-MUS.lastSting<2) return; musInit(); MUS.lastSting=AC.currentTime;
   const prev=MUS.cur; musStart(name); MUS.after=prev; MUS.afterT=AC.currentTime+4.5;
 }
+/* V3.22: notes are written further ahead on phones (0.6 s instead of 0.22 s): a frame that takes longer than the lead
+   (loading, a shader compile) used to leave a gap or a late, clicking note. Timing stays exact — notes sit on the audio clock. */
+function musAhead(){ return (typeof DEV!=='undefined'&&DEV.mobile)?0.6:0.3; }
 function musStep(){
   if(!AC) return; musInit(); if(!MUS.out) return;
   let want=musWanted();
   if(MUS.after&&AC.currentTime<MUS.afterT) want=MUS.cur; else if(MUS.after){ MUS.after=null; }
   if(want!==MUS.cur) musStart(want);
   const name=MUS.cur, tr=name&&MUS_T[name]; if(!tr||MUS.file||!MUS.gain) return;
-  const sd=60/(tr.bpm*(sndPitch('mus_'+name)))/4, ahead=AC.currentTime+0.22;
+  const sd=60/(tr.bpm*(sndPitch('mus_'+name)))/4, ahead=AC.currentTime+musAhead();
   if(MUS.next<AC.currentTime-0.5) MUS.next=AC.currentTime+0.05;   /* tab was hidden: resync */
   while(MUS.next<ahead){
     if(tr.once&&MUS.bar>=tr.bars){ MUS.next=1e9; break; }

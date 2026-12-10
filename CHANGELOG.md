@@ -1,6 +1,15 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.22 — 2026-12-10 · Telefonda gece görüşü, kilit nedeni, müzik, ince kart
+Telefondaki siyah gece ekranı, başlamayan helikopter bölümü ve müzik cızırtısı düzeldi; menü kartı inceldi.
+- **Gece görüşü telefonda:** gece görevlerinde 3B görüntü simsiyah kalıyordu. Gece görüşü ve termal artık ekrana bir gölgelendirici geçişiyle çiziliyor (eskiden tuvale CSS filtresi uygulanıyordu, telefon bunu siyah gösteriyordu). Gövde altı EO/IR kamerası da aynı yoldan; termal gece karanlık zemini de gösteriyor.
+- **Enkaz Altında başlamıyordu:** bölüm helikopter pilotluğu istiyor; uyarı açık pencerenin arkasında kalıyordu. Şimdi kartta "🔒 Helikopter pilotluğu gerekli" ve "Ehliyet ve Sertifikalar ›" düğmesi görünüyor (Kızıl Elma ve Gece).
+- **Menü bildirimleri:** menüdeki uyarılar artık pencerelerin üstünde, ekranın tepesinde görünüyor.
+- **Müzik cızırtısı:** telefonda ses tamponu büyüdü, notalar 0,6 saniye önceden yazılıyor ve yankı kısaldı; yoğun anlarda kesilme ve cızırtı azalır.
+- **Menü kartı:** sağdaki açıklama kartı tek satıra indi; tam metin ve rütbe bilgisi "Devamı ▾" ile açılır.
+- Google Play satın alımları V3.23'te.
+
 ## V3.21 — 2026-12-10 · Mesafeye göre doku çözünürlüğü ve gece görüşü
 Doku belleği yarıya indi; gece görüşü İHA kamerasında da çalışıyor.
 - **Mesafeye göre doku çözünürlüğü:** gemi gövdeleri, tabelalar ve uçak boyaları uzaktayken küçük kopyayla çiziliyor; yaklaşınca tam çözünürlüğe dönüyor. Gemiler yaklaşık 150 m, diğerleri 40 m içinde tam. Kendi uçağın her zaman tam. Ölçüm: doku belleği 113 MB'tan 58 MB'a indi (bilgisayar, yüksek ayar).

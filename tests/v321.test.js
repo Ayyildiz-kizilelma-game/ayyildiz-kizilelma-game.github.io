@@ -1,10 +1,11 @@
 let ok=0,bad=0; function T_(n,c,i){ if(c){ok++;} else {bad++; console.log('FAIL',n,i===undefined?'':JSON.stringify(i));} }
 /* V3.21: gece görüşü kamera bölmesinde; termal gece de görünür; mesafeye göre doku çözünürlüğü */
 TOD.nightK=1;
+const visFilter_=HOOK.fns.visFilter?HOOK.fns.visFilter.base:visFilter, eoirFilter_=HOOK.fns.eoirFilter?HOOK.fns.eoirFilter.base:eoirFilter;   /* V3.22: CSS path kept under the shader pass */
 const br=function(f){ const m=/brightness\(([\d.]+)\)/.exec(f); return m?+m[1]:0; };
-T_('thermal brightens at night',br(visFilter('flir'))>2&&br(visFilter('flirb'))>2,[visFilter('flir'),visFilter('flirb')]);
-TOD.nightK=0; T_('thermal by day as before',br(visFilter('flir'))<=1.01,visFilter('flir'));
-T_('pod camera keeps night vision',/visFilter\(v\)/.test(String(eoirFilter))&&/visFilter\(v==='flirb'/.test(String(eoirFilter)));
+T_('thermal brightens at night',br(visFilter_('flir'))>2&&br(visFilter_('flirb'))>2,[visFilter_('flir'),visFilter_('flirb')]);
+TOD.nightK=0; T_('thermal by day as before',br(visFilter_('flir'))<=1.01,visFilter_('flir'));
+T_('pod camera keeps night vision',/visFilter\(v\)/.test(String(eoirFilter_))&&/visFilter\(v==='flirb'/.test(String(eoirFilter_)));
 T_('visApply leaves the pod camera filter alone',/eoirOn\(\)/.test(String(visApply)));
 /* level choice with hysteresis */
 const e={cls:'def',lv:1};
