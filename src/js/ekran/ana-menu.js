@@ -56,7 +56,7 @@ function titleAct(act){
   if(act==='walk'){ startGame('walk'); return; }
   if((act==='sounds'||act==='library')&&!accIsAdmin()) return;
   if(act==='sounds'){ openSoundLib(); return; }
-  if(act==='records'){ renderRecords(); openModal('records'); return; }
+  if(act==='records'){ if(typeof accOpen==='function'){ accOpen(); if(typeof pcTab==='function') pcTab('ist'); return; } renderRecords(); openModal('records'); return; }   /* V3.27: Rekorlar → Profil · İstatistik · En iyiler */
   if(act==='career'){ accOpen('career'); return; }
   if(act==='admin'){ admOpen(); return; }
   if(act==='hangar'){ enterHangar(); return; }

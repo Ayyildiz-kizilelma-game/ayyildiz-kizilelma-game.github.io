@@ -90,8 +90,18 @@ careerRender=HOOK.wrap('careerRender','ag/kariyer-ilerleme#_pRender',function(_p
   const hm=function(s){ s=Math.round(s||0); const m=Math.floor(s/60); return m>=60?Math.floor(m/60)+' sa '+(m%60)+' dk':m+' dk'; };
   const rows=[['Uçuş süresi',hm(st.flightSec)],['Helikopter süresi',hm(st.heliSec)],['Uçulan mesafe',Math.round((st.dist||0)/1000).toLocaleString('tr-TR')+' km'],['Gece uçuşu',hm(st.nightSec)],['Kalkış',st.takeoffs||0],['İniş',st.landings||0],['Fırtınada iniş',st.stormLand||0],['Gemi güvertesine iniş',st.deck||0],
     ['Görev',st.missions||0],['Dinamik görev',st.dyn||0],['Toplam yıldız',v.starsN],['Uçuş okulu',v.schoolN+' / 8 ders'],['Düşürülen uçak',st.kills||0],['Yer hedefi',st.ground||0],['Kaza',st.crashes||0],['Fırlatma',(st.eject||0)+' ('+(st.ejectOk||0)+' sağ)'],['Gezilen yer',v.placesN],['Günlük görev',st.dailyDone||0],['Başarım',got.length+' / '+ACH.length],['Madalya',(st.medals||[]).length+' / '+MEDALS.length]];
-  if($('carStat2')) $('carStat2').innerHTML='<table>'+rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; }).join('')+'</table>';
+  if($('carStat2')) $('carStat2').innerHTML='<table>'+rows.map(function(r){ return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>'; }).join('')+'</table>'+pcBest();
   const R=p.rank||0, un=[]; Object.keys(RANK_LOCK).forEach(function(id){ if(AIRCRAFT[id]) un.push([RANK_LOCK[id],'Uçak',AIRCRAFT[id].name]); });
   if(typeof VEH_RANK!=='undefined') Object.keys(VEH_RANK).forEach(function(id){ const K=CAR_KINDS.find(function(k){ return k.id===id; }); if(K) un.push([VEH_RANK[id],'Araç',K.n]); });
   PSCHEMES.forEach(function(P){ if(P.r>0) un.push([P.r,'Boya',P.n]); }); un.sort(function(a,b){ return a[0]-b[0]; });
   if($('carUnl')) $('carUnl').innerHTML=(lockedAt(99)?'':'<p class="note">Kilitler bulut hesaplarda geçerlidir; şu an hepsi açık.</p>')+un.map(function(u){ const ok=R>=u[0]||!lockedAt(u[0]); return '<div class="ul'+(ok?' on':'')+'">'+rankSVG(u[0],20)+'<b>'+u[2]+'</b><small>'+u[1]+' · '+RANKS[u[0]][0]+(ok?' ✓':' 🔒')+'</small></div>'; }).join(''); }; },careerRender);
+
+/* V3.27: the old Rekorlar window lives here now — best mission times and score per aircraft (kept on this device) */
+function pcBest(){ if(typeof RECORDS==='undefined'||typeof AC_ORDER==='undefined') return '';
+  const f=function(x){ return x!=null?fmtT(x):null; }, c=function(v){ return '<td'+(v!=null?'':' class="dim"')+'>'+(v!=null?v:'—')+'</td>'; };
+  const ids=AC_ORDER.filter(function(id){ return AIRCRAFT[id]; }), any=ids.some(function(id){ const r=RECORDS[id]; return r&&(r.best!=null||r.score>0||(r.mt&&Object.keys(r.mt).length)); });
+  return '<h4 class="pcbest-h">En iyiler <small>bu cihazda</small></h4>'+(any?'<table class="rec pcbest"><thead><tr><th>Uçak</th><th>Parkur</th><th>Yer</th><th>Hava</th><th>Keşif</th><th>Puan</th></tr></thead><tbody>'+
+    ids.map(function(id){ const r=RECORDS[id]||{}, mt=r.mt||{}; if(r.best==null&&!(r.score>0)&&!Object.keys(mt).length) return ''; return '<tr><td>'+AIRCRAFT[id].short+'</td>'+c(f(r.best))+c(f(mt.strike))+c(f(mt.air))+c(f(mt.recon))+c(r.score>0?r.score:null)+'</tr>'; }).join('')+'</tbody></table>'+
+    '<button type="button" class="btn link" id="pcBestReset">En iyileri sıfırla</button>':'<p class="mgn">Görev bitirdikçe her uçağın en iyi süresi ve puanı burada görünür.</p>'); }
+document.addEventListener('click',function(e){ const b=e.target&&e.target.closest&&e.target.closest('#pcBestReset'); if(!b) return;
+  if(b.textContent!=='Emin misin? Tekrar dokun'){ b.textContent='Emin misin? Tekrar dokun'; return; } RECORDS={}; saveRecords(); try{ careerRender(); refreshHangarUI(); }catch(x){} });

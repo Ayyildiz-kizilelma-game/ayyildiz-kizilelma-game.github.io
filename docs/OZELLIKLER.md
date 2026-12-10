@@ -17,7 +17,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 5. **Sesli ve yazılı sohbet** (🧪 denenmeli) — Yazılı sohbet 29 Ekim'de doğrulandı. Sesli sohbet mikrofon ve gerçek bağlantı istiyor; yalnız iki gerçek cihazla denenebilir.
 6. **Google Play paketi** (🔧 iyileştirilmeli) — Kalan: Play Console hesabı ve kapalı test (12 kişi, 14 gün). Google ile girişin gerçek telefonda denenmesi.
 7. **Reklamlar ve tanıtım** (🔧 iyileştirilmeli) — Şimdilik tanıtım kartları (gelir yok). Gerçek reklam için AdMob hesabı ve kimlikleri gerekiyor; Unity sürümünde Unity Ads de seçenek.
-8. **Mağaza** (🔧 iyileştirilmeli) — V2.83: kaplama paketleri, tek boyalar, Gece Görev Paketi, Harekât Kartı ve uçağı erken açma Akçe ile alınabiliyor. Gerçek ödeme yok: satın alma V3.27 (Google Play) ile gelecek. Yönetici kendine deneme için ürün tanımlayabilir.
+8. **Mağaza** (🔧 iyileştirilmeli) — V2.83: kaplama paketleri, tek boyalar, Gece Görev Paketi, Harekât Kartı ve uçağı erken açma Akçe ile alınabiliyor. Gerçek ödeme yok: satın alma V3.28 (Google Play) ile gelecek. Yönetici kendine deneme için ürün tanımlayabilir.
 9. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
 
 ## Uçuş
@@ -113,7 +113,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 
 | Özellik | Ne yapar | Nereden | Tuş | Sürüm | Test | Durum |
 |---|---|---|---|---|---|---|
-| **Üs ekranı** | Ana menünün ilk seviyesi: solda Kariyer, Hızlı Oyun, Çok Oyunculu, Hangar, Mağaza (altlarında rütbe ve bekleyen ödüller, Akçe) ve Rehber · Yenilikler · Rekorlar; sağda bugünün görevleri, Harekât Kartı seviyesi, Günlük ödül ve İkmal sandığı; sol altta 7 saniyede bir dönen etkinlik kartı; sağ altta seçili uçak ve büyük UÇ (kariyerde serbest uçuş). İlk seviyede tek dokunuş açar. | Ana menü | G günlük ödül · H hangar | V2.83 | v283, v236 | ✅ iyi |
+| **Üs ekranı** | Ana menünün ilk seviyesi: solda Kariyer, Hızlı Oyun, Çok Oyunculu, Hangar, Mağaza (altlarında rütbe ve bekleyen ödüller, Akçe) ve Rehber · Yenilikler (V3.27: Rekorlar, Profil → İstatistik → En iyiler bölümüne taşındı); sağda bugünün görevleri, Harekât Kartı seviyesi, Günlük ödül ve İkmal sandığı; sol altta 7 saniyede bir dönen etkinlik kartı; sağ altta seçili uçak ve büyük UÇ (kariyerde serbest uçuş). İlk seviyede tek dokunuş açar. | Ana menü | G günlük ödül · H hangar | V2.83 | v283, v236 | ✅ iyi |
 | **Kendi adresi** | Oyun V2.55'ten beri kendi adresinde (ayyildiz-kizilelma-game.github.io); tarayıcı kaydı aynı GitHub hesabındaki başka uygulamalarla ortak değil, biri temizlenince öteki silinmiyor. Eski adres yeni adrese yönlendiriyor ve cihazdaki kaydı da taşıyor. | Eski adres → yeni adres | — | V2.55 | v255 | ✅ iyi |
 | **Model bulut yedeği** | Model Kütüphanesi'nde içe aktarılan modeller giriş yapan oyuncu için buluta da yedeklenir; tarayıcı verisi silinse ya da başka cihazdan girilse bile girişten sonra kendiliğinden geri gelir. Yalnız cihazda olan modeller ilk girişte buluta çıkar. | Model Kütüphanesi · giriş | — | V2.53 | v253 | ✅ iyi |
 | **Hesabımı sil** | Giriş yapmış oyuncu hesabını (giriş bilgisi dahil), profilini, bulut kaydını ve buluttaki modellerini oyunun içinden kalıcı olarak siler (iki kez basılır; V2.57'de tam silme). Google Play şartı; web sayfası: gizlilik → Hesap silme. | Profil → Hesap | — | V2.52 | v252 | ✅ iyi |

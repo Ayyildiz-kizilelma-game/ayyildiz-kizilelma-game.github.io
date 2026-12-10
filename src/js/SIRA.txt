@@ -146,6 +146,7 @@ ag/guncelleme.js
 ag/reklam.js
 ag/siralama.js
 ag/sezon.js
+ekran/sezon-sayfasi.js
 ag/gunluk-odul.js
 ag/filo.js
 ekran/kart-kisa.js

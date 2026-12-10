@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.27 — 2026-12-10 · Harekât Kartı sayfası, Rekorlar İstatistikte
+- **Harekât Kartı sayfası:** Sezona dokununca artık tam ekran bir sayfa açılıyor. Üstte sezon adı, kalan gün, seviye ve ilerleme çubuğu var. Ortada sağa kayan bir ödül yolu var: üst sırada Premium (Harekât Kartı), alt sırada Standart ödüller. Alınabilen ödüllerde "Al" düğmesi çıkıyor, sayfa ilk alınabilecek ödüle kendiliğinden kayıyor.
+- **Premium ve Standart farkı:** Yolun altında iki kutu var: Standart neler veriyor, Premium bunun üstüne neler ekliyor. Hazırlık Döneminde Premium yolu "İlk sezonla gelir" olarak görünüyor.
+- **Rekorlar:** Kupa düğmesi ve "Rekorlar" bağlantısı kalktı. Her uçağın en iyi görev süreleri ve puanı artık Profil → İstatistik altında "En iyiler" bölümünde. Kayıtlı süreler silinmedi.
+- Google Play satın alımları V3.28'e kaydı.
+
 ## V3.26 — 2026-12-10 · Akçe ekranı ve menü düzeltmeleri
 - **Akçe ekranı:** Ana ekranda Akçeye dokununca artık Mağaza değil, Akçe ekranı açılıyor. Orada bakiyen, Akçe paketleri (500, 1.200, 2.600, 6.000; Google Play ile gelecek) ve ücretsiz Akçe kazanma yolları var: günlük ödül, İkmal sandığı, görev ve terfi, Harekât Kartı.
 - **Üst üste binme düzeldi:** Telefonda "Bugünün görevleri" kartı artık profil kartının altına binmiyor.
