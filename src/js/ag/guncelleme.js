@@ -36,7 +36,7 @@ function gunCard(man){ let el=$('gunUI'); if(!el){ el=document.createElement('di
     document.body.appendChild(el); MODALS.push('gunUI');
     el.addEventListener('click',function(e){ const b=e.target.closest('button[data-g]'); if(!b) return; const a=b.dataset.g;
       if(a==='simdi') gunApply(GUN.man); else if(a==='apk'){ try{ APP.P.Browser.open({url:GUN.apk+'AyYildiz-'+String(GUN.man.surum).replace(/^V/,'')+'.apk'}); }catch(x){} }
-      else { GUN.skip=GUN.man&&GUN.man.surum; el.classList.add('hidden'); GUN.checked=true; } }); }
+      else { GUN.skip=GUN.man&&GUN.man.surum; el.classList.add('hidden'); GUN.checked=true; gunPill(); } }); }
   const live=gunCanLive(man,GUN.kod), mb=man.boyut?' ('+(man.boyut/1048576).toFixed(1)+' MB)':'';
   $('gunT').textContent='Yeni sürüm: '+man.surum;
   $('gunS').textContent=(man.baslik||'')+(live?' · Oyunu yeniden indirmeden, birkaç saniyede güncellenir.':'');
@@ -59,3 +59,7 @@ function gunApply(man){ if(GUN.busy||!man) return; GUN.busy=true; const U=APP.P.
 if(APP.native){ const w=setInterval(function(){ if(typeof state==='undefined'||state!=='menu'||(typeof BOOT!=='undefined'&&!BOOT.done)||anyModalOpen()) return; clearInterval(w); gunCheck(); },1000);
   GUN.lastBg=0; try{ APP.P.App.addListener('appStateChange',function(s){ if(!s.isActive){ GUN.lastBg=Date.now(); return; }
     if(GUN.lastBg&&Date.now()-GUN.lastBg>3600e3&&state==='menu'&&!anyModalOpen()) gunCheck(); }); }catch(e){} }
+/* V3.26: after "Sonra" a red Güncelle button stays on the main screen's top bar until the update is applied */
+function gunPill(){ if(!GUN.man||!gunNewer(GUN.man,GAME_VERSION)) return; let b=$('cGun'); const ak=$('cAkce')||$('cProf'); if(!ak||!ak.parentNode) return;
+  if(!b){ b=document.createElement('button'); b.type='button'; b.id='cGun'; b.className='c-gun ui'; b.addEventListener('click',function(){ if(GUN.man) gunCard(GUN.man); }); ak.parentNode.insertBefore(b,ak); }
+  b.textContent='⟳ Güncelle · '+GUN.man.surum; b.setAttribute('aria-label','Yeni sürüm '+GUN.man.surum+': güncelle'); }

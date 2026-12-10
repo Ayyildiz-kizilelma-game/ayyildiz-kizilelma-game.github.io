@@ -172,6 +172,7 @@ dunya/arazi-kademeleri.js
 ekran/grafik-ayarlari.js
 ekran/ayarlar-gozden-gecirme.js
 ag/akce.js
+ekran/akce-ekrani.js
 ekran/us-ekrani.js
 ekran/hangar-oklari.js
 ses/ses-2.js

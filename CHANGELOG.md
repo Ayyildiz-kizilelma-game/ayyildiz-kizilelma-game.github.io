@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.26 — 2026-12-10 · Akçe ekranı ve menü düzeltmeleri
+- **Akçe ekranı:** Ana ekranda Akçeye dokununca artık Mağaza değil, Akçe ekranı açılıyor. Orada bakiyen, Akçe paketleri (500, 1.200, 2.600, 6.000; Google Play ile gelecek) ve ücretsiz Akçe kazanma yolları var: günlük ödül, İkmal sandığı, görev ve terfi, Harekât Kartı.
+- **Üst üste binme düzeldi:** Telefonda "Bugünün görevleri" kartı artık profil kartının altına binmiyor.
+- **Güncelleme:** Güncelleme kartında notlar kayıyor, "Şimdi güncelle" düğmesi hep ekranda. "Sonra" dersen ana ekranın üst çubuğunda kırmızı "Güncelle" düğmesi kalıyor.
+- Google Play satın alımları V3.27'ye kaydı.
+
 ## V3.25 — 2026-12-10 · Müze Mağaza: tek isim satırı, ortalı maket turu
 - **Ad tek yerde:** Platformdaki aracın adı artık yalnız üstte, tek bir satırda yazıyor (örneğin "Hava · platformda / TUSAŞ KAAN"). Sağdaki bilgi kartı yalnız bir ürün seçince açılıyor.
 - **Maket turu:** Şeritten bir araç seçince sol liste ve kart kenara çekiliyor. Maket ekranın ortasında, daha yakından ve yaklaşık 2,5 saniye gösteriliyor. Üstteki satırda "Vitrin" ve aracın adı yazıyor.

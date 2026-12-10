@@ -1386,7 +1386,7 @@ canvas.ckrain{ pointer-events:none; }
   #title.us-root .c-nav{ top:58px; width:min(250px,32vw); } #title.us-root .mc{ min-height:36px; padding:4px 10px; } #title.us-root .mc .mt b{ font-size:14px; } #title.us-root .c-hint{ display:none; }
   .nbadge{ min-width:18px; height:18px; font-size:10px; line-height:18px; }
   .us-links{ top:250px; gap:12px; left:calc(max(16px,env(safe-area-inset-left)) + 10px); } .us-links button{ font-size:11px; }
-  .us-side{ top:52px; width:min(250px,31vw); gap:6px; } .us-card{ padding:7px 10px; border-radius:10px; } .us-card .uh{ font-size:9px; letter-spacing:.16em; }
+  .us-side{ top:64px; width:min(250px,31vw); gap:6px; }   /* V3.26: below the profile chip (was 52px, they touched) */ .us-card{ padding:7px 10px; border-radius:10px; } .us-card .uh{ font-size:9px; letter-spacing:.16em; }
   .us-tk ul{ margin-top:4px; gap:2px; font-size:11px; } .us-tk li:not(:first-child){ display:none; } .us-tk li.ok + li:not(.ok){ display:flex; }
   .us-sz .ubar{ height:4px; margin-top:6px; } .us-sz .uf{ font-size:10px; margin-top:3px; } .us-sz .us-d{ display:none; }
   .us-rws{ gap:6px; } .us-rw{ padding:6px 8px; gap:6px; border-radius:10px; } .us-rw svg{ width:18px; height:18px; } .us-rw b{ font-size:12px; } .us-rw small{ font-size:10px; }
@@ -1680,3 +1680,28 @@ body.mzon #odUI{ display:none !important; }   /* the daily-reward window does no
 #mzUI .mzname:empty{ display:none; }
 @media (max-width:640px){ #mzUI.mzair .mzname{ left:calc(50% + 22vw + 7px); } }
 @media (prefers-reduced-motion: reduce){ #mzUI .mzname{ transition:none; } }
+
+/* V3.26: update card — notes scroll, the Güncelle button stays on screen */
+.guncard{ overflow:hidden!important; }
+.guncard ul{ flex:1 1 auto; min-height:40px; overflow:auto; overscroll-behavior:contain; margin-left:0!important; padding-left:20px!important; }
+.guncard #gunB{ flex:none; position:sticky; bottom:0; padding-top:8px; background:inherit; }
+.guncard .sub, .guncard .mgn, .guncard h2{ flex:none; }
+.c-gun{ height:34px; padding:0 12px; border-radius:999px; border:1px solid #e30a17; background:rgba(227,10,23,.9); color:#fff; font:800 12.5px Inter,sans-serif; cursor:pointer; align-self:center; margin-right:6px; white-space:nowrap; animation:cgun 2.4s ease-in-out infinite; }
+@keyframes cgun{ 0%,100%{ box-shadow:0 0 0 0 rgba(227,10,23,.5); } 50%{ box-shadow:0 0 0 6px rgba(227,10,23,0); } }
+@media (prefers-reduced-motion: reduce){ .c-gun{ animation:none; } }
+/* V3.26: Akçe page */
+.akp{ width:min(620px,calc(100vw - 24px)); max-height:calc(100dvh - 24px); overflow:auto; }
+.akp-h{ display:flex; align-items:center; justify-content:space-between; } .akp-h h2{ margin:0; }
+.akp-bal{ display:flex; align-items:center; gap:10px; margin:8px 0 4px; } .akp-bal .akic{ width:30px; height:30px; } .akp-bal b{ font:800 28px Inter,sans-serif; color:#ffd27a; } .akp-bal small{ color:#9fb0c2; font-size:12px; }
+.akp h4{ margin:14px 0 8px; font:800 11px Inter,sans-serif; letter-spacing:.2em; text-transform:uppercase; color:#9fb6cf; }
+.akp-grid{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; }
+.akp-pk{ position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; padding:12px 8px 10px; border-radius:12px; background:#121b28; border:1px solid rgba(201,162,74,.35); }
+.akp-pk .akp-ic .akic{ width:30px; height:30px; } .akp-pk b{ font:800 20px Inter,sans-serif; color:#ffd27a; } .akp-pk small{ font-size:11px; color:#9fb0c2; margin-bottom:6px; }
+.akp-pk .btn{ width:100%; font-size:11px; padding:6px 4px; margin:0; }
+.akp-ek{ position:absolute; top:6px; right:6px; font:800 10px Inter,sans-serif; font-style:normal; background:#1d6b3a; color:#d8ffe5; padding:2px 6px; border-radius:999px; }
+.akp-not{ font-size:11.5px; color:#9fb0c2; margin:8px 0 0; }
+.akp-ways{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:12px; }
+.akp-w{ display:flex; align-items:center; gap:8px; text-align:left; padding:9px 11px; border-radius:11px; border:1px solid rgba(255,255,255,.12); background:#121b28; color:#e8eef5; cursor:pointer; }
+.akp-w span{ flex:1; min-width:0; } .akp-w b{ display:block; font-size:13px; } .akp-w small{ display:block; font-size:11px; color:#8fa3b6; }
+.akp-w em{ font-style:normal; font-weight:800; font-size:12px; color:#9fb6cf; } .akp-w.hot{ border-color:#c9a24a; } .akp-w.hot em{ color:#ffd27a; }
+@media (max-width:560px){ .akp-grid{ grid-template-columns:repeat(2,1fr); } .akp-ways{ grid-template-columns:1fr; } }

@@ -143,8 +143,8 @@ magRender=HOOK.wrap('magRender','ag/akce#_akMag',function(next){ return function
   if(t.dataset.akb) akBuy(t.dataset.akb); else if(t.dataset.aks) akBuyPaint(t.dataset.aks); else if(t.dataset.akp) akBuyPlane(t.dataset.akp); }); })();
 /* ---- the balance on screen: a chip in the menu header (opens the store) */
 function akUiRefresh(){ const c=$('cAkce'); if(c) c.innerHTML=akIcon()+'<b>'+akFmt(akBal())+'</b>'; }
-(function(){ const pr=$('cProf'); if(!pr||!pr.parentNode||$('cAkce')||!document.createElement) return; const b=document.createElement('button'); b.type='button'; b.id='cAkce'; b.className='c-akce ui'; b.title='Akçe · mağaza'; b.setAttribute('aria-label','Akçe · mağazayı aç');
-  b.addEventListener('click',function(){ if(state==='menu'&&typeof magOpen==='function') magOpen(); }); if(pr.parentNode.insertBefore) pr.parentNode.insertBefore(b,pr); akUiRefresh(); })();
+(function(){ const pr=$('cProf'); if(!pr||!pr.parentNode||$('cAkce')||!document.createElement) return; const b=document.createElement('button'); b.type='button'; b.id='cAkce'; b.className='c-akce ui'; b.title='Akçe'; b.setAttribute('aria-label','Akçe: bakiye ve Akçe alma');
+  b.addEventListener('click',function(){ if(state!=='menu') return; if(typeof akpOpen==='function') akpOpen(); else if(typeof magOpen==='function') magOpen(); });   /* V3.26: Akçe page, not the store */ if(pr.parentNode.insertBefore) pr.parentNode.insertBefore(b,pr); akUiRefresh(); })();
 refreshTitle=HOOK.wrap('refreshTitle','ag/akce#_akTitle',function(next){ return function(){ const r=next.apply(this,arguments); try{ akUiRefresh(); }catch(e){} return r; }; },refreshTitle);
 /* first look: the wallet is made the first time the menu shows, with a note about the birikim */
 setTimeout(function(){ try{ const st=accProfile().stats||{}; if(st.akce) return; const w=akW(); akSave(); toast('🪙 Yeni: Akçe! '+akFmt(w.b)+' Akçe ile başlıyorsun · mağazada harca','#ffd27a'); }catch(e){} },6000);
