@@ -100,10 +100,12 @@ function wxStep(dt){
 /* ---- NVG / FLIR */
 const VIS_MODES=['off','nvg','flir','flirb'], VIS_N={off:'Normal görüş',nvg:'Gece görüş (NVG)',flir:'Termal · beyaz sıcak',flirb:'Termal · siyah sıcak'};
 function visCycle(){ const i=VIS_MODES.indexOf(WX.vis); WX.vis=VIS_MODES[(i+1)%VIS_MODES.length]; toast('👁 '+VIS_N[WX.vis],'#b8ecff'); visApply(); }
+/* V3.21: thermal brightens at night too (a heat camera does not need light; before, FLIR at night was a black screen) */
+function visFilter(m){ const night=TOD.nightK||0, b=(1.3+night*2.2).toFixed(2), t=(1+night*2.4).toFixed(2);
+  return m==='nvg'?'grayscale(1) brightness('+b+') contrast(1.35) sepia(1) hue-rotate(58deg) saturate(4)':m==='flir'?'grayscale(1) brightness('+t+') contrast(1.55) brightness(0.92)':m==='flirb'?'grayscale(1) brightness('+t+') invert(1) contrast(1.55) brightness(1.05)':''; }
 function visApply(){ const el=$('gl'), ov=$('visOv'); const m=(state==='play'||state==='walk'||state==='paused'||state==='map')?WX.vis:'off';
-  const night=TOD.nightK||0, b=(1.3+night*2.2).toFixed(2);
-  const f=m==='nvg'?'grayscale(1) brightness('+b+') contrast(1.35) sepia(1) hue-rotate(58deg) saturate(4)':m==='flir'?'grayscale(1) contrast(1.55) brightness(0.92)':m==='flirb'?'grayscale(1) invert(1) contrast(1.55) brightness(1.05)':'';
-  if(el&&el.style) el.style.filter=f; if(ov){ ov.className='visov '+m; ov.classList.toggle('hidden',m==='off'); } WX.visOn=m; }
+  const f=visFilter(m);
+  if(el&&el.style&&!(typeof eoirOn==='function'&&eoirOn())) el.style.filter=f; if(ov){ ov.className='visov '+m; ov.classList.toggle('hidden',m==='off'); } WX.visOn=m; }
 function visStep(){ const m=(state==='play'||state==='walk'||state==='paused'||state==='map')?WX.vis:'off'; if(m!==WX.visOn||(m==='nvg'&&Math.abs((TOD.nightK||0)-(WX.visNk||0))>0.05)){ WX.visNk=TOD.nightK||0; visApply(); } }
 INPUT.on('keydown',function(e){ if(e.repeat||(state!=='play'&&state!=='walk')||(typeof anyModalOpen==='function'&&anyModalOpen())) return; if(isKey(e,'gen','vision')){ e.preventDefault(); visCycle(); } },false,'dunya/hava-durumu','uçuş, yürüyüş');
 (function(){ const b=$('tVis'); if(b) b.addEventListener('pointerdown',function(e){ e.preventDefault(); visCycle(); }); const w=$('wVis'); if(w) w.addEventListener('pointerdown',function(e){ e.preventDefault(); visCycle(); });

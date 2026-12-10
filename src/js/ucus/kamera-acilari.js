@@ -102,7 +102,8 @@ function eoirAim(){ if(!eoirOn()) return; const f=EOIR.Z[EOIR.zi][0]; if(EOIR.lo
 try{ window.addEventListener('wheel',function(e){ if(!eoirOn()) return; eoirBtn(e.deltaY<0?'in':'out'); },{passive:true}); }catch(e){}
 function eoirFilter(on){ const el=$('gl'); if(!el||!el.style) return;
   const hud=$('hud');
-  if(on){ const f=EOIR.mode==='ir'?'grayscale(1) brightness(0.62) contrast(1.7)':'saturate(1.05) contrast(1.06)'; if(el.style.filter!==f) el.style.filter=f; EOIR.filt=true; if(hud&&hud.style&&hud.style.opacity!=='0.3') hud.style.opacity='0.3'; }
+  if(on){ const v=(typeof WX!=='undefined'&&WX.vis)||'off', night=(typeof TOD!=='undefined'&&TOD.nightK)||0;   /* V3.21: the pod camera keeps night vision / thermal at night (it was a black screen) */
+    const f=EOIR.mode==='ir'?(night>0.2?visFilter(v==='flirb'?'flirb':'flir'):'grayscale(1) brightness(0.62) contrast(1.7)'):(v!=='off'&&typeof visFilter==='function'?visFilter(v):'saturate(1.05) contrast(1.06)'); if(el.style.filter!==f) el.style.filter=f; EOIR.filt=true; if(hud&&hud.style&&hud.style.opacity!=='0.3') hud.style.opacity='0.3'; }
   else if(EOIR.filt){ EOIR.filt=false; el.style.filter=''; if(hud&&hud.style) hud.style.opacity=''; if(typeof visApply==='function') visApply(); } }
 function eoirMap(cv,hd){ const x=cv.getContext&&cv.getContext('2d'); if(!x) return; const W=cv.width, H=cv.height, R=W/2, rng=6000, s=R/rng;
   x.clearRect(0,0,W,H); x.fillStyle='rgba(6,18,12,.85)'; x.beginPath(); x.arc(R,R,R-1,0,6.283); x.fill(); x.strokeStyle='#2c8a52'; x.lineWidth=1; x.beginPath(); x.arc(R,R,R*0.5,0,6.283); x.stroke(); x.beginPath(); x.arc(R,R,R-1,0,6.283); x.stroke();

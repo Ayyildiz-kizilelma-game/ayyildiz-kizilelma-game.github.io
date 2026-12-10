@@ -1,6 +1,15 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.21 — 2026-12-10 · Mesafeye göre doku çözünürlüğü ve gece görüşü
+Doku belleği yarıya indi; gece görüşü İHA kamerasında da çalışıyor.
+- **Mesafeye göre doku çözünürlüğü:** gemi gövdeleri, tabelalar ve uçak boyaları uzaktayken küçük kopyayla çiziliyor; yaklaşınca tam çözünürlüğe dönüyor. Gemiler yaklaşık 150 m, diğerleri 40 m içinde tam. Kendi uçağın her zaman tam. Ölçüm: doku belleği 113 MB'tan 58 MB'a indi (bilgisayar, yüksek ayar).
+- Küçük kopyalar menüde hazırlanıyor; uçuşta takılma olmasın diye en fazla 0,15 saniyede bir değişim yapılıyor.
+- Yayın denetimindeki doku sınırı 115 MB'tan 80 MB'a indi (kazanç sessizce geri gitmesin).
+- **Gece görüşü:** İHA'nın gövde altı EO/IR kamerasına geçince ekran kararıyordu; kamera artık gece görüşü ve termali koruyor.
+- **Termal gece:** termal görüş (beyaz ya da siyah sıcak) gece de görünür; önce gece kapkara oluyordu.
+- Google Play satın alımları V3.22'de.
+
 ## V3.20 — 2026-12-09 · Tasarım atölyesi
 Oyuncunun seçtiği birleşimin ikinci adımı: hızlı işler için düzenleme modu (V3.19), uzun tasarım işleri için atölye.
 - **Atölye:** Boya sekmesinde Tasarım ya da Serbest'e geçince hangar atölyeye dönüyor: solda ekranın yarısını kaplayan geniş koyu panel, üstünde "Atölye · uçağın adı"; hangarın üst düğmeleri gizleniyor, uçak sağda biraz daha yakın ve kenarları kararmış zeminde.

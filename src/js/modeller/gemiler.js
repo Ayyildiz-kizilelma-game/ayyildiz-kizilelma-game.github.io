@@ -28,7 +28,7 @@ function shipSideTex(o){
   if(o.num){ const vpm=H/span, hpm=(W/2)/o.L, fs=o.numH*vpm, yy=py(o.numY);
     [[0.5-o.numAt*0.5],[0.5+o.numAt*0.5]].forEach(function(u){ x.save(); x.translate(u[0]*W,yy); x.scale(hpm/vpm,1); x.font='bold '+Math.round(fs)+'px Arial, sans-serif';
       x.textAlign='center'; x.textBaseline='middle'; x.fillStyle=o.numCol||'#f4f4f0'; x.fillText(o.num,0,0); x.restore(); }); }
-  const t=new THREE.CanvasTexture(c); try{ t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); }catch(e){} return t;
+  const t=new THREE.CanvasTexture(c); t.userData.lod='ship'; try{ t.anisotropy=Math.min(8,renderer.capabilities.getMaxAnisotropy()); }catch(e){} return t;
 }
 /* lofted hull. o: L, B, T (draft), Fb/Fs (bow/stern freeboard), rake, sw (transom width ratio), ww (waterline/deck width),
    bowFine (0..1 fraction of length over which the bow widens), deckF(t) optional deck height override. */

@@ -173,3 +173,4 @@ node harness.js /tmp/sim.js v317.test.js
 node harness.js /tmp/sim.js v318.test.js
 node harness.js /tmp/sim.js v319.test.js
 node harness.js /tmp/sim.js v320.test.js
+node harness.js /tmp/sim.js v321.test.js

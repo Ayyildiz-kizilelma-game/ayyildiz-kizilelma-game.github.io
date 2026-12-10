@@ -10,7 +10,7 @@ const path=require('path'), fs=require('fs'), http=require('http');
 let pw; try{ pw=require('playwright'); }catch(e){ try{ pw=require('/home/claude/.npm-global/lib/node_modules/@playwright/mcp/node_modules/playwright'); }catch(e2){ console.log('SKIP browser-check: playwright not installed'); process.exit(0); } }
 const ROOT=path.join(__dirname,'..');
 /* budgets: [draw calls, k triangles] per view; raise them on purpose, in this file, when a release adds content */
-const BUDGET={'uçuş':[340,700], 'uçuş-2':[340,700], 'şehir':[340,560], 'orman':[430,680], texMB:115, stressHeapMB:40};
+const BUDGET={'uçuş':[340,700], 'uçuş-2':[340,700], 'şehir':[340,560], 'orman':[430,680], texMB:80, stressHeapMB:40};
 let html=fs.readFileSync(path.join(ROOT,'tek-dosya.html'),'utf8'); html=html.replace(/<link[^>]*fonts[^>]*>/g,''); const k=html.lastIndexOf('})();'); html=html.slice(0,k)+'window.__E=function(c){return eval(c)};\n'+html.slice(k);
 const srv=http.createServer(function(req,res){ const u=decodeURIComponent(req.url.split('?')[0]); if(u==='/'||u==='/check.html'){ res.writeHead(200,{'content-type':'text/html; charset=utf-8'}); res.end(html); return; }
   const f=path.join(ROOT,u); if(f.indexOf(ROOT)!==0||!fs.existsSync(f)||fs.statSync(f).isDirectory()){ res.writeHead(404); res.end(); return; } res.writeHead(200); fs.createReadStream(f).pipe(res); });
