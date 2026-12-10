@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.29 — 2026-12-10 · Filo apronu: ışık, duman, kamera
+- **Karartma düzeldi:** Ana menünün arka plandaki sinematik kamerası her sahne değişiminde ekranı bir anlığına karartıyordu. Filo ve Müze Mağaza ekranlarında artık bu olmuyor.
+- **Platformlara ışık:** Her platformun arkasında bir ışık direği var. Direğin üstündeki lambadan uçağın üstüne bir hüzme iniyor, platformun üstünde ışık havuzu oluşuyor. Apronu önden aydınlatan projektörler de uçakları akşam ve gece daha görünür yapıyor.
+- **Gösteri kolu yenilendi:** Beşli Hürjet kolu artık apronun hemen üstünden, motor alevleriyle geçiyor ve arkasında gerçek kırmızı-beyaz duman bırakıyor. Duman havada birkaç saniye büyüyüp dağılıyor.
+- **Kamera kontrolü:** Ekranı sürükleyerek etrafa bakabilirsin (sağa, sola, yukarı, aşağı). İki parmakla ya da fare tekerleğiyle yakınlaşıp uzaklaşabilirsin. Bir kez dokununca genel görünüme dönülüyor.
+- **Hangar:** Filonun adı ve arması daha büyük, keskin ve parlak. Yazının arkasında sezon renginde bir ışık var, armanın çevresinde altın bir halka parlıyor.
+- Google Play satın alımları V3.30'a kaydı.
+
 ## V3.28 — 2026-12-10 · Filo apronu
 - **Filo apronu:** Kariyer → Filo'ya girince artık 3B bir apron açılıyor. Her pilotun uçağı ışıklı, dönen bir platformda duruyor. Platformun önündeki levhada sıra, rütbe, rol, çağrı adı, amblem ve bu haftaki TP var. Halka renkleri: sen kırmızı, haftanın birincisi altın (sezon rengi), ilk üç beyaz, diğerleri mavi.
 - **Diziliş:** Komutan V, Çizgi ya da Blok dizilişini seçiyor. 15 pilottan sonra ikinci sıra açılıyor (30 pilota kadar).
