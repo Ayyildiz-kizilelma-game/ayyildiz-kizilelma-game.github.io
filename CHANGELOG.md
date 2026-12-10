@@ -1,6 +1,22 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.28 — 2026-12-10 · Filo apronu
+- **Filo apronu:** Kariyer → Filo'ya girince artık 3B bir apron açılıyor. Her pilotun uçağı ışıklı, dönen bir platformda duruyor. Platformun önündeki levhada sıra, rütbe, rol, çağrı adı, amblem ve bu haftaki TP var. Halka renkleri: sen kırmızı, haftanın birincisi altın (sezon rengi), ilk üç beyaz, diğerleri mavi.
+- **Diziliş:** Komutan V, Çizgi ya da Blok dizilişini seçiyor. 15 pilottan sonra ikinci sıra açılıyor (30 pilota kadar).
+- **Saate göre gökyüzü:** Gündüz mavi gök ve güneş, akşam turuncu ufuk, gece yıldızlar, ışık hüzmeleri ve parlayan platformlar.
+- **Canlı apron:**
+  - filonun adı ve armasıyla kemerli bir hangar, dalgalanan bayraklar;
+  - yanıp sönen kontrol kulesi, çekici araçlar ve koniler, ışıkta süzülen toz;
+  - her 25 saniyede bir kırmızı-beyaz dumanla geçen beşli Hürjet kolu.
+- **Açılış turu:** Kamera hangarın önünden süzülüp haftanın ilk üç pilotunu geziyor. Ekrana dokununca tur atlanıyor.
+- **Bayram ve kutlama:** Millî günlerde hangarda dev bayrak, akşam ve gece havai fişek var. Filo haftalık 10, 25 ya da 50 bin TP hedefine ulaşınca bir kez gösteri ve havai fişekle kutlanıyor.
+- **Ortam sesi:** Rüzgâr, geçişte uzak jet sesi ve ara sıra telsiz cızırtısı duyuluyor.
+- **Pilot şeridi:** Alttaki şeritte bir pilota dokununca kamera onun platformuna yaklaşıyor. "+ Pilot davet et" davet yazısını paylaşıyor. "⚙ Filo işlemleri" başvuruları, rolleri, ayarları ve ayrılmayı açıyor.
+- **Telefon için:** Düşük grafikte ve 10. pilottan sonra uçaklar sadeleşiyor; toz, hüzmeler ve havai fişek kapanıyor.
+- **İsteğe bağlı sunucu eki** (supabase/filo-sahne.sql): her pilotun kendi uçağı ve boyası, çevrimiçi motor ışığı ve dizilişin bütün filoya görünmesi. Ek olmadan uçaklar rütbeye göre seçiliyor.
+- Google Play satın alımları V3.29'a kaydı.
+
 ## V3.27 — 2026-12-10 · Harekât Kartı sayfası, Rekorlar İstatistikte
 - **Harekât Kartı sayfası:** Sezona dokununca artık tam ekran bir sayfa açılıyor. Üstte sezon adı, kalan gün, seviye ve ilerleme çubuğu var. Ortada sağa kayan bir ödül yolu var: üst sırada Premium (Harekât Kartı), alt sırada Standart ödüller. Alınabilen ödüllerde "Al" düğmesi çıkıyor, sayfa ilk alınabilecek ödüle kendiliğinden kayıyor.
 - **Premium ve Standart farkı:** Yolun altında iki kutu var: Standart neler veriyor, Premium bunun üstüne neler ekliyor. Hazırlık Döneminde Premium yolu "İlk sezonla gelir" olarak görünüyor.

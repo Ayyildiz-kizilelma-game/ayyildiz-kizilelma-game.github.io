@@ -3,7 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="V3.27">
+<meta name="game-version" content="V3.28">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ay Yıldız: Hedef Kızıl Elma</title>
 <meta name="theme-color" content="#a10d1c">
@@ -1776,8 +1776,40 @@ body.szpon #title{ visibility:hidden; }
 .szp-not, .szp-empty{ font-size:12px; color:#9fb0c2; margin:10px 0 0; }
 @media (max-height:520px){ .szp-lab,.szp-col{ grid-template-rows:96px 30px 86px; } .szp-col{ width:86px; } .szp-head{ padding:2px 0 6px; } .szp-t h3{ font-size:19px; } .szp-lv b{ font-size:26px; } }
 @media (max-width:640px){ .szp-tasks{ grid-template-columns:1fr; } .szp-lab{ width:92px; } .szp-diff{ grid-template-columns:1fr; } }
+
+/* V3.28: Filo sahnesi (apron) */
+body.fson > *:not(#fsUI):not(#gl):not(canvas):not(#mToast):not(.modal):not(script):not(style){ visibility:hidden!important; }
+body.fson #odUI{ display:none!important; }
+#flUI.fsover{ z-index:70; background:rgba(5,8,12,.55); }
+#fsUI{ position:fixed; inset:0; z-index:60; pointer-events:none; font-family:Inter,system-ui,sans-serif; color:#e8eef5; }
+#fsUI.hidden{ display:none; }
+#fsUI .fsdrag{ position:absolute; inset:0; pointer-events:auto; }
+#fsUI .fstop{ position:absolute; left:max(14px,env(safe-area-inset-left)); top:max(10px,env(safe-area-inset-top)); display:flex; gap:10px; align-items:center; pointer-events:auto; }
+#fsUI .fstop h2{ margin:0; font:700 19px 'Chakra Petch',Inter,sans-serif; letter-spacing:.1em; text-shadow:0 2px 8px rgba(0,0,0,.6); }
+#fsUI .fsb{ width:40px; height:36px; border-radius:10px; border:1px solid rgba(255,255,255,.16); background:rgba(10,16,26,.85); color:#fff; font:700 18px Inter,sans-serif; cursor:pointer; }
+#fsUI .fshd{ position:absolute; left:max(14px,env(safe-area-inset-left)); top:calc(max(10px,env(safe-area-inset-top)) + 46px); max-width:min(460px,46vw); display:flex; gap:12px; align-items:center; padding:9px 13px; border-radius:14px; background:rgba(10,16,26,.84); border:1px solid rgba(255,255,255,.12); }
+#fsUI .fsem{ flex:none; width:50px; height:50px; border-radius:12px; display:grid; place-items:center; font-size:28px; background:linear-gradient(160deg,#e30a17,#7a0610); border:2px solid #ffd27a; }
+#fsUI .fshd b{ display:block; font:700 18px 'Chakra Petch',Inter,sans-serif; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#fsUI .fshd b i{ font-style:normal; font:800 11px Inter,sans-serif; padding:2px 7px; border-radius:6px; background:#ffd27a; color:#1a1305; margin-right:7px; vertical-align:3px; }
+#fsUI .fshd small{ display:block; font-size:11.5px; color:#a9b9c9; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } #fsUI .fshd .fsdu{ color:#ffe1a6; }
+#fsUI .fsgl{ position:absolute; right:max(14px,env(safe-area-inset-right)); top:max(10px,env(safe-area-inset-top)); width:min(330px,38vw); padding:10px 26px 10px 13px; border-radius:14px; background:rgba(10,16,26,.84); border:1px solid rgba(255,255,255,.12); }
+#fsUI .fsgl p{ margin:0 0 6px; font:800 10.5px Inter,sans-serif; letter-spacing:.16em; color:#9fb6cf; display:flex; justify-content:space-between; gap:8px; } #fsUI .fsgl p b{ color:#ffd27a; letter-spacing:0; font-size:12px; white-space:nowrap; }
+#fsUI .fsbar{ position:relative; height:10px; border-radius:99px; background:rgba(255,255,255,.12); margin:4px 0 18px; } #fsUI .fsbar > i{ position:absolute; left:0; top:0; bottom:0; border-radius:99px; background:linear-gradient(90deg,#c9a24a,#ffd27a); }
+#fsUI .fsbar span{ position:absolute; top:-3px; width:16px; height:16px; margin-left:-8px; border-radius:50%; background:#1b2533; border:2px solid #9fb0c2; } #fsUI .fsbar span.on{ background:#ffd27a; border-color:#ffd27a; }
+#fsUI .fsbar span em{ position:absolute; top:17px; left:50%; transform:translateX(-50%); font:700 9.5px Inter,sans-serif; font-style:normal; color:#c9d6e3; white-space:nowrap; }
+#fsUI .fsrk{ display:flex; gap:6px; font-size:11.5px; color:#c9d6e3; } #fsUI .fsrk span{ flex:1; padding:5px 7px; border-radius:8px; background:#121b28; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; } #fsUI .fsrk span.me{ background:rgba(227,10,23,.25); border:1px solid #e30a17; }
+#fsUI .fsst{ position:absolute; left:max(14px,env(safe-area-inset-left)); right:max(14px,env(safe-area-inset-right)); bottom:max(8px,env(safe-area-inset-bottom)); display:flex; gap:6px; align-items:center; padding:5px; border-radius:13px; background:rgba(10,16,26,.88); border:1px solid rgba(255,255,255,.12); overflow-x:auto; pointer-events:auto; scrollbar-width:none; }
+#fsUI .fsst::-webkit-scrollbar{ display:none; }
+#fsUI .fsst button{ flex:none; height:36px; display:flex; align-items:center; gap:7px; padding:0 11px; border-radius:9px; border:1px solid rgba(255,255,255,.14); background:#121b28; color:#dfe8f1; font:700 12px Inter,sans-serif; white-space:nowrap; cursor:pointer; }
+#fsUI .fsst button i{ font-style:normal; width:20px; height:20px; border-radius:50%; display:grid; place-items:center; background:#2a3646; font-size:10.5px; }
+#fsUI .fsst button small{ color:#ffd27a; font-weight:800; } #fsUI .fsst button u{ width:7px; height:7px; border-radius:50%; background:#ff8a2a; box-shadow:0 0 6px #ff8a2a; }
+#fsUI .fsst button.me{ border-color:#e30a17; } #fsUI .fsst button.on{ background:#e30a17; border-color:#e30a17; color:#fff; }
+#fsUI .fsdz{ display:flex; gap:3px; padding:3px; border-radius:10px; background:#0b1119; } #fsUI .fsdz button{ height:30px; padding:0 10px; } #fsUI .fsdz button.on{ background:#ffd27a; color:#1a1305; border-color:#ffd27a; }
+#fsUI .fsst .fsinv{ background:#1d6b3a; border-color:#1d6b3a; } #fsUI .fsst .fsop{ background:#2a3646; }
+#fsUI button:focus-visible{ outline:2px solid #ffd27a; outline-offset:2px; }
+@media (max-width:640px){ #fsUI .fshd{ max-width:60vw; } #fsUI .fsgl{ display:none; } }
 </style>
-<link rel="preload" href="oyun.js?v=V3.27" as="script">
+<link rel="preload" href="oyun.js?v=V3.28" as="script">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2346,6 +2378,6 @@ body.szpon #title{ visibility:hidden; }
   <p class="vr" id="prepVr"></p>
 </div>
 <script src="vendor/three-r187/three.min.js"></script>
-<script src="oyun.js?v=V3.27"></script>
+<script src="oyun.js?v=V3.28"></script>
 </body>
 </html>

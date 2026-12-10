@@ -12,7 +12,7 @@ Durum: taslak (10 Aralık 2026, V3.22). Kararları Burak verir; her adım ayrı 
 ## Bugün nasıl (V3.22)
 - Ürün listesi kodda: `src/js/ekran/magaza.js` içindeki `STORE` (ad, tür, açıklama, paket içeriği).
 - Boyalar ayrıca bir pakete bağlı (`p:'paket_kis'`). Yalnız uçaklar boyanabiliyor.
-- Akçe ile alım ve 24 saat deneme var; gerçek parayla satış (Google Play) V3.28'de.
+- Akçe ile alım ve 24 saat deneme var; gerçek parayla satış (Google Play) V3.29'da.
 - Yeni ürün = kod değişikliği + yeni sürüm.
 
 ## Adımlar
@@ -26,7 +26,7 @@ Durum: taslak (10 Aralık 2026, V3.22). Kararları Burak verir; her adım ayrı 
 | M4 | **Aksesuar (D4).** Kabin içi: kokpit sahnesine bağlanan nesneler (nazar boncuğu, kask boyası). Dış: gösteri dumanı rengi, hangar önü tabelası. "Kokpitte gör" kamerayı içeri alır. | Yeni ürün türü |
 | M5 | **Yönetim paneli (D5).** Supabase'te ürün tablosu ve görsel deposu; yalnız yönetici yazar. Web sayfası: ürün listesi (Hava/Deniz/Kara, taslak, süresi dolan), düzenleme (ad, sınıf, kategori, fiyat, hangi araçlar, varyantlar, dosya yükleme, tarih), önizleme, Taslak kaydet / Yayınla, değişiklik geçmişi. Oyun açılışta listeyi çeker, önbelleğe alır; internet yoksa son liste. | Ürün eklemek için yeni sürüm gerekmez |
 | M6 | **Kampanyalar ve rapor.** Günün fırsatı (indirim, süre), sezon ürünleri (millî günler), paketler. Panelde satış ve kullanım raporu. | Mağaza canlı kalır |
-| M7 | **Gerçek para (V3.28 ile).** Play Console'daki ürün kodu paneldeki "Google Play ürün kodu" alanına yazılır; satın alma sunucuda doğrulanır. | Destek paketleri satılabilir |
+| M7 | **Gerçek para (V3.29 ile).** Play Console'daki ürün kodu paneldeki "Google Play ürün kodu" alanına yazılır; satın alma sunucuda doğrulanır. | Destek paketleri satılabilir |
 
 ## Güvenlik ve kurallar
 - Akçe harcaması ve satın alma **sunucuda doğrulanır** (oyuncu tarafında elle Akçe artırılamaz).

@@ -85,3 +85,8 @@ Kariyer → Filo: oyuncuların kurduğu en çok 30 kişilik gruplar, haftalık f
 2. Supabase → **SQL Editor** → **New query** → `supabase/filo.sql` dosyasının tamamını yapıştır → **Run**.
 
 Kurallar sunucuda: filo kurmak için Teğmen rütbesi, ad 3–24 / etiket 2–4 karakter, en çok 3 açık başvuru. Komutan ayrılınca komutanlık devredilir, son kişi ayrılınca filo kapanır. Yönetici uygunsuz bir filoyu oyun içinden silebilir (yönetim kaydına yazılır). Hesap silinince oyuncu önce filodan ayrılır.
+
+### Filo apronu (V3.28, isteğe bağlı)
+Filo artık 3B bir apron olarak açılır. Her pilotun kendi uçağı ve boyasıyla görünmesi, çevrimiçi motor ışığı ve komutanın diziliş seçiminin herkese görünmesi için:
+1. Supabase → **SQL Editor** → **New query** → `supabase/filo-sahne.sql` dosyasının tamamını yapıştır → **Run**.
+2. Yalnız yeni alan ve işlev ekler; var olan veriye dokunmaz. Çalıştırılmazsa apron yine açılır: uçaklar rütbeye göre seçilir, çevrimiçi ışığı yanmaz, diziliş yalnız komutanın cihazında kalır.
