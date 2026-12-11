@@ -1,6 +1,6 @@
 # Harekât motoru yol haritası
 
-Durum: taslak (10 Aralık 2026, V3.22). Amaç: yeni harekât eklemek **tek bir veri dosyası** olsun; kod kopyalanmasın.
+Durum: H0 ve H1 bitti (V3.36, 11 Aralık 2026). Sıradaki H2 (V3.37). Amaç: yeni harekât eklemek **tek bir veri dosyası** olsun; kod kopyalanmasın.
 
 ## Bugün nasıl (V3.22)
 - İki harekât var, ikisi de ayrı kod kopyası:
@@ -19,8 +19,8 @@ Durum: taslak (10 Aralık 2026, V3.22). Amaç: yeni harekât eklemek **tek bir v
 
 | Adım | Ne | Sonuç |
 |---|---|---|
-| H0 | **Şema ve doğrulayıcı.** Harekât ve bölüm şeması yazılır; her dosya yüklenirken denetlenir (eksik alan, adada olmayan koordinat, bilinmeyen hedef türü, var olmayan araç). | Hatalı harekât oyuna girmez |
-| H1 | **Motor.** Ortak ekran, kilit, yıldız, kayıt, ödül, madalya ve başlatma tek modülde. | Kopya kod biter |
+| H0 ✅ V3.36 | **Şema ve doğrulayıcı** (`src/js/harekat/sema.js`, `hrkDogrula`). Harekât ve bölüm şeması yazılır; her dosya yüklenirken denetlenir (eksik alan, adada olmayan koordinat, bilinmeyen hedef türü, var olmayan araç). | Hatalı harekât oyuna girmez |
+| H1 ✅ V3.36 | **Motor** (`src/js/harekat/motor.js`, `hrmKaydet`, `hrmAc`, `hrmBaslat`). Ortak ekran, kilit, yıldız, kayıt, ödül, madalya ve başlatma tek modülde. | Kopya kod biter |
 | H2 | **Taşıma.** Kızıl Elma ve Gece bu motora veri olarak taşınır. Kayıtlı ilerleme (yıldızlar, madalyalar) yeni yere aktarılır, kaybolmaz. | Oyuncu farkı yalnız ekranda görür |
 | H3 | **Harekâtlar ekranı.** Kariyer → Harekâtlar: her harekât bir kart (ilerleme, yıldız, "Devam: Bölüm 4"), "Yakında" kartı. Kariyer listesindeki Kızıl Elma ve Gece satırları buraya toplanır. | Yeni harekât kendiliğinden listede |
 | H4 | **Yeni harekât = tek dosya.** `src/js/harekat/<ad>.js` (ya da `.json`). Her bölüm için otomatik test: başlıyor mu, hedefler adada mı, süre yetiyor mu. İlk örnek: Mavi Vatan (deniz harekâtı). | Harekât eklemek saatler değil dakikalar |
@@ -32,3 +32,10 @@ Durum: taslak (10 Aralık 2026, V3.22). Amaç: yeni harekât eklemek **tek bir v
 - Kapsam: yalnız Türk yapımı araçlar ve mühimmat; silahlar kurgusal, oyun için ayarlı.
 - Her bölüm telefonda da oynanabilir olmalı (dokunmatik denetimle bitirilebilir hedefler).
 - Kilitli bölümde neden kilitli olduğu ve nasıl açılacağı kartta yazar (V3.22 kuralı).
+
+## V3.36'da yapılan
+- Şema `sema.js` dosyasının başında yazılı. Bugünkü bölüm biçimi (Kızıl Elma ve Gece) aynen geçerli; H2 taşıması veri kopyalamadan olacak.
+- Doğrulayıcı iki kademeli: yüklemede hafif denetim (alanlar, araçlar, telsiz konuşanları, mağaza ürünü, çift kimlik); testte, yönetim panelinde ve bölüm başlatılmadan hemen önce tam denetim (görev üretilir, hedef türleri ve koordinatlar denetlenir).
+- Kızıl Elma (8 bölüm) ve Gece (5 görev) tam denetimden hatasız geçiyor; Yönetim → Oyun ayarları → Harekât denetimi bunu gösterir.
+- Motor ekranı Kızıl Elma ile denendi; eski ekranla aynı görünüyor. Motora henüz harekât kaydedilmedi, oyuncu fark görmez.
+- İlerleme anahtarları aynı kalacak (`stats.camp`, `stats.gece`), bu yüzden H2'de yıldızlar ve madalyalar kaybolmaz.

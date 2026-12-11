@@ -21,7 +21,7 @@ Filo apronu V3.28'de geldi. V3.29 ve V3.30 sürümleri ışığı, dumanı, kame
 | Sürüm | Konu | İçerik |
 |---|---|---|
 | V3.35 ✅ | Amblem ve logo sistemi | Yönetici panelinde **Amblemler** sekmesi açılır. Resim (PNG/SVG) yüklenir, ad, tür ve fiyat verilir. Türler: pilot amblemi, filo arması, boyama atölyesi çıkartması, hangar ya da tabela logosu. Fiyat ücretsiz ya da Akçe olur. Yayınlanan amblem, oyun güncellenmeden bütün oyunculara gelir; profil, filo, boyama atölyesi ve apronda seçilebilir. |
-| V3.36 | Harekât motoru H0 + H1 | Ortak harekât şeması ve doğrulayıcı; ekran, kilit, yıldız, kayıt, ödül ve başlatma tek modülde toplanır. |
+| V3.36 ✅ | Harekât motoru H0 + H1 | Ortak harekât şeması ve doğrulayıcı; ekran, kilit, yıldız, kayıt, ödül ve başlatma tek modülde toplanır. |
 | V3.37 | Harekât motoru H2 | Kızıl Elma ve Gece harekâtları motora taşınır; kayıtlı yıldızlar ve madalyalar aktarılır, kaybolmaz. Telefonda başlamayan görevler bu taşımayla bir kez daha denetlenir. |
 | V3.38 | Harekât motoru H3 | Kariyer → Harekâtlar ekranı: her harekât bir kart (ilerleme, yıldız, "Devam: Bölüm 4"); Eğitim ve Ehliyet de bu düzene bağlanır. |
 | V3.39 | Ortak uçuş anı | Duyurudaki ortak uçuş saatine 15 dakika kala apronda geri sayım başlar. "Katıl" düğmesi doğrudan filonun çok oyunculu odasını açar. Saat gelince gösteri kolu geçer. |

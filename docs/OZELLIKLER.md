@@ -4,7 +4,7 @@
 
 **Durum:** ✅ iyi · 🔧 iyileştirilmeli · 🔀 birleştirilmeli · 🗑 kaldırılmalı · 🧪 denenmeli (gerçek cihazda doğrulanmalı)
 
-**Özet:** 90 özellik · ✅ iyi 80 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 5 · testi olmayan: 0
+**Özet:** 91 özellik · ✅ iyi 81 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 5 · testi olmayan: 0
 
 ## Karar listesi
 
@@ -179,4 +179,5 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | **Model kütüphanesi** | Bütün modelleri 3B inceleme, test, boya, kendi modelini yükleme (.glb .gltf .fbx .obj .stl .dae), ölçü denetimi. | Yönetim paneli → Kütüphaneler | — | V1.37 | library, modelreg | ✅ iyi |
 | **Ses kütüphanesi** | Her sesi dinleme, kendi ses dosyasıyla değiştirme, kanal karışımı. | Yönetim paneli → Kütüphaneler | — | V1.60 | sound | ✅ iyi |
 | **Amblemler** | PNG ya da SVG yükle (512 piksel PNG olarak saklanır), ad, tür ve fiyat ver. Türler: pilot amblemi (Profil), filo arması (filo kurma), çıkartma (Boyama atölyesi), tabela logosu (Filo apronu, Görünüm, Logo). Akçeli olanlar bir kez alınır. Apronda her pilotun uçağı kendi simgeleri ve numarasıyla görünür. | Yönetim paneli → Amblemler | — | V3.35 | v335 | 🧪 denenmeli |
+| **Harekât denetimi** | V3.36: harekât motorunun doğrulayıcısı her harekâtı denetler (eksik alan, olmayan araç ya da helikopter, bilinmeyen hedef türü, harita dışı koordinat, çift kimlik). Hatalı harekât oyuna girmez; sonuç burada görünür. | Yönetim paneli → Oyun ayarları | — | V3.36 | v336 | ✅ iyi |
 | **Sistem envanteri** | Gerçek Türk sistemlerinin verileri (Defence Turk kaynaklı, atıflı). | Hangar → Gerçek veriler | — | V1.86 | envanter | ✅ iyi |

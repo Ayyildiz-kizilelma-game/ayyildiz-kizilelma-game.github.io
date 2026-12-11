@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.36 — 2026-12-11 · Harekât motoru H0+H1
+- Harekât motorunun ilk iki adımı (H0 + H1). Oyuncu bu sürümde fark görmez; Kızıl Elma ve Gece eskisi gibi çalışır.
+- **Şema ve doğrulayıcı:** bir harekât artık veri olarak tanımlanır ve oyuna girmeden denetlenir: eksik alan, olmayan uçak ya da helikopter, bilinmeyen hedef türü, harita dışı koordinat, aynı kimliğin iki kez kullanılması, olmayan mağaza ürünü. Hatalı harekât oyuna alınmaz.
+- **Tek motor:** ekran, kilit nedeni ve yolu (sıra, mağaza ürünü, ehliyet), yıldız, ilerleme kaydı, ilk tamamlama TP'si, bitiş telsizi, madalya, gece ortamı ve menü satırı tek yerde. Yeni bir harekât için kod değil yalnız veri yazılacak.
+- **Yönetim → Oyun ayarları → Harekât denetimi:** Kızıl Elma (8 bölüm) ve Gece (5 görev) hatasız geçiyor.
+- Sıradaki V3.37: Kızıl Elma ve Gece bu motora taşınır; kayıtlı yıldızlar ve madalyalar aynı yerde kalır.
+
 ## V3.35 — 2026-12-11 · Amblem ve logo sistemi
 - Yönetici paneline **Amblemler** sekmesi geldi: PNG ya da SVG yükle, adını, türünü ve fiyatını (0 = bedava, yoksa Akçe) ver, Yayınla. Resim 512 piksel PNG'ye küçültülüp herkese gider. Yayındaki amblemlerin türü ve fiyatı listeden değiştirilir, istenirse yayından kaldırılır.
 - Dört tür: **pilot amblemi** (Profil → Arma), **filo arması** (filo kurma ve düzenleme), **çıkartma** (Boyama atölyesinde simge olarak uçağa işlenir), **tabela logosu** (Filo apronu → Görünüm → Logo; hangar tabelası ve flamalar).

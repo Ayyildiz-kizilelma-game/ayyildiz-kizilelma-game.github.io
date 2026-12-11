@@ -1854,3 +1854,7 @@ img.embi{ width:1.15em; height:1.15em; object-fit:contain; vertical-align:-0.2em
 .emblist .inp.sm{ padding:3px 6px; font-size:12px; width:auto; display:inline-block; margin-top:4px; } .emblist input.inp.sm{ width:90px; }
 .fsrenk.emblg .emba{ width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-style:normal; font-size:18px; background:none!important; border:0!important; }
 .fsrenk.emblg .emba .embi{ width:22px; height:22px; } .fsrenk.emblg button.lock{ opacity:.75; } .fsrenk.emblg .embp{ margin-left:auto; font-size:10px; color:#ffd27a; display:inline-flex; gap:2px; align-items:center; }
+/* V3.36 harekât denetimi (yönetici) */
+.hrmden{ display:flex; flex-direction:column; gap:6px; margin-top:12px; padding-top:12px; border-top:1px solid var(--edge); font-size:13px; }
+.hrmden>div{ padding:8px 10px; border:1px solid var(--edge); border-radius:var(--r2); } .hrmden .ok span{ color:#7dffb0; } .hrmden .bad span{ color:#ff8a7a; }
+.hrmden ul{ margin:6px 0 0 18px; padding:0; color:#ffc2b8; font-size:12px; } .hrmden small{ display:block; margin-top:4px; color:var(--dim); font-size:11px; }
