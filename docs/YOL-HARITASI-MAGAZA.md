@@ -9,7 +9,7 @@ Durum: M0 (V3.46) ve M2 (V3.47) bitti, 11 Aralık 2026: ürünler `src/js/veri/u
 - Ürünler **yönetim panelinden** eklenir, değiştirilir, kaldırılır; oyun güncellemesi beklemeden.
 - Para güç satın almaz: yalnız görünüş ve içerik.
 
-## Bugün nasıl (V3.46)
+## Bugün nasıl (V3.47)
 - Ürün listesi veri dosyasında: `src/js/veri/urunler-veri.js` (`URUNLER`). Mağaza listesi (`STORE`), paket boyaları ve Akçe fiyatları buradan kurulur.
 - Bozuk kayıt oyuna alınmaz; Yönetici → Oyun ayarları → **Ürün denetimi** hepsini kontrol eder.
 - Uçaklar, kara araçları ve gemiler boyanabiliyor (V3.47: gemi ve kara boyaları ayrı listede, `VSCHEMES`; seçim `ayy-vpaint`). Akçe ile alım ve 24 saat deneme var; gerçek parayla satış (Google Play) Play Console hazır olunca, en sonda.
