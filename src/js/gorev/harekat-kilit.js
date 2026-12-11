@@ -13,9 +13,8 @@ function hrkWhy(ch){ if(!ch) return null;
 function hrkLockUI(goId, ch){ const b=$(goId); if(!b) return; const w=hrkWhy(ch); if(!w) return;
   const d=document.createElement('div'); d.className='hrklock'; d.innerHTML='<p class="clock">🔒 '+w.t+'. Önce bu belgeyi al.</p><button type="button" class="btn wide" data-hrklic="'+(w.lic||'')+'">Ehliyet ve Sertifikalar ›</button>';
   b.replaceWith(d); }
-function hrkGoLic(k){ try{ if(typeof campClose==='function') campClose(); if(typeof gpClose==='function') gpClose(); }catch(e){} if(typeof licOpen==='function') licOpen(k||undefined); }
-campRender=HOOK.wrap('campRender','gorev/harekat-kilit#_hkCamp',function(next){ return function(){ next(); try{ hrkLockUI('campGo',CAMP_CH[CAMP.sel]); }catch(e){} }; },campRender);
-if(typeof gpRender==='function') gpRender=HOOK.wrap('gpRender','gorev/harekat-kilit#_hkGp',function(next){ return function(){ next(); try{ hrkLockUI('gpGo',GP_CH[GP.sel]); }catch(e){} }; },gpRender);
+function hrkGoLic(k){ try{ if(typeof hrmKapat==='function') hrmKapat(); }catch(e){} if(typeof licOpen==='function') licOpen(k||undefined); }
+/* V3.37: bölüm kartındaki kilit nedeni ve yolu artık harekât motorunda (harekat/motor.js → hrmNeden, hrmCiz) */
 document.addEventListener('click',function(e){ const b=e.target&&e.target.closest&&e.target.closest('[data-hrklic]'); if(!b) return; hrkGoLic(b.dataset.hrklic); });
 /* menu toasts: a DOM bar above windows (the HUD canvas copy stays for flight) */
 const MTOAST={el:null, tm:0};

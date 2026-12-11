@@ -129,7 +129,8 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V3.34 | Üs görünümü: hangar, ışık ve platform rengi; arka planda yeni hangarlar (isteğe bağlı sunucu eki: supabase/filo-gorunum.sql) | ✅ |
 | V3.35 | Amblem ve logo sistemi (yönetici paneli → Amblemler; pilot amblemi, filo arması, çıkartma, tabela logosu; Akçeli olanlar satın alınır); pilotların simgeleri ve numaraları apronda (sunucu eki: supabase/amblem.sql) | ✅ |
 | V3.36 | Harekât motoru H0+H1: harekât şeması ve doğrulayıcı (hatalı harekât oyuna girmez), tek motor (ekran, kilit nedeni, yıldız, kayıt, TP, madalya, gece ortamı, menü); Yönetim → Oyun ayarları → Harekât denetimi | ✅ |
-| V3.37–V3.38 | Harekât motoru H2–H3 (docs/HAREKAT-MOTORU.md) | |
+| V3.37 | Harekât motoru H2: Kızıl Elma ve Gece motora taşındı (yalnız veri kaldı; kayıtlar, madalyalar, görev kimlikleri ve menü yeri aynı); kaldığın yerden devam artık bütün harekâtlarda | ✅ |
+| V3.38 | Harekât motoru H3: Harekâtlar ekranı (docs/HAREKAT-MOTORU.md) | |
 | V3.39–V3.45 | Filo apronu ve Üs Geliştirme, ortam mağazası (hangar içi, İHA üssü, deniz üssü, TCG Anadolu): kupalar, ortak uçuş anı, hava durumu, kalkış gösterisi, üs geliştirme (bağış + TP), üs düzenleme, aksesuar mağazası, insanlar — ayrıntı docs/YOL-HARITASI-FILO-US.md | |
 | V3.46 | Gelir yolu 3 — Google Play satın alımları (Play Billing; Akçe paketleri dahil) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 

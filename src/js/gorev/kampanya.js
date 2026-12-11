@@ -1,11 +1,9 @@
-/* ------------------------------------------------------------------ Harekât kampanyası: "Kızıl Elma" (V1.98)
-   Eight linked chapters with a story, a spoken briefing (Karargâh / Kartal Gözü / Kule), fixed places on the island and a
-   debrief. Each chapter runs on an existing engine: aircraft chapters on the dynamic-mission engine (multi-stage objectives,
-   bonus, mid-mission event), helicopter chapters on the helicopter mission engine, the finale on the strike mission.
-   Chapters unlock one after another; stars (1–3) and progress live in the profile (cloud for accounts). In career the first
-   completion of a chapter also gives a story bonus in TP. */
+/* ------------------------------------------------------------------ Harekât: "Kızıl Elma" (V1.98; V3.37'den beri harekât motorunda)
+   Sekiz bağlı bölüm: hikâye, telsizle brifing (Karargâh / Kartal Gözü / Kule), adada sabit yerler ve bitiş telsizi.
+   Uçak bölümleri dinamik görev motorunda, helikopter bölümleri helikopter görev motorunda, final taarruz görevinde koşar.
+   Bölümler sırayla açılır; yıldızlar profilde (stats.camp). Kariyerde ilk tamamlama hikâye bonusu TP verir; hepsi bitince
+   Kızıl Elma madalyası. Ekran, kilit, kayıt, ödül ve başlatma artık harekat/motor.js'te; bu dosyada yalnız veri var. */
 RADIO_WHO.karargah={n:'Karargâh',p:0.86,r:1.0,c:'#ff9a8a'};
-const CAMP={run:null, sel:0, pending:false};
 function campSpot(seed,x,z,R,minD){ return dynLand(mulberry32(seed),x,z,R,minD)||[x+minD,z]; }
 const CAMP_CH=[
   {id:'k1',n:'Uyanış',sub:'İHA keşfi',ac:['tb2','aksungur','anka','tb3','akinci','anka3'],bonusTP:150,
@@ -57,70 +55,27 @@ const CAMP_CH=[
     story:'Şafak. Bütün hazırlık bu an içindi. Kızıl Bölge\'deki radarı, depoyu, sığınağı, SAM bataryasını ve konvoyu imha et. Harekâtın adı da hedefi de aynı: Kızıl Elma.',
     pre:[{w:'karargah',t:'{cs}, Kızıl Elma harekâtı başladı. Bütün birlikler seni izliyor.'},{w:'awacs',t:'Kartal Gözü seninle. SAM radarları aktif, alçaktan gir.'},{w:'karargah',t:'Allah yar ve yardımcın olsun {cs}.'}],
     post:{w:'karargah',t:'Bütün hedefler imha edildi. Kızıl Elma\'ya ulaştık {cs}. Ada güvende.'}}];
-CAMP_CH.forEach(function(c,i){ c.ix=i; });
-/* ---- progress */
-function campProg(){ const p=accProfile(); return Object.assign({},(p.stats&&p.stats.camp)||{}); }
-function campStars(id){ return campProg()[id]||0; }
-function campOpenIx(i){ return i===0||campStars(CAMP_CH[i-1].id)>0; }
-function campDoneN(){ const P=campProg(); return CAMP_CH.filter(function(c){ return P[c.id]>0; }).length; }
-function campSave(id,stars){ const P=campProg(), first=!P[id]; if(stars>(P[id]||0)) P[id]=stars; const p=accProfile(); accSetProfile({stats:Object.assign({},p.stats,{camp:P})}); return first; }
-/* ---- choose a vehicle the player may use */
-function campAc(ch){ const ok=function(id){ return AIRCRAFT[id]&&!rankLocked(id); }; if(ch.ac.indexOf(selectedId)>=0&&ok(selectedId)) return selectedId; return ch.ac.find(ok)||null; }
-/* ---- start a chapter */
-function campStart(i){ const ch=CAMP_CH[i]; if(!ch) return; if(!campOpenIx(i)){ toast('Önce bir önceki bölümü tamamla','#ffc24a'); return; }
-  if(ch.heli&&!licHas('heli')){ toast('🔒 Helikopter pilotluğu gerekli — Kariyer → Ehliyet ve Sertifikalar','#ffc24a'); return; }
-  let ac=null; if(!ch.heli){ ac=campAc(ch); if(!ac){ const need=ch.ac.map(function(id){ return LIC2[licFor(id)]; }).filter(Boolean)[0]; toast('🔒 Bu bölüm için '+(need?need.n:'uygun bir uçak')+' gerekli','#ffc24a'); return; } }
-  campClose(); CAMP.run=ch;
-  if(ch.heli){ const M=ch.M(); ch._M=M; hmStart(M.id); }
-  else { if(ac!==selectedId){ selectedId=ac; setAircraft(ac); toast('Bu bölüm için '+AIRCRAFT[ac].short+' seçildi','#b8ecff'); }
-    if(ch.mis){ selectMission(ch.mis); preFlight('missions'); }
-    else { const D=ch.D(); Object.assign(D,{id:'camp_'+ch.id,kind:'dyn',sub:'air',cat:'dinamik',dur:Math.round(D.lim/60),name:'Kızıl Elma '+(i+1)+': '+D.name}); ch._D=D;
-      DYN.cur=D; MISSIONS.dyn.name=D.name; MISSIONS.dyn.desc=D.desc; MISSIONS.dyn.limit=D.lim; BMETA.dyn={xp:D.xp,dur:D.dur}; selectMission('dyn'); preFlight('missions'); } }
-  ch.pre.forEach(function(l,k){ setTimeout(function(){ if(CAMP.run===ch) radioSay(l,null,{force:true}); },1500+k*200); }); }
-hmById=HOOK.wrap('hmById','gorev/kampanya#_cmHmById',function(_cmHmById){ return function(id){ const r=_cmHmById(id); if(r) return r; const ch=CAMP_CH.find(function(c){ return c.heli&&c.id===id; }); if(!ch) return null; if(!ch._M) ch._M=ch.M(); return ch._M; }; },hmById);
-/* ---- finishing */
-function campDone(ch,ok,stars){ if(!ok){ toast('Bölüm başarısız — tekrar dene','#ff8a5a'); return; }
-  const first=campSave(ch.id,Math.max(1,stars)); setTimeout(function(){ radioSay(ch.post,null,{force:true}); },2600);
-  if(first&&PLAY.mode==='career') try{ careerAdd(ch.bonusTP,null,'Harekât: '+ch.n); }catch(e){}
-  const last=ch.ix===CAMP_CH.length-1; toast(last?'🏆 KIZIL ELMA HAREKÂTI TAMAMLANDI!':'📜 Bölüm '+(ch.ix+1)+' tamamlandı: '+ch.n+(first&&!last?' — sıradaki bölüm açıldı':''),'#ffd27a');
-  if(last&&first) try{ const p=accProfile(), st=p.stats||{}, m=(st.medals||[]).slice(); if(m.indexOf('kizilelma')<0){ m.push('kizilelma'); accSetProfile({stats:Object.assign({},st,{medals:m})}); } }catch(e){}
-  CAMP.pending=true; CAMP.sel=Math.min(CAMP_CH.length-1,ch.ix+(last?0:1)); }
-endMission=HOOK.wrap('endMission','gorev/kampanya#_cmEnd',function(_cmEnd){ return function(ok,tm){ const ch=CAMP.run; let hit=false, st=0;
-  if(ch&&!ch.heli&&M&&!M.done){ hit=(ch.mis&&M.id===ch.mis)||(ch._D&&M.id==='dyn'&&DYN.cur===ch._D); if(hit) try{ st=bStarsFor(ok); }catch(e){ st=1; } }
-  const r=_cmEnd(ok,tm); if(hit){ campDone(ch,ok,st); } return r; }; },endMission);
-hmEnd=HOOK.wrap('hmEnd','gorev/kampanya#_cmHmEnd',function(_cmHmEnd){ return function(win,why){ const ch=CAMP.run, hit=ch&&ch.heli&&HM.M&&HM.M===ch._M&&!HM.ended, t=HM.t; _cmHmEnd(win,why); if(hit) campDone(ch,win,win?(2+(t<HM.M.lim*0.5?1:0)):0); }; },hmEnd);
-/* playing anything else ends the campaign run */
-misGo=HOOK.wrap('misGo','gorev/kampanya#_cmMisGo',function(_cmMisGo){ return function(){ CAMP.run=null; return _cmMisGo(); }; },misGo);
-quickPlay=HOOK.wrap('quickPlay','gorev/kampanya#_cmQuick',function(_cmQuick){ return function(){ CAMP.run=null; return _cmQuick(); }; },quickPlay);
-/* back on the title screen after a chapter: show the campaign with the next chapter selected */
-refreshTitle=HOOK.wrap('refreshTitle','gorev/kampanya#_cmTitle',function(_cmTitle){ return function(){ const r=_cmTitle.apply(this,arguments); if(CAMP.pending&&state==='menu'){ CAMP.pending=false; setTimeout(function(){ if(state==='menu'&&!anyModalOpen()) campOpen(CAMP.sel); },400); } return r; }; },refreshTitle);
-/* ---- screen */
-function campOpen(i){ const el=$('campUI'); if(!el) return; closeModals(); if(i==null){ i=CAMP_CH.findIndex(function(c,k){ return campOpenIx(k)&&!campStars(c.id); }); if(i<0) i=CAMP_CH.length-1; } CAMP.sel=i; campRender(); el.classList.remove('hidden'); }
-function campClose(){ const el=$('campUI'); if(el) el.classList.add('hidden'); }
-function campRender(){ const P=campProg(), n=campDoneN(); $('campSum').textContent=n+' / '+CAMP_CH.length+' bölüm · '+CAMP_CH.reduce(function(a,c){ return a+(P[c.id]||0); },0)+' / '+CAMP_CH.length*3+' ★';
-  $('campBar').style.width=Math.round(n/CAMP_CH.length*100)+'%';
-  $('campList').innerHTML=CAMP_CH.map(function(c,i){ const open=campOpenIx(i), s=P[c.id]||0;
-    return '<button type="button" class="cch'+(i===CAMP.sel?' on':'')+(open?'':' lock')+(s?' done':'')+'" data-i="'+i+'"><span class="cn">'+(open?(s?'✓':i+1):'🔒')+'</span><span class="ct"><b>'+c.n+'</b><small>'+c.sub+'</small></span>'+(s?starsHTML(s):'')+'</button>'; }).join('');
-  const c=CAMP_CH[CAMP.sel], open=campOpenIx(CAMP.sel), s=P[c.id]||0;
-  let objs=[]; try{ objs=c.heli?c.M().obj.map(function(o){ return o.n; }):c.mis?(BMETA[c.mis]?BMETA[c.mis].obj:[]):c.D().obj.map(function(o){ return o.n; }); }catch(e){}
-  const veh=c.heli?HELI_DEF[c.heli].name:c.ac.slice(0,4).map(function(id){ return AIRCRAFT[id].short; }).join(' · ');
-  $('campDet').innerHTML='<p class="k">BÖLÜM '+(CAMP.sel+1)+' · '+c.sub.toLocaleUpperCase('tr-TR')+'</p><h3>'+c.n+'</h3>'+(s?'<div class="cst">'+starsHTML(s)+'</div>':'')+
-    '<p class="cstory">'+c.story+'</p><div class="cobj"><b>Görevler</b><ul>'+objs.map(function(o){ return '<li>'+o+'</li>'; }).join('')+'</ul></div>'+
-    '<p class="cveh"><b>Araç:</b> '+veh+'</p><p class="crw">'+(PLAY.mode==='career'?'Ödül: görev TP\'si + ilk tamamlamada '+c.bonusTP+' TP hikâye bonusu':'Hızlı oyunda TP kazanılmaz; ilerleme yine kaydedilir')+'</p>'+
-    (open?'<button type="button" class="btn primary wide" id="campGo">'+(s?'▶ Bölümü tekrar oyna':'▶ Bölümü başlat')+'</button>':'<p class="clock">🔒 Önce "'+CAMP_CH[CAMP.sel-1].n+'" bölümünü tamamla</p>')+
-    (n===CAMP_CH.length?'<p class="cfin">🏆 Harekât tamamlandı — Kızıl Elma madalyası senin.</p>':''); }
-(function(){ const el=$('campUI'); if(!el) return; MODALS.push('campUI');
-  $('campList').addEventListener('click',function(e){ const b=e.target.closest('button[data-i]'); if(!b) return; CAMP.sel=+b.dataset.i; campRender(); });
-  $('campDet').addEventListener('click',function(e){ if(e.target.closest('#campGo')) campStart(CAMP.sel); });
-  $('btnCampX').addEventListener('click',function(){ campClose(); if(state==='menu') refreshTitle(); }); })();
-if(typeof MEDALS!=='undefined'&&!MEDALS.some(function(m){ return m[0]==='kizilelma'; })) MEDALS.push(['kizilelma','Kızıl Elma','Harekât kampanyasını tamamla',function(st){ return !!(st&&st.camp&&CAMP_CH.every(function(c){ return st.camp[c.id]>0; })); }]);
-/* ---- title menu entries */
+const CAMP_H={kod:'kizilelma',ad:'Kızıl Elma',ust:'HAREKÂT',kayit:'camp',sira:true,gorevOnek:'camp',
+  madalya:{id:'kizilelma',ad:'Kızıl Elma',ne:'Harekât kampanyasını tamamla'},
+  bitis:'🏆 Harekât tamamlandı — Kızıl Elma madalyası senin.',
+  /* V2.29: harekât bir kariyer hikâyesi (kayıtlı ilerleme, hikâye TP'si): yalnız Kariyer'de, Hızlı Oyun'da yok */
+  menu:{kariyer:true,hizli:false,ad:'Harekât: Kızıl Elma',act:{k:'c_camp',q:'q_camp'},ikonAd:'camp',alt:'hikâyeli harekât'},
+  bolumler:CAMP_CH};
 NAV_IC.camp='<path d="M4 20l6-14 4 8 3-5 3 11z"/>';
-navRender=HOOK.wrap('navRender','gorev/kampanya#_cmNav',function(_cmNav){ return function(){ _cmNav(); const el=$('cNav'); if(!el) return; const h=el.innerHTML; if(h.indexOf('_camp"')>=0) return;
-  const sub=campDoneN()+' / '+CAMP_CH.length+' bölüm · hikâyeli harekât';
-  /* V2.29: Harekât is a career story (saved progress, story TP) — only under Kariyer, not in Hızlı Oyun */
-  if(NAV.level==='career'){ const k='data-act="c_missions"', i=h.indexOf(k); if(i<0) return; const j=h.lastIndexOf('<button',i); el.innerHTML=h.slice(0,j)+navBtn('c_camp','Harekât: Kızıl Elma',sub,'camp')+h.slice(j); }
-  else return; tFocus=Math.min(tFocus,Math.max(0,titleItems().length-1)); titleFocus(tFocus); }; },navRender);
 NAV_D.q_camp=['HIZLI OYUN','Harekât: Kızıl Elma','Sekiz bölümlük hikâyeli harekât: keşif, önleme, hava desteği, arama-kurtarma, deniz devriyesi, helikopter taarruzu, refakat ve final. Bölümler sırayla açılır.',[],'Harekâtı aç'];
 NAV_D.c_camp=['KARİYER','Harekât: Kızıl Elma','Sekiz bölümlük hikâyeli harekât. Her bölüm ilk tamamlamada hikâye bonusu TP verir; final Kızıl Elma madalyasını kazandırır.',[],'Harekâtı aç'];
-titleAct=HOOK.wrap('titleAct','gorev/kampanya#_cmAct',function(_cmAct){ return function(act){ if(act==='q_camp'&&state==='menu'){ playMode('quick'); return campOpen(); } if(act==='c_camp'&&state==='menu'){ playMode('career'); return campOpen(); } return _cmAct(act); }; },titleAct);
+hrmKaydet(CAMP_H);
+/* ---- eski adlarla çağıranlar için köprüler (görev ekranı, günlük ödül, eski testler) */
+const CAMP={ get run(){ return HRM.run&&HRM.run.H===CAMP_H?HRM.run.ch:null; }, set run(ch){ if(ch) HRM.run={H:CAMP_H,ch:ch}; else if(HRM.run&&HRM.run.H===CAMP_H) HRM.run=null; },
+  get sel(){ return HRM.kod==='kizilelma'?HRM.sel:0; }, set sel(i){ HRM.kod='kizilelma'; HRM.sel=i; } };
+function campProg(){ return hrmProg(CAMP_H); }
+function campStars(id){ return hrmStars(CAMP_H,id); }
+function campOpenIx(i){ const w=hrmNeden(CAMP_H,i); return !!CAMP_H.bolumler[i]&&(!w||w.tur==='belge'); }
+function campDoneN(){ return hrmDoneN(CAMP_H); }
+function campSave(id,stars){ return hrmSave(CAMP_H,id,stars); }
+function campAc(ch){ return hrmAracSec(ch); }
+function campStart(i){ return hrmBaslat('kizilelma',i); }
+function campDone(ch,ok,stars){ return hrmBitir(CAMP_H,ch,ok,stars); }
+function campOpen(i){ return hrmAc('kizilelma',i); }
+function campClose(){ hrmKapat(); }
+function campRender(){ if(HRM.kod==='kizilelma') hrmCiz(); }

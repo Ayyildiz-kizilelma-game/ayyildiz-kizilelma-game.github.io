@@ -4,7 +4,8 @@ const heli=CAMP_CH.find(function(c){ return c.heli; });
 const keepMode=PLAY.mode, keepRL=SETTINGS.rankLocks; PLAY.mode='career'; SETTINGS.rankLocks=true;
 const w=hrkWhy(heli); T_('heli chapter without licence says why',!!w&&/Helikopter/.test(w.t)&&w.lic==='heli',w);
 SETTINGS.rankLocks=false; T_('no reason when locks are off',hrkWhy(heli)===null); PLAY.mode=keepMode; SETTINGS.rankLocks=keepRL;
-T_('lock UI on Kızıl Elma render',HOOK.fns.campRender.layers.some(function(L){ return L.id==='gorev/harekat-kilit#_hkCamp'; }));
+/* V3.37: kilit kartı harekât motorunda */
+PLAY.mode='career'; SETTINGS.rankLocks=true; const hw=hrmNeden(Object.assign({},hrmGet('kizilelma'),{sira:false}),heli.ix); T_('lock UI on Kızıl Elma (motor)',!!hw&&hw.tur==='belge'&&/Helikopter/.test(hw.t)&&hw.lic==='heli',hw); PLAY.mode=keepMode; SETTINGS.rankLocks=keepRL;
 const ks=state; state='menu'; const n=msgs.length; toast('deneme menü'); T_('menu toast not left for the flight HUD',msgs.length===n); state=ks;
 T_('menu toast bar function',typeof mtoastShow==='function');
 WX.vis='nvg'; WX.visOn='nvg'; TOD.nightK=1; let p=vissParams(); T_('nvg in shader',p.mode===1&&p.gain>3,p);

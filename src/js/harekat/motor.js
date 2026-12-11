@@ -6,13 +6,17 @@
    Kaydedilen harekât kendiliğinden ekran (liste + ayrıntı), kilit nedeni ve yolu (sıra, mağaza ürünü, ehliyet), yıldız,
    ilerleme kaydı (stats.<kayit>, hesaptakiyle aynı yerde), ilk tamamlama TP'si (yalnız kariyer), bitiş telsizi, madalya,
    gece ortamı ve menü satırı alır.
-   Bu sürümde motora henüz harekât kaydedilmedi: Kızıl Elma ve Gece eski kodlarıyla çalışmaya devam eder, oyuncu fark görmez.
-   V3.37 (H2) ikisini bu motora taşır; kayıtlı yıldızlar aynı anahtarlarda (camp, gece) durduğu için kaybolmaz. */
+   V3.37 (H2): Kızıl Elma (gorev/kampanya.js) ve Gece paketi (gorev/gece-paketi.js) bu motora taşındı; dosyalarında yalnız
+   veri ve eski adlarla çağıran yerler için ince köprüler kaldı (campOpen, gpStart, CAMP.run …). Kayıtlar aynı yerde
+   (stats.camp, stats.gece), madalyalar aynı kimlikle (kizilelma, gecekartali): oyuncunun ilerlemesi olduğu gibi durur.
+   Ekran ve menü ayarları (isteğe bağlı): baslik (büyük başlık), etiket ('GECE 2 · …'), ikonKilit ('🌙'), urunNe (satın alma
+   kutusundaki açıklama), bitis (hepsi bitince ayrıntıdaki satır), gorevOnek ('camp' → görev kimliği camp_k1), adKisa ('Gece'),
+   menu.ad (satır yazısı), menu.act {k:'c_camp', q:'q_gece'} (eski menü kimlikleri), menu.ikonAd ('camp'), menu.alt(H) (alt satır). */
 const HRM={L:[], red:[], run:null, sel:0, kod:null, pending:null, keep:null};
 function hrmGet(kod){ return HRM.L.find(function(H){ return H.kod===kod; })||null; }
 function hrmKaydet(H){ const r=hrkDogrula(H,false);
   if(!r.tamam){ HRM.red=HRM.red.filter(function(x){ return x.kod!==(H&&H.kod); }).concat([{kod:H&&H.kod,ad:H&&H.ad,hatalar:r.hatalar}]); console.warn('[AyYildiz] harekât oyuna alınmadı:',H&&H.kod,r.hatalar); return false; }
-  H.bolumler.forEach(function(c,i){ c.ix=i; }); HRM.L=HRM.L.filter(function(x){ return x.kod!==H.kod; }).concat([H]); hrmMadalya(H); return true; }
+  H.bolumler.forEach(function(c,i){ c.ix=i; }); HRM.L=HRM.L.filter(function(x){ return x.kod!==H.kod; }).concat([H]); hrmMadalya(H); if(H.menu) hrmNavKur(H.kod); return true; }
 /* ---- ilerleme: stats.<kayit> = { bölümId: yıldız } */
 function hrmProg(H){ const st=accProfile().stats||{}; return Object.assign({},st[H.kayit]||{}); }
 function hrmStars(H,id){ return hrmProg(H)[id]||0; }
@@ -35,13 +39,13 @@ function hrmAcik(H,i){ const w=hrmNeden(H,i); return !w||w.tur==='belge'; }   /*
 /* ---- başlat */
 function hrmBaslat(kod,i){ const H=hrmGet(kod), ch=H&&H.bolumler[i]; if(!ch) return false;
   const w=hrmNeden(H,i); if(w){ toast('🔒 '+w.t,'#ffc24a'); if(w.tur==='urun'&&typeof magOpen==='function'){ hrmKapat(); magOpen(H.urun); } return false; }
-  const d=hrkDogrula(Object.assign({},H,{bolumler:[ch]}),true); if(!d.tamam){ console.warn('[AyYildiz] harekât bölümü hatalı:',H.kod,ch.id,d.hatalar); toast('Bu bölüm şu an başlatılamıyor (hatalı tanım)','#ff8a5a'); return false; }
+  const d=hrkDogrula(Object.assign({},H,{bolumler:[ch],urun:null}),true); if(!d.tamam){ console.warn('[AyYildiz] harekât bölümü hatalı:',H.kod,ch.id,d.hatalar); toast('Bu bölüm şu an başlatılamıyor (hatalı tanım)','#ff8a5a'); return false; }
   hrmKapat(); try{ if(typeof CAMP!=='undefined') CAMP.run=null; if(typeof GP!=='undefined'){ GP.run=null; } }catch(e){}
-  HRM.run={H:H,ch:ch}; const bas=H.ad+' '+(i+1)+': ';
+  HRM.run={H:H,ch:ch}; const bas=(H.adKisa||H.ad)+' '+(i+1)+': ';
   if(ch.heli){ ch._M=ch.M(); hmStart(ch._M.id); }
   else { const ac=hrmAracSec(ch); if(ac!==selectedId){ selectedId=ac; setAircraft(ac); toast('Bu '+(H.bolumAd||'bölüm').toLocaleLowerCase('tr')+' için '+AIRCRAFT[ac].short+' seçildi','#b8ecff'); }
     if(ch.mis){ ch._D=null; selectMission(ch.mis); preFlight('missions'); }
-    else { const D=ch.D(); Object.assign(D,{id:H.kod+'_'+ch.id,kind:'dyn',sub:'air',cat:'dinamik',dur:Math.round(D.lim/60),name:bas+D.name}); ch._D=D;
+    else { const D=ch.D(); Object.assign(D,{id:(H.gorevOnek||H.kod)+'_'+ch.id,kind:'dyn',sub:'air',cat:'dinamik',dur:Math.round(D.lim/60),name:bas+D.name}); ch._D=D;
       DYN.cur=D; MISSIONS.dyn.name=D.name; MISSIONS.dyn.desc=D.desc; MISSIONS.dyn.limit=D.lim; BMETA.dyn={xp:D.xp,dur:D.dur}; selectMission('dyn'); preFlight('missions'); } }
   (ch.pre||[]).forEach(function(l,k){ setTimeout(function(){ if(HRM.run&&HRM.run.ch===ch) radioSay(l,null,{force:true}); },1500+k*200); });
   return true; }
@@ -65,10 +69,12 @@ function hrmMadalya(H){ if(!H.madalya||typeof MEDALS==='undefined'||MEDALS.some(
 endMission=HOOK.wrap('endMission','harekat/motor#_hrmEnd',function(next){ return function(ok){ const r0=HRM.run; let hit=false, st=0;
   if(r0&&typeof M!=='undefined'&&M&&!M.done&&hrmHit()){ hit=true; try{ st=bStarsFor(ok); }catch(e){ st=1; } }
   const r=next.apply(this,arguments); if(hit) hrmBitir(r0.H,r0.ch,ok,st); return r; }; },endMission);
-hmById=HOOK.wrap('hmById','harekat/motor#_hrmHm',function(next){ return function(id){ const r=HRM.run; if(r&&r.ch.heli&&r.ch._M&&r.ch._M.id===id) return r.ch._M; return next.apply(this,arguments); }; },hmById);
+hmById=HOOK.wrap('hmById','harekat/motor#_hrmHm',function(next){ return function(id){ const r=HRM.run; if(r&&r.ch.heli&&r.ch._M&&r.ch._M.id===id) return r.ch._M;
+  const x=next.apply(this,arguments); if(x) return x;
+  for(let k=0;k<HRM.L.length;k++){ const ch=HRM.L[k].bolumler.find(function(c){ return c.heli&&c.id===id; }); if(ch){ if(!ch._M) ch._M=ch.M(); return ch._M; } } return null; }; },hmById);
 hmEnd=HOOK.wrap('hmEnd','harekat/motor#_hrmHmEnd',function(next){ return function(win){ const r0=HRM.run, hit=r0&&r0.ch.heli&&typeof HM!=='undefined'&&HM.M&&HM.M===r0.ch._M&&!HM.ended, t=hit?HM.t:0;
   const r=next.apply(this,arguments); if(hit) hrmBitir(r0.H,r0.ch,win,win?(2+(t<r0.ch._M.lim*0.5?1:0)):0); return r; }; },hmEnd);
-setupMission=HOOK.wrap('setupMission','harekat/motor#_hrmSetup',function(next){ return function(){ const hit=hrmHit(); if(!hit&&HRM.run&&!HRM.run.ch.heli){ HRM.run=null; hrmGeriAl(); }
+setupMission=HOOK.wrap('setupMission','harekat/motor#_hrmSetup',function(next){ return function(){ const hit=hrmHit(); if(!hit){ if(HRM.run&&!HRM.run.ch.heli) HRM.run=null; hrmGeriAl(); }
   const r=next.apply(this,arguments); if(hit&&HRM.run.H.ortam&&HRM.run.H.ortam.gece){ hrmGece(); setTimeout(function(){ if(hrmHit()) toast('🌙 Gece görüş açık · termal için '+(typeof TOUCH!=='undefined'&&TOUCH.vis?'👁 düğmesi':'` tuşu'),'#b8ecff'); },2500); } return r; }; },setupMission);
 misGo=HOOK.wrap('misGo','harekat/motor#_hrmMisGo',function(next){ return function(){ HRM.run=null; hrmGeriAl(); return next.apply(this,arguments); }; },misGo);
 quickPlay=HOOK.wrap('quickPlay','harekat/motor#_hrmQuick',function(next){ return function(){ HRM.run=null; hrmGeriAl(); return next.apply(this,arguments); }; },quickPlay);
@@ -91,7 +97,8 @@ function hrmAc(kod,i){ const H=hrmGet(kod), el=hrmUI(); if(!H||!el) return false
 function hrmKapat(){ const el=$('hrmUI'); if(el) el.classList.add('hidden'); }
 function hrmHedefler(ch){ try{ return ch.heli?ch.M().obj.map(function(o){ return o.n; }):ch.mis?((typeof BMETA!=='undefined'&&BMETA[ch.mis]&&BMETA[ch.mis].obj)||[]):ch.D().obj.map(function(o){ return o.n; }); }catch(e){ return []; } }
 function hrmCiz(){ const H=hrmGet(HRM.kod); if(!H||!$('hrmList')) return; const P=hrmProg(H), n=hrmDoneN(H), N=H.bolumler.length, ba=H.bolumAd||'Bölüm';
-  $('hrmUst').textContent=H.ust||'HAREKÂT'; $('hrmAd').textContent=H.ad.toLocaleUpperCase('tr-TR');
+  const ui=$('hrmUI'); if(ui){ ui.classList.remove(ui.dataset.sinif||'_'); if(H.sinif){ ui.classList.add(H.sinif); ui.dataset.sinif=H.sinif; } else delete ui.dataset.sinif; }   /* harekâta özel renk (Gece: gpui) */
+  $('hrmUst').textContent=H.ust||'HAREKÂT'; $('hrmAd').textContent=(H.baslik||H.ad).toLocaleUpperCase('tr-TR');
   $('hrmSum').textContent=n+' / '+N+' '+ba.toLocaleLowerCase('tr')+' · '+hrmStarN(H)+' / '+N*3+' ★'+(H.urun&&!hrmOwns(H)&&H.bolumler.some(function(c){ return c.free; })?' · ilk '+ba.toLocaleLowerCase('tr')+' ücretsiz':'');
   $('hrmBar').style.width=Math.round(n/N*100)+'%';
   $('hrmList').innerHTML=H.bolumler.map(function(c,i){ const w=hrmNeden(H,i), kilit=w&&w.tur!=='belge', s=P[c.id]||0;
@@ -100,24 +107,30 @@ function hrmCiz(){ const H=hrmGet(HRM.kod); if(!H||!$('hrmList')) return; const 
   const veh=c.heli?((typeof HELI_DEF!=='undefined'&&HELI_DEF[c.heli]&&HELI_DEF[c.heli].name)||c.heli):c.ac.slice(0,4).map(function(id){ return AIRCRAFT[id]?AIRCRAFT[id].short:id; }).join(' · ');
   let alt;
   if(!w) alt='<button type="button" class="btn primary wide" id="hrmGo">'+(s?'▶ Tekrar oyna':'▶ Başlat')+'</button>';
-  else if(w.tur==='urun') alt='<div class="gpbuy"><p>'+(H.ikonKilit||'🔒')+' '+w.t+'.</p><button type="button" class="btn primary wide" id="hrmBuy">Mağazada gör</button></div>';
+  else if(w.tur==='urun') alt='<div class="gpbuy"><p>'+(H.ikonKilit||'🔒')+' '+(H.urunNe||w.t+'.')+'</p><button type="button" class="btn primary wide" id="hrmBuy">Mağazada gör</button></div>';
   else if(w.tur==='belge') alt='<div class="hrklock"><p class="clock">🔒 '+w.t+'. Önce bu belgeyi al.</p><button type="button" class="btn wide" data-hrmlic="'+(w.lic||'')+'">Ehliyet ve Sertifikalar ›</button></div>';
   else alt='<p class="clock">🔒 '+w.t+'</p>';
-  $('hrmDet').innerHTML='<p class="k">'+ba.toLocaleUpperCase('tr-TR')+' '+(HRM.sel+1)+' · '+c.sub.toLocaleUpperCase('tr-TR')+'</p><h3>'+c.n+'</h3>'+(s?'<div class="cst">'+starsHTML(s)+'</div>':'')+
+  $('hrmDet').innerHTML='<p class="k">'+(H.etiket||ba).toLocaleUpperCase('tr-TR')+' '+(HRM.sel+1)+' · '+c.sub.toLocaleUpperCase('tr-TR')+'</p><h3>'+c.n+'</h3>'+(s?'<div class="cst">'+starsHTML(s)+'</div>':'')+
     '<p class="cstory">'+c.story+'</p><div class="cobj"><b>Görevler</b><ul>'+objs.map(function(o){ return '<li>'+o+'</li>'; }).join('')+'</ul></div>'+
-    '<p class="cveh"><b>Araç:</b> '+veh+(H.ortam&&H.ortam.gece?' · <b>Saat:</b> gece, gece görüş açık':'')+'</p><p class="crw">'+(typeof PLAY!=='undefined'&&PLAY.mode==='career'?'Ödül: görev TP\'si'+(c.bonusTP?' + ilk tamamlamada '+c.bonusTP+' TP':''):'Hızlı oyunda TP kazanılmaz; yıldızlar yine kaydedilir')+'</p>'+alt+
-    (n===N?'<p class="cfin">🏆 '+H.ad+' tamamlandı'+(H.madalya?' — '+H.madalya.ad+' madalyası senin.':'.')+'</p>':''); }
+    '<p class="cveh"><b>Araç:</b> '+veh+(H.ortam&&H.ortam.gece?' · <b>Saat:</b> gece, gece görüş açık':'')+'</p><p class="crw">'+(typeof PLAY!=='undefined'&&PLAY.mode==='career'?'Ödül: görev TP\'si'+(c.bonusTP?' + ilk tamamlamada '+c.bonusTP+' TP'+(H.sira?' hikâye bonusu':''):''):'Hızlı oyunda TP kazanılmaz; yıldızlar yine kaydedilir')+'</p>'+alt+
+    (n===N?'<p class="cfin">'+(H.bitis||('🏆 '+H.ad+' tamamlandı'+(H.madalya?' — '+H.madalya.ad+' madalyası senin.':'.')))+'</p>':''); }
 /* ---- menü satırları: H.menu = {kariyer:true, hizli:true, ikon:'<path…/>', alt:'…', ne:'…'} */
-navRender=HOOK.wrap('navRender','harekat/motor#_hrmNav',function(next){ return function(){ next(); const el=$('cNav'); if(!el||!HRM.L.length) return; let h=el.innerHTML, ch=false;
-  HRM.L.forEach(function(H){ const m=H.menu; if(!m) return; let act=null, before=null;
-    if(NAV.level==='career'&&m.kariyer){ act='h_'+H.kod+'_k'; before='data-act="c_missions"'; } else if(NAV.level==='start'&&m.hizli){ act='h_'+H.kod+'_q'; before='data-act="back"'; } else return;
+/* ---- menü satırı: her harekât kaydedildiği anda kendi katmanını ekler, böylece menüdeki yeri yükleme sırasına göre
+   eskisi gibi kalır (Kızıl Elma · Harekât Kartı · Gece). H.menu = {kariyer, hizli, ad, act:{k,q}, ikonAd|ikon, alt, ne} */
+const HRM_NAV={};
+function hrmNavKur(kod){ if(HRM_NAV[kod]||typeof navRender!=='function') return; HRM_NAV[kod]=1;
+  navRender=HOOK.wrap('navRender','harekat/motor#_hrmNav_'+kod,function(next){ return function(){ next.apply(this,arguments); const H=hrmGet(kod), el=$('cNav'); if(!H||!H.menu||!el) return;
+    const m=H.menu, h=el.innerHTML; let act=null, before=null;
+    if(NAV.level==='career'&&m.kariyer){ act=hrmAct(H,'k'); before='data-act="c_missions"'; } else if(NAV.level==='start'&&m.hizli){ act=hrmAct(H,'q'); before='data-act="back"'; } else return;
     if(h.indexOf('data-act="'+act+'"')>=0) return; const k=h.indexOf(before); if(k<0) return; const j=h.lastIndexOf('<button',k);
-    if(m.ikon) NAV_IC['h_'+H.kod]=m.ikon; const sub=hrmDoneN(H)+' / '+H.bolumler.length+' '+(H.bolumAd||'Bölüm').toLocaleLowerCase('tr')+(m.alt?' · '+m.alt:'');
-    NAV_D[act]=[NAV.level==='career'?'KARİYER':'HIZLI OYUN',H.ad,m.ne||'',[],'Aç'];
-    h=h.slice(0,j)+navBtn(act,H.ad,sub,m.ikon?'h_'+H.kod:'camp')+h.slice(j); ch=true; });
-  if(ch){ el.innerHTML=h; tFocus=Math.min(tFocus,Math.max(0,titleItems().length-1)); titleFocus(tFocus); } }; },navRender);
-titleAct=HOOK.wrap('titleAct','harekat/motor#_hrmAct',function(next){ return function(act){ const m=state==='menu'&&typeof act==='string'&&/^h_([a-z0-9_]+)_([kq])$/.exec(act);
-  if(m&&hrmGet(m[1])){ playMode(m[2]==='k'?'career':'quick'); return hrmAc(m[1]); } return next.apply(this,arguments); }; },titleAct);
+    if(m.ikon) NAV_IC['h_'+H.kod]=m.ikon; const alt=typeof m.alt==='function'?m.alt(H):m.alt, sub=hrmDoneN(H)+' / '+H.bolumler.length+' '+(H.bolumAd||'Bölüm').toLocaleLowerCase('tr')+(alt?' · '+alt:'');
+    if(!NAV_D[act]) NAV_D[act]=[NAV.level==='career'?'KARİYER':'HIZLI OYUN',m.ad||H.ad,m.ne||'',[],'Aç'];
+    el.innerHTML=h.slice(0,j)+navBtn(act,m.ad||H.ad,sub,m.ikonAd||(m.ikon?'h_'+H.kod:'camp'))+h.slice(j); tFocus=Math.min(tFocus,Math.max(0,titleItems().length-1)); titleFocus(tFocus); }; },navRender); }
+function hrmAct(H,t){ return (H.menu&&H.menu.act&&H.menu.act[t])||('h_'+H.kod+'_'+t); }
+titleAct=HOOK.wrap('titleAct','harekat/motor#_hrmAct',function(next){ return function(act){
+  if(state==='menu'&&typeof act==='string') for(let i=0;i<HRM.L.length;i++){ const H=HRM.L[i]; if(!H.menu) continue;
+    if(act===hrmAct(H,'k')||act===hrmAct(H,'q')){ playMode(act===hrmAct(H,'k')?'career':'quick'); return hrmAc(H.kod); } }
+  return next.apply(this,arguments); }; },titleAct);
 /* ---- yönetici: Oyun ayarları → Harekât denetimi (motordakiler, reddedilenler ve bugünkü iki harekâtın tam denetimi) */
 function hrmDenetim(){ const R=[];
   HRM.L.forEach(function(H){ const d=hrkDogrula(H,true); R.push({ad:H.ad,n:H.bolumler.length,ba:H.bolumAd,hatalar:d.hatalar,uyarilar:d.uyarilar,motor:true}); });
@@ -126,7 +139,7 @@ function hrmDenetim(){ const R=[];
   if(typeof GP_CH!=='undefined'&&!hrmGet('gece')){ const d=hrkDogrula({kod:'gece',ad:'Gece Görev Paketi',kayit:'gece',urun:'gece',bolumler:GP_CH,bolumAd:'Görev'},true); R.push({ad:'Gece Görev Paketi',n:GP_CH.length,ba:'Görev',hatalar:d.hatalar,uyarilar:d.uyarilar}); }
   return R; }
 function hrmDenetimHtml(){ return '<div class="hrmden"><b>Harekât denetimi</b>'+hrmDenetim().map(function(r){ const ok=!r.hatalar.length;
-  return '<div class="'+(ok?'ok':'bad')+'"><span>'+(ok?'✓':'✕')+' '+r.ad+(r.n?' · '+r.n+' '+(r.ba||'bölüm').toLocaleLowerCase('tr'):'')+(r.motor?' · motorda':r.red?' · oyuna alınmadı':' · eski kodda (V3.37\'de motora taşınacak)')+'</span>'+
+  return '<div class="'+(ok?'ok':'bad')+'"><span>'+(ok?'✓':'✕')+' '+r.ad+(r.n?' · '+r.n+' '+(r.ba||'bölüm').toLocaleLowerCase('tr'):'')+(r.motor?' · motorda':r.red?' · oyuna alınmadı':' · eski kodda')+'</span>'+
     (r.hatalar.length?'<ul>'+r.hatalar.slice(0,8).map(function(t){ return '<li>'+String(t).replace(/</g,'&lt;')+'</li>'; }).join('')+'</ul>':'')+(r.uyarilar.length?'<small>'+r.uyarilar.length+' uyarı: '+String(r.uyarilar[0]).replace(/</g,'&lt;')+(r.uyarilar.length>1?' …':'')+'</small>':'')+'</div>'; }).join('')+'</div>'; }
 admLoad=HOOK.wrap('admLoad','harekat/motor#_hrmAdm',function(next){ return function(t){ const r=next.apply(this,arguments);
   if(t==='game') try{ const sec=document.querySelector('#adminUI .admsec[data-t="game"]'); if(sec){ let d=sec.querySelector('.hrmden'); const x=document.createElement('div'); x.innerHTML=hrmDenetimHtml(); if(d) d.replaceWith(x.firstChild); else sec.appendChild(x.firstChild); } }catch(e){ console.warn('harekât denetimi',e); }

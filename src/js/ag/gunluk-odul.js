@@ -46,12 +46,12 @@ function cdvBtn(show){ const card=$('missionEnd')&&$('missionEnd').querySelector
     const stk=card.querySelector('.stack'); card.insertBefore(b,stk||null); }
   b.disabled=false; const ok=show&&typeof adsOfferable==='function'&&adsOfferable(); b.classList.toggle('hidden',!ok);
   if(ok) b.textContent=(typeof adsNoAds==='function'&&adsNoAds()?'⭐ ':adsLabel())+'kaldığın yerden devam ('+cdvText(CDV.prog,CDV.ch._D)+')'; }
-endMission=HOOK.wrap('endMission','ag/gunluk-odul#cdv',function(next){ return function(ok){ const ch=typeof CAMP!=='undefined'?CAMP.run:null, was=M.done;
+endMission=HOOK.wrap('endMission','ag/gunluk-odul#cdv',function(next){ return function(ok){ const ch=typeof HRM!=='undefined'&&HRM.run?HRM.run.ch:null, was=M.done;   /* V3.37: bütün harekâtlar (motor) */
   const hit=!was&&ch&&ch._D&&M&&M.id==='dyn'&&DYN.cur===ch._D, prog=hit?cdvProg():null; const r=next.apply(this,arguments);
   if(!was&&M.done){ if(hit&&!ok&&cdvHas(prog)){ CDV.ch=ch; CDV.prog=prog; cdvBtn(true); } else { CDV.ch=null; CDV.prog=null; cdvBtn(false); } } return r; }; },endMission);
 setupMission=HOOK.wrap('setupMission','ag/gunluk-odul#cdvSetup',function(next){ return function(){ const r=next.apply(this,arguments);
   if(CDV.go){ CDV.go=false; const ch=CDV.ch, p=CDV.prog; CDV.ch=null; CDV.prog=null;
-    if(ch&&p&&typeof CAMP!=='undefined'&&CAMP.run===ch&&missionId==='dyn'&&DYN.cur===ch._D&&DYN.st){ const D=DYN.cur;
+    if(ch&&p&&typeof HRM!=='undefined'&&HRM.run&&HRM.run.ch===ch&&missionId==='dyn'&&DYN.cur===ch._D&&DYN.st){ const D=DYN.cur;
       DYN.st.i=Math.min(p.i,D.obj.length-1); dynMarkCur();
       if(p.tr&&DYN.tr){ DYN.tr.i=p.tr.i; DYN.tr.p.copy(p.tr.p); }
       p.dead.forEach(function(k){ const t=targets[k]; if(t&&t.dyn){ t.alive=false; if(t.g) t.g.visible=false; } });

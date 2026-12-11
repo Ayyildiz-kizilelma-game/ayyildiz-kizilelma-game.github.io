@@ -1,6 +1,6 @@
 # Harekât motoru yol haritası
 
-Durum: H0 ve H1 bitti (V3.36, 11 Aralık 2026). Sıradaki H2 (V3.37). Amaç: yeni harekât eklemek **tek bir veri dosyası** olsun; kod kopyalanmasın.
+Durum: H0, H1 (V3.36) ve H2 (V3.37) bitti. Sıradaki H3 (V3.38): Harekâtlar ekranı. Amaç: yeni harekât eklemek **tek bir veri dosyası** olsun; kod kopyalanmasın.
 
 ## Bugün nasıl (V3.22)
 - İki harekât var, ikisi de ayrı kod kopyası:
@@ -21,7 +21,7 @@ Durum: H0 ve H1 bitti (V3.36, 11 Aralık 2026). Sıradaki H2 (V3.37). Amaç: yen
 |---|---|---|
 | H0 ✅ V3.36 | **Şema ve doğrulayıcı** (`src/js/harekat/sema.js`, `hrkDogrula`). Harekât ve bölüm şeması yazılır; her dosya yüklenirken denetlenir (eksik alan, adada olmayan koordinat, bilinmeyen hedef türü, var olmayan araç). | Hatalı harekât oyuna girmez |
 | H1 ✅ V3.36 | **Motor** (`src/js/harekat/motor.js`, `hrmKaydet`, `hrmAc`, `hrmBaslat`). Ortak ekran, kilit, yıldız, kayıt, ödül, madalya ve başlatma tek modülde. | Kopya kod biter |
-| H2 | **Taşıma.** Kızıl Elma ve Gece bu motora veri olarak taşınır. Kayıtlı ilerleme (yıldızlar, madalyalar) yeni yere aktarılır, kaybolmaz. | Oyuncu farkı yalnız ekranda görür |
+| H2 ✅ V3.37 | **Taşıma.** Kızıl Elma ve Gece bu motora veri olarak taşınır. Kayıtlı ilerleme (yıldızlar, madalyalar) yeni yere aktarılır, kaybolmaz. | Oyuncu farkı yalnız ekranda görür |
 | H3 | **Harekâtlar ekranı.** Kariyer → Harekâtlar: her harekât bir kart (ilerleme, yıldız, "Devam: Bölüm 4"), "Yakında" kartı. Kariyer listesindeki Kızıl Elma ve Gece satırları buraya toplanır. | Yeni harekât kendiliğinden listede |
 | H4 | **Yeni harekât = tek dosya.** `src/js/harekat/<ad>.js` (ya da `.json`). Her bölüm için otomatik test: başlıyor mu, hedefler adada mı, süre yetiyor mu. İlk örnek: Mavi Vatan (deniz harekâtı). | Harekât eklemek saatler değil dakikalar |
 | H5 | **Görev Editöründen harekât.** Oyundaki Görev Editörü'nde yapılan görevler sıraya dizilip hikâye ve telsizle harekât olarak kaydedilir. | Kod yazmadan harekât |
@@ -39,3 +39,12 @@ Durum: H0 ve H1 bitti (V3.36, 11 Aralık 2026). Sıradaki H2 (V3.37). Amaç: yen
 - Kızıl Elma (8 bölüm) ve Gece (5 görev) tam denetimden hatasız geçiyor; Yönetim → Oyun ayarları → Harekât denetimi bunu gösterir.
 - Motor ekranı Kızıl Elma ile denendi; eski ekranla aynı görünüyor. Motora henüz harekât kaydedilmedi, oyuncu fark görmez.
 - İlerleme anahtarları aynı kalacak (`stats.camp`, `stats.gece`), bu yüzden H2'de yıldızlar ve madalyalar kaybolmaz.
+
+## V3.37'de yapılan (H2)
+- `gorev/kampanya.js` ve `gorev/gece-paketi.js` artık yalnız veri: bölümler (`CAMP_CH`, `GP_CH`) ve harekât tanımı (`CAMP_H`, `GP_H`). Ekran, kilit, kayıt, ödül, gece ortamı, başlatma ve menü motorda.
+- Eski adlarla çağıran yerler için ince köprüler kaldı (`campOpen`, `campStart`, `gpOpen`, `gpProg`, `CAMP.run`, `GP.run`…); eski testler değişmeden geçiyor.
+- Aynı kalanlar: kayıt anahtarları (`stats.camp`, `stats.gece`), madalya kimlikleri (`kizilelma`, `gecekartali`), görev kimlikleri (`camp_k1`, `gece_g1`), menü kimlikleri (`c_camp`, `c_gece`, `q_gece`) ve menüdeki sıra (Kızıl Elma · Harekât Kartı · Gece).
+- Ekranlar eskisiyle aynı (önce/sonra görüntüleri karşılaştırıldı). Gece'nin mavi başlığı `sinif:'gpui'` ile.
+- "Kaldığın yerden devam" (reklamlı) önceden yalnız Kızıl Elma'daydı; artık motordaki bütün harekâtlarda çalışır.
+- Body'deki sabit Kızıl Elma penceresi (`#campUI`) kaldırıldı; motor kendi penceresini (`#hrmUI`) kurar.
+- Motora eklenen ayarlar: `baslik`, `etiket`, `ikonKilit`, `urunNe`, `bitis`, `gorevOnek`, `adKisa`, `sinif`, `menu.ad`, `menu.act`, `menu.ikonAd`, `menu.alt(H)`. Menü satırı harekât kaydedildiği anda eklenir, böylece menüdeki yeri yükleme sırasına göre kalır.

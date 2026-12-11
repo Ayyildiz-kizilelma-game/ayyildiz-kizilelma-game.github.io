@@ -121,6 +121,8 @@ performans/optimizasyon-1.js
 ag/giris-oyuncu-karti.js
 ucus/inis-yardimi.js
 performans/goruntu-testi.js
+harekat/sema.js
+harekat/motor.js
 gorev/kampanya.js
 gorev/kara-deniz-gorevleri.js
 ag/takim-iletisimi.js
@@ -154,8 +156,6 @@ ekran/muze-magaza.js
 ekran/filo-sahnesi.js
 gorev/gece-paketi.js
 gorev/harekat-kilit.js
-harekat/sema.js
-harekat/motor.js
 ucus/kokpit-dugmeler.js
 ucus/iha-gorunum.js
 ucus/kamera-acilari.js

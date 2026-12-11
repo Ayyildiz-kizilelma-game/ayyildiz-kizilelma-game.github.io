@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.37 — 2026-12-11 · Harekât motoru H2
+- Kızıl Elma ve Gece Görev Paketi yeni harekât motoruna taşındı. Oyuncu için görünen bir değişiklik yok: ekranlar, menüdeki yerleri, yıldızlar, madalyalar ve kayıtlar aynı.
+- Kaydedilmiş ilerleme olduğu yerde kaldı (yıldızlar ve madalyalar aynı anahtarlarda, kimlikler değişmedi).
+- "Kaldığın yerden devam" önceden yalnız Kızıl Elma'daydı; artık Gece paketinde de çalışıyor.
+- Yönetim → Oyun ayarları → Harekât denetimi: iki harekât da "motorda" ve hatasız görünüyor.
+- Sıradaki V3.38: Kariyer → Harekâtlar ekranı (her harekât bir kart: ilerleme, yıldız, "Devam: Bölüm 4").
+
 ## V3.36 — 2026-12-11 · Harekât motoru H0+H1
 - Harekât motorunun ilk iki adımı (H0 + H1). Oyuncu bu sürümde fark görmez; Kızıl Elma ve Gece eskisi gibi çalışır.
 - **Şema ve doğrulayıcı:** bir harekât artık veri olarak tanımlanır ve oyuna girmeden denetlenir: eksik alan, olmayan uçak ya da helikopter, bilinmeyen hedef türü, harita dışı koordinat, aynı kimliğin iki kez kullanılması, olmayan mağaza ürünü. Hatalı harekât oyuna alınmaz.
