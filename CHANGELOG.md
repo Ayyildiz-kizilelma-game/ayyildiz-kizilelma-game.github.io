@@ -1,6 +1,15 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.40 — 2026-12-11 · Apron havası ve kalkış gösterisi
+- **Apronda hava durumu.** Her gün filoya göre bir hava seçilir, bütün filo aynı günü aynı görür:
+  - açık (çoğu gün),
+  - yağmur: yağmur çizgileri, ıslak ve parlayan beton, daha yakın sis,
+  - sis: sis çöker, uzak dağlar kaybolur,
+  - kar (Aralık–Şubat): yavaş düşen kar, beyazlayan beton.
+- Düşük grafik ayarında yağmur ve kar taneleri azalır. Hava açık değilse apron açılınca küçük bir bildirim çıkar.
+- **Kalkış gösterisi.** Haftalık filo hedefine ulaşılınca uçaklar sırayla motor çalıştırır (kuyrukta turuncu alev). Sonra haftanın birincisinin uçağı burnunu piste çevirir, hızlanır ve göğe tırmanır; 25 saniye sonra yerine döner.
+
 ## V3.39 — 2026-12-11 · Ortak uçuş anı
 - **Ortak uçuş anı.** Komutan ya da yardımcı apronda **🛫 Ortak uçuş** düğmesiyle gün ve saati seçip "Duyur" der. Zaman filo duyurusunun başına yazılır ("🛫 Ortak uçuş: 13.12 21:00"), bütün pilotlar görür. Duyuruya elle yazılan "Ortak uçuş Cumartesi 21:00" ya da "ortak uçuş yarın 20.30" da tanınır.
 - 15 dakika kala apronda geri sayım ve **Katıl** düğmesi çıkar; ana menüdeyken bir kez hatırlatılır.

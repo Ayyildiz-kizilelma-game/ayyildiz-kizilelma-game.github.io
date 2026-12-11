@@ -61,7 +61,7 @@ function fsBuildEnv(){ const S=new THREE.Scene(); FS.S=S; const E=FS.env={};
   const conc=fsCv(256,256,function(x,w,h){ x.fillStyle='#8a8683'; x.fillRect(0,0,w,h); for(let i=0;i<1300;i++){ x.fillStyle='rgba(255,255,255,'+(Math.random()*0.04)+')'; x.fillRect(Math.random()*w,Math.random()*h,2,2); x.fillStyle='rgba(0,0,0,'+(Math.random()*0.05)+')'; x.fillRect(Math.random()*w,Math.random()*h,2,2); }
     x.strokeStyle='rgba(30,28,28,.55)'; x.lineWidth=2; for(let i=0;i<=4;i++){ x.beginPath(); x.moveTo(i*64,0); x.lineTo(i*64,h); x.stroke(); x.beginPath(); x.moveTo(0,i*64); x.lineTo(w,i*64); x.stroke(); } });
   conc.wrapS=conc.wrapT=THREE.RepeatWrapping; conc.repeat.set(26,26);
-  const gr=add(new THREE.PlaneGeometry(1300,1300),M(0xffffff,{map:conc,roughness:.92})); gr.rotation.x=-Math.PI/2;
+  const gr=add(new THREE.PlaneGeometry(1300,1300),M(0xffffff,{map:conc,roughness:.92})); gr.rotation.x=-Math.PI/2; E.groundM=gr.material;   /* V3.40: ıslak beton, kar */
   const ln=function(x,z,w,d,c){ const o=add(new THREE.PlaneGeometry(w,d),M(c,{emissive:0x302500})); o.rotation.x=-Math.PI/2; o.position.set(x,0.03,z); };
   ln(0,58,520,0.7,0xf0c419); ln(0,62,520,0.25,0xf0c419);
   const bm1=new THREE.MeshBasicMaterial({color:0x4fa3ff}), bm2=new THREE.MeshBasicMaterial({color:0x9fd0ff}), bg=new THREE.SphereGeometry(0.45,8,6);
