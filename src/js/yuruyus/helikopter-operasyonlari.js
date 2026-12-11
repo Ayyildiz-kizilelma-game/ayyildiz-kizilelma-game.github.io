@@ -298,7 +298,8 @@ function hoTouchUI(){ const W=$('wheli'); if(!W) return; const H=(state==='walk'
   set('hGun',!!(H&&(g||a)&&air),g?'KAPI<br>SİLAHI':'TOP');
   set('hMsl',!!(a&&air),a?((H.sel==='cirit'?'CİRİT':'UMTAS')+'<br>'+(A&&A[H.sel]!=null?A[H.sel]:'')):'');
   set('hSel',!!(a&&air),'SİLAH<br>DEĞİŞTİR');
-  if(!H&&HO.tGun) HO.tGun=false; }
+  if(!H&&HO.tGun) HO.tGun=false;
+  if(H&&!HOT.guide&&!SETTINGS.tchTutH&&typeof t2GuideHeli==='function'){ HOT.guide=true; setTimeout(t2GuideHeli,1400); } if(!H) HOT.guide=false; }
 (function(){ if(typeof document==='undefined') return; const tap=function(id,fn){ const el=$(id); if(!el) return; el.addEventListener('pointerdown',function(e){ e.preventDefault(); fn(); el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); },130); }); };
   tap('hAct',hoHookAct); tap('hMsl',function(){ hoFire(); }); tap('hSel',function(){ hoNextWpn(); });
   const gb=$('hGun'); if(gb){ const on=function(e){ e.preventDefault(); HO.tGun=true; gb.classList.add('on'); }, off=function(){ HO.tGun=false; gb.classList.remove('on'); };

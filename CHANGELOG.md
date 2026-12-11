@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.32 — 2026-12-11 · Pilot kartı ve fotoğraf modu
+- **Pilot kartı:** Filo apronunda bir uçağa ya da alttaki şeritte bir pilota dokununca kamera ona yaklaşıyor ve pilot kartı açılıyor. Kartta rütbe ve rol, bu haftaki TP ve filoya katkı yüzdesi, filo sırası, apronda gösterdiği uçak ve boyası, filoya katılma tarihi, çevrimiçi durumu var. Kendi kartında madalya sayın ve uçuş saatin de görünüyor.
+- **Birlikte uç:** Başka bir pilotun kartındaki "✈ Birlikte uç" düğmesi çok oyunculu ekranını açıyor. Oda kurup kodu o pilotla paylaşabiliyorsun.
+- **Fotoğraf modu:** Üstteki 📷 düğmesiyle arayüz gizleniyor; kamerayı sürükleyip yakınlaştırarak kareni seçiyorsun. Deklanşöre basınca fotoğraf çekiliyor. Altta oyunun adı, filonun adı ve tarih yazılı bir şerit var (Logo düğmesiyle kapatılabiliyor). Fotoğraf paylaşılabiliyor ya da kaydedilebiliyor.
+- **Helikopter ipuçları:** Telefonda helikoptere geçince uçağın ipuçları yerine helikoptere özel ipuçları çıkıyor: yön çubuğu, YÜKSEL/ALÇAL, DÖN, KANCA (Gökbey) ya da füze (Atak), İN. Ayarlar → Dokunmatik → Rehberi tekrar göster ikisini de yeniden açıyor.
+
 ## V3.31 — 2026-12-11 · Telefon düğmeleri ve araç kamerası
 - **Helikopter, telefon:** Telefonda helikopter düğmelerine yeni düğmeler eklendi. Gökbey'de havadayken KANCA (yük takılınca YÜKÜ BIRAK) ve KAPI SİLAHI, yerdeyken ASKER AL / ASKER İNDİR var. Atak'ta TOP (basılı tut), CİRİT/UMTAS ve SİLAH DEĞİŞTİR var. Helikopter ehliyetindeki Askı Yükü görevi artık telefonda da yapılabiliyor.
 - **Uçak freni, telefon:** Uçak yerdeyken FLARE'nin yerinde büyük kırmızı bir FREN düğmesi çıkıyor; basılı tuttukça fren yapıyor. Eski fren düğmesi telefonda sığmayan üst çubukta kalıyordu.

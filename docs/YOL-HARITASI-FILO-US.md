@@ -10,12 +10,12 @@ Filo apronu V3.28'de geldi. V3.29 ve V3.30 sürümleri ışığı, dumanı, kame
 | V3.29 | Karartma düzeldi; dumanlı gösteri kolu; kamera sürükle-döndür ve yakınlaştır; hangar yazısı ve arması parlak |
 | V3.30 | Kol geçerken kamera ona odaklanır, havai fişek ve konfeti patlar; Hürjetler artık burnu önde uçar; geçişte sağdan sola kayan jet sesi; ışık direkleri yerine platformların üstünde ışık halesi |
 | V3.31 | Hata düzeltmeleri: telefonda helikopter kanca, asker ve silah düğmeleri; uçakta yerde büyük FREN düğmesi; kara aracı ve gemi kamerası artık geri kaçmıyor, yukarı-aşağı da döner |
+| V3.32 | Pilot kartı (uçağa ya da şeritteki pilota dokun: rütbe, haftalık katkı, sıra, apron uçağı, durum; kendi kartında madalya ve uçuş saati), "Birlikte uç", fotoğraf modu (arayüz gizlenir, logolu kare paylaşılır ya da kaydedilir); helikoptere özel dokunmatik ipuçları |
 
 ## Sıradaki sürümler
 
 | Sürüm | Konu | İçerik |
 |---|---|---|
-| V3.32 | Pilot kartı + fotoğraf modu | Bir uçağa ya da şeritteki pilota dokununca kart açılır: rütbe, madalyalar, bu haftaki katkı, en çok uçtuğu uçak, "Birlikte uç" daveti. Fotoğraf modunda arayüz gizlenir; kamera serbest dolaşır, çekilen kare paylaşılır ya da kaydedilir. |
 | V3.33 | Filo rengi + filo kupaları | Komutan filo rengini seçer: tabela, halkalar, flamalar ve hale o renkte olur. Hangarın içinde kupa vitrini durur: kazanılan haftalık hedefler ve sezon dereceleri. |
 | V3.34 | Ortak uçuş anı | Duyurudaki ortak uçuş saatine 15 dakika kala apronda geri sayım başlar. "Katıl" düğmesi doğrudan filonun çok oyunculu odasını açar. Saat gelince gösteri kolu geçer. |
 | V3.35 | Hava durumu + kalkış gösterisi | Ara sıra yağmur yağar (ıslak beton parlar), sis çöker, kışın kar yağar. Haftalık hedefe ulaşınca uçaklar sırayla motor çalıştırır, haftanın birincisi aprondan havalanır. |
@@ -50,4 +50,4 @@ Her sürümde telefonda ölçülür: hedef 30–60 FPS. Düşük grafik ayarınd
 
 ## Açık soru
 
-- Fotoğraf modunda çekilen kare oyunun logosuyla mı paylaşılsın?
+- Fotoğraf modunda logo şimdilik açık geliyor, istenirse kapatılabiliyor. Varsayılan böyle kalsın mı?

@@ -202,10 +202,10 @@ function fsBuildPilots(){ const G=FS.G; while(G.children.length){ const c=G.chil
   let minZ=0, maxX=60; FS.pos.forEach(function(p){ minZ=Math.min(minZ,p.z); maxX=Math.max(maxX,Math.abs(p.x)); });
   FS.env.back.position.z=Math.min(-175,minZ-70); FS.jetZ=FS.env.back.position.z+57; FS.jetZ2=-22;
   const k=Math.max(1,maxX/105, -minZ/110); FS.home={x:0,y:17*k,z:52*k,lx:0,ly:9,lz:-60*k};
-  if(!FS.intro) FS.view=Object.assign({},FS.home); }
+  if(!FS.intro&&FS.focusI==null) FS.view=Object.assign({},FS.home); if(FS.cardI!=null) fsCard(FS.pos[FS.cardI]?FS.cardI:null); }
 /* ---- views */
-function fsFocus(i){ if(i==null||!FS.pos[i]){ FS.focusI=null; FS.view=Object.assign({},FS.home); fsStrip(); return; } const p=FS.pos[i]; FS.focusI=i;
-  FS.view={x:p.x+7,y:p.top*0.5+8,z:p.z+35,lx:p.x,ly:p.top*0.3,lz:p.z}; fsStrip(); }
+function fsFocus(i){ if(i==null||!FS.pos[i]){ FS.focusI=null; FS.view=Object.assign({},FS.home); fsStrip(); fsCard(null); return; } const p=FS.pos[i]; FS.focusI=i;
+  FS.view={x:p.x+7,y:p.top*0.5+8,z:p.z+35,lx:p.x,ly:p.top*0.3,lz:p.z}; fsStrip(); fsCard(i); }
 function fsIntro(full){ const H=FS.home, bz=FS.env.back.position.z, L=[{v:{x:0,y:70,z:bz+120,lx:0,ly:24,lz:bz},d:0},{v:H,d:2.6}];
   if(full) FS.pos.slice(0,3).forEach(function(p){ L.push({v:{x:p.x+7,y:p.top*0.5+8,z:p.z+35,lx:p.x,ly:p.top*0.3,lz:p.z},d:1.4,h:1.3}); });
   if(full) L.push({v:H,d:1.6});
@@ -279,9 +279,20 @@ function fsTot(){ return typeof flWeekTotal==='function'?flWeekTotal():0; }
 function fsMine(){ return !!(FL.me&&FL.fleet&&FL.me.filo_id===FL.fleet.id); }
 function fsRol(){ return fsMine()?FL.me.rol:null; }
 function fsUI(){ let el=$('fsUI'); if(el) return el; el=document.createElement('div'); el.id='fsUI'; el.className='hidden'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Filo');
-  el.innerHTML='<div class="fsdrag" id="fsDrag"></div><div class="fstop"><button type="button" class="fsb" id="fsX" aria-label="Geri">‹</button><h2>FİLO</h2></div><div class="fshd" id="fsHd"></div><div class="fsgl" id="fsGl"></div><div class="fsst" id="fsSt" role="listbox" aria-label="Pilotlar"></div>';
+  el.innerHTML='<div class="fsdrag" id="fsDrag"></div><div class="fstop"><button type="button" class="fsb" id="fsX" aria-label="Geri">‹</button><h2>FİLO</h2><button type="button" class="fsb fsph" id="fsPh" aria-label="Fotoğraf modu" title="Fotoğraf modu">📷</button></div><div class="fshd" id="fsHd"></div><div class="fsgl" id="fsGl"></div>'+
+    '<div class="fscard hidden" id="fsCard" role="dialog" aria-label="Pilot kartı"></div>'+
+    '<div class="fsphbar hidden" id="fsPhBar"><button type="button" data-ph="x">✕ Çık</button><button type="button" data-ph="logo" class="on" aria-pressed="true">Logo</button><button type="button" data-ph="shot" class="shot" aria-label="Fotoğraf çek"></button><span>Sürükle: döndür · iki parmak: yakınlaş</span></div>'+
+    '<div class="fsprev hidden" id="fsPrev"></div><div class="fsflash" id="fsFlash"></div>'+
+    '<div class="fsst" id="fsSt" role="listbox" aria-label="Pilotlar"></div>';
   document.body.appendChild(el);
   el.querySelector('#fsX').addEventListener('click',fsBack);
+  el.querySelector('#fsPh').addEventListener('click',function(){ fsPhoto(true); });
+  el.querySelector('#fsPhBar').addEventListener('click',function(e){ const b=e.target.closest('button[data-ph]'); if(!b) return; const k=b.dataset.ph;
+    if(k==='x') fsPhoto(false); else if(k==='logo'){ FS.phLogo=!FS.phLogo; b.classList.toggle('on',FS.phLogo); b.setAttribute('aria-pressed',String(FS.phLogo)); } else if(k==='shot') fsShot(); });
+  el.querySelector('#fsPrev').addEventListener('click',function(e){ const b=e.target.closest('button[data-pv]'); if(!b) return; const k=b.dataset.pv;
+    if(k==='x'){ el.querySelector('#fsPrev').classList.add('hidden'); return; } if(k==='share') fsShare(); else if(k==='save') fsSave(); });
+  el.querySelector('#fsCard').addEventListener('click',function(e){ const b=e.target.closest('button[data-pc]'); if(!b) return; const k=b.dataset.pc;
+    if(k==='x') fsFocus(null); else if(k==='fly') fsFlyTogether(); });
   el.querySelector('#fsSt').addEventListener('click',function(e){ const b=e.target.closest('button'); if(!b) return;
     if(b.dataset.i!=null){ const i=+b.dataset.i; FS.intro=null; fsFocus(FS.focusI===i?null:i); return; }
     if(b.dataset.diz){ fsSetDiz(b.dataset.diz); return; }
@@ -302,9 +313,45 @@ function fsInput(d){ const P=new Map(); let pinch=null, moved=false;
     if(P.size>=2){ const a=Array.from(P.values()), dd=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y); if(pinch) fsOrbit(0,0,pinch/Math.max(1,dd)); pinch=dd; return; }
     if(moved){ FS.drag=true; FS.flyCam=false; fsOrbit(-dx*0.006,dy*0.004,1); } });
   const up=function(e){ const p=P.get(e.pointerId); P.delete(e.pointerId); if(P.size) return; FS.drag=false; pinch=null;
-    if(p&&!moved){ if(FS.intro){ FS.intro=null; FS.view=Object.assign({},FS.home); } else if(FS.focusI!=null) fsFocus(null); } };
+    if(p&&!moved){ if(FS.intro){ FS.intro=null; FS.view=Object.assign({},FS.home); return; } if(FS.photo) return; const hit=fsPick(e.clientX,e.clientY); if(hit!=null) fsFocus(hit); else if(FS.focusI!=null) fsFocus(null); } };
   d.addEventListener('pointerup',up); d.addEventListener('pointercancel',up);
   d.addEventListener('wheel',function(e){ e.preventDefault(); fsOrbit(0,0,e.deltaY>0?1.1:0.9); },{passive:false}); }
+/* ---- pilot card (V3.32): tap an aircraft or a pilot in the strip */
+function fsPick(cx,cy){ if(!FS.cam||!FS.turn.length) return null; const ray=new THREE.Raycaster(), v=new THREE.Vector2((cx/window.innerWidth)*2-1,-(cy/window.innerHeight)*2+1); ray.setFromCamera(v,FS.cam);
+  const H=ray.intersectObjects(FS.turn,true); if(H.length){ let o=H[0].object; while(o&&FS.turn.indexOf(o)<0) o=o.parent; const i=FS.turn.indexOf(o); if(i>=0) return i; }
+  /* forgiving: the nearest platform on screen within ~70 px (taps between the wings, on the plinth or the plaque) */
+  let best=null, bd=70; FS.pos.forEach(function(p,i){ [p.top*0.5,0.5].forEach(function(y){ const q=new THREE.Vector3(p.x,y,p.z).project(FS.cam); if(q.z>1) return; const sx=(q.x+1)/2*window.innerWidth, sy=(1-q.y)/2*window.innerHeight, d=Math.hypot(sx-cx,sy-cy); if(d<bd){ bd=d; best=i; } }); });
+  return best; }
+function fsAgo(t){ const m=Math.round((Date.now()-t)/60000); return m<60?m+' dk önce':m<1440?Math.round(m/60)+' saat önce':Math.round(m/1440)+' gün önce'; }
+function fsCardHtml(i){ const p=FS.pos[i]; if(!p) return ''; const m=p.m, me=fsMe(m), tot=Math.max(1,fsTot()), n=FS.pos.length;
+  const rk=typeof RANKS!=='undefined'&&RANKS[m.rank|0]?RANKS[m.rank|0][0]:'', rol=typeof FL_ROL!=='undefined'?(FL_ROL[m.rol]||''):'', ac=fsAcOf(m), sid=fsPaintOf(m,ac);
+  const P=sid&&typeof PSCHEMES!=='undefined'?PSCHEMES.find(function(x){ return x.id===sid; }):null, A=typeof AIRCRAFT!=='undefined'?AIRCRAFT[ac]:null;
+  const rows=[['Bu hafta',(typeof lbTp==='function'?lbTp(+m.tp||0):(+m.tp||0)+' TP')+' · filonun %'+Math.round((+m.tp||0)/tot*100)+"'i"],['Filo sırası',(i+1)+'. / '+n],['Apronda',(A?A.name||A.short:ac)+(P?' · '+P.n:'')]];
+  if(m.katilma) rows.push(['Filoda',new Date(m.katilma).toLocaleDateString('tr-TR',{day:'numeric',month:'long',year:'numeric'})+"'den beri"]);
+  if(me){ try{ const st=accProfile().stats||{}, got=(st.medals||[]).length; rows.push(['Madalya',got+' / '+MEDALS.length]); rows.push(['Uçuş',Math.round((st.flightSec||0)/3600)+' saat']); }catch(e){} }
+  rows.push(['Durum',fsOnline(m)?'<b class="fson">● çevrimiçi</b>':(m.son?'son görülme '+fsAgo(Date.parse(m.son)):'—')]);
+  return '<button type="button" class="fscx" data-pc="x" aria-label="Kapat">✕</button><div class="fsch"><span class="fsce">'+(typeof flEmb==='function'?flEmb(m.emblem):'')+'</span><div><small>'+fsEsc(rk)+(rol&&m.rol!=='pilot'?' · '+fsEsc(rol):'')+'</small><b>'+fsEsc(m.callsign||'Pilot')+(me?' <i>sen</i>':'')+'</b></div></div>'+
+    '<dl>'+rows.map(function(r){ return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'; }).join('')+'</dl>'+
+    (me?'':'<button type="button" class="btn primary fscfly" data-pc="fly">✈ Birlikte uç</button>'); }
+function fsCard(i){ const C=FS.ui&&FS.ui.querySelector('#fsCard'); if(!C) return; if(i==null||FS.photo){ C.classList.add('hidden'); FS.cardI=null; return; } FS.cardI=i; C.innerHTML=fsCardHtml(i); C.classList.remove('hidden'); }
+/* "Birlikte uç": the multiplayer screen opens; the room code is shared with the pilot */
+function fsFlyTogether(){ const p=FS.pos[FS.cardI], cs=p&&p.m.callsign||'pilot'; fsHide(); const fu=$('flUI'); if(fu) fu.classList.add('hidden');
+  if(typeof openNet==='function'){ openNet(); toast('Oda kur, oda kodunu '+cs+' ile paylaş (filo duyurusu ya da sohbet)','#9fd0ff'); } }
+/* ---- photo mode (V3.32): the interface steps aside, the camera stays free, the shutter saves or shares the frame */
+function fsPhoto(on){ FS.photo=!!on; if(FS.phLogo==null) FS.phLogo=true; const U=FS.ui; if(!U) return; U.classList.toggle('photo',FS.photo); U.querySelector('#fsPhBar').classList.toggle('hidden',!FS.photo); U.querySelector('#fsPrev').classList.add('hidden');
+  if(FS.photo){ fsCard(null); FS.intro=null; } else if(FS.focusI!=null) fsCard(FS.focusI); }
+function fsShot(){ try{ renderFrame(); }catch(e){} let src=null; try{ src=renderer.domElement; }catch(e){} if(!src) return;
+  const w=src.width, h=src.height, c=document.createElement('canvas'); c.width=w; c.height=h; const x=c.getContext('2d'); x.drawImage(src,0,0);
+  if(FS.phLogo){ const F=FL.fleet||{}, k=h/720; x.save(); x.fillStyle='rgba(8,12,18,.55)'; x.fillRect(0,h-64*k,w,64*k); x.fillStyle='#e30a17'; x.fillRect(0,h-64*k,8*k,64*k);
+    x.fillStyle='#fff'; x.font='700 '+Math.round(24*k)+'px "Chakra Petch", Inter, sans-serif'; x.textBaseline='middle'; x.fillText('AY YILDIZ · HEDEF KIZIL ELMA',24*k,h-40*k);
+    x.fillStyle='#ffd27a'; x.font='700 '+Math.round(15*k)+'px Inter, sans-serif'; x.fillText((F.etiket?'['+F.etiket+'] ':'')+(F.ad||'')+'  ·  '+new Date().toLocaleDateString('tr-TR'),24*k,h-17*k); x.restore(); }
+  try{ FS.shot=c.toDataURL('image/jpeg',0.9); }catch(e){ toast('Fotoğraf alınamadı','#ffc24a'); return; }
+  const fl=FS.ui.querySelector('#fsFlash'); fl.classList.remove('on'); void fl.offsetWidth; fl.classList.add('on'); try{ sndPlay('click',{vol:0.5}); }catch(e){}
+  const P=FS.ui.querySelector('#fsPrev'); P.innerHTML='<img alt="Çekilen fotoğraf" src="'+FS.shot+'"><div><button type="button" class="btn primary" data-pv="share">Paylaş</button><button type="button" class="btn" data-pv="save">Kaydet</button><button type="button" class="btn ghost" data-pv="x">Yeni kare</button></div>'; P.classList.remove('hidden'); }
+function fsShotName(){ const F=FL.fleet||{}; return 'ayyildiz-filo-'+String(F.etiket||'apron').toLowerCase()+'-'+new Date().toISOString().slice(0,10)+'.jpg'; }
+function fsSave(){ if(!FS.shot) return; const a=document.createElement('a'); a.href=FS.shot; a.download=fsShotName(); document.body.appendChild(a); a.click(); a.remove(); toast('📷 Fotoğraf kaydedildi','#7dffb0'); }
+function fsShare(){ if(!FS.shot) return; try{ fetch(FS.shot).then(function(r){ return r.blob(); }).then(function(b){ const f=new File([b],fsShotName(),{type:'image/jpeg'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})) return navigator.share({files:[f],text:'Filomuzun apronu · Ay Yıldız: Hedef Kızıl Elma'}); fsSave(); }).catch(function(){ fsSave(); }); }catch(e){ fsSave(); } }
 function fsRender(){ const el=FS.ui; if(!el) return; const F=FL.fleet||{}, M=FL.members||[], tot=fsTot(), mine=fsMine(), rol=fsRol(), pct=function(v){ return Math.min(100,v/FL_HEDEF[FL_HEDEF.length-1][0]*100); };
   el.querySelector('#fsHd').innerHTML='<div class="fsem">'+(typeof flEmb==='function'?flEmb(F.amblem):'☾')+'</div><div><b>'+(F.etiket?'<i>'+fsEsc(F.etiket)+'</i>':'')+fsEsc(F.ad||'Filo')+'</b><small>'+M.length+' / '+(FL_MAX||30)+' pilot · '+(F.acik?'herkese açık':'başvuruyla')+(mine?' · rolün: '+(FL_ROL[rol]||''):'')+'</small>'+(F.duyuru?'<small class="fsdu">📣 '+fsEsc(F.duyuru)+'</small>':F.aciklama?'<small>'+fsEsc(F.aciklama)+'</small>':'')+'</div>';
   let rk=''; if(FS.rk&&FS.rk.length){ const me=FS.rk.find(function(r){ return r.id===F.id; }); rk='<div class="fsrk">'+FS.rk.slice(0,2).map(function(r){ return '<span'+(r.id===F.id?' class="me"':'')+'>'+r.sira+'. '+fsEsc(r.etiket||r.ad)+' '+Math.round((+r.tp||0)/1000)+'B</span>'; }).join('')+(me&&me.sira>2?'<span class="me">'+me.sira+'. '+(mine?'Siz':fsEsc(me.etiket))+' '+Math.round((+me.tp||0)/1000)+'B</span>':'')+'</div>'; }
@@ -333,8 +380,8 @@ function fsShow(){ if(fsOff()||!FL.fleet) return false; try{ if(!FS.built) fsBui
   fsRender(); if(first){ FS.focusI=null; const full=FS.seenF!==fid; FS.seenF=fid; if(typeof DEV!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ FS.intro=null; FS.view=Object.assign({},FS.home); } else fsIntro(full); fsAudStart(); FS.jetT=full?6:12; fsCelebrate(fsTot());
     if(typeof flRpc==='function'&&typeof flOn==='function'&&flOn()) flRpc('filo_liste',{q:null,lim:30,h:null}).then(function(L){ FS.rk=L||[]; if(FS.on) fsRender(); }).catch(function(){}); fsBeat(); }
   return true; }
-function fsHide(){ if(!FS.on) return; FS.on=false; FS.intro=null; document.body.classList.remove('fson'); if(FS.ui) FS.ui.classList.add('hidden'); fsAudStop(); fsModal(false); }
-function fsBack(){ if(FS.modal){ fsModal(false); return; } const mine=fsMine(); fsHide();
+function fsHide(){ if(!FS.on) return; if(FS.photo) fsPhoto(false); fsCard(null); FS.on=false; FS.intro=null; document.body.classList.remove('fson'); if(FS.ui) FS.ui.classList.add('hidden'); fsAudStop(); fsModal(false); }
+function fsBack(){ if(FS.modal){ fsModal(false); return; } if(FS.photo){ fsPhoto(false); return; } const mine=fsMine(); fsHide();
   if(!mine&&FL.fleet&&typeof flClick==='function'){ FL.view=null; FL.fleet=null; const el=$('flUI'); if(el){ el.classList.remove('hidden'); } if(!FL.list&&typeof flLoadList==='function') flLoadList().then(flRender).catch(function(){}); flRender(); return; }
   const el=$('flUI'); if(el) el.classList.add('hidden'); FL.sure=null; if(state==='menu'&&typeof navRender==='function') navRender(); }
 /* heartbeat: tell the fleet which aircraft and paint you show, and that you are around (needs supabase/filo-sahne.sql) */

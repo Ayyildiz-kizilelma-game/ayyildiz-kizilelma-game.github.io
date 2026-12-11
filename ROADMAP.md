@@ -124,7 +124,8 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V3.29 | Filo apronu: karartma düzeldi, her platformun üstünde ışık direği ve hüzmesi, gösteri kolu alçaktan ve gerçek kırmızı-beyaz dumanla, kamera sürükle-döndür ve yakınlaştır, hangar yazısı ve arması parlak | ✅ |
 | V3.30 | Filo apronu: gösteri kolu geçerken kamera ona odaklanır, havai fişek ve konfeti; Hürjetler burnu önde; geçişte jet sesi; ışık direkleri yerine platformların üstünde hale | ✅ |
 | V3.31 | Telefonda helikopter kanca, asker ve silah düğmeleri; uçakta yerde büyük FREN; kara aracı ve gemi kamerası geri kaçmıyor, yukarı-aşağı döner | ✅ |
-| V3.32–V3.39 | Filo apronu ve Üs Geliştirme: pilot kartı, fotoğraf modu, filo rengi, kupalar, ortak uçuş anı, hava durumu, kalkış gösterisi, üs geliştirme (bağış + TP), üs düzenleme, aksesuar mağazası, insanlar — ayrıntı docs/YOL-HARITASI-FILO-US.md | |
+| V3.32 | Filo apronu: pilot kartı (uçağa ya da şeritteki pilota dokun), Birlikte uç, fotoğraf modu (logo, paylaş, kaydet); helikoptere özel dokunmatik ipuçları | ✅ |
+| V3.33–V3.39 | Filo apronu ve Üs Geliştirme: filo rengi, kupalar, ortak uçuş anı, hava durumu, kalkış gösterisi, üs geliştirme (bağış + TP), üs düzenleme, aksesuar mağazası, insanlar — ayrıntı docs/YOL-HARITASI-FILO-US.md | |
 | V3.40 | Gelir yolu 3 — Google Play satın alımları (Play Billing; Akçe paketleri dahil) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**

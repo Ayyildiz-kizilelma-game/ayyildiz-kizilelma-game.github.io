@@ -51,20 +51,30 @@ function t2Preset(k){ SETTINGS.tch=SETTINGS.tch||{}; SETTINGS.tch.preset=k; SETT
   if(k==='egim'){ SETTINGS.gyro=true; try{ gyroStart(); }catch(e){} } else if(SETTINGS.gyro&&k!=='egim'){ SETTINGS.gyro=false; try{ gyroStop(); }catch(e){} }
   saveSettings(); applyTouchOpt(); syncSettingsUI(); toast({klasik:'Klasik düzen',solel:'Sol el düzeni: çubuk sağda, düğmeler solda',egim:'Eğerek uç: telefonu eğerek yönlendir, çubuk gizli'}[k],'#b8ecff'); }
 /* ---- first-time guide */
-function t2Guide(){ if(SETTINGS.tchTut||TED.on) return; const st=$('tStick'); if(!st||!TOUCH.vis) return; const g=document.createElement('div'); g.className='tguide';
-  const pts=[['tStick','Yön çubuğu: sol tarafta nereye dokunursan orada açılır. Yukarı = burun aşağı'],['tThr','Gaz: yukarı kaydır. En üst bölge art yakıcı'],['tFire','Ateş: seçili silah. Silah değiştirmek için alttaki silah kutularına dokun'],['tFlare','Flare: füze uyarısında bas']];
-  const W=window.innerWidth, H=window.innerHeight, used=[];
-  g.innerHTML=pts.map(function(p,i){ const el=$(p[0]); if(!el) return ''; const r=el.getBoundingClientRect(), right=r.left+r.width/2>W/2;
+function t2Guide(){ if(TED.on) return;
+  /* V3.32: the guide fits what you are flying; the helicopter has its own tips (the aircraft ones were showing over it) */
+  if(typeof state!=='undefined'&&state==='walk'){ if(typeof WALK!=='undefined'&&WALK.mode==='heli') t2GuideHeli(); return; }
+  if(SETTINGS.tchTut) return; const st=$('tStick'); if(!st||!TOUCH.vis) return;
+  t2GuideShow([['tStick','Yön çubuğu: sol tarafta nereye dokunursan orada açılır. Yukarı = burun aşağı'],['tThr','Gaz: yukarı kaydır. En üst bölge art yakıcı'],['tFire','Ateş: seçili silah. Silah değiştirmek için alttaki silah kutularına dokun'],['tFlare','Flare: füze uyarısında bas'],['tBrakeB','Fren: yerdeyken basılı tut']],'tchTut'); }
+function t2GuideHeli(){ if(SETTINGS.tchTutH||TED.on||$('tgOk')) return; const H=typeof HELI!=='undefined'&&HELI.cur; if(!H) return;
+  const pts=[['wStick','Yön çubuğu: ileri, geri ve yana kayar'],['hUp','YÜKSEL / ALÇAL: basılı tuttukça çıkar ya da iner'],['hYL','DÖN: helikopteri olduğu yerde çevirir']];
+  if(H.id==='t625') pts.push(['hAct','KANCA: sandığın 5–25 m üstündeyken yükü al, tekrar bas bırak. Yerdeyken ASKER AL / İNDİR']);
+  if(H.id==='t129') pts.push(['hMsl','Füze: CİRİT ya da UMTAS. SİLAH DEĞİŞTİR ile seç, TOP için basılı tut']);
+  pts.push(['wAct','İN: yerdeyken helikopterden çıkar']);
+  t2GuideShow(pts,'tchTutH'); }
+function t2GuideShow(pts,flag){ const g=document.createElement('div'); g.className='tguide';
+  const W=window.innerWidth, H=window.innerHeight, used=[]; let n=0;
+  g.innerHTML=pts.map(function(p){ const el=$(p[0]); if(!el||el.classList.contains('hidden')) return ''; const r=el.getBoundingClientRect(); if(!r.width) return ''; const right=r.left+r.width/2>W/2;
     let left=right?r.left-232:r.right+12, top=r.top+r.height/2-34; left=clamp(left,8,W-228);
     for(let k=0;k<6;k++){ if(used.some(function(u){ return Math.abs(u[0]-left)<220&&Math.abs(u[1]-top)<74; })) top-=78; else break; } top=clamp(top,8,H-80); used.push([left,top]);
-    return '<div class="tgp" style="left:'+left+'px;top:'+top+'px"><b>'+(i+1)+'</b>'+p[1]+'</div>'; }).join('')+'<button type="button" class="btn primary" id="tgOk">Anladım</button>';
-  document.body.appendChild(g); g.querySelector('#tgOk').addEventListener('click',function(){ g.remove(); SETTINGS.tchTut=true; saveSettings(); }); }
+    n++; return '<div class="tgp" style="left:'+left+'px;top:'+top+'px"><b>'+n+'</b>'+p[1]+'</div>'; }).join('')+'<button type="button" class="btn primary" id="tgOk">Anladım</button>';
+  if(!n) return; document.body.appendChild(g); g.querySelector('#tgOk').addEventListener('click',function(){ g.remove(); SETTINGS[flag]=true; saveSettings(); }); }
 updateTouchUI=HOOK.wrap('updateTouchUI','kontrol/dokunmatik-2#_t2Upd2',function(_t2Upd2){ return function(){ const was=TOUCH.vis; _t2Upd2(); if(!was&&TOUCH.vis) setTimeout(t2Guide,1200); }; },updateTouchUI);
 /* ---- settings UI */
 (function(){ const fl=$('tchFloat'); if(fl) fl.addEventListener('change',function(){ SETTINGS.tch=SETTINGS.tch||{}; SETTINGS.tch.float=fl.checked; saveSettings(); });
   const ed=$('btnTchEdit'); if(ed) ed.addEventListener('click',tedOpen);
   const pr=$('tchPreset'); if(pr) pr.addEventListener('click',function(e){ const b=e.target.closest('button[data-p]'); if(b) t2Preset(b.dataset.p); });
-  const tg=$('btnTchTut'); if(tg) tg.addEventListener('click',function(){ SETTINGS.tchTut=false; saveSettings(); toast('Rehber bir sonraki uçuşta açılacak','#b8ecff'); }); })();
+  const tg=$('btnTchTut'); if(tg) tg.addEventListener('click',function(){ SETTINGS.tchTut=false; SETTINGS.tchTutH=false; saveSettings(); toast('Rehber bir sonraki uçuşta açılacak','#b8ecff'); }); })();
 syncSettingsUI=HOOK.wrap('syncSettingsUI','kontrol/dokunmatik-2#_t2Sync',function(_t2Sync){ return function(){ _t2Sync(); const o=t2Opt(), fl=$('tchFloat'); if(fl) fl.checked=o.float; const pr=$('tchPreset'); if(pr) Array.prototype.forEach.call(pr.children,function(b){ b.setAttribute('aria-pressed',String(b.dataset.p===o.preset)); }); }; },syncSettingsUI);
 setTimeout(function(){ try{ t2Apply(); }catch(e){} },0);
 /* the ping button sits in the top bar of whichever touch layer is visible */
