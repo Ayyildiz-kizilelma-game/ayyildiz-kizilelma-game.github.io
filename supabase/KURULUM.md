@@ -100,7 +100,7 @@ Supabase → **SQL Editor** → **New query** → `supabase/filo-gorunum.sql` �
 ### V3.35: Amblem ve logo sistemi
 Supabase → **SQL Editor** → **New query** → `supabase/amblem.sql` → **Run**. Yönetici panelindeki **Amblemler** sekmesi bundan sonra çalışır (PNG/SVG yükle, ad, tür, fiyat). Ayrıca apronda her pilotun uçağı kendi simgeleri ve numarasıyla görünür, hangar tabelasına logo konabilir.
 
-**Hepsini birden:** bekleyen bütün ekleri (filo-sahne, filo-renk-kupa, filo-gorunum, amblem, us-gelistirme, us-duzen, us-aksesuar) tek seferde çalıştırmak için `supabase/hepsi.sql` dosyasının tamamını yapıştırıp **Run** de.
+**Hepsini birden:** bekleyen bütün ekleri (filo-sahne, filo-renk-kupa, filo-gorunum, amblem, us-gelistirme, us-duzen, us-aksesuar, us-ortam) tek seferde çalıştırmak için `supabase/hepsi.sql` dosyasının tamamını yapıştırıp **Run** de.
 
 ### V3.41: Üs Geliştirme
 Supabase → **SQL Editor** → **New query** → `supabase/us-gelistirme.sql` → **Run** (ya da `supabase/hepsi.sql`). Filo kasası, bağış kaydı ve 10 seviye. Çalıştırılmazsa apronda Üs paneli "sunucuda henüz kurulmadı" der, üs 1. seviyede kalır.
@@ -110,3 +110,5 @@ Supabase → **SQL Editor** → **New query** → `supabase/us-gelistirme.sql` �
 
 ### V3.43: Aksesuar mağazası
 `supabase/us-aksesuar.sql` (ya da `supabase/hepsi.sql`): filonun üs aksesuarları (`filolar.aksesuar`, `filo_aksesuar`), yerleşimde aksesuarlara izin, pilotun kişisel aksesuarının apronda herkese görünmesi (`filo_vitrin` ve `filo_uyeleri2` güncellenir).
+
+`supabase/us-ortam.sql` (ya da `supabase/hepsi.sql`): filonun aldığı ortamlar (`filolar.ortamlar`) ve seçili ortam (`filolar.ortam`); `filo_ortam_al` (Akçe bağışı) ve `filo_ortam` (komutan/yardımcı seçer). Çalıştırılmazsa ortam yalnız seçenin cihazında görünür.

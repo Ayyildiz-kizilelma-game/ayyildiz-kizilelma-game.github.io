@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.45 — 2026-12-11 · Ortam mağazası
+- **Ortam mağazası:** filo apronunun yerine dört ortam: **hangar içi** (kapalı hangar, tavan ışıkları), **İHA üssü** (kum rengi zemin, SİHA çadırları, yer kontrol konteynerleri, anten), **deniz üssü** (rıhtım, vinçler, yanaşmış fırkateyn) ve **TCG Anadolu güvertesi** (açık deniz, sarı çizgiler, ada).
+- Mağaza → 🏗 Üs sekmesinde yeni **Ortam** bölümü: Akçe ile filoya bağışlanır (4.000–8.000 Akçe).
+- Komutan ya da yardımcı apronda **🌍 Ortam** düğmesiyle seçer; bütün filo aynı ortamı görür. Hava durumu ve gündüz/gece ortamla birlikte çalışır.
+- Sunucu eki: `supabase/us-ortam.sql` (ya da `supabase/hepsi.sql`).
+
 ## V3.44 — 2026-12-11 · Apronda insanlar
 - **Apronda insanlar.** Düşük poligonlu figürler apronu canlandırıyor:
   - teknisyenler (turuncu yelek): uçakların yanında eğilip çalışıyor ya da iki platform arasında gidip geliyor,

@@ -137,7 +137,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V3.42 | Üs düzenleme: komutan/yardımcı apronda ızgaraya 12 tür nesne yerleştirir, sürükler, döndürür, kaldırır (en çok 60); filoya kaydedilir. Sunucu eki: supabase/us-duzen.sql | ✅ |
 | V3.43 | Aksesuar mağazası: Müze Mağaza → 🏗 Üs sekmesi; kişisel aksesuarlar (kaide, hale rengi, levha çerçevesi; apronda herkes görür) ve filoya bağışlanan üs aksesuarları (çay ocağı, şadırvan, personel otobüsü, saat kulesi, fener sırası, dev bayrak direği; Üs düzenlemede yerleştirilir). Sunucu eki: supabase/us-aksesuar.sql | ✅ |
 | V3.44 | Apronda insanlar: düşük poligonlu teknisyenler (çalışır ya da yürür), lider platformun önünde işaretçi, çevrimiçi pilotlar kendi uçaklarının yanında; telefonda sayı azalır | ✅ |
-| V3.45 | Filo apronu ve Üs Geliştirme, ortam mağazası (hangar içi, İHA üssü, deniz üssü, TCG Anadolu): kupalar, ortak uçuş anı, hava durumu, kalkış gösterisi, üs geliştirme (bağış + TP), üs düzenleme, aksesuar mağazası, insanlar — ayrıntı docs/YOL-HARITASI-FILO-US.md | |
+| V3.45 | Ortam mağazası: filo apronunun yerine hangar içi, İHA üssü, deniz üssü ya da TCG Anadolu güvertesi; Mağaza → 🏗 Üs → Ortam bölümünden Akçe ile filoya bağışlanır, komutan/yardımcı apronda "🌍 Ortam" ile seçer; bütün filo aynı ortamı görür | ✅ |
 | V3.46 | Gelir yolu 3 — Google Play satın alımları (Play Billing; Akçe paketleri dahil) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**
