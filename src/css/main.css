@@ -1838,7 +1838,7 @@ body.fson #gl.cfade, body.mzon #gl.cfade{ filter:none!important; }
 #fsUI .fstab{ display:flex; gap:4px; margin:2px 0 8px; padding:3px; border-radius:10px; background:#0b1119; }
 #fsUI .fstab button{ flex:1; height:30px; border-radius:8px; border:0; background:none; color:#b9c8d6; font:700 11px Inter,sans-serif; cursor:pointer; white-space:nowrap; }
 #fsUI .fstab button.on{ background:#ffd27a; color:#1a1305; }
-#fsUI .fspan{ width:min(340px,46vw); }
+#fsUI .fspan{ width:min(340px,46vw); max-height:calc(100% - 150px - env(safe-area-inset-top,0px)); overflow-y:auto; overscroll-behavior:contain; }   /* V3.41: uzun paneller ekrandan taşmaz, kayar */
 /* V3.35 amblem ve logo */
 img.embi{ width:1.15em; height:1.15em; object-fit:contain; vertical-align:-0.2em; display:inline-block; }
 #accEm button.embb{ position:relative; } #accEm button.embb .embi{ width:26px; height:26px; } #accEm button.lock{ opacity:.7; }
@@ -1881,3 +1881,16 @@ img.embi{ width:1.15em; height:1.15em; object-fit:contain; vertical-align:-0.2em
 .fsou .btn.sm{ padding:5px 14px; min-height:0; font-size:13px; } .fsou.hidden{ display:none; } #fsUI.photo .fsou{ display:none; }
 .fsou-in{ display:flex; flex-direction:column; gap:6px; font-size:12px; color:var(--dim); margin:8px 0; } .fsou-in input{ padding:8px 10px; border-radius:var(--r2); border:1px solid var(--edge); background:rgba(0,0,0,.35); color:var(--ink); font:inherit; font-size:15px; color-scheme:dark; }
 .fsou-bt{ display:flex; gap:8px; margin-bottom:8px; }
+/* V3.41 üs geliştirme */
+.usnx{ padding:10px 12px; border-radius:var(--r2); background:rgba(255,255,255,.04); border:1px solid var(--edge); margin:8px 0; } .usnx small{ color:var(--dim); font-size:11px; } .usnx>b{ display:block; font-size:16px; } .usnx p{ margin:2px 0 8px; font-size:12px; color:rgba(255,255,255,.75); }
+.usrow{ display:flex; justify-content:space-between; font-size:12px; margin-top:6px; } .usrow b{ font-variant-numeric:tabular-nums; }
+.usbar{ display:block; height:6px; border-radius:4px; background:rgba(0,0,0,.45); overflow:hidden; margin:3px 0 4px; } .usbar i{ display:block; height:100%; background:linear-gradient(90deg,#d4a017,#ffd27a); }
+.usnx .btn.wide{ margin-top:8px; width:100%; } .usnx .btn[disabled]{ opacity:.5; }
+.usbag{ margin:8px 0; } .usbag small{ color:var(--dim); font-size:11px; } .usbq{ display:flex; flex-wrap:wrap; gap:6px; margin-top:5px; align-items:center; }
+.usbq button[data-usb]{ padding:6px 10px; border-radius:8px; border:1px solid rgba(255,210,122,.35); background:rgba(212,160,23,.12); color:#ffd27a; font-weight:700; } .usbq button[disabled]{ opacity:.4; }
+.usbq input{ width:84px; padding:6px 8px; border-radius:8px; border:1px solid var(--edge); background:rgba(0,0,0,.35); color:var(--ink); font:inherit; }
+.uslist{ list-style:none; margin:6px 0; padding:0; display:flex; flex-direction:column; gap:3px; } .uslist li{ display:flex; gap:8px; align-items:center; font-size:12px; opacity:.6; } .uslist li.ok{ opacity:1; } .uslist li.nx{ opacity:1; color:#ffd27a; }
+.uslist i{ width:22px; height:22px; flex:none; display:grid; place-items:center; border-radius:50%; border:1px solid rgba(255,255,255,.25); font-style:normal; font-size:11px; font-weight:800; } .uslist li.ok i{ background:#1d8a4a; border-color:#1d8a4a; }
+.uslist small{ display:block; color:var(--dim); font-size:10px; } .uskay small{ color:var(--dim); font-size:11px; } .uskay p{ margin:2px 0; font-size:12px; } .usfin{ color:#ffd27a; font-weight:700; }
+#fsUI .fsst button.usok{ border-color:#ffd27a; color:#ffd27a; }
+.usdet summary{ cursor:pointer; font-size:12px; color:var(--dim); margin:4px 0; }

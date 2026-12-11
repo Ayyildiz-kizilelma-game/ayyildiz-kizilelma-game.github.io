@@ -1,6 +1,15 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.41 — 2026-12-11 · Üs Geliştirme
+- **Üs Geliştirme.** Filonun üssü artık 10 seviye. Apronda **🏗 Üs** düğmesi paneli açar: sıradaki seviye, kasadaki Akçe ve filonun toplam TP'si çubuklarla; eksik olan yazılır ("400 Akçe daha gerekli").
+- **Bağış:** Her üye kasaya Akçe bağışlar (50, 100, 500, 1000 ya da istediği kadar). Oyunda kazanılan da satın alınan da bağışlanabilir. Bağış sunucuda oyuncunun bakiyesinden düşülür.
+- **Geliştirme:** Kasa ve filo TP'si yetince komutan ya da yardımcı "Geliştir" der; bedel kasadan düşer, apronda kutlama olur.
+- Her seviye apronda yeni bir şey açar: pist ışıkları, radar, yakıt tankları, çim ve ağaçlar, rüzgâr tulumu ve bayraklar, SİHA çadırı, hangar kapısında ışıklı kemer, KAAN anıtı, altın üs. Bütün filo aynısını görür.
+- Son bağışlar ve geliştirmeler panelde listelenir.
+- Uzun paneller artık ekrandan taşmıyor, kayıyor.
+- Sunucu eki: `supabase/us-gelistirme.sql`. Bekleyen bütün ekler tek dosyada: `supabase/hepsi.sql`. Çalıştırılmazsa panel bunu söyler, üs 1. seviyede kalır.
+
 ## V3.40 — 2026-12-11 · Apron havası ve kalkış gösterisi
 - **Apronda hava durumu.** Her gün filoya göre bir hava seçilir, bütün filo aynı günü aynı görür:
   - açık (çoğu gün),

@@ -105,6 +105,7 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 - **Harekâtlar sayfası:** V3.38: bütün harekâtlar tek sayfada; her biri bir kart (ilerleme, yıldız, kaldığın bölüm), sonda Yakında kartı, altında Eğitim ve belgeler. Yeni harekât eklenince kendiliğinden çıkar. *Nereden:* Kariyer → Harekâtlar; Hızlı Oyun → Harekâtlar.
 - **Ortak uçuş:** V3.39: komutan ya da yardımcı ortak uçuş zamanını seçer, filo duyurusuna yazılır (elle yazılan "Ortak uçuş Cumartesi 21:00" da tanınır). 15 dakika kala apronda geri sayım ve Katıl; herkes aynı çok oyunculu odaya gider (en çok 4 pilot). Saat gelince gösteri kolu ve havai fişek. *Nereden:* Kariyer → Filo → apron → Ortak uçuş.
 - **Apron havası ve kalkış:** V3.40: her gün filoya göre hava (açık, yağmur ve ıslak beton, sis, kışın kar; bütün filo aynısını görür). Haftalık hedefe ulaşılınca motorlar sırayla çalışır, haftanın birincisinin uçağı kalkıp tırmanır, sonra yerine döner. *Nereden:* Kariyer → Filo → apron.
+- **Üs Geliştirme:** V3.41: filo üssü 10 seviye. Üyeler kasaya Akçe bağışlar (sunucuda bakiyeden düşülür), komutan ya da yardımcı kasa ve filonun toplam TP si yetince geliştirir. Her seviye apronda yeni bir şey açar. *Nereden:* Kariyer → Filo → apron → Üs.
 
 ## Hesap ve kayıt
 
