@@ -82,6 +82,9 @@ function fsBuildEnv(){ const S=new THREE.Scene(); FS.S=S; const E=FS.env={};
   E.flagTex=fc;
   [-1,1].forEach(function(sd){ add(new THREE.CylinderGeometry(0.35,0.45,50,8),M(0xd8dde2,{metalness:.7,roughness:.3}),sd*140,25,30,B);
     const fg=new THREE.PlaneGeometry(16,10.6,16,1); const f=add(fg,new THREE.MeshStandardMaterial({map:fc,side:THREE.DoubleSide,roughness:.7,emissive:0x220000}),sd*140+8,44,30,B); FS.flags.push({g:fg,w:16,ph:sd}); });
+  E.banM=new THREE.MeshStandardMaterial({side:THREE.DoubleSide,transparent:true,roughness:.8,emissive:0x222222,emissiveIntensity:.35});
+  [-1,1].forEach(function(sd){ const bg=new THREE.PlaneGeometry(9,27,1,8); const b=add(bg,E.banM,sd*80,24,37.5,B); b.rotation.x=-0.18; FS.flags.push({g:bg,w:9,ph:sd*1.7,ban:1}); });
+  E.cups=new THREE.Group(); E.cups.position.set(0,0,52); B.add(E.cups);
   const bgF=new THREE.PlaneGeometry(64,42,20,1); E.bigFlag=add(bgF,new THREE.MeshStandardMaterial({map:fc,side:THREE.DoubleSide,roughness:.7,emissive:0x330000}),0,22,46.5,B); E.bigFlag.visible=false; FS.flags.push({g:bgF,w:64,ph:0,big:1});
   /* control tower with a beacon */
   const tw=new THREE.Group(); S.add(tw); tw.position.set(-205,0,-95);
@@ -138,13 +141,41 @@ function fsApplyTod(){ const E=FS.env, T=FS_TOD[FS.tod=fsTodNow()];
   E.dust.visible=!fsLow()&&T.beams>0;
   E.doorM.map=fsCv(256,32,function(c,w,h){ const col='#'+('000000'+T.inner.toString(16)).slice(-6), g=c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#4a3e30'); g.addColorStop(1,col); c.fillStyle=g; c.fillRect(0,0,w,h); c.fillStyle='rgba(0,0,0,.35)'; for(let i=1;i<12;i++) c.fillRect(i*w/12-1,0,2,h); }); E.doorM.needsUpdate=true;
   E.towerG.emissiveIntensity=FS.tod==='gunduz'?0.2:0.7; }
+/* ---- fleet colour (V3.33): chosen by the komutan or yardımcı; tints the sign, the banners, the halos and the rings */
+const FS_RENK=[['#e30a17','Al'],['#1f4fbf','Lacivert'],['#1d8a4a','Yeşil'],['#d4a017','Altın'],['#7b3fbf','Mor'],['#e8711a','Turuncu'],['#159aa6','Turkuaz'],['#8a96a3','Gümüş']];
+function fsRenk(){ const F=FL.fleet||{}; let r=F.renk; if(!r) try{ r=stGet('ayy-fs-renk-'+F.id); }catch(e){} return FS_RENK.some(function(q){ return q[0]===r; })?r:'#e30a17'; }
+function fsHexI(h){ return parseInt(String(h).slice(1),16); }
+function fsShade(h,k){ const n=fsHexI(h), r=Math.round(((n>>16)&255)*k), g=Math.round(((n>>8)&255)*k), b=Math.round((n&255)*k); return '#'+((1<<24)|(Math.min(255,r)<<16)|(Math.min(255,g)<<8)|Math.min(255,b)).toString(16).slice(1); }
+function fsCanColor(){ const r=fsRol(); return r==='komutan'||r==='yardimci'; }
+function fsSetRenk(r){ const F=FL.fleet; if(!F||!fsCanColor()) return; try{ stSet('ayy-fs-renk-'+F.id,r); }catch(e){} F.renk=r; fsSign(F); FS.sig=''; fsBuildPilots(); fsRender(); toast('Filo rengi: '+(FS_RENK.find(function(q){ return q[0]===r; })||[0,''])[1],'#7dffb0');
+  if(typeof flRpc==='function'&&typeof flOn==='function'&&flOn()) flRpc('filo_renk',{r:r}).catch(function(){}); }
+/* ---- trophies (V3.33): every past week the fleet reached 10/25/50 thousand TP is a bronze/silver/gold cup in the hangar */
+function fsTier(tp){ return tp>=50000?'altin':tp>=25000?'gumus':tp>=10000?'bronz':null; }
+const FS_KUPA={altin:['Altın',0xffcf4a,'🥇'],gumus:['Gümüş',0xd8dee6,'🥈'],bronz:['Bronz',0xcd7f42,'🥉']};
+function fsHistLocal(){ const F=FL.fleet||{}; let h={}; try{ h=JSON.parse(stGet('ayy-fs-hist-'+F.id)||'{}')||{}; }catch(e){ h={}; } return h; }
+function fsHistNote(){ const F=FL.fleet; if(!F||typeof lbWeekId!=='function') return; const h=fsHistLocal(), w=lbWeekId(), t=fsTot(); if(!(h[w]>=t)){ h[w]=t; try{ stSet('ayy-fs-hist-'+F.id,JSON.stringify(h)); }catch(e){} } }
+function fsKupalar(){ const cur=typeof lbWeekId==='function'?lbWeekId():'', m={}, L=fsHistLocal(); Object.keys(L).forEach(function(w){ m[w]=+L[w]||0; });
+  (FS.hist||[]).forEach(function(r){ const w=String(r.hafta).slice(0,10); m[w]=Math.max(m[w]||0,+r.tp||0); });
+  return Object.keys(m).filter(function(w){ return w!==cur&&fsTier(m[w]); }).sort().reverse().map(function(w){ return {hafta:w,tp:m[w],t:fsTier(m[w])}; }); }
 function fsSeasonCol(){ try{ const S=typeof szCur==='function'&&szCur(); if(S&&!S.hazirlik&&S.renk) return S.renk; }catch(e){} return '#e30a17'; }
 function fsBayram(){ try{ return typeof szBayram==='function'&&szBayram(); }catch(e){ return false; } }
-function fsSign(F){ const E=FS.env, sc=fsSeasonCol(), nm=(F.ad||'Filo').toLocaleUpperCase('tr-TR');
+function fsSign(F){ const E=FS.env, sc=fsRenk(), nm=(F.ad||'Filo').toLocaleUpperCase('tr-TR');
   E.signM.map=fsCv(2048,164,function(x,w,h){ x.fillStyle='#14181d'; x.fillRect(0,0,w,h); x.fillStyle=sc; x.fillRect(0,h-12,w,12); x.fillRect(0,0,w,5); x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#fff'; x.shadowColor='rgba(255,255,255,.55)'; x.shadowBlur=14; let fs=104; x.font='700 '+fs+'px "Chakra Petch", Inter, sans-serif'; const t=(F.etiket?'['+F.etiket+']  ':'')+nm; while(fs>40&&x.measureText(t).width>w-80){ fs-=6; x.font='700 '+fs+'px "Chakra Petch", Inter, sans-serif'; } x.fillText(t,w/2,h/2-2); }); E.signM.needsUpdate=true;
   const em=typeof flEmb==='function'?flEmb(F.amblem):'☾';
-  E.embM.map=fsCv(512,512,function(c){ const g=c.createRadialGradient(256,200,20,256,256,256); g.addColorStop(0,'#e01a2a'); g.addColorStop(1,'#6a0510'); c.fillStyle=g; c.beginPath(); c.arc(256,256,250,0,7); c.fill(); c.lineWidth=18; c.strokeStyle='#ffd27a'; c.stroke(); c.textAlign='center'; c.textBaseline='middle'; c.font='240px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.fillStyle='#fff'; c.fillText(em,256,236); c.fillStyle='#ffd27a'; c.font='800 70px Inter, sans-serif'; c.fillText(F.etiket||'',256,414); }); E.embM.needsUpdate=true;
-  E.bigFlag.visible=fsBayram(); E.signGlowM.color.set(sc); }
+  E.embM.map=fsCv(512,512,function(c){ const g=c.createRadialGradient(256,200,20,256,256,256); g.addColorStop(0,fsShade(sc,1.05)); g.addColorStop(1,fsShade(sc,0.42)); c.fillStyle=g; c.beginPath(); c.arc(256,256,250,0,7); c.fill(); c.lineWidth=18; c.strokeStyle='#ffd27a'; c.stroke(); c.textAlign='center'; c.textBaseline='middle'; c.font='240px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.fillStyle='#fff'; c.fillText(em,256,236); c.fillStyle='#ffd27a'; c.font='800 70px Inter, sans-serif'; c.fillText(F.etiket||'',256,414); }); E.embM.needsUpdate=true;
+  E.bigFlag.visible=fsBayram(); E.signGlowM.color.set(sc);
+  E.banM.map=fsCv(128,384,function(c,w,h){ c.fillStyle=sc; c.beginPath(); c.moveTo(0,0); c.lineTo(w,0); c.lineTo(w,h-40); c.lineTo(w/2,h); c.lineTo(0,h-40); c.closePath(); c.fill(); c.fillStyle='rgba(0,0,0,.18)'; c.fillRect(w-10,0,10,h-40);
+    c.fillStyle='#ffd27a'; c.fillRect(0,8,w,6); c.textAlign='center'; c.textBaseline='middle'; c.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.fillText(em,w/2,110); c.fillStyle='#fff'; c.font='800 30px Inter, sans-serif'; c.fillText(F.etiket||'',w/2,200); }); E.banM.needsUpdate=true;
+  fsTrophies(); }
+function fsTrophies(){ const G=FS.env&&FS.env.cups; if(!G) return; while(G.children.length){ const c=G.children.pop(); fsDispose(c); }
+  const K=fsKupalar().slice(0,12); if(!K.length) return; const own=function(o){ o.userData.own=true; return o; };
+  const sh=own(new THREE.Mesh(new THREE.BoxGeometry(Math.max(16,K.length*5+6),2.2,4.5),new THREE.MeshStandardMaterial({color:0x1d2228,metalness:.6,roughness:.4}))); sh.position.y=1.1; sh.material.userData.own=true; G.add(sh);
+  const edge=own(new THREE.Mesh(new THREE.BoxGeometry(Math.max(16,K.length*5+6)+0.2,0.18,4.7),new THREE.MeshStandardMaterial({color:0x000000,emissive:fsHexI(fsRenk()),emissiveIntensity:2}))); edge.position.y=2.25; edge.material.userData.own=true; G.add(edge);
+  const pts=[[0,0],[0.9,0],[0.9,0.18],[0.35,0.32],[0.25,1.1],[0.5,1.35],[1.1,1.9],[1.3,2.9],[1.2,2.95],[0.95,2.1],[0,1.75]].map(function(q){ return new THREE.Vector2(q[0],q[1]); });
+  const cg=new THREE.LatheGeometry(pts,20); const mats={};
+  K.forEach(function(k,i){ const T=FS_KUPA[k.t], m=mats[k.t]||(mats[k.t]=new THREE.MeshStandardMaterial({color:T[1],metalness:.95,roughness:.22,emissive:T[1],emissiveIntensity:.18})); m.userData.own=true;
+    const c=new THREE.Mesh(cg,m); c.position.set((i-(K.length-1)/2)*5,2.3,0); c.scale.setScalar(k.t==='altin'?1.25:k.t==='gumus'?1.1:1); c.userData.own=true; G.add(c); });
+  cg.userData={own:1}; }
 /* ---- the pilots: platforms, plaques, aircraft */
 const FS_GLOW={t:null};
 function fsGlowTex(){ return FS_GLOW.t||(FS_GLOW.t=fsCv(64,64,function(c){ const g=c.createRadialGradient(32,32,10,32,32,32); g.addColorStop(0,'rgba(255,255,255,.16)'); g.addColorStop(1,'rgba(255,255,255,0)'); c.fillStyle=g; c.fillRect(0,0,64,64); })); }
@@ -158,13 +189,13 @@ function fsBuildPilots(){ const G=FS.G; while(G.children.length){ const c=G.chil
   const beamT=fsCv(16,128,function(x,w,h){ const g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(255,244,220,.75)'); g.addColorStop(1,'rgba(255,244,220,.05)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
   const beamM=own(new THREE.MeshBasicMaterial({map:beamT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,opacity:FS.tod==='gunduz'?0.1:0.3})); beamM.map.userData=beamM.map.userData||{};
   const poolM=own(new THREE.MeshBasicMaterial({map:fsGlowTex(),color:0xfff1d8,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:FS.tod==='gunduz'?0.8:2}));
-  const lampM=own(new THREE.MeshStandardMaterial({color:0x111111,emissive:0xfff4dc,emissiveIntensity:2.6})), haloM=own(new THREE.MeshStandardMaterial({color:0x000000,emissive:0xfff2d6,emissiveIntensity:2.4}));
+  const lampM=own(new THREE.MeshStandardMaterial({color:0x111111,emissive:0xfff4dc,emissiveIntensity:2.6})), haloM=own(new THREE.MeshStandardMaterial({color:0x000000,emissive:new THREE.Color(0xfff2d6).lerp(new THREE.Color(fsRenk()),0.45),emissiveIntensity:2.4}));
   const upT=fsCv(16,64,function(x,w,h){ const g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(255,244,220,0)'); g.addColorStop(1,'rgba(255,244,220,.55)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
   const upM=own(new THREE.MeshBasicMaterial({map:upT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,opacity:FS.tod==='gunduz'?0.15:0.45}));
   const cone=own(new THREE.MeshStandardMaterial({color:0xff5a1a,emissive:0x401000})), gse=own(new THREE.MeshStandardMaterial({color:0xe0b020,roughness:.6})), gsd=own(new THREE.MeshStandardMaterial({color:0x2a2e33}));
   const add=function(g,m,x,y,z){ const o=new THREE.Mesh(g,m); o.position.set(x,y,z); o.userData.own=true; G.add(o); return o; };
   Mm.forEach(function(m,i){ const s=sl[i], x=s.x, z=s.z, lead=i===0, me=fsMe(m), R=lead?12.5:10.5, H=lead?2.6:1.8;
-    const col=me?0xe30a17:lead?(sc!=='#e30a17'?parseInt(sc.slice(1),16):0xffc94a):(i<3?0xd8e4f2:0x7fb2ff);
+    const fc=fsHexI(fsRenk()), col=me?(fc===0xe30a17?0xff4a55:0xe30a17):lead?(sc!=='#e30a17'?parseInt(sc.slice(1),16):0xffc94a):(i<3?0xd8e4f2:fc);
     add(new THREE.CylinderGeometry(R+1.2,R+2,H*0.55,40),plinthM,x,H*0.27,z);
     add(new THREE.CylinderGeometry(R,R+0.4,H*0.5,40),topM,x,H*0.8,z);
     const r1=add(new THREE.TorusGeometry(R+0.15,0.22,6,56),ringM(col,2.2),x,H*1.05,z); r1.rotation.x=Math.PI/2;
@@ -231,7 +262,7 @@ function fsLife(dt){ const E=FS.env; FS.t+=dt;
   FS.turn.forEach(function(tt,i){ tt.rotation.y+=dt*(0.06+(i%3)*0.012); });
   FS.glow.forEach(function(g,i){ const s=4.2+Math.sin(FS.t*6+i)*0.8; g.scale.set(s,s,1); });
   E.bcn.visible=(FS.t%1.2)<0.5; (FS.halos||[]).forEach(function(h,i){ h.material.emissiveIntensity=2.1+Math.sin(FS.t*2+i)*0.35; });
-  FS.flags.forEach(function(f){ if(f.big&&!E.bigFlag.visible) return; const a=f.g.attributes.position; for(let i=0;i<a.count;i++){ const u=a.getX(i)+f.w/2; a.setZ(i,Math.sin(u*(f.big?0.18:0.55)-FS.t*3+f.ph)*u*(f.big?0.05:0.09)); } a.needsUpdate=true; });
+  FS.flags.forEach(function(f){ if(f.big&&!E.bigFlag.visible) return; const a=f.g.attributes.position; if(f.ban){ for(let i=0;i<a.count;i++){ const v=13.5-a.getY(i); a.setZ(i,Math.sin(v*0.3-FS.t*1.6+f.ph)*v*0.035); } a.needsUpdate=true; return; } for(let i=0;i<a.count;i++){ const u=a.getX(i)+f.w/2; a.setZ(i,Math.sin(u*(f.big?0.18:0.55)-FS.t*3+f.ph)*u*(f.big?0.05:0.09)); } a.needsUpdate=true; });
   if(E.dust.visible) E.dust.rotation.y+=dt*0.01;
   /* the flyby: every ~25 s (or on a celebration) across the sky above the hangar */
   FS.jetT-=dt; if(FS.jetT<=0&&!FS.jetOn){ FS.jetOn=0.001; FS.jets.visible=true; }
@@ -280,7 +311,7 @@ function fsMine(){ return !!(FL.me&&FL.fleet&&FL.me.filo_id===FL.fleet.id); }
 function fsRol(){ return fsMine()?FL.me.rol:null; }
 function fsUI(){ let el=$('fsUI'); if(el) return el; el=document.createElement('div'); el.id='fsUI'; el.className='hidden'; el.setAttribute('role','dialog'); el.setAttribute('aria-label','Filo');
   el.innerHTML='<div class="fsdrag" id="fsDrag"></div><div class="fstop"><button type="button" class="fsb" id="fsX" aria-label="Geri">‹</button><h2>FİLO</h2><button type="button" class="fsb fsph" id="fsPh" aria-label="Fotoğraf modu" title="Fotoğraf modu">📷</button></div><div class="fshd" id="fsHd"></div><div class="fsgl" id="fsGl"></div>'+
-    '<div class="fscard hidden" id="fsCard" role="dialog" aria-label="Pilot kartı"></div>'+
+    '<div class="fscard hidden" id="fsCard" role="dialog" aria-label="Pilot kartı"></div><div class="fscard fspan hidden" id="fsPan" role="dialog"></div>'+
     '<div class="fsphbar hidden" id="fsPhBar"><button type="button" data-ph="x">✕ Çık</button><button type="button" data-ph="logo" class="on" aria-pressed="true">Logo</button><button type="button" data-ph="shot" class="shot" aria-label="Fotoğraf çek"></button><span>Sürükle: döndür · iki parmak: yakınlaş</span></div>'+
     '<div class="fsprev hidden" id="fsPrev"></div><div class="fsflash" id="fsFlash"></div>'+
     '<div class="fsst" id="fsSt" role="listbox" aria-label="Pilotlar"></div>';
@@ -291,6 +322,7 @@ function fsUI(){ let el=$('fsUI'); if(el) return el; el=document.createElement('
     if(k==='x') fsPhoto(false); else if(k==='logo'){ FS.phLogo=!FS.phLogo; b.classList.toggle('on',FS.phLogo); b.setAttribute('aria-pressed',String(FS.phLogo)); } else if(k==='shot') fsShot(); });
   el.querySelector('#fsPrev').addEventListener('click',function(e){ const b=e.target.closest('button[data-pv]'); if(!b) return; const k=b.dataset.pv;
     if(k==='x'){ el.querySelector('#fsPrev').classList.add('hidden'); return; } if(k==='share') fsShare(); else if(k==='save') fsSave(); });
+  el.querySelector('#fsPan').addEventListener('click',function(e){ const b=e.target.closest('button'); if(!b) return; if(b.dataset.pc==='x'){ fsPanel(null); return; } if(b.dataset.rk){ fsSetRenk(b.dataset.rk); fsPanel('renk'); } });
   el.querySelector('#fsCard').addEventListener('click',function(e){ const b=e.target.closest('button[data-pc]'); if(!b) return; const k=b.dataset.pc;
     if(k==='x') fsFocus(null); else if(k==='fly') fsFlyTogether(); });
   el.querySelector('#fsSt').addEventListener('click',function(e){ const b=e.target.closest('button'); if(!b) return;
@@ -298,6 +330,8 @@ function fsUI(){ let el=$('fsUI'); if(el) return el; el=document.createElement('
     if(b.dataset.diz){ fsSetDiz(b.dataset.diz); return; }
     if(b.dataset.fs==='islem'){ fsModal(true); return; }
     if(b.dataset.fs==='davet'){ fsInvite(); return; }
+    if(b.dataset.fs==='kupa'){ fsPanel('kupa'); return; }
+    if(b.dataset.fs==='renk'){ fsPanel('renk'); return; }
     if(b.dataset.fs==='katil'&&b.dataset.id){ flClick({target:{closest:function(){ return {dataset:{fl:'katil',id:b.dataset.id}}; }}}); return; } });
   const d=el.querySelector('#fsDrag'); fsInput(d);
   FS.ui=el; return el; }
@@ -333,7 +367,12 @@ function fsCardHtml(i){ const p=FS.pos[i]; if(!p) return ''; const m=p.m, me=fsM
   return '<button type="button" class="fscx" data-pc="x" aria-label="Kapat">✕</button><div class="fsch"><span class="fsce">'+(typeof flEmb==='function'?flEmb(m.emblem):'')+'</span><div><small>'+fsEsc(rk)+(rol&&m.rol!=='pilot'?' · '+fsEsc(rol):'')+'</small><b>'+fsEsc(m.callsign||'Pilot')+(me?' <i>sen</i>':'')+'</b></div></div>'+
     '<dl>'+rows.map(function(r){ return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'; }).join('')+'</dl>'+
     (me?'':'<button type="button" class="btn primary fscfly" data-pc="fly">✈ Birlikte uç</button>'); }
-function fsCard(i){ const C=FS.ui&&FS.ui.querySelector('#fsCard'); if(!C) return; if(i==null||FS.photo){ C.classList.add('hidden'); FS.cardI=null; return; } FS.cardI=i; C.innerHTML=fsCardHtml(i); C.classList.remove('hidden'); }
+function fsPanel(k){ const P=FS.ui&&FS.ui.querySelector('#fsPan'); if(!P) return; if(!k||FS.pan===k&&!P.classList.contains('hidden')&&k!=='renk'){ P.classList.add('hidden'); FS.pan=null; return; } FS.pan=k; fsCard(null);
+  let h='<button type="button" class="fscx" data-pc="x" aria-label="Kapat">✕</button>';
+  if(k==='renk'){ const cur=fsRenk(); h+='<div class="fsch"><div><small>Komutan · Yardımcı</small><b>Filo rengi</b></div></div><div class="fsrenk">'+FS_RENK.map(function(q){ return '<button type="button" data-rk="'+q[0]+'" class="'+(q[0]===cur?'on':'')+'" aria-pressed="'+(q[0]===cur)+'"><i style="background:'+q[0]+'"></i>'+q[1]+'</button>'; }).join('')+'</div><p class="fsnot">Tabela, flamalar, haleler ve halkalar bu renkte olur. Bütün filo aynı rengi görür.</p>'; }
+  else { const K=fsKupalar(); h+='<div class="fsch"><div><small>Hangar vitrini</small><b>Filo kupaları</b></div></div>'+(K.length?'<dl class="fskl">'+K.slice(0,12).map(function(x){ const T=FS_KUPA[x.t]; return '<dt>'+T[2]+' '+T[0]+'</dt><dd>'+new Date(x.hafta).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' haftası · '+(typeof lbTp==='function'?lbTp(x.tp):x.tp+' TP')+'</dd>'; }).join('')+'</dl>':'<p class="fsnot">Henüz kupa yok. Bir haftada filo olarak 10 bin TP toplayınca bronz, 25 bin gümüş, 50 bin altın kupa hangara girer.</p>')+(K.length>12?'<p class="fsnot">+'+(K.length-12)+' kupa daha</p>':''); }
+  P.innerHTML=h; P.classList.remove('hidden'); }
+function fsCard(i){ if(i!=null){ const P=FS.ui&&FS.ui.querySelector('#fsPan'); if(P) P.classList.add('hidden'); FS.pan=null; } const C=FS.ui&&FS.ui.querySelector('#fsCard'); if(!C) return; if(i==null||FS.photo){ C.classList.add('hidden'); FS.cardI=null; return; } FS.cardI=i; C.innerHTML=fsCardHtml(i); C.classList.remove('hidden'); }
 /* "Birlikte uç": the multiplayer screen opens; the room code is shared with the pilot */
 function fsFlyTogether(){ const p=FS.pos[FS.cardI], cs=p&&p.m.callsign||'pilot'; fsHide(); const fu=$('flUI'); if(fu) fu.classList.add('hidden');
   if(typeof openNet==='function'){ openNet(); toast('Oda kur, oda kodunu '+cs+' ile paylaş (filo duyurusu ya da sohbet)','#9fd0ff'); } }
@@ -353,13 +392,16 @@ function fsSave(){ if(!FS.shot) return; const a=document.createElement('a'); a.h
 function fsShare(){ if(!FS.shot) return; try{ fetch(FS.shot).then(function(r){ return r.blob(); }).then(function(b){ const f=new File([b],fsShotName(),{type:'image/jpeg'});
     if(navigator.canShare&&navigator.canShare({files:[f]})) return navigator.share({files:[f],text:'Filomuzun apronu · Ay Yıldız: Hedef Kızıl Elma'}); fsSave(); }).catch(function(){ fsSave(); }); }catch(e){ fsSave(); } }
 function fsRender(){ const el=FS.ui; if(!el) return; const F=FL.fleet||{}, M=FL.members||[], tot=fsTot(), mine=fsMine(), rol=fsRol(), pct=function(v){ return Math.min(100,v/FL_HEDEF[FL_HEDEF.length-1][0]*100); };
-  el.querySelector('#fsHd').innerHTML='<div class="fsem">'+(typeof flEmb==='function'?flEmb(F.amblem):'☾')+'</div><div><b>'+(F.etiket?'<i>'+fsEsc(F.etiket)+'</i>':'')+fsEsc(F.ad||'Filo')+'</b><small>'+M.length+' / '+(FL_MAX||30)+' pilot · '+(F.acik?'herkese açık':'başvuruyla')+(mine?' · rolün: '+(FL_ROL[rol]||''):'')+'</small>'+(F.duyuru?'<small class="fsdu">📣 '+fsEsc(F.duyuru)+'</small>':F.aciklama?'<small>'+fsEsc(F.aciklama)+'</small>':'')+'</div>';
+  const nk=fsKupalar().length;
+  el.querySelector('#fsHd').innerHTML='<div class="fsem" style="background:linear-gradient(160deg,'+fsRenk()+','+fsShade(fsRenk(),0.45)+')">'+(typeof flEmb==='function'?flEmb(F.amblem):'☾')+'</div><div><b>'+(F.etiket?'<i>'+fsEsc(F.etiket)+'</i>':'')+fsEsc(F.ad||'Filo')+'</b><small>'+M.length+' / '+(FL_MAX||30)+' pilot · '+(F.acik?'herkese açık':'başvuruyla')+(mine?' · rolün: '+(FL_ROL[rol]||''):'')+(nk?' · 🏆 '+nk+' kupa':'')+'</small>'+(F.duyuru?'<small class="fsdu">📣 '+fsEsc(F.duyuru)+'</small>':F.aciklama?'<small>'+fsEsc(F.aciklama)+'</small>':'')+'</div>';
   let rk=''; if(FS.rk&&FS.rk.length){ const me=FS.rk.find(function(r){ return r.id===F.id; }); rk='<div class="fsrk">'+FS.rk.slice(0,2).map(function(r){ return '<span'+(r.id===F.id?' class="me"':'')+'>'+r.sira+'. '+fsEsc(r.etiket||r.ad)+' '+Math.round((+r.tp||0)/1000)+'B</span>'; }).join('')+(me&&me.sira>2?'<span class="me">'+me.sira+'. '+(mine?'Siz':fsEsc(me.etiket))+' '+Math.round((+me.tp||0)/1000)+'B</span>':'')+'</div>'; }
   el.querySelector('#fsGl').innerHTML='<p>BU HAFTA'+(typeof lbLeft==='function'?' · '+fsEsc(lbLeft())+' kaldı':'')+' <b>'+(typeof lbTp==='function'?lbTp(tot):tot+' TP')+'</b></p><div class="fsbar"><i style="width:'+pct(tot)+'%"></i>'+FL_HEDEF.map(function(h){ return '<span class="'+(tot>=h[0]?'on':'')+'" style="left:'+pct(h[0])+'%"><em>'+(h[0]/1000)+'B · +'+h[1]+'</em></span>'; }).join('')+'</div>'+rk;
   fsStrip(); }
 function fsStrip(){ const el=FS.ui&&FS.ui.querySelector('#fsSt'); if(!el) return; const mine=fsMine(), rol=fsRol(), F=FL.fleet||{};
   let h=FS.pos.map(function(p,i){ const m=p.m; return '<button type="button" role="option" data-i="'+i+'" class="'+(fsMe(m)?'me ':'')+(FS.focusI===i?'on':'')+'" aria-selected="'+(FS.focusI===i)+'"><i>'+(i+1)+'</i>'+fsEsc(m.callsign||'Pilot')+(fsOnline(m)?'<u title="çevrimiçi"></u>':'')+' <small>'+((+m.tp||0)/1000).toLocaleString('tr-TR',{maximumFractionDigits:1})+'B</small></button>'; }).join('');
   if(rol==='komutan') h+='<span class="fsdz">'+FS_DIZ.map(function(d){ return '<button type="button" data-diz="'+d[0]+'" class="'+(fsDiz()===d[0]?'on':'')+'">'+d[1]+'</button>'; }).join('')+'</span>';
+  h+='<button type="button" data-fs="kupa">🏆 Kupalar</button>';
+  if(fsCanColor()) h+='<button type="button" data-fs="renk" class="fsrk2"><i style="background:'+fsRenk()+'"></i>Renk</button>';
   if(mine) h+='<button type="button" class="fsinv" data-fs="davet">+ Pilot davet et</button>';
   else if(!FL.me&&(FL.members||[]).length<(FL_MAX||30)&&typeof flOn==='function'&&flOn()) h+='<button type="button" class="fsinv" data-fs="katil" data-id="'+fsEsc(F.id)+'">'+(F.acik?'Katıl':'Başvur')+'</button>';
   h+='<button type="button" class="fsop" data-fs="islem">⚙ Filo işlemleri</button>';
@@ -375,9 +417,10 @@ function fsModal(on){ const el=$('flUI'); FS.modal=!!on; if(!el) return; if(on){
 function fsShow(){ if(fsOff()||!FL.fleet) return false; try{ if(!FS.built) fsBuildEnv(); }catch(e){ console.warn('[AyYildiz] filo sahnesi kurulamadı',e&&e.message); SETTINGS.fsOff=true; return false; }
   const first=!FS.on, fid=FL.fleet.id; FS.on=true; fsUI(); document.body.classList.add('fson'); FS.ui.classList.remove('hidden');
   if(first){ fsApplyTod(); } fsSign(FL.fleet);
-  const sig=fid+':'+fsDiz()+':'+(FL.members||[]).map(function(m){ return m.user_id+'/'+m.tp+'/'+(m.ac||'')+(m.boya||''); }).join(',');
+  const sig=fid+':'+fsDiz()+':'+fsRenk()+':'+(FL.members||[]).map(function(m){ return m.user_id+'/'+m.tp+'/'+(m.ac||'')+(m.boya||''); }).join(',');
   if(sig!==FS.sig){ FS.sig=sig; fsBuildPilots(); }
   fsRender(); if(first){ FS.focusI=null; const full=FS.seenF!==fid; FS.seenF=fid; if(typeof DEV!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ FS.intro=null; FS.view=Object.assign({},FS.home); } else fsIntro(full); fsAudStart(); FS.jetT=full?6:12; fsCelebrate(fsTot());
+    fsHistNote(); FS.hist=null; if(typeof flRpc==='function'&&typeof flOn==='function'&&flOn()) flRpc('filo_gecmis',{f:fid}).then(function(L){ FS.hist=L||[]; if(FS.on){ fsTrophies(); fsRender(); } }).catch(function(){});
     if(typeof flRpc==='function'&&typeof flOn==='function'&&flOn()) flRpc('filo_liste',{q:null,lim:30,h:null}).then(function(L){ FS.rk=L||[]; if(FS.on) fsRender(); }).catch(function(){}); fsBeat(); }
   return true; }
 function fsHide(){ if(!FS.on) return; if(FS.photo) fsPhoto(false); fsCard(null); FS.on=false; FS.intro=null; document.body.classList.remove('fson'); if(FS.ui) FS.ui.classList.add('hidden'); fsAudStop(); fsModal(false); }

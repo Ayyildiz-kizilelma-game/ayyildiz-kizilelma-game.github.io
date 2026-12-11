@@ -18,7 +18,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 - **Sıralama (V2.68):** Kariyer → Sıralama: haftalık ve toplam TP, yarış rekorları, birlik yarışı (bulutta, Pazartesi başlayan haftalar).
 - **Sezonlar (V2.69):** Kariyer → Harekât Kartı; ilk sezon "Çanakkale Geçilmez" 18 Mart 2027'de, o güne kadar Hazırlık Dönemi. Günlük ödül ve Harekât'ta kaldığın yerden devam.
 - **Filolar (V2.70):** Kariyer → Filo; en çok 30 pilot, haftalık filo hedefi, sıralamada etiket.
-- **Gece Görev Paketi (V2.71):** beş gece görevi, ilk görev ücretsiz; satın alma V3.40'ta.
+- **Gece Görev Paketi (V2.71):** beş gece görevi, ilk görev ücretsiz; satın alma V3.44'te.
 - **Gerçekçi uçuş (V2.72):** Ayarlar → Uçuş → Uçuş modeli: Arcade / Gerçekçi.
 - **Tıklanabilir kokpit (V2.73):** KAAN, Hürjet, Hürkuş kokpitinde iniş takımı, MASTER ARM, fırlatma kolu, flare, silah seçimi, gece görüş; harita ölçeği.
 - **Kokpitler 2.0 (V2.74):** her insanlı uçak ve helikopterin kendi kokpiti; İHA'larda sensör ve yer kontrol istasyonu görünümü.
@@ -125,8 +125,11 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V3.30 | Filo apronu: gösteri kolu geçerken kamera ona odaklanır, havai fişek ve konfeti; Hürjetler burnu önde; geçişte jet sesi; ışık direkleri yerine platformların üstünde hale | ✅ |
 | V3.31 | Telefonda helikopter kanca, asker ve silah düğmeleri; uçakta yerde büyük FREN; kara aracı ve gemi kamerası geri kaçmıyor, yukarı-aşağı döner | ✅ |
 | V3.32 | Filo apronu: pilot kartı (uçağa ya da şeritteki pilota dokun), Birlikte uç, fotoğraf modu (logo, paylaş, kaydet); helikoptere özel dokunmatik ipuçları | ✅ |
-| V3.33–V3.39 | Filo apronu ve Üs Geliştirme: filo rengi, kupalar, ortak uçuş anı, hava durumu, kalkış gösterisi, üs geliştirme (bağış + TP), üs düzenleme, aksesuar mağazası, insanlar — ayrıntı docs/YOL-HARITASI-FILO-US.md | |
-| V3.40 | Gelir yolu 3 — Google Play satın alımları (Play Billing; Akçe paketleri dahil) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
+| V3.33 | Filo rengi ve filo kupaları (isteğe bağlı sunucu eki: supabase/filo-renk-kupa.sql) | ✅ |
+| V3.34 | Amblem ve logo sistemi (yönetici paneli) | |
+| V3.35–V3.37 | Harekât motoru H0–H3 (docs/HAREKAT-MOTORU.md) | |
+| V3.38–V3.43 | Filo apronu ve Üs Geliştirme: kupalar, ortak uçuş anı, hava durumu, kalkış gösterisi, üs geliştirme (bağış + TP), üs düzenleme, aksesuar mağazası, insanlar — ayrıntı docs/YOL-HARITASI-FILO-US.md | |
+| V3.44 | Gelir yolu 3 — Google Play satın alımları (Play Billing; Akçe paketleri dahil) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**
 - Her model, Defence Turk sayfasındaki fotoğraflara bakılarak ve gerçek ölçülerle yeniden yapılır. Fotoğraflar oyuna konmaz, yalnız görsel kaynak olarak kullanılır; sayısal veriler atıfla kullanılır.

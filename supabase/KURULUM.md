@@ -90,3 +90,6 @@ Kurallar sunucuda: filo kurmak için Teğmen rütbesi, ad 3–24 / etiket 2–4 
 Filo artık 3B bir apron olarak açılır. Her pilotun kendi uçağı ve boyasıyla görünmesi, çevrimiçi motor ışığı ve komutanın diziliş seçiminin herkese görünmesi için:
 1. Supabase → **SQL Editor** → **New query** → `supabase/filo-sahne.sql` dosyasının tamamını yapıştır → **Run**.
 2. Yalnız yeni alan ve işlev ekler; var olan veriye dokunmaz. Çalıştırılmazsa apron yine açılır: uçaklar rütbeye göre seçilir, çevrimiçi ışığı yanmaz, diziliş yalnız komutanın cihazında kalır.
+
+### Filo rengi ve kupalar (V3.33, isteğe bağlı)
+Supabase → **SQL Editor** → **New query** → `supabase/filo-renk-kupa.sql` → **Run**. Filo rengi bütün filoya görünür, kupalar geçmiş haftaların toplamından hesaplanır. Çalıştırılmazsa renk yalnız seçenin cihazında kalır, kupalar o cihazda görülen haftalardan sayılır.

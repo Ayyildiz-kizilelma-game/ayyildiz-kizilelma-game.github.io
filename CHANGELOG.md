@@ -1,6 +1,15 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.33 — 2026-12-11 · Filo rengi ve kupalar
+- **Filo rengi:** Komutan ve yardımcı alttaki şeritteki "Renk" düğmesiyle sekiz renkten birini seçiyor: al, lacivert, yeşil, altın, mor, turuncu, turkuaz, gümüş. Hangar tabelası, armanın zemini, hangar önündeki iki flama, platformların üstündeki haleler ve halkalar o renge dönüyor.
+- **Filo kupaları:** Filonun geçmişte 10 bin TP topladığı her hafta bronz, 25 bin topladığı gümüş, 50 bin topladığı altın kupa oluyor. Kupalar hangarın önündeki ışıklı vitrinde duruyor (en yeni 12 kupa). Başlıkta kupa sayısı görünüyor, şeritteki "🏆 Kupalar" listesinde her kupanın haftası ve TP'si var.
+- **İsteğe bağlı sunucu eki** (supabase/filo-renk-kupa.sql): renk bütün filoya görünür, kupalar sunucudaki haftalık kayıtlardan sayılır. Ek olmadan renk yalnız seçenin cihazında kalıyor, kupalar o cihazda görülen haftalardan sayılıyor.
+- **Sıra değişti:** V3.34 amblem ve logo sistemi (yönetici paneli), V3.35–V3.37 Harekât motoru. Google Play satın alımları V3.44'e kaydı.
+
+## V3.33 — 2026-12-11
+- Filo rengi ve kupalar
+
 ## V3.32 — 2026-12-11 · Pilot kartı ve fotoğraf modu
 - **Pilot kartı:** Filo apronunda bir uçağa ya da alttaki şeritte bir pilota dokununca kamera ona yaklaşıyor ve pilot kartı açılıyor. Kartta rütbe ve rol, bu haftaki TP ve filoya katkı yüzdesi, filo sırası, apronda gösterdiği uçak ve boyası, filoya katılma tarihi, çevrimiçi durumu var. Kendi kartında madalya sayın ve uçuş saatin de görünüyor.
 - **Birlikte uç:** Başka bir pilotun kartındaki "✈ Birlikte uç" düğmesi çok oyunculu ekranını açıyor. Oda kurup kodu o pilotla paylaşabiliyorsun.

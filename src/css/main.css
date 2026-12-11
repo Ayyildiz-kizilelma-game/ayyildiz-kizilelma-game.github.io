@@ -1825,3 +1825,11 @@ body.fson #gl.cfade, body.mzon #gl.cfade{ filter:none!important; }
 @keyframes fsflash{ 0%{ opacity:.85; } 100%{ opacity:0; } }
 @media (prefers-reduced-motion: reduce){ #fsUI .fsflash.on{ animation:none; } }
 @media (max-width:640px){ #fsUI .fsphbar span{ display:none; } #fsUI .fscard{ width:min(300px,70vw); } }
+
+/* V3.33: Filo — colour picker and trophies */
+#fsUI .fsst .fsrk2 i{ width:14px; height:14px; border-radius:4px; border:1px solid rgba(255,255,255,.5); }
+#fsUI .fsrenk{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin:4px 0 8px; }
+#fsUI .fsrenk button{ display:flex; flex-direction:column; align-items:center; gap:4px; padding:7px 4px; border-radius:9px; border:1px solid rgba(255,255,255,.14); background:#121b28; color:#dfe8f1; font:700 10.5px Inter,sans-serif; cursor:pointer; }
+#fsUI .fsrenk button i{ width:26px; height:26px; border-radius:7px; } #fsUI .fsrenk button.on{ border-color:#ffd27a; box-shadow:0 0 0 1px #ffd27a inset; }
+#fsUI .fsnot{ margin:4px 0 0; font-size:11.5px; color:#9fb0c2; } #fsUI .fskl{ max-height:42vh; overflow:auto; }
+#fsUI.photo .fspan{ display:none!important; }
