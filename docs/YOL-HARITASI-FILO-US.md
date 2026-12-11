@@ -20,7 +20,7 @@ Filo apronu V3.28'de geldi. V3.29 ve V3.30 sürümleri ışığı, dumanı, kame
 
 | Sürüm | Konu | İçerik |
 |---|---|---|
-| V3.35 | Amblem ve logo sistemi | Yönetici panelinde **Amblemler** sekmesi açılır. Resim (PNG/SVG) yüklenir, ad, tür ve fiyat verilir. Türler: pilot amblemi, filo arması, boyama atölyesi çıkartması, hangar ya da tabela logosu. Fiyat ücretsiz ya da Akçe olur. Yayınlanan amblem, oyun güncellenmeden bütün oyunculara gelir; profil, filo, boyama atölyesi ve apronda seçilebilir. |
+| V3.35 ✅ | Amblem ve logo sistemi | Yönetici panelinde **Amblemler** sekmesi açılır. Resim (PNG/SVG) yüklenir, ad, tür ve fiyat verilir. Türler: pilot amblemi, filo arması, boyama atölyesi çıkartması, hangar ya da tabela logosu. Fiyat ücretsiz ya da Akçe olur. Yayınlanan amblem, oyun güncellenmeden bütün oyunculara gelir; profil, filo, boyama atölyesi ve apronda seçilebilir. |
 | V3.36 | Harekât motoru H0 + H1 | Ortak harekât şeması ve doğrulayıcı; ekran, kilit, yıldız, kayıt, ödül ve başlatma tek modülde toplanır. |
 | V3.37 | Harekât motoru H2 | Kızıl Elma ve Gece harekâtları motora taşınır; kayıtlı yıldızlar ve madalyalar aktarılır, kaybolmaz. Telefonda başlamayan görevler bu taşımayla bir kez daha denetlenir. |
 | V3.38 | Harekât motoru H3 | Kariyer → Harekâtlar ekranı: her harekât bir kart (ilerleme, yıldız, "Devam: Bölüm 4"); Eğitim ve Ehliyet de bu düzene bağlanır. |
@@ -55,7 +55,7 @@ Her sürümde telefonda ölçülür: hedef 30–60 FPS. Düşük grafik ayarınd
 
 ## Pilotların uçakları
 
-Her pilotun uçağı kendi seçtiği boyayla görünür (supabase/filo-sahne.sql ile). Pilotun uçağına koyduğu amblem ve çıkartmaların da apronda görünmesi için bu bilgilerin de sunucuya yazılması gerekir. Bu iş V3.35'teki amblem sistemiyle birlikte yapılacak.
+Her pilotun uçağı kendi seçtiği boyayla görünür (supabase/filo-sahne.sql ile). V3.35'ten beri pilotun uçağına koyduğu simgeler, çıkartmalar ve numara da sunucuya yazılır (filo_vitrin, supabase/amblem.sql) ve apronda herkes görür.
 
 ## Kararlar (11 Aralık 2026)
 

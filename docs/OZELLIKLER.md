@@ -4,7 +4,7 @@
 
 **Durum:** ✅ iyi · 🔧 iyileştirilmeli · 🔀 birleştirilmeli · 🗑 kaldırılmalı · 🧪 denenmeli (gerçek cihazda doğrulanmalı)
 
-**Özet:** 89 özellik · ✅ iyi 80 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 4 · testi olmayan: 0
+**Özet:** 90 özellik · ✅ iyi 80 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 5 · testi olmayan: 0
 
 ## Karar listesi
 
@@ -18,7 +18,8 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 6. **Google Play paketi** (🔧 iyileştirilmeli) — Kalan: Play Console hesabı ve kapalı test (12 kişi, 14 gün). Google ile girişin gerçek telefonda denenmesi.
 7. **Reklamlar ve tanıtım** (🔧 iyileştirilmeli) — Şimdilik tanıtım kartları (gelir yok). Gerçek reklam için AdMob hesabı ve kimlikleri gerekiyor; Unity sürümünde Unity Ads de seçenek.
 8. **Mağaza** (🔧 iyileştirilmeli) — V2.83: kaplama paketleri, tek boyalar, Gece Görev Paketi, Harekât Kartı ve uçağı erken açma Akçe ile alınabiliyor. Gerçek ödeme yok: satın alma V3.46 (Google Play) ile gelecek. Yönetici kendine deneme için ürün tanımlayabilir.
-9. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
+9. **Amblemler** (🧪 denenmeli) — Gerçek sunucuda yükleme denenmeli (supabase/amblem.sql gerekir).
+10. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
 
 ## Uçuş
 
@@ -177,4 +178,5 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | **Yönetim paneli** | Duyuru yayını, görev yayını, kütüphanelere giriş (yalnız yönetici). | Ana menü → kalkan düğmesi | — | V1.68 | account | ✅ iyi |
 | **Model kütüphanesi** | Bütün modelleri 3B inceleme, test, boya, kendi modelini yükleme (.glb .gltf .fbx .obj .stl .dae), ölçü denetimi. | Yönetim paneli → Kütüphaneler | — | V1.37 | library, modelreg | ✅ iyi |
 | **Ses kütüphanesi** | Her sesi dinleme, kendi ses dosyasıyla değiştirme, kanal karışımı. | Yönetim paneli → Kütüphaneler | — | V1.60 | sound | ✅ iyi |
+| **Amblemler** | PNG ya da SVG yükle (512 piksel PNG olarak saklanır), ad, tür ve fiyat ver. Türler: pilot amblemi (Profil), filo arması (filo kurma), çıkartma (Boyama atölyesi), tabela logosu (Filo apronu, Görünüm, Logo). Akçeli olanlar bir kez alınır. Apronda her pilotun uçağı kendi simgeleri ve numarasıyla görünür. | Yönetim paneli → Amblemler | — | V3.35 | v335 | 🧪 denenmeli |
 | **Sistem envanteri** | Gerçek Türk sistemlerinin verileri (Defence Turk kaynaklı, atıflı). | Hangar → Gerçek veriler | — | V1.86 | envanter | ✅ iyi |

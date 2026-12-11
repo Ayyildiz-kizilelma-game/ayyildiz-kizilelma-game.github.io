@@ -188,6 +188,7 @@ modeller/tasarim-atolyesi.js
 modeller/serbest-simge.js
 ekran/hangar-c.js
 ag/cok-oyunculu-tasarim.js
+ag/amblemler.js
 performans/gorus-gecisi.js
 performans/modul-maliyeti.js
 cekirdek/ana-dongu.js

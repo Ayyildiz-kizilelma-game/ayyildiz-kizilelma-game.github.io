@@ -96,3 +96,8 @@ Supabase → **SQL Editor** → **New query** → `supabase/filo-renk-kupa.sql` 
 
 ### Üs görünümü (V3.34, isteğe bağlı)
 Supabase → **SQL Editor** → **New query** → `supabase/filo-gorunum.sql` → **Run**. Hangar, ışık ve platform rengi bütün filoya görünür; çalıştırılmazsa yalnız seçenin cihazında kalır.
+
+### V3.35: Amblem ve logo sistemi
+Supabase → **SQL Editor** → **New query** → `supabase/amblem.sql` → **Run**. Yönetici panelindeki **Amblemler** sekmesi bundan sonra çalışır (PNG/SVG yükle, ad, tür, fiyat). Ayrıca apronda her pilotun uçağı kendi simgeleri ve numarasıyla görünür, hangar tabelasına logo konabilir.
+
+**Hepsini birden:** V3.28–V3.35 eklerinin dördünü (filo-sahne, filo-renk-kupa, filo-gorunum, amblem) tek seferde çalıştırmak için `supabase/hepsi-v335.sql` dosyasının tamamını yapıştırıp **Run** de.

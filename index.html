@@ -3,7 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="V3.34">
+<meta name="game-version" content="V3.35">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ay Yıldız: Hedef Kızıl Elma</title>
 <meta name="theme-color" content="#a10d1c">
@@ -1857,8 +1857,23 @@ body.fson #gl.cfade, body.mzon #gl.cfade{ filter:none!important; }
 #fsUI .fstab button{ flex:1; height:30px; border-radius:8px; border:0; background:none; color:#b9c8d6; font:700 11px Inter,sans-serif; cursor:pointer; white-space:nowrap; }
 #fsUI .fstab button.on{ background:#ffd27a; color:#1a1305; }
 #fsUI .fspan{ width:min(340px,46vw); }
+/* V3.35 amblem ve logo */
+img.embi{ width:1.15em; height:1.15em; object-fit:contain; vertical-align:-0.2em; display:inline-block; }
+#accEm button.embb{ position:relative; } #accEm button.embb .embi{ width:26px; height:26px; } #accEm button.lock{ opacity:.7; }
+#accEm button .embp{ position:absolute; left:50%; bottom:-6px; transform:translateX(-50%); font-size:9px; line-height:1; padding:2px 4px; border-radius:6px; background:#1a1205; color:#ffd27a; white-space:nowrap; display:flex; gap:2px; align-items:center; }
+.embp .akic{ width:10px; height:10px; }
+.embf{ display:flex; gap:12px; align-items:stretch; flex-wrap:wrap; }
+.embdrop{ position:relative; width:120px; height:120px; flex:none; border:1px dashed var(--edge); border-radius:var(--r2); display:flex; align-items:center; justify-content:center; cursor:pointer;
+  background:repeating-conic-gradient(rgba(255,255,255,.05) 0 25%,transparent 0 50%) 0 0/16px 16px; overflow:hidden; }
+.embdrop input{ position:absolute; inset:0; opacity:0; cursor:pointer; } .embdrop img{ max-width:100%; max-height:100%; object-fit:contain; } .embdrop img:not([src]){ display:none; }
+.embdrop img[src]+span{ position:absolute; bottom:4px; font-size:10px; color:var(--dim); background:rgba(0,0,0,.55); padding:1px 5px; border-radius:4px; } .embdrop span{ font-size:12px; color:var(--dim); }
+.embfx{ flex:1; min-width:200px; display:flex; flex-direction:column; gap:8px; } .embfl{ display:flex; gap:8px; align-items:center; font-size:12px; color:var(--dim); } .embfl .inp{ flex:1; }
+.emblist img.embt{ width:44px; height:44px; object-fit:contain; flex:none; background:repeating-conic-gradient(rgba(255,255,255,.05) 0 25%,transparent 0 50%) 0 0/10px 10px; border-radius:6px; }
+.emblist .inp.sm{ padding:3px 6px; font-size:12px; width:auto; display:inline-block; margin-top:4px; } .emblist input.inp.sm{ width:90px; }
+.fsrenk.emblg .emba{ width:22px; height:22px; display:inline-flex; align-items:center; justify-content:center; font-style:normal; font-size:18px; background:none!important; border:0!important; }
+.fsrenk.emblg .emba .embi{ width:22px; height:22px; } .fsrenk.emblg button.lock{ opacity:.75; } .fsrenk.emblg .embp{ margin-left:auto; font-size:10px; color:#ffd27a; display:inline-flex; gap:2px; align-items:center; }
 </style>
-<link rel="preload" href="oyun.js?v=V3.34" as="script">
+<link rel="preload" href="oyun.js?v=V3.35" as="script">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2260,12 +2275,17 @@ body.fson #gl.cfade, body.mzon #gl.cfade{ filter:none!important; }
   <button class="btn back" id="btnAdmBack" type="button">← Geri</button>
   <div class="shdr"><span>■</span> YÖNETİM</div>
   <div class="admwrap">
-    <div class="seg ctabs" id="admTabs" role="tablist"><button type="button" data-t="players">Oyuncular</button><button type="button" data-t="news">Duyurular</button><button type="button" data-t="content">İçerik</button><button type="button" data-t="game">Oyun ayarları</button><button type="button" data-t="log">İşlem kaydı</button></div>
+    <div class="seg ctabs" id="admTabs" role="tablist"><button type="button" data-t="players">Oyuncular</button><button type="button" data-t="news">Duyurular</button><button type="button" data-t="content">İçerik</button><button type="button" data-t="emb">Amblemler</button><button type="button" data-t="game">Oyun ayarları</button><button type="button" data-t="log">İşlem kaydı</button></div>
     <p class="ninfo hidden" id="admNoCloud">Yönetim paneli bulut bağlantısı ve yönetici hesabıyla çalışır (supabase/KURULUM.md). Şu an bulut bağlantısı olmadığı için bu cihaz geliştirici modunda: kütüphaneler açık, rütbe kilitleri kapalı.</p>
     <p class="accmsg" id="admMsg"></p>
     <section class="admsec" data-t="players"><input id="admQ" class="inp" placeholder="Çağrı adına göre ara…" autocomplete="off"><div class="admtbl"><table><thead><tr><th></th><th>Pilot</th><th>TP</th><th>Rütbe</th><th>Rol</th><th></th></tr></thead><tbody id="admPlayers"></tbody></table></div></section>
     <section class="admsec hidden" data-t="news"><textarea id="admNewsTxt" class="inp" rows="3" maxlength="240" placeholder="Tüm oyunculara gösterilecek duyuru (en fazla 240 karakter)"></textarea><button class="btn primary" id="admNewsGo" type="button">Duyuruyu yayınla</button><ul class="admlist" id="admNews"></ul></section>
     <section class="admsec hidden" data-t="content"><p class="ninfo">Model Kütüphanesi'nde yüklediğin modeller, Ses Kütüphanesi'ndeki ses ve müzik dosyaların ve boyaların tüm oyunculara gider. Oyuncular kütüphaneleri görmez; yayınladığın içerik oyunlarına kendiliğinden gelir.</p><p class="ninfo" id="admLocal"></p><button class="btn primary" id="admPublish" type="button">Bu cihazdaki içeriği herkese yayınla</button><ul class="admlist" id="admContent"></ul></section>
+    <section class="admsec hidden" data-t="emb"><p class="ninfo">PNG ya da SVG yükle; kare ve şeffaf arka planlı resimler en iyi görünür. En fazla 512 piksele küçültülür ve tüm oyunculara gider. Fiyat 0 ise bedava, değilse oyuncular Akçe ile alır.</p>
+      <div class="embf"><label class="embdrop"><input type="file" id="admEmbFile" accept="image/png,image/svg+xml,image/webp"><img id="admEmbPrev" alt=""><span id="admEmbHint">Dosya seç</span></label>
+        <div class="embfx"><input id="admEmbAd" class="inp" maxlength="32" placeholder="Adı (ör. Solotürk)" autocomplete="off"><select id="admEmbTur" class="inp" aria-label="Türü"></select><label class="embfl">Fiyat (Akçe)<input id="admEmbFiyat" class="inp" type="number" min="0" max="100000" step="50" value="0"></label><button class="btn primary" id="admEmbGo" type="button">Yayınla</button></div></div>
+      <p class="ninfo"><b>Pilot amblemi</b> profilde, <b>filo arması</b> filo kurarken, <b>çıkartma</b> boyama atölyesinde, <b>tabela logosu</b> filo apronunda (Görünüm → Logo) seçilir.</p>
+      <ul class="admlist emblist" id="admEmbList"></ul></section>
     <section class="admsec hidden" data-t="game"><div class="srow"><div class="sl"><b>Rütbe kilitleri</b><small>Bazı uçaklar rütbeyle açılır (KAAN: Yüzbaşı…)</small></div><label class="tgl"><input type="checkbox" id="admLocks"><i></i></label></div>
       <div class="srow"><div class="sl"><b>Tecrübe puanı çarpanı</b><small>Etkinlik dönemleri için (ör. hafta sonu 2 kat)</small></div><select id="admXp" class="inp"><option value="1">1×</option><option value="1.5">1,5×</option><option value="2">2×</option><option value="3">3×</option></select></div>
       <button class="btn primary" id="admGameSave" type="button">Kaydet</button></section>
@@ -2427,6 +2447,6 @@ body.fson #gl.cfade, body.mzon #gl.cfade{ filter:none!important; }
   <p class="vr" id="prepVr"></p>
 </div>
 <script src="vendor/three-r187/three.min.js"></script>
-<script src="oyun.js?v=V3.34"></script>
+<script src="oyun.js?v=V3.35"></script>
 </body>
 </html>

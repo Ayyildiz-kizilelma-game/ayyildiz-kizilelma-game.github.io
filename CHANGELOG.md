@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.35 — 2026-12-11 · Amblem ve logo sistemi
+- Yönetici paneline **Amblemler** sekmesi geldi: PNG ya da SVG yükle, adını, türünü ve fiyatını (0 = bedava, yoksa Akçe) ver, Yayınla. Resim 512 piksel PNG'ye küçültülüp herkese gider. Yayındaki amblemlerin türü ve fiyatı listeden değiştirilir, istenirse yayından kaldırılır.
+- Dört tür: **pilot amblemi** (Profil → Arma), **filo arması** (filo kurma ve düzenleme), **çıkartma** (Boyama atölyesinde simge olarak uçağa işlenir), **tabela logosu** (Filo apronu → Görünüm → Logo; hangar tabelası ve flamalar).
+- Akçeli amblem kilitli görünür, fiyatı altında yazar; iki dokunuşla alınır ve sonra hep senindir.
+- Filo apronunda her pilotun uçağı artık kendi simgeleri, çıkartmaları ve numarasıyla görünür (önceden yalnız boyası). Plakalarda pilot amblemi resim olarak çıkar.
+- Sunucu eki: `supabase/amblem.sql` (ya da V3.28–V3.35 eklerinin hepsi tek dosyada: `supabase/hepsi-v335.sql`). Çalıştırılmazsa oyun yine çalışır; amblem yayınlanamaz, panel bunu söyler.
+
 ## V3.34 — 2026-12-11 · Üs görünümü
 - **Üs görünümü:** Komutan ve yardımcının şeritteki "Görünüm" düğmesi dört sekmeli bir panel açıyor: Filo rengi, Hangar, Işık, Platform. Her sekmede sekiz seçenek var. Bütün filo aynı görünümü görüyor.
   - **Hangar:** Bütün hangarların dış rengi: gri, beyaz, antrasit, kum, çöl, kamuflaj, lacivert, bordo.

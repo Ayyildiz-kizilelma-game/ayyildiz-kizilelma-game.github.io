@@ -161,7 +161,7 @@ const FS_GOR={
   hangar:[['#4a5058','Gri'],['#c9ccd0','Beyaz'],['#2a2d31','Antrasit'],['#a08b6a','Kum'],['#c2a172','Çöl'],['#4a5a3a','Kamuflaj'],['#2c3e5c','Lacivert'],['#7a2226','Bordo']],
   isik:[['#fff2d6','Sıcak beyaz'],['#e8f2ff','Soğuk beyaz'],['#ffd27a','Altın'],['filo','Filo rengi'],['#ff5a5a','Kırmızı'],['#6ab8ff','Mavi'],['#7dff9a','Yeşil'],['#c08aff','Mor']],
   platform:[['#1d2228','Koyu metal'],['#d8d8d4','Mermer'],['#111316','Karbon'],['#8a6a2a','Altın'],['#6b4a2e','Bronz'],['#1c2a44','Lacivert'],['#5a1a1e','Bordo'],['#3e4a32','Kamuflaj']]};
-const FS_GOR_AD={renk:'Filo rengi',hangar:'Hangar',isik:'Işık',platform:'Platform'};
+const FS_GOR_AD={renk:'Filo rengi',hangar:'Hangar',isik:'Işık',platform:'Platform',logo:'Logo'};
 function fsGor(k){ const F=FL.fleet||{}; let g=F.gorunum&&typeof F.gorunum==='object'?F.gorunum:null; if(!g) try{ g=JSON.parse(stGet('ayy-fs-gor-'+F.id)||'null'); }catch(e){ g=null; } g=g||{};
   const v=g[k], L=FS_GOR[k]; return L.some(function(q){ return q[0]===v; })?v:L[0][0]; }
 function fsIsik(){ const v=fsGor('isik'); return v==='filo'?fsRenk():v; }
@@ -186,11 +186,11 @@ function fsSeasonCol(){ try{ const S=typeof szCur==='function'&&szCur(); if(S&&!
 function fsBayram(){ try{ return typeof szBayram==='function'&&szBayram(); }catch(e){ return false; } }
 function fsSign(F){ const E=FS.env, sc=fsRenk(), nm=(F.ad||'Filo').toLocaleUpperCase('tr-TR');
   E.signM.map=fsCv(2048,164,function(x,w,h){ x.fillStyle='#14181d'; x.fillRect(0,0,w,h); x.fillStyle=sc; x.fillRect(0,h-12,w,12); x.fillRect(0,0,w,5); x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='#fff'; x.shadowColor='rgba(255,255,255,.55)'; x.shadowBlur=14; let fs=104; x.font='700 '+fs+'px "Chakra Petch", Inter, sans-serif'; const t=(F.etiket?'['+F.etiket+']  ':'')+nm; while(fs>40&&x.measureText(t).width>w-80){ fs-=6; x.font='700 '+fs+'px "Chakra Petch", Inter, sans-serif'; } x.fillText(t,w/2,h/2-2); }); E.signM.needsUpdate=true;
-  const em=typeof flEmb==='function'?flEmb(F.amblem):'☾';
-  E.embM.map=fsCv(512,512,function(c){ const g=c.createRadialGradient(256,200,20,256,256,256); g.addColorStop(0,fsShade(sc,1.05)); g.addColorStop(1,fsShade(sc,0.42)); c.fillStyle=g; c.beginPath(); c.arc(256,256,250,0,7); c.fill(); c.lineWidth=18; c.strokeStyle='#ffd27a'; c.stroke(); c.textAlign='center'; c.textBaseline='middle'; c.font='240px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.fillStyle='#fff'; c.fillText(em,256,236); c.fillStyle='#ffd27a'; c.font='800 70px Inter, sans-serif'; c.fillText(F.etiket||'',256,414); }); E.embM.needsUpdate=true;
+  const em=typeof flEmb==='function'?flEmb(F.amblem):'☾', emId=(typeof fsLogo==='function'&&fsLogo())||F.amblem;
+  E.embM.map=fsCv(512,512,function(c){ const g=c.createRadialGradient(256,200,20,256,256,256); g.addColorStop(0,fsShade(sc,1.05)); g.addColorStop(1,fsShade(sc,0.42)); c.fillStyle=g; c.beginPath(); c.arc(256,256,250,0,7); c.fill(); c.lineWidth=18; c.strokeStyle='#ffd27a'; c.stroke(); c.textAlign='center'; c.textBaseline='middle'; c.font='240px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.fillStyle='#fff'; embCanvas(c,emId,256,236,240); c.fillStyle='#ffd27a'; c.font='800 70px Inter, sans-serif'; c.fillText(F.etiket||'',256,414); }); E.embM.needsUpdate=true;
   E.bigFlag.visible=fsBayram(); E.signGlowM.color.set(sc);
   E.banM.map=fsCv(128,384,function(c,w,h){ c.fillStyle=sc; c.beginPath(); c.moveTo(0,0); c.lineTo(w,0); c.lineTo(w,h-40); c.lineTo(w/2,h); c.lineTo(0,h-40); c.closePath(); c.fill(); c.fillStyle='rgba(0,0,0,.18)'; c.fillRect(w-10,0,10,h-40);
-    c.fillStyle='#ffd27a'; c.fillRect(0,8,w,6); c.textAlign='center'; c.textBaseline='middle'; c.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.fillText(em,w/2,110); c.fillStyle='#fff'; c.font='800 30px Inter, sans-serif'; c.fillText(F.etiket||'',w/2,200); }); E.banM.needsUpdate=true;
+    c.fillStyle='#ffd27a'; c.fillRect(0,8,w,6); c.textAlign='center'; c.textBaseline='middle'; c.font='64px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; embCanvas(c,emId,w/2,110,64); c.fillStyle='#fff'; c.font='800 30px Inter, sans-serif'; c.fillText(F.etiket||'',w/2,200); }); E.banM.needsUpdate=true;
   fsTrophies(); }
 function fsTrophies(){ const G=FS.env&&FS.env.cups; if(!G) return; while(G.children.length){ const c=G.children.pop(); fsDispose(c); }
   const K=fsKupalar().slice(0,12); if(!K.length) return; const own=function(o){ o.userData.own=true; return o; };
@@ -229,7 +229,7 @@ function fsBuildPilots(){ const G=FS.G; while(G.children.length){ const c=G.chil
     const gl=add(new THREE.CircleGeometry(R+9,32),own(new THREE.MeshBasicMaterial({map:fsGlowTex(),color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})),x,0.06,z); gl.rotation.x=-Math.PI/2; if(lead) gl.scale.setScalar(1.35);
     const rk=typeof RANKS!=='undefined'&&RANKS[m.rank|0]?RANKS[m.rank|0][0]:'', rol=m.rol&&m.rol!=='pilot'&&typeof FL_ROL!=='undefined'?FL_ROL[m.rol]:'', em=typeof flEmb==='function'?flEmb(m.emblem):'';
     const pq=fsCv(512,80,function(c,w,h){ c.fillStyle='#0d1116'; c.fillRect(0,0,w,h); c.fillStyle='#'+('000000'+col.toString(16)).slice(-6); c.fillRect(0,0,7,h); c.textBaseline='middle';
-      c.font='34px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; c.fillText(em,16,52);
+      c.font='34px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; embCanvas(c,m.emblem,16,52,34,'left');
       c.fillStyle='rgba(255,255,255,.65)'; c.font='700 18px Inter, sans-serif'; c.fillText((i+1)+'  ·  '+String(rk).toLocaleUpperCase('tr-TR')+(rol?'  ·  '+rol.toLocaleUpperCase('tr-TR'):''),62,22);
       c.fillStyle='#fff'; c.font='700 36px "Chakra Petch", Inter, sans-serif'; c.fillText(String(m.callsign||'Pilot').slice(0,16),62,56);
       c.textAlign='right'; c.fillStyle='#ffd27a'; c.font='800 26px Inter, sans-serif'; c.fillText((+m.tp||0).toLocaleString('tr-TR')+' TP',w-16,54); });
@@ -245,7 +245,7 @@ function fsBuildPilots(){ const G=FS.G; while(G.children.length){ const c=G.chil
         const cn=add(new THREE.CylinderGeometry(R*0.62,R*0.98,hy+6-H*1.06,32,1,true),beamM,x,(hy+6+H*1.06)/2,z); FS.lamps.push(cn); FS.halos=(FS.halos||[]).concat([hr]); } }
     const tt=new THREE.Group(); tt.position.set(x,H*1.05,z); G.add(tt); FS.turn.push(tt);
     const ac=fsAcOf(m), sid=fsPaintOf(m,ac); let g=null;
-    try{ const mo=buildModel(ac); if(sid){ mo.lv={p:sid}; try{ applyLivery(mo); }catch(e){} } else if(me){ try{ applyLivery(mo); }catch(e){} } g=mo.group; if((low||i>=10)&&typeof mzMerge==='function') g=mzMerge(g); }catch(e){ console.warn('[AyYildiz] filo apron uçağı',ac,e&&e.message); }
+    try{ const mo=buildModel(ac), lv=!me&&m.lv&&typeof lvClean==='function'?lvClean(m.lv):null; if(me){ mo.own=true; try{ applyLivery(mo); }catch(e){} } else if(lv){ if(sid) lv.p=sid; mo.lv=lv; try{ applyLivery(mo); }catch(e){} } else if(sid){ mo.lv={p:sid}; try{ applyLivery(mo); }catch(e){} } g=mo.group; if((low||i>=10)&&typeof mzMerge==='function') g=mzMerge(g); }catch(e){ console.warn('[AyYildiz] filo apron uçağı',ac,e&&e.message); }
     let top=6;
     if(g){ const b=new THREE.Box3().setFromObject(g), sz=b.getSize(new THREE.Vector3()), mx=Math.max(sz.x,sz.z), k=mx>R*2.05?R*2.05/mx:1; g.scale.multiplyScalar(k);
       const b2=new THREE.Box3().setFromObject(g); g.position.y-=b2.min.y; g.position.x-=(b2.min.x+b2.max.x)/2; g.position.z-=(b2.min.z+b2.max.z)/2; tt.add(g); top=b2.max.y-b2.min.y;
@@ -348,7 +348,7 @@ function fsUI(){ let el=$('fsUI'); if(el) return el; el=document.createElement('
     if(k==='x') fsPhoto(false); else if(k==='logo'){ FS.phLogo=!FS.phLogo; b.classList.toggle('on',FS.phLogo); b.setAttribute('aria-pressed',String(FS.phLogo)); } else if(k==='shot') fsShot(); });
   el.querySelector('#fsPrev').addEventListener('click',function(e){ const b=e.target.closest('button[data-pv]'); if(!b) return; const k=b.dataset.pv;
     if(k==='x'){ el.querySelector('#fsPrev').classList.add('hidden'); return; } if(k==='share') fsShare(); else if(k==='save') fsSave(); });
-  el.querySelector('#fsPan').addEventListener('click',function(e){ const b=e.target.closest('button'); if(!b) return; if(b.dataset.pc==='x'){ fsPanel(null); return; } if(b.dataset.tab){ fsPanel(b.dataset.tab); return; } if(b.dataset.rk){ const gk=b.dataset.gk; if(gk==='renk') fsSetRenk(b.dataset.rk); else fsSetGor(gk,b.dataset.rk); fsPanel(gk); } });
+  el.querySelector('#fsPan').addEventListener('click',function(e){ const b=e.target.closest('button'); if(!b) return; if(b.dataset.pc==='x'){ fsPanel(null); return; } if(b.dataset.tab){ fsPanel(b.dataset.tab); return; } if(b.dataset.lg!==undefined){ fsSetLogo(b.dataset.lg); return; } if(b.dataset.rk){ const gk=b.dataset.gk; if(gk==='renk') fsSetRenk(b.dataset.rk); else fsSetGor(gk,b.dataset.rk); fsPanel(gk); } });
   el.querySelector('#fsCard').addEventListener('click',function(e){ const b=e.target.closest('button[data-pc]'); if(!b) return; const k=b.dataset.pc;
     if(k==='x') fsFocus(null); else if(k==='fly') fsFlyTogether(); });
   el.querySelector('#fsSt').addEventListener('click',function(e){ const b=e.target.closest('button'); if(!b) return;
@@ -393,14 +393,16 @@ function fsCardHtml(i){ const p=FS.pos[i]; if(!p) return ''; const m=p.m, me=fsM
   return '<button type="button" class="fscx" data-pc="x" aria-label="Kapat">✕</button><div class="fsch"><span class="fsce">'+(typeof flEmb==='function'?flEmb(m.emblem):'')+'</span><div><small>'+fsEsc(rk)+(rol&&m.rol!=='pilot'?' · '+fsEsc(rol):'')+'</small><b>'+fsEsc(m.callsign||'Pilot')+(me?' <i>sen</i>':'')+'</b></div></div>'+
     '<dl>'+rows.map(function(r){ return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'; }).join('')+'</dl>'+
     (me?'':'<button type="button" class="btn primary fscfly" data-pc="fly">✈ Birlikte uç</button>'); }
-function fsPanel(k){ const P=FS.ui&&FS.ui.querySelector('#fsPan'); if(!P) return; if(!k||FS.pan===k&&!P.classList.contains('hidden')&&k!=='renk'&&!FS_GOR[k]){ P.classList.add('hidden'); FS.pan=null; return; } FS.pan=k; fsCard(null);
+function fsPanel(k){ const P=FS.ui&&FS.ui.querySelector('#fsPan'); if(!P) return; if(!k||FS.pan===k&&!P.classList.contains('hidden')&&k!=='renk'&&k!=='logo'&&!FS_GOR[k]){ P.classList.add('hidden'); FS.pan=null; return; } FS.pan=k; fsCard(null);
   let h='<button type="button" class="fscx" data-pc="x" aria-label="Kapat">✕</button>';
-  if(k==='renk'||FS_GOR[k]){ const tab=k==='renk'?'renk':k, L=tab==='renk'?FS_RENK:FS_GOR[tab], cur=tab==='renk'?fsRenk():fsGor(tab);
-    h+='<div class="fsch"><div><small>Komutan · Yardımcı</small><b>Üs görünümü</b></div></div><div class="fstab">'+['renk','hangar','isik','platform'].map(function(t){ return '<button type="button" data-tab="'+t+'" class="'+(t===tab?'on':'')+'">'+FS_GOR_AD[t]+'</button>'; }).join('')+'</div>'+
+  if(k==='logo'){ h+='<div class="fsch"><div><small>Komutan · Yardımcı</small><b>Üs görünümü</b></div></div>'+fsTabs('logo')+fsLogoHtml(); FS.pan='logo'; }
+  else if(k==='renk'||FS_GOR[k]){ const tab=k==='renk'?'renk':k, L=tab==='renk'?FS_RENK:FS_GOR[tab], cur=tab==='renk'?fsRenk():fsGor(tab);
+    h+='<div class="fsch"><div><small>Komutan · Yardımcı</small><b>Üs görünümü</b></div></div>'+fsTabs(tab)+
       '<div class="fsrenk">'+L.map(function(q){ const c=q[0]==='filo'?fsRenk():q[0]; return '<button type="button" data-rk="'+q[0]+'" data-gk="'+tab+'" class="'+(q[0]===cur?'on':'')+'" aria-pressed="'+(q[0]===cur)+'"><i style="background:'+c+'"></i>'+q[1]+'</button>'; }).join('')+'</div>'+
       '<p class="fsnot">'+{renk:'Tabela, flamalar ve halkalar bu renkte olur.',hangar:'Bütün hangarların dış rengi.',isik:'Haleler, ışık hüzmeleri ve apron projektörleri.',platform:'Bütün platformların kaidesi.'}[tab]+' Bütün filo aynısını görür.</p>'; FS.pan=tab; }
   else { const K=fsKupalar(); h+='<div class="fsch"><div><small>Hangar vitrini</small><b>Filo kupaları</b></div></div>'+(K.length?'<dl class="fskl">'+K.slice(0,12).map(function(x){ const T=FS_KUPA[x.t]; return '<dt>'+T[2]+' '+T[0]+'</dt><dd>'+new Date(x.hafta).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' haftası · '+(typeof lbTp==='function'?lbTp(x.tp):x.tp+' TP')+'</dd>'; }).join('')+'</dl>':'<p class="fsnot">Henüz kupa yok. Bir haftada filo olarak 10 bin TP toplayınca bronz, 25 bin gümüş, 50 bin altın kupa hangara girer.</p>')+(K.length>12?'<p class="fsnot">+'+(K.length-12)+' kupa daha</p>':''); }
   P.innerHTML=h; P.classList.remove('hidden'); }
+function fsTabs(tab){ return '<div class="fstab">'+['renk','hangar','isik','platform','logo'].map(function(t){ return '<button type="button" data-tab="'+t+'" class="'+(t===tab?'on':'')+'">'+FS_GOR_AD[t]+'</button>'; }).join('')+'</div>'; }
 function fsCard(i){ if(i!=null){ const P=FS.ui&&FS.ui.querySelector('#fsPan'); if(P) P.classList.add('hidden'); FS.pan=null; } const C=FS.ui&&FS.ui.querySelector('#fsCard'); if(!C) return; if(i==null||FS.photo){ C.classList.add('hidden'); FS.cardI=null; return; } FS.cardI=i; C.innerHTML=fsCardHtml(i); C.classList.remove('hidden'); }
 /* "Birlikte uç": the multiplayer screen opens; the room code is shared with the pilot */
 function fsFlyTogether(){ const p=FS.pos[FS.cardI], cs=p&&p.m.callsign||'pilot'; fsHide(); const fu=$('flUI'); if(fu) fu.classList.add('hidden');
@@ -446,7 +448,7 @@ function fsModal(on){ const el=$('flUI'); FS.modal=!!on; if(!el) return; if(on){
 function fsShow(){ if(fsOff()||!FL.fleet) return false; try{ if(!FS.built) fsBuildEnv(); }catch(e){ console.warn('[AyYildiz] filo sahnesi kurulamadı',e&&e.message); SETTINGS.fsOff=true; return false; }
   const first=!FS.on, fid=FL.fleet.id; FS.on=true; fsUI(); document.body.classList.add('fson'); FS.ui.classList.remove('hidden');
   if(first){ fsApplyTod(); } fsSign(FL.fleet);
-  fsApplyGor(); const sig=fid+':'+fsDiz()+':'+fsRenk()+':'+fsGor('hangar')+fsGor('isik')+fsGor('platform')+':'+(FL.members||[]).map(function(m){ return m.user_id+'/'+m.tp+'/'+(m.ac||'')+(m.boya||''); }).join(',');
+  fsApplyGor(); const sig=fid+':'+fsDiz()+':'+fsRenk()+':'+fsGor('hangar')+fsGor('isik')+fsGor('platform')+':'+(FL.members||[]).map(function(m){ return m.user_id+'/'+m.tp+'/'+(m.ac||'')+(m.boya||'')+(m.lv?'/'+JSON.stringify(m.lv).length:''); }).join(',')+':'+(typeof EMB!=='undefined'?EMB.hazir:0);
   if(sig!==FS.sig){ FS.sig=sig; fsBuildPilots(); }
   fsRender(); if(first){ FS.focusI=null; const full=FS.seenF!==fid; FS.seenF=fid; if(typeof DEV!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ FS.intro=null; FS.view=Object.assign({},FS.home); } else fsIntro(full); fsAudStart(); FS.jetT=full?6:12; fsCelebrate(fsTot());
     fsHistNote(); FS.hist=null; if(typeof flRpc==='function'&&typeof flOn==='function'&&flOn()) flRpc('filo_gecmis',{f:fid}).then(function(L){ FS.hist=L||[]; if(FS.on){ fsTrophies(); fsRender(); } }).catch(function(){});
@@ -458,7 +460,9 @@ function fsBack(){ if(FS.modal){ fsModal(false); return; } if(FS.photo){ fsPhoto
   const el=$('flUI'); if(el) el.classList.add('hidden'); FL.sure=null; if(state==='menu'&&typeof navRender==='function') navRender(); }
 /* heartbeat: tell the fleet which aircraft and paint you show, and that you are around (needs supabase/filo-sahne.sql) */
 function fsBeat(){ if(FS.noV||typeof flRpc!=='function'||typeof flOn!=='function'||!flOn()||!FL.me) return; const ac=typeof selectedId!=='undefined'?selectedId:'kaan';
-  flRpc('filo_vitrin',{ac:ac,boya:(typeof PAINT!=='undefined'&&PAINT[ac])||''}).catch(function(){ FS.noV=true; }); }
+  const a={ac:ac,boya:(typeof PAINT!=='undefined'&&PAINT[ac])||''}; let lv=null; try{ lv=FS.noLv||typeof lvPack!=='function'?null:lvPack(ac); }catch(e){}
+  /* V3.35: tasarım (simgeler, numara) da gider; sunucu eski sürümse (lv bilmiyorsa) yalnız uçak ve boya */
+  (lv?flRpc('filo_vitrin',Object.assign({lv:lv},a)).catch(function(){ FS.noLv=true; return flRpc('filo_vitrin',a); }):flRpc('filo_vitrin',a)).catch(function(){ FS.noV=true; }); }
 setInterval(function(){ if(typeof state!=='undefined'&&state==='menu'&&FL.me) fsBeat(); },4*60e3);
 /* ---- hooks: the richer member list, the window switching to the apron, the renderer */
 flLoadFleet=HOOK.wrap('flLoadFleet','ekran/filo-sahnesi#_fsLoad',function(next){ return function(id){ return Promise.resolve(next.apply(this,arguments)).then(function(r){

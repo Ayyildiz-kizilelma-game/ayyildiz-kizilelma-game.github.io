@@ -127,7 +127,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V3.32 | Filo apronu: pilot kartı (uçağa ya da şeritteki pilota dokun), Birlikte uç, fotoğraf modu (logo, paylaş, kaydet); helikoptere özel dokunmatik ipuçları | ✅ |
 | V3.33 | Filo rengi ve filo kupaları (isteğe bağlı sunucu eki: supabase/filo-renk-kupa.sql) | ✅ |
 | V3.34 | Üs görünümü: hangar, ışık ve platform rengi; arka planda yeni hangarlar (isteğe bağlı sunucu eki: supabase/filo-gorunum.sql) | ✅ |
-| V3.35 | Amblem ve logo sistemi (yönetici paneli); pilotların amblem ve çıkartmaları apronda | |
+| V3.35 | Amblem ve logo sistemi (yönetici paneli → Amblemler; pilot amblemi, filo arması, çıkartma, tabela logosu; Akçeli olanlar satın alınır); pilotların simgeleri ve numaraları apronda (sunucu eki: supabase/amblem.sql) | ✅ |
 | V3.36–V3.38 | Harekât motoru H0–H3 (docs/HAREKAT-MOTORU.md) | |
 | V3.39–V3.45 | Filo apronu ve Üs Geliştirme, ortam mağazası (hangar içi, İHA üssü, deniz üssü, TCG Anadolu): kupalar, ortak uçuş anı, hava durumu, kalkış gösterisi, üs geliştirme (bağış + TP), üs düzenleme, aksesuar mağazası, insanlar — ayrıntı docs/YOL-HARITASI-FILO-US.md | |
 | V3.46 | Gelir yolu 3 — Google Play satın alımları (Play Billing; Akçe paketleri dahil) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
