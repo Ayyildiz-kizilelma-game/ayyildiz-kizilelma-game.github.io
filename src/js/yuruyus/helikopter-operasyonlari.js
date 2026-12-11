@@ -65,7 +65,7 @@ function hoProj(type,H,dir,tgt){
   sndPlay(type==='gun'?'gun':'missile',{vol:type==='gun'?0.6:0.7,pitch:type==='gun'?1.1:type==='cirit'?1.2:0.9}); return P; }
 function hoGun(dt){
   const H=HELI.cur; if(!H||H.ground) return; const A=hoAmmo(H), door=H.id==='t625', key=door?'door':'gun';
-  HO.gunCd-=dt; if(act('heli','gun')<0.5||HO.gunCd>0) return; if(A[key]<=0){ if(!HO.dryT||T-HO.dryT>2){ HO.dryT=T; toast('20 mm mermi bitti — helipada in','#ffc24a'); } return; }
+  HO.gunCd-=dt; if(Math.max(act('heli','gun'),HO.tGun?1:0)<0.5||HO.gunCd>0) return; if(A[key]<=0){ if(!HO.dryT||T-HO.dryT>2){ HO.dryT=T; toast('20 mm mermi bitti — helipada in','#ffc24a'); } return; }
   HO.gunCd=door?0.07:0.1; A[key]--; let dir=HO.aimDir.clone();
   if(HO.cand){ const o=HO.cand, d=o.pos.distanceTo(hoMuzzle(H,hoV)), t=d/900; hoD.set(o.pos.x+(o.mv?-Math.sin(o.h)*o.mv.v*t:0),o.pos.y+0.4+4.9*t*t,o.pos.z+(o.mv?-Math.cos(o.h)*o.mv.v*t:0)).sub(hoV).normalize();
     if(hoD.dot(dir)>(door?0.7:0.93)) dir.copy(hoD); }   /* turret slaved to the sight */
@@ -249,7 +249,7 @@ function hoPad(){ if(state!=='walk'||WALK.mode!=='heli'||!PADRAW) return; if(pad
   if(padEdge('heli','hook')){ const H=HELI.cur; if(H.ground) hoTroops(); else { const had=!!H.sling; slingHook(); if(!had&&H.sling&&HM.on) hmEvent('hooked'); } } }
 /* ---- per-frame */
 function heliOpsStep(dt){
-  if(state==='walk'&&WALK.mode==='heli'&&HELI.cur&&HELI.cur.crashT<=0){ hoAimStep(dt); hoGun(dt); hoRearm(dt); hoPad(); }
+  if(state==='walk'&&WALK.mode==='heli'&&HELI.cur&&HELI.cur.crashT<=0){ hoAimStep(dt); hoGun(dt); hoRearm(dt); hoPad(); } hoTouchUI();
   if(HO.pj.length) hoPjStep(dt); if(HTGT.length) htStep(dt); if(TROOPS.length) trStep(dt); slingStep(dt); hmStep(dt);
 }
 /* a crash drops whatever hangs on the hook */
@@ -287,3 +287,19 @@ function hmDrawObj(w,h,s,px,pz,hd){ if(!HM.on||HM.ended) return; { const o=hmCur
     hx.fillText(line, w/2, Math.round((WALK.tvis?80:42)*s)); } }
 /* ---- controls hint */
 heliBoard=HOOK.wrap('heliBoard','yuruyus/helikopter-operasyonlari#_hoBoard',function(_hoBoard){ return function(H){ _hoBoard(H); hoAmmo(H); toast(H.D.name+(H.id==='t129'?' — Space 20 mm · X '+(H.sel==='cirit'?'CİRİT':'UMTAS')+' · Tab silah · J askı yardımı · G in':' — Space sağ kapı silahı · B asker bindir/indir ya da yük kancası · J askı yardımı · G in'),'#b8ecff'); }; },heliBoard);
+
+/* ---- phone buttons (V3.31): the hook, troops and weapons had no touch buttons, so the helicopter licence task could not be done on a phone */
+function hoHookAct(){ const H=HELI.cur; if(!H) return; if(H.ground) hoTroops(); else { const had=!!H.sling; slingHook(); if(!had&&H.sling&&HM.on) hmEvent('hooked'); } }
+const HOT={};
+function hoTouchUI(){ const W=$('wheli'); if(!W) return; const H=(state==='walk'&&WALK.mode==='heli'&&typeof touchWanted==='function'&&touchWanted())?HELI.cur:null;
+  const g=H&&H.id==='t625', a=H&&H.id==='t129', air=H&&!H.ground, A=H?hoAmmo(H):null;
+  const set=function(id,show,html){ const el=$(id); if(!el) return; const k=(show?1:0)+'|'+html; if(HOT[id]===k) return; HOT[id]=k; el.classList.toggle('hidden',!show); if(show) el.innerHTML=html; };
+  set('hAct',!!g,g?(H.ground?(H.troops>0?'ASKER<br>İNDİR':'ASKER<br>AL'):(H.sling?'YÜKÜ<br>BIRAK':'KANCA')):'');
+  set('hGun',!!(H&&(g||a)&&air),g?'KAPI<br>SİLAHI':'TOP');
+  set('hMsl',!!(a&&air),a?((H.sel==='cirit'?'CİRİT':'UMTAS')+'<br>'+(A&&A[H.sel]!=null?A[H.sel]:'')):'');
+  set('hSel',!!(a&&air),'SİLAH<br>DEĞİŞTİR');
+  if(!H&&HO.tGun) HO.tGun=false; }
+(function(){ if(typeof document==='undefined') return; const tap=function(id,fn){ const el=$(id); if(!el) return; el.addEventListener('pointerdown',function(e){ e.preventDefault(); fn(); el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); },130); }); };
+  tap('hAct',hoHookAct); tap('hMsl',function(){ hoFire(); }); tap('hSel',function(){ hoNextWpn(); });
+  const gb=$('hGun'); if(gb){ const on=function(e){ e.preventDefault(); HO.tGun=true; gb.classList.add('on'); }, off=function(){ HO.tGun=false; gb.classList.remove('on'); };
+    gb.addEventListener('pointerdown',on); gb.addEventListener('pointerup',off); gb.addEventListener('pointercancel',off); gb.addEventListener('pointerleave',off); } })();

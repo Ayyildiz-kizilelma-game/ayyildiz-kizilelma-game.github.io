@@ -3,7 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="V3.30">
+<meta name="game-version" content="V3.31">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ay Yıldız: Hedef Kızıl Elma</title>
 <meta name="theme-color" content="#a10d1c">
@@ -1812,8 +1812,14 @@ body.fson #odUI{ display:none!important; }
 /* V3.29: the menu's cinematic cut-fade must not darken the apron or the museum */
 body.fson #gl.cfade, body.mzon #gl.cfade{ filter:none!important; }
 #fsUI .fsdrag{ touch-action:none; cursor:grab; }
+
+/* V3.31: phone — helicopter action buttons (hook, troops, weapons) and the big ground brake */
+#wheli .tb.act{ background:rgba(29,107,58,.88); border-color:#3fb26a; }
+#wheli .tb{ line-height:1.15; }
+#touch .tb.brakeb{ width:var(--tfl); height:var(--tfl); font-size:12px; background:rgba(160,20,28,.85); border-color:#ff5560; font-weight:800; }
+#touch .tb.brakeb.on{ background:#ff3040; }
 </style>
-<link rel="preload" href="oyun.js?v=V3.30" as="script">
+<link rel="preload" href="oyun.js?v=V3.31" as="script">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2335,11 +2341,11 @@ body.fson #gl.cfade, body.mzon #gl.cfade{ filter:none!important; }
 <div id="lndUI" class="lndui hidden" aria-live="polite"><div class="lhd">PİST</div><div class="lbox"><div class="lgs"><i></i></div><div><div class="lgl">Merkez hattı</div><div class="llat"><i></i></div><div class="lgl">Süzülüş: elmas ortada = doğru açı</div></div></div><div class="ltip"></div><div class="lsp"></div><div class="lau">OTO İNİŞ</div></div>
 <div id="visOv" class="visov hidden" aria-hidden="true"></div>
 <div id="touch" class="touch hidden">
-  <div class="ttop"><button type="button" id="tPause" aria-label="Duraklat">❚❚</button><button type="button" id="tMap">HARİTA</button><button type="button" id="tRadio">TELSİZ</button><button type="button" id="tPtt" class="hidden">🎙</button><button type="button" id="tChat" class="hidden">SOHBET</button><button type="button" id="tCam">KAMERA</button><button type="button" id="tVis">GÖRÜŞ</button><button type="button" id="tEject" class="hidden warn">FIRLAT</button><button type="button" id="tGear" class="hidden">TAKIM</button><button type="button" id="tBrake">FREN</button></div>
+  <div class="ttop"><button type="button" id="tPause" aria-label="Duraklat">❚❚</button><button type="button" id="tMap">HARİTA</button><button type="button" id="tRadio">TELSİZ</button><button type="button" id="tPtt" class="hidden">🎙</button><button type="button" id="tChat" class="hidden">SOHBET</button><button type="button" id="tCam">KAMERA</button><button type="button" id="tVis">GÖRÜŞ</button><button type="button" id="tEject" class="hidden warn">FIRLAT</button><button type="button" id="tGear" class="hidden">TAKIM</button><button type="button" id="tBrake" class="hidden">FREN</button></div>
   <div class="ttaxi"><button type="button" id="tAuto" class="hidden">OTO TAKSİ</button><button type="button" id="tSkip" class="hidden">PİSTE GEÇ</button></div>
   <div class="tstick" id="tStick"><div class="tknob" id="tKnob"></div></div>
   <div class="tright" id="tRight">
-    <div class="trow"><button type="button" id="tGearB" class="tb gearb" aria-label="İniş takımı">TEKER</button><button type="button" id="tFlare" class="tb flare">FLARE</button></div>
+    <div class="trow"><button type="button" id="tGearB" class="tb gearb" aria-label="İniş takımı">TEKER</button><button type="button" id="tFlare" class="tb flare">FLARE</button><button type="button" id="tBrakeB" class="tb brakeb hidden" aria-label="Fren (basılı tut)">FREN</button></div>
     <button type="button" id="tFire" class="tb fire">ATEŞ</button>
     <div class="tyaw"><button type="button" id="tYawL" aria-label="Sola dümen">◀</button><button type="button" id="tYawR" aria-label="Sağa dümen">▶</button></div>
   </div>
@@ -2349,7 +2355,7 @@ body.fson #gl.cfade, body.mzon #gl.cfade{ filter:none!important; }
 <div id="wtouch" class="touch hidden">
   <div class="ttop"><button type="button" id="wPause" aria-label="Duraklat">❚❚</button><button type="button" id="wChat" class="hidden">SOHBET</button><button type="button" id="wCam" class="hidden">KAMERA</button><button type="button" id="wSwap" class="hidden">ARAÇ</button><button type="button" id="wWarp">HARİTA</button><button type="button" id="wCall">ÇAĞIR</button><button type="button" id="wVis">GÖRÜŞ</button></div>
   <div class="tstick" id="wStick"><div class="tknob" id="wKnob"></div></div>
-  <div id="wheli" class="hidden"><button type="button" id="hYL" class="tb">◀ DÖN</button><button type="button" id="hYR" class="tb">DÖN ▶</button><button type="button" id="hDn" class="tb">ALÇAL</button><button type="button" id="hUp" class="tb">YÜKSEL</button></div>
+  <div id="wheli" class="hidden"><button type="button" id="hGun" class="tb hidden">TOP</button><button type="button" id="hAct" class="tb hidden act">KANCA</button><button type="button" id="hMsl" class="tb hidden">FÜZE</button><button type="button" id="hSel" class="tb hidden">SİLAH</button><button type="button" id="hYL" class="tb">◀ DÖN</button><button type="button" id="hYR" class="tb">DÖN ▶</button><button type="button" id="hDn" class="tb">ALÇAL</button><button type="button" id="hUp" class="tb">YÜKSEL</button></div>
   <div class="tright wright"><button type="button" id="wJump" class="tb">ZIPLA</button><button type="button" id="wRun" class="tb">KOŞ</button><button type="button" id="wAct" class="tb fire off"></button></div>
 </div>
 <div id="fps" class="fps hidden"></div>
@@ -2382,6 +2388,6 @@ body.fson #gl.cfade, body.mzon #gl.cfade{ filter:none!important; }
   <p class="vr" id="prepVr"></p>
 </div>
 <script src="vendor/three-r187/three.min.js"></script>
-<script src="oyun.js?v=V3.30"></script>
+<script src="oyun.js?v=V3.31"></script>
 </body>
 </html>

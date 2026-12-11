@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.31 — 2026-12-11 · Telefon düğmeleri ve araç kamerası
+- **Helikopter, telefon:** Telefonda helikopter düğmelerine yeni düğmeler eklendi. Gökbey'de havadayken KANCA (yük takılınca YÜKÜ BIRAK) ve KAPI SİLAHI, yerdeyken ASKER AL / ASKER İNDİR var. Atak'ta TOP (basılı tut), CİRİT/UMTAS ve SİLAH DEĞİŞTİR var. Helikopter ehliyetindeki Askı Yükü görevi artık telefonda da yapılabiliyor.
+- **Uçak freni, telefon:** Uçak yerdeyken FLARE'nin yerinde büyük kırmızı bir FREN düğmesi çıkıyor; basılı tuttukça fren yapıyor. Eski fren düğmesi telefonda sığmayan üst çubukta kalıyordu.
+- **Kara aracı ve gemi kamerası:** Kamerayı fareyle ya da parmakla çevirdiğinde artık hemen aracın arkasına geri kaçmıyor. Araç sürülürken, son dokunuştan 3 saniye sonra yavaşça arkaya dönüyor. Yukarı-aşağı sürükleyince kamera aracın ve geminin üstüne doğru gerçekten dönüyor.
+- Filo yol haritası bir sürüm kaydı: pilot kartı V3.32, Google Play satın alımları V3.40.
+
 ## V3.30 — 2026-12-11 · Filo: gösteri kolu kamerası, konfeti, jet sesi, hale
 - **Gösteri kolu:** Beşli Hürjet kolu geçerken kamera ona odaklanıp onu izliyor, geçiş bitince kaldığın yere dönüyor. Sürüklersen kamera sende kalıyor.
 - **Havai fişek ve konfeti:** Kol apronun ortasından geçerken havai fişekler patlıyor, apronun üstüne kırmızı, beyaz ve altın konfeti yağıyor.

@@ -77,7 +77,8 @@ function boatCam(dt){
   const b=BOAT.cur; if(!b) return; const big=b.L>50, D=(big?b.L*0.75:b.L*1.6+8)*WALK.camD, a=b.h+WALK.cy;
   const fov=62; if(Math.abs(lastFov-fov)>0.05){ camera.fov=fov; lastFov=fov; camera.updateProjectionMatrix(); }
   if(WALK.fp){ bV.set(b.x-Math.sin(b.h)*b.L*(big?0.1:0.05),big?14:3.2,b.z-Math.cos(b.h)*b.L*(big?0.1:0.05)); camera.position.copy(bV); const e=new THREE.Euler(WALK.pitch,b.h+WALK.cy,0,'YXZ'); camera.quaternion.setFromEuler(e); camera.updateMatrixWorld(); return; }
-  bV.set(b.x+Math.sin(a)*D,(big?18:5)+D*0.22+WALK.pitch*-10,b.z+Math.cos(a)*D);
+  const el=clamp(0.22-WALK.pitch*0.9,0.03,1.3), dh=D*Math.cos(el);   /* V3.31: up/down swings the camera over the ship */
+  bV.set(b.x+Math.sin(a)*dh,(big?10:3)+D*Math.sin(el),b.z+Math.cos(a)*dh);
   if(dt>0&&camera.position.distanceTo(bV)<120) camera.position.lerp(bV,1-Math.exp(-dt*4)); else camera.position.copy(bV);
   camera.lookAt(bV2.set(b.x,big?8:2,b.z)); camera.updateMatrixWorld();
 }

@@ -92,7 +92,8 @@ function walkUpdate(dt){
   else {
     carStep(dt,inp);
     placeCar(dt); WALK.near='car';
-    if(!WALK.car.m.turret&&WALK.car.K.weapon!=='water') WALK.cy*=Math.exp(-dt*(Math.abs(WALK.car.v)>2?1.2:0.15));
+    /* V3.31: the chase camera comes back behind the car only while driving and 3 s after you last moved it (it used to pull back at once, even standing still) */
+    if(!WALK.car.m.turret&&WALK.car.K.weapon!=='water'&&Math.abs(WALK.car.v)>2&&T-(WALK.lookT||-99)>3) WALK.cy*=Math.exp(-dt*0.9);
   }
 }
 function carStep(dt,inp){
@@ -150,7 +151,8 @@ function walkCam(dt){
   if(WALK.fp){ wV.set(-0.4*big,(c.K&&c.K.mil?1.78:1.3),0.15).applyAxisAngle(UP,c.h); camera.position.set(c.x+wV.x,gy+wV.y,c.z+wV.z); wE.set(WALK.pitch+(c.pitch||0),c.h+WALK.cy,-(c.roll||0)*0.6); camera.quaternion.setFromEuler(wE); camera.updateMatrixWorld(); return; }
   /* chase camera: pulls back with speed, swings a little into drifts */
   const vh=sp>3?Math.atan2(-c.vx,-c.vz):c.h, a=c.h+WALK.cy+clamp(Math.atan2(Math.sin(vh-c.h),Math.cos(vh-c.h)),-0.5,0.5)*0.45, D=(6.6+sp*0.045)*big*WALK.camD;
-  wV.set(c.x+Math.sin(a)*D, gy+1.9*big+D*0.2+WALK.pitch*-4, c.z+Math.cos(a)*D);
+  const el=clamp(0.2-WALK.pitch*0.9,-0.04,1.3), dh=D*Math.cos(el);   /* V3.31: dragging up/down swings the camera over the car */
+  wV.set(c.x+Math.sin(a)*dh, gy+1.3*big+D*Math.sin(el), c.z+Math.cos(a)*dh);
   const gc=groundH(wV.x,wV.z)+0.8; if(wV.y<gc) wV.y=gc;
   if(dt>0&&camera.position.distanceTo(wV)<40) camera.position.lerp(wV,1-Math.exp(-dt*7)); else camera.position.copy(wV);
   camera.lookAt(wV2.set(c.x,gy+1.3*big,c.z));
@@ -187,9 +189,9 @@ function drawWalkHUD(){
     hx.fillText(foot?'WASD yürü · fareyle bak (ekrana tıkla) · Shift koş · Boşluk zıpla · E etkileşim · G araç çağır · M yerler · Esc menü':('W/S gaz-fren · A/D direksiyon · Space el freni · Shift turbo'+(WALK.car.ki<CAR_SWAP?' · T araç değiştir':'')+(WALK.car.K.weapon?' · X '+({cannon:'ateş',auto:'ateş',water:'su topu',tow:'uçağı bağla'}[WALK.car.K.weapon]):'')+' · C kamera · E in · M harita'), w/2, h-24*s); hx.globalAlpha=1; }
   hx.restore();
 }
-function walkLook(dx,dy){ const s=SETTINGS.sens||1;
+function walkLook(dx,dy){ const s=SETTINGS.sens||1; WALK.lookT=T;
   if(WALK.mode==='foot'){ WALK.yaw-=dx*0.004*s; WALK.pitch=clamp(WALK.pitch-dy*0.004*s,-1.35,1.35); }
-  else { WALK.cy-=dx*0.005*s; WALK.pitch=clamp(WALK.pitch-dy*0.004*s,-0.6,0.9); } }
+  else { WALK.cy-=dx*0.005*s; WALK.pitch=clamp(WALK.pitch-dy*0.004*s,-1.2,0.9); } }
 function walkKey(e){
   if(isKey(e,'gen','pause')||e.code==='Escape'){ walkLeave(); pauseGame(); return; }
   if(WALK.mode==='heli'){

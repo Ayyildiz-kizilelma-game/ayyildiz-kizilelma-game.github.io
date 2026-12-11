@@ -1794,3 +1794,9 @@ body.fson #odUI{ display:none!important; }
 /* V3.29: the menu's cinematic cut-fade must not darken the apron or the museum */
 body.fson #gl.cfade, body.mzon #gl.cfade{ filter:none!important; }
 #fsUI .fsdrag{ touch-action:none; cursor:grab; }
+
+/* V3.31: phone — helicopter action buttons (hook, troops, weapons) and the big ground brake */
+#wheli .tb.act{ background:rgba(29,107,58,.88); border-color:#3fb26a; }
+#wheli .tb{ line-height:1.15; }
+#touch .tb.brakeb{ width:var(--tfl); height:var(--tfl); font-size:12px; background:rgba(160,20,28,.85); border-color:#ff5560; font-weight:800; }
+#touch .tb.brakeb.on{ background:#ff3040; }

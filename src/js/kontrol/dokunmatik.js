@@ -25,7 +25,7 @@ window.addEventListener('pointerdown',function(e){ if(e.pointerType==='touch') T
   function tap(id,fn){ const el=$(id);
     el.addEventListener('pointerdown',function(e){ e.preventDefault(); fn(); el.classList.add('on'); setTimeout(function(){ el.classList.remove('on'); },130); }); }
   hold('tFire',function(v){ if(TOUCH.arm==='gun'||!WEAPONS[TOUCH.arm]) TOUCH.fire=v; else { TOUCH.fire=false; if(v){ if(selW!==TOUCH.arm&&INV[TOUCH.arm]>0) selW=TOUCH.arm; fireWeapon(); } } });
-  hold('tBrake',function(v){ TOUCH.brake=v; });
+  hold('tBrake',function(v){ TOUCH.brake=v; }); hold('tBrakeB',function(v){ TOUCH.brake=v; });   /* V3.31: a big FREN next to TEKER on the ground */
   const wp=$('tWpn');
   wp.addEventListener('pointerdown',function(e){ e.preventDefault(); const x=e.clientX, y=e.clientY;
     const b=WBOX.find(function(r){ return x>=r.x-4&&x<=r.x+r.w+4&&y>=r.y-6&&y<=r.y+r.h+6; }); if(!b) return;
@@ -55,7 +55,7 @@ function updateTouchUI(){
   const armLbl=TOUCH.arm==='gun'?(CUR.weapon==='TOP'?'TOP':'MÜHİMMAT'):(WEAPONS[TOUCH.arm].short+' · '+INV[TOUCH.arm]);
   if($('tFire').dataset.l!==armLbl){ $('tFire').dataset.l=armLbl; $('tFire').innerHTML='ATEŞ<small>'+armLbl+'</small>'; $('tFire').classList.toggle('wpn',TOUCH.arm!=='gun'); }
   if(TUI.fl!==flaresLeft){ TUI.fl=flaresLeft; $('tFlare').innerHTML='FLARE<br>'+flaresLeft; $('tFlare').classList.toggle('off',flaresLeft<=0); }
-  const air=!S.onGround; if(TUI.air!==air){ TUI.air=air; $('tBrake').classList.toggle('hidden',air); }
+  const air=!S.onGround; if(TUI.air!==air){ TUI.air=air; $('tBrakeB').classList.toggle('hidden',air); $('tFlare').classList.toggle('hidden',!air); if(air&&TOUCH.brake){ TOUCH.brake=false; $('tBrakeB').classList.remove('on'); } }
   /* V2.28: landing gear button next to FLARE, always visible, showing the gear's state (it was a "TAKIM" pill at the end of the top bar, only in the air) */
   const gb=$('tGearB'), gk=(S.gear?'d':'u')+(air?'a':'g'); if(gb&&gb.dataset.k!==gk){ gb.dataset.k=gk; gb.innerHTML='<b>'+(S.gear?'▼':'▲')+'</b>TEKER<br>'+(S.gear?'AÇIK':'KAPALI'); gb.classList.toggle('down',S.gear); gb.classList.toggle('up',!S.gear); gb.classList.toggle('lock',!air&&S.gear); gb.setAttribute('aria-label','İniş takımı '+(S.gear?'açık — kaldır':'kapalı — indir')); }
   /* reading element positions forces a layout: measured twice a second (and at once after a resize), not in every frame */
