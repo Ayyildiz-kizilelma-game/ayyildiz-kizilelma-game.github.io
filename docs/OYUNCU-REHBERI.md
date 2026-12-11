@@ -107,6 +107,7 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 - **Apron havası ve kalkış:** V3.40: her gün filoya göre hava (açık, yağmur ve ıslak beton, sis, kışın kar; bütün filo aynısını görür). Haftalık hedefe ulaşılınca motorlar sırayla çalışır, haftanın birincisinin uçağı kalkıp tırmanır, sonra yerine döner. *Nereden:* Kariyer → Filo → apron.
 - **Üs Geliştirme:** V3.41: filo üssü 10 seviye. Üyeler kasaya Akçe bağışlar (sunucuda bakiyeden düşülür), komutan ya da yardımcı kasa ve filonun toplam TP si yetince geliştirir. Her seviye apronda yeni bir şey açar. *Nereden:* Kariyer → Filo → apron → Üs.
 - **Üs düzenleme:** V3.42: komutan ya da yardımcı apronda Düzenle der; ızgaraya 12 tür nesne koyar (yer aracı, römork, bayrak direği, bank, çiçeklik, radar, SİHA çadırı, tanıtım panosu, ışıklı tabela, koni, merdiven, itfaiye), sürükler, döndürür, kaldırır. En çok 60 nesne; filoya kaydedilir. *Nereden:* Kariyer → Filo → apron → Düzenle.
+- **Aksesuar mağazası:** V3.43: Müze Mağaza içinde Üs sekmesi. Kişisel: kaide, hale rengi, levha çerçevesi (apronda senin platformun; bütün filo görür). Üs: çay ocağı, şadırvan, personel otobüsü, saat kulesi, fener sırası, dev bayrak direği (filoya bağışlanır, Üs düzenlemede yerleştirilir). Akçe ile. *Nereden:* Mağaza → Üs.
 
 ## Hesap ve kayıt
 

@@ -63,7 +63,7 @@ function udKaydet(){ const F=FL.fleet; if(!F) return; const d=udTemiz(UD.L); F.d
 function udPanel(){ const P=FS.ui&&FS.ui.querySelector('#fsPan'); if(!P) return; FS.pan='duzen'; const e=UD.L[UD.sec];
   P.innerHTML='<div class="fsch"><div><small>Komutan · Yardımcı</small><b>Üs düzenleme · '+UD.L.length+' / '+UD_MAX+'</b></div></div>'+
     (e?'<div class="udsec"><span>'+UD_TUR[e.t][0]+' '+UD_TUR[e.t][1]+'</span><button type="button" data-ud="dondur" title="Döndür">⟳ 45°</button><button type="button" data-ud="sil" title="Kaldır">🗑 Kaldır</button></div>':'<p class="fsnot">Nesneye dokun ve sürükle. Ekleyince kameranın baktığı yere gelir.</p>')+
-    '<div class="udlist">'+Object.keys(UD_TUR).map(function(t){ return '<button type="button" data-udt="'+t+'"><i>'+UD_TUR[t][0]+'</i>'+UD_TUR[t][1]+'</button>'; }).join('')+'</div>'+
+    '<div class="udlist">'+Object.keys(UD_TUR).filter(function(t){ return typeof udVar!=='function'||udVar(t); }).map(function(t){ return '<button type="button" data-udt="'+t+'"><i>'+UD_TUR[t][0]+'</i>'+UD_TUR[t][1]+'</button>'; }).join('')+'</div>'+
     '<div class="udbt"><button type="button" class="btn primary" data-ud="kaydet">Kaydet</button><button type="button" class="btn" data-ud="vazgec">Vazgeç</button></div>';
   P.classList.remove('hidden'); }
 /* ---- dokunma: düzenlemede nesneye basılırsa kamera dönmez, nesne taşınır */

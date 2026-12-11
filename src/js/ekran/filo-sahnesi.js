@@ -222,8 +222,10 @@ function fsBuildPilots(){ const G=FS.G; while(G.children.length){ const c=G.chil
   const add=function(g,m,x,y,z){ const o=new THREE.Mesh(g,m); o.position.set(x,y,z); o.userData.own=true; G.add(o); return o; };
   Mm.forEach(function(m,i){ const s=sl[i], x=s.x, z=s.z, lead=i===0, me=fsMe(m), R=lead?12.5:10.5, H=lead?2.6:1.8;
     const fc=fsHexI(fsRenk()), col=me?(fc===0xe30a17?0xff4a55:0xe30a17):lead?(sc!=='#e30a17'?parseInt(sc.slice(1),16):0xffc94a):(i<3?0xd8e4f2:fc);
-    add(new THREE.CylinderGeometry(R+1.2,R+2,H*0.55,40),plinthM,x,H*0.27,z);
-    add(new THREE.CylinderGeometry(R,R+0.4,H*0.5,40),topM,x,H*0.8,z);
+    const akx=typeof fsAksOf==='function'?fsAksOf(m):null;   /* V3.43: kişisel aksesuar (kaide, hale, çerçeve) */
+    const kM=akx&&akx.kaide?own(new THREE.MeshStandardMaterial({color:akx.kaide,metalness:akx.kaideM,roughness:.3})):null;
+    add(new THREE.CylinderGeometry(R+1.2,R+2,H*0.55,40),kM||plinthM,x,H*0.27,z);
+    add(new THREE.CylinderGeometry(R,R+0.4,H*0.5,40),kM?own(new THREE.MeshStandardMaterial({color:new THREE.Color(akx.kaide).lerp(new THREE.Color(0xffffff),0.18),metalness:akx.kaideM,roughness:.25})):topM,x,H*0.8,z);
     const r1=add(new THREE.TorusGeometry(R+0.15,0.22,6,56),ringM(col,2.2),x,H*1.05,z); r1.rotation.x=Math.PI/2;
     const r2=add(new THREE.TorusGeometry(R+1.7,0.14,6,56),ringM(col,1.2),x,0.25,z); r2.rotation.x=Math.PI/2;
     const gl=add(new THREE.CircleGeometry(R+9,32),own(new THREE.MeshBasicMaterial({map:fsGlowTex(),color:col,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending})),x,0.06,z); gl.rotation.x=-Math.PI/2; if(lead) gl.scale.setScalar(1.35);
@@ -232,7 +234,8 @@ function fsBuildPilots(){ const G=FS.G; while(G.children.length){ const c=G.chil
       c.font='34px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif'; embCanvas(c,m.emblem,16,52,34,'left');
       c.fillStyle='rgba(255,255,255,.65)'; c.font='700 18px Inter, sans-serif'; c.fillText((i+1)+'  ·  '+String(rk).toLocaleUpperCase('tr-TR')+(rol?'  ·  '+rol.toLocaleUpperCase('tr-TR'):''),62,22);
       c.fillStyle='#fff'; c.font='700 36px "Chakra Petch", Inter, sans-serif'; c.fillText(String(m.callsign||'Pilot').slice(0,16),62,56);
-      c.textAlign='right'; c.fillStyle='#ffd27a'; c.font='800 26px Inter, sans-serif'; c.fillText((+m.tp||0).toLocaleString('tr-TR')+' TP',w-16,54); });
+      c.textAlign='right'; c.fillStyle='#ffd27a'; c.font='800 26px Inter, sans-serif'; c.fillText((+m.tp||0).toLocaleString('tr-TR')+' TP',w-16,54);
+      if(akx&&akx.cerceve){ c.strokeStyle=akx.cerceve; c.lineWidth=6; c.strokeRect(3,3,w-6,h-6); } });
     const pl=add(new THREE.PlaneGeometry(R*1.5,R*1.5*0.156),own(new THREE.MeshBasicMaterial({map:pq})),x,H*0.5,z+R+1.75);
     /* platform lights (V3.30): no poles. 'yer': a ring of small floor lamps on the platform edge shining up at the aircraft;
        'hale': a thin glowing halo floating above the aircraft with a soft cone of light down onto it */
@@ -241,7 +244,7 @@ function fsBuildPilots(){ const G=FS.G; while(G.children.length){ const c=G.chil
       if(st==='yer'){ const nL=low?6:10; for(let q=0;q<nL;q++){ const a=q/nL*Math.PI*2, lx=x+Math.cos(a)*(R-0.9), lz=z+Math.sin(a)*(R-0.9);
           add(new THREE.CylinderGeometry(0.32,0.4,0.35,10),lampM,lx,H*1.06+0.17,lz);
           const up=add(new THREE.CylinderGeometry(2.6,0.3,7,12,1,true),upM,0,0,0); up.position.set(lx-Math.cos(a)*1.2,H*1.06+3.6,lz-Math.sin(a)*1.2); up.rotation.z=Math.cos(a)*0.32; up.rotation.x=-Math.sin(a)*0.32; FS.lamps.push(up); } }
-      else { const hy=H+Math.max(9,12); const hr=add(new THREE.TorusGeometry(R*0.62,0.16,8,64),haloM,x,hy+6,z); hr.rotation.x=Math.PI/2; FS.lamps.push(hr);
+      else { const hy=H+Math.max(9,12); const hr=add(new THREE.TorusGeometry(R*0.62,0.16,8,64),akx&&akx.hale?own(new THREE.MeshStandardMaterial({color:0x000000,emissive:new THREE.Color(akx.hale),emissiveIntensity:2.4})):haloM,x,hy+6,z); hr.rotation.x=Math.PI/2; FS.lamps.push(hr);
         const cn=add(new THREE.CylinderGeometry(R*0.62,R*0.98,hy+6-H*1.06,32,1,true),beamM,x,(hy+6+H*1.06)/2,z); FS.lamps.push(cn); FS.halos=(FS.halos||[]).concat([hr]); } }
     const tt=new THREE.Group(); tt.position.set(x,H*1.05,z); G.add(tt); FS.turn.push(tt);
     const ac=fsAcOf(m), sid=fsPaintOf(m,ac); let g=null;
@@ -448,7 +451,7 @@ function fsModal(on){ const el=$('flUI'); FS.modal=!!on; if(!el) return; if(on){
 function fsShow(){ if(fsOff()||!FL.fleet) return false; try{ if(!FS.built) fsBuildEnv(); }catch(e){ console.warn('[AyYildiz] filo sahnesi kurulamadı',e&&e.message); SETTINGS.fsOff=true; return false; }
   const first=!FS.on, fid=FL.fleet.id; FS.on=true; fsUI(); document.body.classList.add('fson'); FS.ui.classList.remove('hidden');
   if(first){ fsApplyTod(); } fsSign(FL.fleet);
-  fsApplyGor(); const sig=fid+':'+fsDiz()+':'+fsRenk()+':'+fsGor('hangar')+fsGor('isik')+fsGor('platform')+':'+(FL.members||[]).map(function(m){ return m.user_id+'/'+m.tp+'/'+(m.ac||'')+(m.boya||'')+(m.lv?'/'+JSON.stringify(m.lv).length:''); }).join(',')+':'+(typeof EMB!=='undefined'?EMB.hazir:0);
+  fsApplyGor(); const sig=fid+':'+fsDiz()+':'+fsRenk()+':'+fsGor('hangar')+fsGor('isik')+fsGor('platform')+':'+(FL.members||[]).map(function(m){ return m.user_id+'/'+m.tp+'/'+(m.ac||'')+(m.boya||'')+(m.lv?'/'+JSON.stringify(m.lv).length:'')+(m.aks?'/'+JSON.stringify(m.aks):'')+(fsMe(m)&&typeof fsAksPaket==='function'?'/'+JSON.stringify(fsAksPaket()):''); }).join(',')+':'+(typeof EMB!=='undefined'?EMB.hazir:0);
   if(sig!==FS.sig){ FS.sig=sig; fsBuildPilots(); }
   fsRender(); if(first){ FS.focusI=null; const full=FS.seenF!==fid; FS.seenF=fid; if(typeof DEV!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ FS.intro=null; FS.view=Object.assign({},FS.home); } else fsIntro(full); fsAudStart(); FS.jetT=full?6:12; fsCelebrate(fsTot());
     fsHistNote(); FS.hist=null; if(typeof flRpc==='function'&&typeof flOn==='function'&&flOn()) flRpc('filo_gecmis',{f:fid}).then(function(L){ FS.hist=L||[]; if(FS.on){ fsTrophies(); fsRender(); } }).catch(function(){});
@@ -462,7 +465,10 @@ function fsBack(){ if(FS.modal){ fsModal(false); return; } if(FS.photo){ fsPhoto
 function fsBeat(){ if(FS.noV||typeof flRpc!=='function'||typeof flOn!=='function'||!flOn()||!FL.me) return; const ac=typeof selectedId!=='undefined'?selectedId:'kaan';
   const a={ac:ac,boya:(typeof PAINT!=='undefined'&&PAINT[ac])||''}; let lv=null; try{ lv=FS.noLv||typeof lvPack!=='function'?null:lvPack(ac); }catch(e){}
   /* V3.35: tasarım (simgeler, numara) da gider; sunucu eski sürümse (lv bilmiyorsa) yalnız uçak ve boya */
-  (lv?flRpc('filo_vitrin',Object.assign({lv:lv},a)).catch(function(){ FS.noLv=true; return flRpc('filo_vitrin',a); }):flRpc('filo_vitrin',a)).catch(function(){ FS.noV=true; }); }
+  const ak=!FS.noAks&&typeof fsAksPaket==='function'?fsAksPaket():null;   /* V3.43: kişisel aksesuar da gider; sunucu bilmiyorsa bir adım geri */
+  const dene=function(x){ return flRpc('filo_vitrin',x); };
+  (ak&&lv?dene(Object.assign({lv:lv,aks:ak},a)).catch(function(){ FS.noAks=true; return dene(Object.assign({lv:lv},a)); }):lv?dene(Object.assign({lv:lv},a)):dene(a))
+    .catch(function(){ FS.noLv=true; return dene(a); }).catch(function(){ FS.noV=true; }); }
 setInterval(function(){ if(typeof state!=='undefined'&&state==='menu'&&FL.me) fsBeat(); },4*60e3);
 /* ---- hooks: the richer member list, the window switching to the apron, the renderer */
 flLoadFleet=HOOK.wrap('flLoadFleet','ekran/filo-sahnesi#_fsLoad',function(next){ return function(id){ return Promise.resolve(next.apply(this,arguments)).then(function(r){

@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.43 — 2026-12-11 · Aksesuar mağazası
+- **Aksesuar mağazası.** Müze Mağaza'da yeni **🏗 Üs** sekmesi; aksesuarlar ortadaki döner platformda denenir.
+- **Kişisel** (yalnız senin apron platformun, bütün filo görür): altın, gümüş, mermer ya da karbon **kaide**; altın, turkuaz, mor ya da yeşil **hale**; altın ya da gümüş **levha çerçevesi**. Alınca "Kullan" ile takılır, "Çıkar" ile çıkar.
+- **Üs** (filoya bağış): çay ocağı, şadırvan, personel otobüsü, saat kulesi, fener sırası, dev bayrak direği. Alan pilot filosuna bağışlar; komutan ve yardımcı Üs düzenlemede yerleştirir.
+- Satış Akçe ile; Google Play açılınca (V3.46) gerçek parayla da.
+- Sunucu eki: `supabase/us-aksesuar.sql` (ya da hepsi tek dosyada: `supabase/hepsi.sql`).
+
 ## V3.42 — 2026-12-11 · Üs düzenleme
 - **Üs düzenleme.** Komutan ya da yardımcı apronda **✏ Düzenle** der: zemine 5 metrelik ızgara çizilir, yanda nesne listesi açılır.
 - 12 tür nesne: yer aracı, römork, bayrak direği, bank, çiçeklik, radar (döner), SİHA çadırı, tanıtım panosu, ışıklı tabela (filo renginde), koni grubu, uçak merdiveni, itfaiye aracı.

@@ -4,7 +4,7 @@
 
 **Durum:** ✅ iyi · 🔧 iyileştirilmeli · 🔀 birleştirilmeli · 🗑 kaldırılmalı · 🧪 denenmeli (gerçek cihazda doğrulanmalı)
 
-**Özet:** 96 özellik · ✅ iyi 82 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 9 · testi olmayan: 0
+**Özet:** 97 özellik · ✅ iyi 82 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 10 · testi olmayan: 0
 
 ## Karar listesi
 
@@ -23,7 +23,8 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 11. **Apron havası ve kalkış** (🧪 denenmeli) — Telefonda yağmur ve karla FPS ölçülmeli.
 12. **Üs Geliştirme** (🧪 denenmeli) — supabase/us-gelistirme.sql çalıştırılmalı; gerçek filoda bağış denenmeli.
 13. **Üs düzenleme** (🧪 denenmeli) — Telefonda sürükleme denenmeli; supabase/us-duzen.sql çalıştırılmalı.
-14. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
+14. **Aksesuar mağazası** (🧪 denenmeli) — supabase/us-aksesuar.sql çalıştırılmalı.
+15. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
 
 ## Uçuş
 
@@ -118,6 +119,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | **Apron havası ve kalkış** | V3.40: her gün filoya göre hava (açık, yağmur ve ıslak beton, sis, kışın kar; bütün filo aynısını görür). Haftalık hedefe ulaşılınca motorlar sırayla çalışır, haftanın birincisinin uçağı kalkıp tırmanır, sonra yerine döner. | Kariyer → Filo → apron | — | V3.40 | v340 | 🧪 denenmeli |
 | **Üs Geliştirme** | V3.41: filo üssü 10 seviye. Üyeler kasaya Akçe bağışlar (sunucuda bakiyeden düşülür), komutan ya da yardımcı kasa ve filonun toplam TP si yetince geliştirir. Her seviye apronda yeni bir şey açar. | Kariyer → Filo → apron → Üs | — | V3.41 | v341 | 🧪 denenmeli |
 | **Üs düzenleme** | V3.42: komutan ya da yardımcı apronda Düzenle der; ızgaraya 12 tür nesne koyar (yer aracı, römork, bayrak direği, bank, çiçeklik, radar, SİHA çadırı, tanıtım panosu, ışıklı tabela, koni, merdiven, itfaiye), sürükler, döndürür, kaldırır. En çok 60 nesne; filoya kaydedilir. | Kariyer → Filo → apron → Düzenle | — | V3.42 | v342 | 🧪 denenmeli |
+| **Aksesuar mağazası** | V3.43: Müze Mağaza içinde Üs sekmesi. Kişisel: kaide, hale rengi, levha çerçevesi (apronda senin platformun; bütün filo görür). Üs: çay ocağı, şadırvan, personel otobüsü, saat kulesi, fener sırası, dev bayrak direği (filoya bağışlanır, Üs düzenlemede yerleştirilir). Akçe ile. | Mağaza → Üs | — | V3.43 | v343 | 🧪 denenmeli |
 
 ## Hesap ve kayıt
 

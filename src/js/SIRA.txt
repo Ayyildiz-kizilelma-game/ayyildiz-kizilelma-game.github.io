@@ -158,6 +158,7 @@ ag/ortak-ucus.js
 ag/filo-hava.js
 ag/us-gelistirme.js
 ag/us-duzen.js
+ag/aksesuar.js
 gorev/gece-paketi.js
 gorev/harekat-kilit.js
 harekat/harekatlar.js

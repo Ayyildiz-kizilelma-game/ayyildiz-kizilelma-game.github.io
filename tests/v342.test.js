@@ -1,6 +1,6 @@
 let ok=0,bad=0; function T_(n,c,i){ if(c){ok++;} else {bad++; console.log('FAIL',n,i===undefined?'':JSON.stringify(i));} }
 /* V3.42: üs düzenleme */
-T_('twelve object types',Object.keys(UD_TUR).length===12);
+T_('twelve base object types',Object.keys(UD_TUR).filter(function(t){ return typeof AKS_US==='undefined'||!AKS_US.some(function(u){ return u.id===t; }); }).length===12);   /* V3.43: aksesuarlar da listede */
 T_('server knows the same types',['arac','romork','bayrak','bank','cicek','radar','cadir','pano','tabela','koni','merdiven','itfaiye'].every(function(t){ return !!UD_TUR[t]; }));
 const d=udTemiz([{t:'bank',x:12.34,z:-5,r:100},{t:'yok',x:0,z:0},{t:'koni',x:999,z:0},{t:'radar',x:0,z:-500},{t:'cicek',x:1,z:1,r:-45},null]);
 T_('cleaning keeps good ones',d.length===2&&d[0].t==='bank'&&d[0].x===12.3&&d[0].r===90,d);
