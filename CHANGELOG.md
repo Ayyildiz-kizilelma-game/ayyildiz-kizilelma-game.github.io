@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.30 — 2026-12-11 · Filo: gösteri kolu kamerası, konfeti, jet sesi, hale
+- **Gösteri kolu:** Beşli Hürjet kolu geçerken kamera ona odaklanıp onu izliyor, geçiş bitince kaldığın yere dönüyor. Sürüklersen kamera sende kalıyor.
+- **Havai fişek ve konfeti:** Kol apronun ortasından geçerken havai fişekler patlıyor, apronun üstüne kırmızı, beyaz ve altın konfeti yağıyor.
+- **Hürjetler düzeldi:** Uçaklar artık yan değil, burnu önde uçuyor.
+- **Jet sesi:** Kol yaklaşırken ses yükseliyor, geçerken bir yandan öbür yana kayıyor, uzaklaşırken kalınlaşıyor.
+- **Hale ışığı:** Işık direkleri kalktı. Her uçağın üstünde hafifçe parlayan, süzülen bir hale var, aşağıya yumuşak bir ışık iniyor.
+- Filo apronu ve Üs Geliştirme için yol haritası eklendi (docs/YOL-HARITASI-FILO-US.md). Google Play satın alımları V3.39'a kaydı.
+
 ## V3.29 — 2026-12-10 · Filo apronu: ışık, duman, kamera
 - **Karartma düzeldi:** Ana menünün arka plandaki sinematik kamerası her sahne değişiminde ekranı bir anlığına karartıyordu. Filo ve Müze Mağaza ekranlarında artık bu olmuyor.
 - **Platformlara ışık:** Her platformun arkasında bir ışık direği var. Direğin üstündeki lambadan uçağın üstüne bir hüzme iniyor, platformun üstünde ışık havuzu oluşuyor. Apronu önden aydınlatan projektörler de uçakları akşam ve gece daha görünür yapıyor.
