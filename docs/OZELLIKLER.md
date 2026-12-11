@@ -4,7 +4,7 @@
 
 **Durum:** ✅ iyi · 🔧 iyileştirilmeli · 🔀 birleştirilmeli · 🗑 kaldırılmalı · 🧪 denenmeli (gerçek cihazda doğrulanmalı)
 
-**Özet:** 97 özellik · ✅ iyi 82 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 10 · testi olmayan: 0
+**Özet:** 98 özellik · ✅ iyi 82 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 11 · testi olmayan: 0
 
 ## Karar listesi
 
@@ -24,7 +24,8 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 12. **Üs Geliştirme** (🧪 denenmeli) — supabase/us-gelistirme.sql çalıştırılmalı; gerçek filoda bağış denenmeli.
 13. **Üs düzenleme** (🧪 denenmeli) — Telefonda sürükleme denenmeli; supabase/us-duzen.sql çalıştırılmalı.
 14. **Aksesuar mağazası** (🧪 denenmeli) — supabase/us-aksesuar.sql çalıştırılmalı.
-15. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
+15. **Apronda insanlar** (🧪 denenmeli) — Telefonda FPS ölçülmeli.
+16. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
 
 ## Uçuş
 
@@ -120,6 +121,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | **Üs Geliştirme** | V3.41: filo üssü 10 seviye. Üyeler kasaya Akçe bağışlar (sunucuda bakiyeden düşülür), komutan ya da yardımcı kasa ve filonun toplam TP si yetince geliştirir. Her seviye apronda yeni bir şey açar. | Kariyer → Filo → apron → Üs | — | V3.41 | v341 | 🧪 denenmeli |
 | **Üs düzenleme** | V3.42: komutan ya da yardımcı apronda Düzenle der; ızgaraya 12 tür nesne koyar (yer aracı, römork, bayrak direği, bank, çiçeklik, radar, SİHA çadırı, tanıtım panosu, ışıklı tabela, koni, merdiven, itfaiye), sürükler, döndürür, kaldırır. En çok 60 nesne; filoya kaydedilir. | Kariyer → Filo → apron → Düzenle | — | V3.42 | v342 | 🧪 denenmeli |
 | **Aksesuar mağazası** | V3.43: Müze Mağaza içinde Üs sekmesi. Kişisel: kaide, hale rengi, levha çerçevesi (apronda senin platformun; bütün filo görür). Üs: çay ocağı, şadırvan, personel otobüsü, saat kulesi, fener sırası, dev bayrak direği (filoya bağışlanır, Üs düzenlemede yerleştirilir). Akçe ile. | Mağaza → Üs | — | V3.43 | v343 | 🧪 denenmeli |
+| **Apronda insanlar** | V3.44: teknisyenler uçakların yanında çalışır ya da platformlar arasında yürür, işaretçi lider platformun önünde çubuklarını sallar, çevrimiçi pilotlar kendi uçaklarının yanında durur. Düşük grafikte sayı azalır. | Kariyer → Filo → apron | — | V3.44 | v344 | 🧪 denenmeli |
 
 ## Hesap ve kayıt
 

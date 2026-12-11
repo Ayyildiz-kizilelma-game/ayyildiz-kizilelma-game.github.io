@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.44 — 2026-12-11 · Apronda insanlar
+- **Apronda insanlar.** Düşük poligonlu figürler apronu canlandırıyor:
+  - teknisyenler (turuncu yelek): uçakların yanında eğilip çalışıyor ya da iki platform arasında gidip geliyor,
+  - işaretçi (sarı yelek, turuncu çubuklar): lider platformun önünde iki kolunu sallıyor,
+  - pilotlar (yeşil uçuş tulumu, beyaz kask): çevrimiçi pilot kendi uçağının yanında duruyor.
+- Telefonda (düşük grafik ayarı) daha az figür: 4 teknisyen, işaretçi ve en çok 4 pilot. Yüksek ayarda 12 teknisyen ve 10 pilot.
+- Sıradaki V3.45: Ortam mağazası (hangar içi, İHA üssü, deniz üssü, TCG Anadolu güvertesi).
+
 ## V3.43 — 2026-12-11 · Aksesuar mağazası
 - **Aksesuar mağazası.** Müze Mağaza'da yeni **🏗 Üs** sekmesi; aksesuarlar ortadaki döner platformda denenir.
 - **Kişisel** (yalnız senin apron platformun, bütün filo görür): altın, gümüş, mermer ya da karbon **kaide**; altın, turkuaz, mor ya da yeşil **hale**; altın ya da gümüş **levha çerçevesi**. Alınca "Kullan" ile takılır, "Çıkar" ile çıkar.
