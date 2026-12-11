@@ -9,7 +9,7 @@
      (stats.akce.al / boya / ucak) and count as owned everywhere entOwns() asks.
    • İkmal sandığı: every 6 hours a crate: TP, Akçe and one kaplama parçası; five pieces open a pack paint.
    • Günlük ödül (V2.69) becomes forgiving: a missed day no longer resets the week, it continues where it stopped. */
-const AK_FIYAT={paket_kis:900, paket_deniz:900, paket_tarih:900, gece:1200};
+const AK_FIYAT={}; (STORE.tum||STORE).forEach(function(s){ if(s.fiyat&&s.fiyat.akce>0) AK_FIYAT[s.id]=s.fiyat.akce; });   /* V3.46: fiyat ürün kaydından (veri/urunler-veri.js) */
 const AK_KART=1500, AK_BOYA=350, AK_IKMAL_HEMEN=60, AK_IKMAL_SURE=6*3600e3, AK_PARCA=5;
 const AK_GUN=[10,10,15,15,20,25,60];
 const AK={pend:0, pendT:0, pass:null};

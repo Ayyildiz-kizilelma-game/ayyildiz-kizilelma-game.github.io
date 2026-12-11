@@ -51,7 +51,7 @@ function hrkDogrula(H,tam){ const E=[], W=[];
   if(typeof H.kod!=='string'||!/^[a-z0-9_]{2,20}$/.test(H.kod)) E.push('kod geçersiz ('+H.kod+')');
   if(typeof H.ad!=='string'||!H.ad) E.push('ad yok');
   if(typeof H.kayit!=='string'||!/^[a-z0-9_]{2,20}$/.test(H.kayit)) E.push('kayıt anahtarı geçersiz ('+H.kayit+')');
-  if(H.urun!=null&&typeof STORE!=='undefined'&&!STORE.some(function(s){ return s.id===H.urun; })) E.push('mağazada böyle ürün yok ('+H.urun+')');
+  if(H.urun!=null&&typeof STORE!=='undefined'&&!(STORE.tum||STORE).concat(STORE).some(function(s){ return s.id===H.urun; })) E.push('mağazada böyle ürün yok ('+H.urun+')');
   if(H.madalya&&!(H.madalya.id&&H.madalya.ad)) E.push('madalyanın kimliği ya da adı yok');
   if(!Array.isArray(H.bolumler)||!H.bolumler.length){ E.push('bölüm yok'); return {tamam:false,hatalar:E,uyarilar:W}; }
   const ids={};

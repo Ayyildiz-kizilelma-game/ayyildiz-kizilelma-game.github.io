@@ -37,7 +37,7 @@ const GP_CH=[
     post:{w:'karargah',t:'Nakliye indi, güneş doğuyor. Gece Kartalı unvanı senin {cs}.'},
     D:function(){ return {tp:'escort',name:'Şafak Öncesi',desc:'Nakliye uçağını gece boyunca koru.',diff:3,lim:600,xp:360,route:[[0,0],[-1450,6300],[-3000,12000]],
       obj:[{t:'escort',n:'Nakliye uçağını hedefe kadar koru'}],bonus:{t:'kills',n:'Bonus: 2 düşman avcısı düşür',k:2},thr:['Düşman avcıları (füze)','Karanlık'],area:[-1500,6000,9000],load:'aa'}; }}];
-STORE.push({id:'gece', ad:'Gece Görev Paketi', tur:'Görev paketi', ne:'Beş gece görevi: gece görüş (NVG) ve termal kamerayla keşif, İHA avı, taarruz, deniz devriyesi ve refakat. İlk görev ücretsiz denenir. Tamamlayana Gece Kartalı madalyası.'});
+/* V3.46: Gece Görev Paketi ürünü artık veri/urunler-veri.js içinde (kod: gece) */
 const GP_H={kod:'gece',ad:'Gece Görev Paketi',baslik:'Gece',ust:'GÖREV PAKETİ',kayit:'gece',sira:false,sinif:'gpui',urun:'gece',bolumAd:'Görev',etiket:'Gece',adKisa:'Gece',gorevOnek:'gece',
   ortam:{gece:true},ikonKilit:'🌙',urunNe:'Bu görev <b>Gece Görev Paketi</b>\'nde: beş gece görevi ve Gece Kartalı madalyası.',
   madalya:{id:'gecekartali',ad:'Gece Kartalı',ne:'Gece Görev Paketi\'nin beş görevini tamamla'},bitis:'🌙 Paket tamamlandı — Gece Kartalı madalyası senin.',

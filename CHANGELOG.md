@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.46 — 2026-12-11 · Mağaza M0: ürün şeması
+- **Mağaza M0 — ürün şeması:** bütün mağaza ürünleri artık kodda değil, tek bir veri listesinde (`src/js/veri/urunler-veri.js`). Her ürün bir kayıt: kod, ad, araç sınıfı (hava/deniz/kara/genel), kategori, hangi araçlar, boyalar, Akçe fiyatı, Google Play ürün kodu, yayın ve bitiş tarihi, durum (yayında/taslak/kapalı).
+- Mağaza listesi, paket boyaları ve Akçe fiyatları bu listeden kurulur. Kapatılan ürün mağazadan kalkar, alan oyuncu yine kullanır.
+- Bozuk kayıt oyuna alınmaz; Yönetici → Oyun ayarları altında **Ürün denetimi** her ürünü kontrol eder.
+- Oyuncu için görünen bir değişiklik yok; Google Play satın alımları (eski V3.46) Play Console hazır olunca sona alındı.
+
 ## V3.45 — 2026-12-11 · Ortam mağazası
 - **Ortam mağazası:** filo apronunun yerine dört ortam: **hangar içi** (kapalı hangar, tavan ışıkları), **İHA üssü** (kum rengi zemin, SİHA çadırları, yer kontrol konteynerleri, anten), **deniz üssü** (rıhtım, vinçler, yanaşmış fırkateyn) ve **TCG Anadolu güvertesi** (açık deniz, sarı çizgiler, ada).
 - Mağaza → 🏗 Üs sekmesinde yeni **Ortam** bölümü: Akçe ile filoya bağışlanır (4.000–8.000 Akçe).

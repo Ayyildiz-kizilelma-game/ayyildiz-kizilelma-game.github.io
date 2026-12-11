@@ -25,7 +25,7 @@ function hrmStarN(H){ const P=hrmProg(H); return H.bolumler.reduce(function(a,c)
 function hrmSave(H,id,stars){ const P=hrmProg(H), first=!P[id]; if(stars>(P[id]||0)) P[id]=stars; const p=accProfile(), o={}; o[H.kayit]=P; accSetProfile({stats:Object.assign({},p.stats,o)}); return first; }
 /* ---- kilitler: ürün, sıra, belge; her biri neden ve yol ile */
 function hrmOwns(H){ return !H.urun||(typeof entOwns==='function'&&entOwns(H.urun)); }
-function hrmUrunAd(H){ const s=typeof STORE!=='undefined'&&STORE.find(function(x){ return x.id===H.urun; }); return s?s.ad:H.ad; }
+function hrmUrunAd(H){ const s=typeof STORE!=='undefined'&&(typeof urunBul==='function'?urunBul(H.urun):STORE.find(function(x){ return x.id===H.urun; })); return s?s.ad:H.ad; }
 function hrmAracSec(ch){ const ok=function(id){ return typeof AIRCRAFT!=='undefined'&&AIRCRAFT[id]&&!(typeof rankLocked==='function'&&rankLocked(id)); };
   if(!ch.ac) return null; if(typeof selectedId!=='undefined'&&ch.ac.indexOf(selectedId)>=0&&ok(selectedId)) return selectedId; return ch.ac.find(ok)||null; }
 function hrmNeden(H,i){ const c=H.bolumler[i]; if(!c) return null;

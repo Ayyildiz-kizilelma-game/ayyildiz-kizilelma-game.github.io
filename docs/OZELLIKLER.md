@@ -4,7 +4,7 @@
 
 **Durum:** ✅ iyi · 🔧 iyileştirilmeli · 🔀 birleştirilmeli · 🗑 kaldırılmalı · 🧪 denenmeli (gerçek cihazda doğrulanmalı)
 
-**Özet:** 99 özellik · ✅ iyi 82 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 12 · testi olmayan: 0
+**Özet:** 100 özellik · ✅ iyi 83 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 12 · testi olmayan: 0
 
 ## Karar listesi
 
@@ -123,6 +123,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | **Üs düzenleme** | V3.42: komutan ya da yardımcı apronda Düzenle der; ızgaraya 12 tür nesne koyar (yer aracı, römork, bayrak direği, bank, çiçeklik, radar, SİHA çadırı, tanıtım panosu, ışıklı tabela, koni, merdiven, itfaiye), sürükler, döndürür, kaldırır. En çok 60 nesne; filoya kaydedilir. | Kariyer → Filo → apron → Düzenle | — | V3.42 | v342 | 🧪 denenmeli |
 | **Aksesuar mağazası** | V3.43: Müze Mağaza içinde Üs sekmesi. Kişisel: kaide, hale rengi, levha çerçevesi (apronda senin platformun; bütün filo görür). Üs: çay ocağı, şadırvan, personel otobüsü, saat kulesi, fener sırası, dev bayrak direği (filoya bağışlanır, Üs düzenlemede yerleştirilir). Akçe ile. | Mağaza → Üs | — | V3.43 | v343 | 🧪 denenmeli |
 | **Filo ortamı** | V3.45: apronun yerine dört ortam: hangar içi, İHA üssü, deniz üssü, TCG Anadolu güvertesi. Akçe ile filoya bağışlanır; komutan ya da yardımcı seçer, bütün filo aynı ortamı görür. | Mağaza → Üs → Ortam; apronda Ortam düğmesi | — | V3.45 | v345 | 🧪 denenmeli |
+| **Ürün listesi (mağaza verisi)** | V3.46: mağaza ürünleri kodda değil tek bir veri listesinde: kod, ad, araç sınıfı, kategori, boyalar, Akçe fiyatı, Google Play kodu, yayın ve bitiş tarihi, durum. Bozuk kayıt oyuna alınmaz; yönetici panelinde ürün denetimi. | Mağaza; Yönetici → Oyun ayarları | — | V3.46 | v346 | ✅ iyi |
 | **Apronda insanlar** | V3.44: teknisyenler uçakların yanında çalışır ya da platformlar arasında yürür, işaretçi lider platformun önünde çubuklarını sallar, çevrimiçi pilotlar kendi uçaklarının yanında durur. Düşük grafikte sayı azalır. | Kariyer → Filo → apron | — | V3.44 | v344 | 🧪 denenmeli |
 
 ## Hesap ve kayıt

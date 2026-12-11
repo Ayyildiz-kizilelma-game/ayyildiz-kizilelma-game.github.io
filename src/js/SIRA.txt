@@ -141,6 +141,7 @@ performans/toplu-cizim.js
 ekran/surum-notlari.js
 veri/surum-notlari-veri.js
 veri/rehber-veri.js
+veri/urunler-veri.js
 ekran/rehber.js
 ekran/magaza.js
 ag/uygulama.js

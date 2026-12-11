@@ -1,6 +1,6 @@
 # Mağaza yol haritası
 
-Durum: taslak (10 Aralık 2026, V3.22). Kararları Burak verir; her adım ayrı sürüm, önce/sonra görüntüsü ve onayla.
+Durum: M0 bitti (V3.46, 11 Aralık 2026): ürünler `src/js/veri/urunler-veri.js` listesinde. Kararları Burak verir; her adım ayrı sürüm, önce/sonra görüntüsü ve onayla.
 
 ## Hedef
 - Mağaza **ayrı bir sayfa** olur, açılır pencere değil.
@@ -19,7 +19,7 @@ Durum: taslak (10 Aralık 2026, V3.22). Kararları Burak verir; her adım ayrı 
 
 | Adım | Ne | Sonuç |
 |---|---|---|
-| M0 | **Ürün şeması.** Her ürün tek kayıt: kod, ad, araç sınıfı (hava/deniz/kara), kategori, varyantlar, hangi araçlarda, fiyat (Akçe ya da Google Play kodu), dosyalar (renk, desen, PNG), yayın ve bitiş tarihi, durum (taslak/yayında/kapalı). `STORE` bu şemaya taşınır; liste kod yerine bir veri dosyasından okunur. | Ürün eklemek kod yazmadan, yalnız veriyle |
+| M0 ✅ V3.46 | **Ürün şeması.** Her ürün tek kayıt: kod, ad, araç sınıfı (hava/deniz/kara), kategori, varyantlar, hangi araçlarda, fiyat (Akçe ya da Google Play kodu), dosyalar (renk, desen, PNG), yayın ve bitiş tarihi, durum (taslak/yayında/kapalı). `STORE` bu şemaya taşınır; liste kod yerine bir veri dosyasından okunur. | Ürün eklemek kod yazmadan, yalnız veriyle |
 | M1 | ✅ **V3.23 — Müze Mağaza + deneme platformu (MZ1–MZ6, 10 Aralık).** Ayrı bir yuvarlak salon: duvar boyunca camlı vitrinlerde küçük modeller (Hava 10, Kara 6, Deniz 4), ortada kırmızı halkalı döner platform; vitrine dokunulan araç platforma büyük hâliyle gelir (gemiler kızakla, ölçekli). Aynı platform hangardaki kişiselleştirme ekranında da kullanılır (Boya · Tasarım · Serbest · Silah). Önceki kabin önerisi (D1): Üstte Hava · Deniz · Kara; solda kategori ve ürün listesi; sağ altta ürün kartı (varyant, "Denenen: KAAN ▾", Akçe ile al, 24 sa dene). Arkada hangar sahnesi; seçilen boya modelde hemen görünür, parmakla döndürülür. | Ne aldığını görerek alırsın |
 | M2 | **Gemi ve kara aracı boyaları (D2, D3).** Boya sistemi gemi ve kara araçlarına genişler: kamuflaj (orman, çöl, kentsel), gövde deseni. | Mağazada Deniz ve Kara dolar |
 | M3 | **Simge, sticker, bayrak.** Tasarım atölyesindeki çıkartma sistemi (V3.10–V3.18) gemi ve kara araçlarına açılır. Bayrak (gönder, pruva), borda numarası stili, birlik arması, plaka. Mağazadan simge paketleri. | Kişiselleştirme bütün araçlarda |

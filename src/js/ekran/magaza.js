@@ -8,23 +8,47 @@
    • Admins can grant a product to themselves from the store to test (source 'yonetici'). */
 NAV_IC.store='<path d="M4 8h16l-1.4 10.2a2 2 0 01-2 1.8H7.4a2 2 0 01-2-1.8L4 8z"/><path d="M8.5 8V6.5a3.5 3.5 0 017 0V8"/>';
 NAV_D.store=['OYNA','Mağaza','Kaplama paketleri, reklamsız oyun ve destekçi paketi. Para güç satın almaz: yalnız görünüm ve rahatlık.',[],'Mağazayı aç'];
-/* premium paint schemes (camo 1 = patches, 2 = digital, 3 = stripes) */
-PSCHEMES.push(
-  {id:'kis_kar',n:'Kar beyazı',r:0,p:'paket_kis',liv:{color:'#e6ebef',camo:1,camo2:'#b9c3cc',camoS:1.3,gloss:0.35},sw:'#e6ebef'},
-  {id:'kis_buzul',n:'Buzul',r:0,p:'paket_kis',liv:{color:'#cfd9e2',camo:2,camo2:'#8fa3b5'},sw:'#cfd9e2'},
-  {id:'kis_kutup',n:'Kutup gecesi',r:0,p:'paket_kis',liv:{color:'#3a4552',camo:1,camo2:'#e3e8ec',camoS:1.6,gloss:0.25},sw:'#3a4552'},
-  {id:'deniz_ege',n:'Ege mavisi',r:0,p:'paket_deniz',liv:{color:'#4f7fa8',gloss:0.45},sw:'#4f7fa8'},
-  {id:'deniz_derin',n:'Derin deniz',r:0,p:'paket_deniz',liv:{color:'#2c4a68',camo:2,camo2:'#1b2f45'},sw:'#2c4a68'},
-  {id:'deniz_firtina',n:'Fırtına grisi',r:0,p:'paket_deniz',liv:{color:'#7d8a96',camo:3,camo2:'#4d5a66',camoS:1.2},sw:'#7d8a96'},
-  {id:'tarih_hilal',n:'Hilal',r:0,p:'paket_tarih',liv:{color:'#f1f2f2',camo:3,camo2:'#c8102e',camoS:2.2,gloss:0.7},sw:'#f1f2f2'},
-  {id:'tarih_kartal',n:'Kartal',r:0,p:'paket_tarih',liv:{color:'#1f2328',camo:3,camo2:'#d4a72c',camoS:1.8,gloss:0.6},sw:'#1f2328'},
-  {id:'tarih_kurtulus',n:'Kurtuluş',r:0,p:'paket_tarih',liv:{color:'#8a7b55',camo:1,camo2:'#4e4a33',camoS:1.1},sw:'#8a7b55'});
-const STORE=[
-  {id:'reklamsiz',ad:'Reklamsız',tur:'Tek seferlik',ne:'Görev aralarındaki reklamlar kapanır; ödüllü reklamların ödülü (2× TP, günlük ödül, kaldığın yerden devam) reklam izlemeden verilir.'},
-  {id:'paket_kis',ad:'Kış Harekâtı kaplamaları',tur:'Kaplama paketi',ne:'Bütün uçaklarda kullanılan 3 kaplama: Kar beyazı, Buzul, Kutup gecesi.'},
-  {id:'paket_deniz',ad:'Mavi Vatan kaplamaları',tur:'Kaplama paketi',ne:'Bütün uçaklarda kullanılan 3 kaplama: Ege mavisi, Derin deniz, Fırtına grisi.'},
-  {id:'paket_tarih',ad:'Tarihî kaplamalar',tur:'Kaplama paketi',ne:'Bütün uçaklarda kullanılan 3 kaplama: Hilal, Kartal, Kurtuluş.'},
-  {id:'destekci',ad:'Destekçi paketi',tur:'Paket',ne:'Reklamsız + Kış Harekâtı ve Mavi Vatan kaplamaları + profilinde "Destekçi" unvanı. Oyunun gelişmesine destek olursun.',icerir:['reklamsiz','paket_kis','paket_deniz']}];
+/* V3.46 (Mağaza M0): ürünler kodda değil, veri listesinde (veri/urunler-veri.js → URUNLER). STORE ve paket boyaları
+   (PSCHEMES içindeki p:'<ürün>' kayıtları) bu listeden kurulur; Akçe fiyatı da kayıttan okunur (ag/akce.js → AK_FIYAT). */
+const URUN_SINIF=['hava','deniz','kara','genel'], URUN_KAT=['kaplama','rahatlik','paket','gorev','sezon'], URUN_DURUM=['yayinda','taslak','kapali'];
+function urunDogrula(U,liste){ const E=[], W=[], L=liste||URUNLER;
+  if(!U||typeof U!=='object') return {tamam:false,hatalar:['ürün kaydı yok'],uyarilar:W};
+  if(typeof U.kod!=='string'||!/^[a-z0-9_]{2,32}$/.test(U.kod)) E.push('kod geçersiz ('+U.kod+')');
+  else if(L.filter(function(x){ return x&&x.kod===U.kod; }).length>1) E.push('kod iki kez kullanılmış: '+U.kod);
+  if(!U.ad||typeof U.ad!=='string') E.push('ad yok'); if(!U.ne) W.push('açıklama yok'); if(!U.tur) W.push('etiket (tur) yok');
+  if(URUN_SINIF.indexOf(U.sinif)<0) E.push('sınıf hava/deniz/kara/genel olmalı ('+U.sinif+')');
+  if(URUN_KAT.indexOf(U.kategori)<0) E.push('kategori geçersiz ('+U.kategori+')');
+  if(URUN_DURUM.indexOf(U.durum||'yayinda')<0) E.push('durum yayinda/taslak/kapali olmalı ('+U.durum+')');
+  const F=U.fiyat||{}; if(F.akce!=null&&!(typeof F.akce==='number'&&F.akce>=0&&F.akce%1===0)) E.push('Akçe fiyatı tam sayı olmalı');
+  if(F.play&&!/^[a-z0-9_.]{1,100}$/.test(F.play)) E.push('Google Play ürün kodu geçersiz ('+F.play+')');
+  if(U.kategori==='kaplama'){
+    if(!Array.isArray(U.varyantlar)||!U.varyantlar.length) E.push('kaplama paketinde boya (varyant) yok');
+    else U.varyantlar.forEach(function(v,i){ if(!v||!/^[a-z0-9_]{2,32}$/.test(v.id||'')) E.push('boya '+(i+1)+': id geçersiz'); if(!v||!v.n) E.push('boya '+(i+1)+': ad yok');
+      if(!v||!v.liv||!/^#[0-9a-f]{6}$/i.test(v.liv.color||'')) E.push('boya '+(i+1)+': renk (#rrggbb) yok');
+      if(v&&v.id&&L.some(function(x){ return x!==U&&(x.varyantlar||[]).some(function(w){ return w.id===v.id; }); })) E.push('boya id başka üründe de var: '+v.id); });
+    if(U.araclar!=='hepsi'&&!(Array.isArray(U.araclar)&&U.araclar.length)) E.push('araclar "hepsi" ya da araç listesi olmalı');
+    else if(Array.isArray(U.araclar)&&typeof AC!=='undefined') U.araclar.forEach(function(a){ if(!AC[a]) W.push('bilinmeyen araç: '+a); }); }
+  else if(U.varyantlar&&U.varyantlar.length) W.push('kaplama olmayan üründe boya var; kullanılmaz');
+  if(U.kategori==='paket'){ if(!Array.isArray(U.icerir)||!U.icerir.length) E.push('paketin içi boş');
+    else U.icerir.forEach(function(k){ if(k===U.kod) E.push('paket kendini içeriyor'); else if(!L.some(function(x){ return x&&x.kod===k; })) E.push('pakette bilinmeyen ürün: '+k); }); }
+  ['yayin','bitis'].forEach(function(t){ if(U[t]&&!/^\d{4}-\d{2}-\d{2}$/.test(U[t])) E.push(t+' tarihi YYYY-AA-GG olmalı'); });
+  if(U.yayin&&U.bitis&&U.yayin>U.bitis) E.push('bitiş, yayından önce');
+  if(!F.akce&&!F.play&&U.kategori!=='sezon') W.push('fiyat yok: Akçe ile alınamaz, Google Play kodu da yok');
+  return {tamam:!E.length,hatalar:E,uyarilar:W}; }
+/* mağazada görünür mü: yayında ve tarih içinde; taslak yalnız yöneticiye */
+function urunGorunur(U,t){ const d=U.durum||'yayinda', g=(t?new Date(t):new Date()).toISOString().slice(0,10);
+  if(d==='kapali') return false; if(d==='taslak') return typeof accIsAdmin==='function'&&!!accIsAdmin();
+  return !(U.yayin&&g<U.yayin)&&!(U.bitis&&g>U.bitis); }
+const URUN_RED=[];
+function urunMagaza(U){ return {id:U.kod, ad:U.ad, tur:U.tur||'', ne:U.ne||'', icerir:U.icerir, sinif:U.sinif, kategori:U.kategori, fiyat:U.fiyat||{}, deneme:!!U.deneme, durum:U.durum||'yayinda', u:U}; }
+const STORE=[]; Object.defineProperty(STORE,'tum',{value:[],enumerable:false});   /* STORE: görünür ürünler; STORE.tum: geçerli bütün ürünler (alınmış ama kapalı olanlar dahil) */
+function urunKur(L){ const liste=L||URUNLER; STORE.length=0; STORE.tum.length=0; URUN_RED.length=0;
+  for(let i=PSCHEMES.length-1;i>=0;i--) if(PSCHEMES[i].p&&!PSCHEMES[i].sz) PSCHEMES.splice(i,1);
+  liste.forEach(function(U){ const d=urunDogrula(U,liste); if(!d.tamam){ URUN_RED.push({ad:(U&&(U.ad||U.kod))||'?',hatalar:d.hatalar}); console.warn('[AyYildiz] ürün alınmadı',U&&U.kod,d.hatalar); return; }
+    const S=urunMagaza(U); STORE.tum.push(S); if(urunGorunur(U)) STORE.push(S);
+    (U.kategori==='kaplama'?U.varyantlar:[]).forEach(function(v){ PSCHEMES.push({id:v.id,n:v.n,r:0,p:U.kod,liv:v.liv,sw:v.sw||v.liv.color}); }); }); }
+urunKur();
+function urunBul(pid){ return STORE.find(function(s){ return s.id===pid; })||STORE.tum.find(function(s){ return s.id===pid; }); }
 const ENT={own:{}, from:'yok', busy:false};
 try{ const c=JSON.parse(stGet('ayy-ent')||'null'); if(c&&c.own) ENT.own=c.own; }catch(e){}
 function entSave(){ try{ stSet('ayy-ent',JSON.stringify({own:ENT.own,t:Date.now()})); }catch(e){} }
@@ -33,10 +57,10 @@ function entSave(){ try{ stSet('ayy-ent',JSON.stringify({own:ENT.own,t:Date.now(
 ENT.trial={}; try{ const t=JSON.parse(stGet('ayy-ent-dene')||'{}'); if(t&&typeof t==='object') ENT.trial=t; }catch(e){}
 function entTrialLeft(pid){ return Math.max(0,(ENT.trial[pid]||0)-Date.now()); }
 function entTrial(pid){ ENT.trial[pid]=Date.now()+24*3600e3; try{ stSet('ayy-ent-dene',JSON.stringify(ENT.trial)); }catch(e){} if(typeof paintUI==='function') paintUI(); magRender();
-  toast('🎨 '+((STORE.find(function(s){ return s.id===pid; })||{}).ad||'Paket')+' 24 saat açık: hangarda Boya\'dan seç','#7dffb0'); }
+  toast('🎨 '+((urunBul(pid)||{}).ad||'Paket')+' 24 saat açık: hangarda Boya\'dan seç','#7dffb0'); }
 setInterval(function(){ let ch=false; Object.keys(ENT.trial).forEach(function(k){ if(ENT.trial[k]<=Date.now()){ delete ENT.trial[k]; ch=true; } });
   if(ch){ try{ stSet('ayy-ent-dene',JSON.stringify(ENT.trial)); }catch(e){} entTidyPaint(); if(typeof paintUI==='function') paintUI(); magRender(); } },60000);
-function entOwns(pid){ if(ENT.own[pid]||entTrialLeft(pid)>0) return true; return STORE.some(function(s){ return s.icerir&&s.icerir.indexOf(pid)>=0&&ENT.own[s.id]; }); }
+function entOwns(pid){ if(ENT.own[pid]||entTrialLeft(pid)>0) return true; return STORE.tum.concat(STORE).some(function(s){ return s.icerir&&s.icerir.indexOf(pid)>=0&&ENT.own[s.id]; }); }
 function entSet(list){ const o={}; (list||[]).forEach(function(r){ if(r&&r.product) o[r.product]=r.source||'play'; }); ENT.own=o; entSave(); entTidyPaint(); if(typeof paintUI==='function') paintUI(); magRender(); }
 /* a paint of a pack the player does not own (signed out, refund) goes back to standard */
 function entTidyPaint(){ let ch=false; Object.keys(PAINT).forEach(function(id){ const P=PSCHEMES.find(function(s){ return s.id===PAINT[id]; }); if(P&&P.p&&!entOwns(P.p)){ PAINT[id]='std'; LIV.data[id]=null; ch=true; if(typeof liveryRefresh==='function') liveryRefresh(id); } });
@@ -86,3 +110,12 @@ accAfterLogin=HOOK.wrap('accAfterLogin','ekran/magaza#entPull',function(next){ r
 /* a device with a cached list but nobody signed in (session expired) keeps nothing */
 /* (offline keeps the list, so bought paints stay on without internet) */
 if(ACC&&ACC.cfg&&!ACC.user&&Object.keys(ENT.own).length) setTimeout(function(){ if(!ACC.user&&ACC.status==='guest') entSet([]); },8000);
+/* V3.46: yönetici paneli → Oyun ayarları: ürün denetimi (harekât denetiminin altında) */
+function urunDenetimHtml(){ const R=URUNLER.map(function(U){ const d=urunDogrula(U); return {ad:(U&&(U.ad||U.kod))||'?',U:U||{},d:d}; });
+  return '<div class="hrmden urden"><b>Ürün denetimi · '+R.filter(function(r){ return r.d.tamam; }).length+'/'+R.length+' geçerli</b>'+R.map(function(r){ const ok=r.d.tamam, U=r.U, F=U.fiyat||{};
+    const bilgi=[U.sinif,U.kategori,(U.durum||'yayinda')+(ok&&!urunGorunur(U)&&(U.durum||'yayinda')==='yayinda'?' (tarih dışı)':''),F.akce?F.akce+' Akçe':'',F.play?'Play: '+F.play:'',U.varyantlar&&U.varyantlar.length?U.varyantlar.length+' boya':''].filter(Boolean).join(' · ');
+    return '<div class="'+(ok?'ok':'bad')+'"><span>'+(ok?'✓':'✕')+' '+magEsc(r.ad)+'</span> <small>'+magEsc(bilgi)+'</small>'+
+      (r.d.hatalar.length?'<ul>'+r.d.hatalar.slice(0,8).map(function(t){ return '<li>'+magEsc(t)+'</li>'; }).join('')+'</ul>':'')+(r.d.uyarilar.length?'<small>'+r.d.uyarilar.length+' uyarı: '+magEsc(r.d.uyarilar[0])+(r.d.uyarilar.length>1?' …':'')+'</small>':'')+'</div>'; }).join('')+'</div>'; }
+admLoad=HOOK.wrap('admLoad','ekran/magaza#_urAdm',function(next){ return function(t){ const r=next.apply(this,arguments);
+  if(t==='game') try{ const sec=document.querySelector('#adminUI .admsec[data-t="game"]'); if(sec){ const d=sec.querySelector('.urden'), x=document.createElement('div'); x.innerHTML=urunDenetimHtml(); if(d) d.replaceWith(x.firstChild); else sec.appendChild(x.firstChild); } }catch(e){ console.warn('ürün denetimi',e); }
+  return r; }; },admLoad);

@@ -31,7 +31,7 @@ Filo apronu V3.28'de geldi. V3.29 ve V3.30 sürümleri ışığı, dumanı, kame
 | V3.43 ✅ | Aksesuar mağazası | Müze Mağaza'ya **Üs** sekmesi eklenir; aksesuarlar orada vitrinde döner. İki tür aksesuar vardır: kişisel aksesuarlar (platform kaidesi, halka ve hale rengi, levha çerçevesi, platform amblemi) ve üs aksesuarları (filoya bağışlanır, düzenleme modunda yerleştirilir). Satış Akçe ile yapılır, Google Play açılınca gerçek parayla da yapılabilir. |
 | V3.44 ✅ | İnsanlar | Apronda yer personeli dolaşır: teknisyenler uçakların yanında çalışır, işaretçi el sallar. Çevrimiçi pilotlar kendi uçaklarının yanında durur. Figürler düşük poligonlu ve az hareketlidir; telefonda sayıları azalır. |
 | V3.45 ✅ | Ortam mağazası | Filo apronunun yerine başka ortamlar satın alınır: **hangar içi** (kapalı, tavan ışıklı büyük hangar), **İHA üssü** (SİHA çadırları, yer kontrol istasyonu, kısa pist), **deniz üssü** (rıhtım, vinçler, deniz ve gemiler), **TCG Anadolu güvertesi** (uçaklar güvertede, ada kulesi, denizin ortasında). Komutan seçer, bütün filo görür. Akçe ile, Google Play açılınca gerçek parayla da alınabilir. |
-| V3.46 | Gelir yolu 3 | Google Play satın alımları (Play Billing): Akçe paketleri, Harekât Kartı, aksesuarlar. |
+| Sonra | Gelir yolu 3 | Google Play satın alımları (Play Billing): Akçe paketleri, Harekât Kartı, aksesuarlar. Play Console gerektirir; bekletildi, V3.46 numarasını Mağaza M0 aldı. |
 
 ## Sunucu tarafı
 
