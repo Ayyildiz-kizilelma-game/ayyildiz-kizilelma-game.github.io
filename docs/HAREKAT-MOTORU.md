@@ -1,6 +1,6 @@
 # Harekât motoru yol haritası
 
-Durum: H0, H1 (V3.36) ve H2 (V3.37) bitti. Sıradaki H3 (V3.38): Harekâtlar ekranı. Amaç: yeni harekât eklemek **tek bir veri dosyası** olsun; kod kopyalanmasın.
+Durum: H0, H1 (V3.36), H2 (V3.37) ve H3 (V3.38) bitti. Sıradaki H4: yeni harekât = tek dosya (ilk örnek Mavi Vatan); takvimi filo/üs yol haritasından sonra. Amaç: yeni harekât eklemek **tek bir veri dosyası** olsun; kod kopyalanmasın.
 
 ## Bugün nasıl (V3.22)
 - İki harekât var, ikisi de ayrı kod kopyası:
@@ -22,7 +22,7 @@ Durum: H0, H1 (V3.36) ve H2 (V3.37) bitti. Sıradaki H3 (V3.38): Harekâtlar ekr
 | H0 ✅ V3.36 | **Şema ve doğrulayıcı** (`src/js/harekat/sema.js`, `hrkDogrula`). Harekât ve bölüm şeması yazılır; her dosya yüklenirken denetlenir (eksik alan, adada olmayan koordinat, bilinmeyen hedef türü, var olmayan araç). | Hatalı harekât oyuna girmez |
 | H1 ✅ V3.36 | **Motor** (`src/js/harekat/motor.js`, `hrmKaydet`, `hrmAc`, `hrmBaslat`). Ortak ekran, kilit, yıldız, kayıt, ödül, madalya ve başlatma tek modülde. | Kopya kod biter |
 | H2 ✅ V3.37 | **Taşıma.** Kızıl Elma ve Gece bu motora veri olarak taşınır. Kayıtlı ilerleme (yıldızlar, madalyalar) yeni yere aktarılır, kaybolmaz. | Oyuncu farkı yalnız ekranda görür |
-| H3 | **Harekâtlar ekranı.** Kariyer → Harekâtlar: her harekât bir kart (ilerleme, yıldız, "Devam: Bölüm 4"), "Yakında" kartı. Kariyer listesindeki Kızıl Elma ve Gece satırları buraya toplanır. | Yeni harekât kendiliğinden listede |
+| H3 ✅ V3.38 | **Harekâtlar ekranı.** Kariyer → Harekâtlar: her harekât bir kart (ilerleme, yıldız, "Devam: Bölüm 4"), "Yakında" kartı. Kariyer listesindeki Kızıl Elma ve Gece satırları buraya toplanır. | Yeni harekât kendiliğinden listede |
 | H4 | **Yeni harekât = tek dosya.** `src/js/harekat/<ad>.js` (ya da `.json`). Her bölüm için otomatik test: başlıyor mu, hedefler adada mı, süre yetiyor mu. İlk örnek: Mavi Vatan (deniz harekâtı). | Harekât eklemek saatler değil dakikalar |
 | H5 | **Görev Editöründen harekât.** Oyundaki Görev Editörü'nde yapılan görevler sıraya dizilip hikâye ve telsizle harekât olarak kaydedilir. | Kod yazmadan harekât |
 | H6 | **Uzaktan yayın.** Yönetim panelinden (Mağaza M5 ile aynı panel) harekât yayınlanır; sezon harekâtları oyun güncellemesi olmadan gelir. Ücretli harekâtlar mağaza ürününe bağlanır. | Canlı içerik |
@@ -48,3 +48,11 @@ Durum: H0, H1 (V3.36) ve H2 (V3.37) bitti. Sıradaki H3 (V3.38): Harekâtlar ekr
 - "Kaldığın yerden devam" (reklamlı) önceden yalnız Kızıl Elma'daydı; artık motordaki bütün harekâtlarda çalışır.
 - Body'deki sabit Kızıl Elma penceresi (`#campUI`) kaldırıldı; motor kendi penceresini (`#hrmUI`) kurar.
 - Motora eklenen ayarlar: `baslik`, `etiket`, `ikonKilit`, `urunNe`, `bitis`, `gorevOnek`, `adKisa`, `sinif`, `menu.ad`, `menu.act`, `menu.ikonAd`, `menu.alt(H)`. Menü satırı harekât kaydedildiği anda eklenir, böylece menüdeki yeri yükleme sırasına göre kalır.
+
+## V3.38'de yapılan (H3)
+- Burak'ın kararı (11 Aralık 2026): "Harekâtlar adlı yeni bir sayfa olacak, burada tüm harekâtlar olacak ve yeni eklenecekler de olacak." Eğitim ve Ehliyet de ayrı bir sırada kart olarak.
+- `src/js/harekat/harekatlar.js`: Kariyer → **Harekâtlar** (Kızıl Elma ve Gece satırlarının yerine tek satır, Harekât Kartı'nın üstünde); Hızlı Oyun'da Gece'nin yerine **Harekâtlar**.
+- Sayfa: üstte toplam (harekât, bölüm, yıldız); her harekât bir kart (renk, ilerleme çubuğu, yıldız, etiketler, "Başla / Devam: Bölüm 4 · Enkaz Altında / Tamamlandı"; paket gerekiyorsa "Görev 2 paketle açılır"); sonda **Yakında: Mavi Vatan**; altında **Eğitim ve belgeler** (Uçuş okulu, Ehliyet ve Sertifikalar; yalnız Kariyer'de).
+- Karta dokununca harekâtın ekranı açılır; "← Geri" sayfaya döner. Hızlı Oyun'da yalnız Kariyer harekâtı (Kızıl Elma) soluk ve "Kariyer'de oynanır" yazar.
+- Motora kaydedilen yeni harekât sayfada kendiliğinden çıkar; menüye ayrı satır eklenmez (`HRM.liste`).
+- Ayrıca: Kariyer menüsündeki Eğitim satırı "x / 8 ders" diyordu, ders sayısı 13; artık gerçek sayıyı yazıyor.

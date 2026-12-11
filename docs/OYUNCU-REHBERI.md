@@ -102,6 +102,7 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 - **Sıralama ve birlik yarışı:** Bulut sıralaması: bu haftanın ve tüm zamanların en çok TP kazanan pilotları, her yarışın en iyi süreleri. Birlik yarışı: haftanın TP'si birliklere (Hilal Kanatlar, Mavi Kanatlar, Bozkurtlar) toplanır; kazanan birlikte o hafta TP kazanan herkes 150 TP alır. Hafta Pazartesi 00:00'da (Türkiye saati) başlar. Misafir okuyabilir, giriş yapan listeye girer. *Nereden:* Kariyer → Sıralama.
 - **Ehliyet ve sertifikalar:** İHA pilotu, pilot, tank sürücüsü, araç sürücüsü, kaptan belgeleri ve sınavları; belgesiz kullanım engeli. *Nereden:* Kariyer → Ehliyet ve Sertifikalar.
 - **Başarımlar, madalyalar, istatistikler:** Başarımlar, madalyalar, uçuş istatistikleri, rekorlar. *Nereden:* Kariyer · üstteki kupa düğmesi.
+- **Harekâtlar sayfası:** V3.38: bütün harekâtlar tek sayfada; her biri bir kart (ilerleme, yıldız, kaldığın bölüm), sonda Yakında kartı, altında Eğitim ve belgeler. Yeni harekât eklenince kendiliğinden çıkar. *Nereden:* Kariyer → Harekâtlar; Hızlı Oyun → Harekâtlar.
 
 ## Hesap ve kayıt
 

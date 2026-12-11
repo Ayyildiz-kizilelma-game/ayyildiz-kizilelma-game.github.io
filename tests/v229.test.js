@@ -5,7 +5,7 @@ enterTitle(); let h=$('cNav').innerHTML; T_('root items',/data-act="start"[\s\S]
 titleAct('start'); h=$('cNav').innerHTML; T_('quick items',['q_quick','q_battle','q_free','q_mis','q_walk'].every(function(a){ return h.indexOf('data-act="'+a+'"')>=0; }));
 T_('no career, no campaign in quick play',h.indexOf('careerMenu')<0&&h.indexOf('q_camp')<0&&h.indexOf('c_camp')<0);
 /* Harekât only under Kariyer */
-titleAct('back'); titleAct('careerMenu'); T_('campaign under career',$('cNav').innerHTML.indexOf('c_camp')>=0); titleAct('back');
+titleAct('back'); titleAct('careerMenu'); T_('campaign under career (V3.38: Harekâtlar sayfası)',$('cNav').innerHTML.indexOf('c_harekat')>=0); titleAct('back');
 /* Hızlı Savaş level */
 titleAct('start'); titleAct('q_battle'); h=$('cNav').innerHTML; T_('battle level',NAV.level==='battle'&&QB_MODES.every(function(m){ return h.indexOf('data-act="'+m.act+'"')>=0; }));
 titleAct('back'); T_('battle back to quick play',NAV.level==='start'); titleAct('q_battle');

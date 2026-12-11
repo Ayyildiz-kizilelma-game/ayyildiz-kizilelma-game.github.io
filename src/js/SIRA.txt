@@ -156,6 +156,7 @@ ekran/muze-magaza.js
 ekran/filo-sahnesi.js
 gorev/gece-paketi.js
 gorev/harekat-kilit.js
+harekat/harekatlar.js
 ucus/kokpit-dugmeler.js
 ucus/iha-gorunum.js
 ucus/kamera-acilari.js

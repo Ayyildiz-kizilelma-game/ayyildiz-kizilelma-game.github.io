@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.38 — 2026-12-11 · Harekâtlar sayfası
+- Yeni **Harekâtlar** sayfası (Kariyer → Harekâtlar): bütün harekâtlar tek sayfada. Her biri bir kart: ilerleme çubuğu, yıldızlar ve kaldığın yer ("Devam: Bölüm 4 · Enkaz Altında"). Paket gerektiren görevde "Görev 2 paketle açılır" yazar.
+- Sonda **Yakında: Mavi Vatan** kartı. Yeni harekâtlar eklendikçe bu sayfada kendiliğinden çıkar.
+- Altında **Eğitim ve belgeler** sırası: Uçuş okulu ve Ehliyet ve Sertifikalar, ilerlemeleriyle.
+- Menüde Kızıl Elma ve Gece Görev Paketi satırlarının yerine tek **Harekâtlar** satırı var; Hızlı Oyun'da da Gece'nin yerine Harekâtlar (orada yalnız Gece oynanır, Kızıl Elma Kariyer'de).
+- Harekâtın ekranından "← Geri" Harekâtlar sayfasına döner.
+- Düzeltme: Kariyer menüsündeki Eğitim satırı ders sayısını 8 diye yazıyordu; gerçek sayı (13) yazıyor.
+
 ## V3.37 — 2026-12-11 · Harekât motoru H2
 - Kızıl Elma ve Gece Görev Paketi yeni harekât motoruna taşındı. Oyuncu için görünen bir değişiklik yok: ekranlar, menüdeki yerleri, yıldızlar, madalyalar ve kayıtlar aynı.
 - Kaydedilmiş ilerleme olduğu yerde kaldı (yıldızlar ve madalyalar aynı anahtarlarda, kimlikler değişmedi).

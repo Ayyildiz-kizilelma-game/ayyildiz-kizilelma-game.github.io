@@ -89,7 +89,7 @@ function hrmUI(){ let el=$('hrmUI'); if(el||!document.createElement) return el;
   el.querySelector('#hrmDet').addEventListener('click',function(e){ if(e.target.closest('#hrmGo')) hrmBaslat(HRM.kod,HRM.sel);
     else if(e.target.closest('#hrmBuy')){ const H=hrmGet(HRM.kod); hrmKapat(); if(H&&typeof magOpen==='function') magOpen(H.urun); }
     else if(e.target.closest('[data-hrmlic]')){ const k=e.target.closest('[data-hrmlic]').dataset.hrmlic; hrmKapat(); if(typeof licOpen==='function') licOpen(k||undefined); } });
-  el.querySelector('#btnHrmX').addEventListener('click',function(){ hrmKapat(); if(state==='menu') refreshTitle(); });
+  el.querySelector('#btnHrmX').addEventListener('click',function(){ hrmKapat(); if(typeof hrlGeriDon==='function'&&hrlGeriDon()) return; if(state==='menu') refreshTitle(); });
   return el; }
 function hrmAc(kod,i){ const H=hrmGet(kod), el=hrmUI(); if(!H||!el) return false; closeModals(); HRM.kod=kod;
   if(i==null){ i=H.bolumler.findIndex(function(c,k){ const w=hrmNeden(H,k); return (!w||w.tur==='belge')&&!hrmStars(H,c.id); }); if(i<0) i=H.sira?H.bolumler.length-1:0; }
@@ -119,7 +119,7 @@ function hrmCiz(){ const H=hrmGet(HRM.kod); if(!H||!$('hrmList')) return; const 
    eskisi gibi kalır (Kızıl Elma · Harekât Kartı · Gece). H.menu = {kariyer, hizli, ad, act:{k,q}, ikonAd|ikon, alt, ne} */
 const HRM_NAV={};
 function hrmNavKur(kod){ if(HRM_NAV[kod]||typeof navRender!=='function') return; HRM_NAV[kod]=1;
-  navRender=HOOK.wrap('navRender','harekat/motor#_hrmNav_'+kod,function(next){ return function(){ next.apply(this,arguments); const H=hrmGet(kod), el=$('cNav'); if(!H||!H.menu||!el) return;
+  navRender=HOOK.wrap('navRender','harekat/motor#_hrmNav_'+kod,function(next){ return function(){ next.apply(this,arguments); const H=hrmGet(kod), el=$('cNav'); if(HRM.liste||!H||!H.menu||!el) return;   /* V3.38: Harekâtlar sayfası varken tek satır */
     const m=H.menu, h=el.innerHTML; let act=null, before=null;
     if(NAV.level==='career'&&m.kariyer){ act=hrmAct(H,'k'); before='data-act="c_missions"'; } else if(NAV.level==='start'&&m.hizli){ act=hrmAct(H,'q'); before='data-act="back"'; } else return;
     if(h.indexOf('data-act="'+act+'"')>=0) return; const k=h.indexOf(before); if(k<0) return; const j=h.lastIndexOf('<button',k);
@@ -129,7 +129,7 @@ function hrmNavKur(kod){ if(HRM_NAV[kod]||typeof navRender!=='function') return;
 function hrmAct(H,t){ return (H.menu&&H.menu.act&&H.menu.act[t])||('h_'+H.kod+'_'+t); }
 titleAct=HOOK.wrap('titleAct','harekat/motor#_hrmAct',function(next){ return function(act){
   if(state==='menu'&&typeof act==='string') for(let i=0;i<HRM.L.length;i++){ const H=HRM.L[i]; if(!H.menu) continue;
-    if(act===hrmAct(H,'k')||act===hrmAct(H,'q')){ playMode(act===hrmAct(H,'k')?'career':'quick'); return hrmAc(H.kod); } }
+    if(act===hrmAct(H,'k')||act===hrmAct(H,'q')){ playMode(act===hrmAct(H,'k')?'career':'quick'); HRM.donus=null; return hrmAc(H.kod); } }
   return next.apply(this,arguments); }; },titleAct);
 /* ---- yönetici: Oyun ayarları → Harekât denetimi (motordakiler, reddedilenler ve bugünkü iki harekâtın tam denetimi) */
 function hrmDenetim(){ const R=[];
