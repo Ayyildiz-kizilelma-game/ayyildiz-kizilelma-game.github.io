@@ -1,6 +1,15 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.34 — 2026-12-11 · Üs görünümü
+- **Üs görünümü:** Komutan ve yardımcının şeritteki "Görünüm" düğmesi dört sekmeli bir panel açıyor: Filo rengi, Hangar, Işık, Platform. Her sekmede sekiz seçenek var. Bütün filo aynı görünümü görüyor.
+  - **Hangar:** Bütün hangarların dış rengi: gri, beyaz, antrasit, kum, çöl, kamuflaj, lacivert, bordo.
+  - **Işık:** Haleler, ışık hüzmeleri ve apron projektörleri: sıcak beyaz, soğuk beyaz, altın, filo rengi, kırmızı, mavi, yeşil, mor.
+  - **Platform:** Kaidelerin rengi: koyu metal, mermer, karbon, altın, bronz, lacivert, bordo, kamuflaj.
+- **Daha geniş üs:** Ana hangarın iki yanında apronu gören iki kemerli hangar, sağda yüksek bir helikopter hangarı ve arkada bir sıra hangar var.
+- **İsteğe bağlı sunucu eki** (supabase/filo-gorunum.sql): görünüm bütün filoya görünür. Ek olmadan görünüm yalnız seçenin cihazında kalıyor.
+- Yol haritasına satın alınabilir filo ortamları eklendi (hangar içi, İHA üssü, deniz üssü, TCG Anadolu güvertesi). Amblem sistemi V3.35'e, Harekât motoru V3.36–V3.38'e, Google Play satın alımları V3.46'ya kaydı.
+
 ## V3.33 — 2026-12-11 · Filo rengi ve kupalar
 - **Filo rengi:** Komutan ve yardımcı alttaki şeritteki "Renk" düğmesiyle sekiz renkten birini seçiyor: al, lacivert, yeşil, altın, mor, turuncu, turkuaz, gümüş. Hangar tabelası, armanın zemini, hangar önündeki iki flama, platformların üstündeki haleler ve halkalar o renge dönüyor.
 - **Filo kupaları:** Filonun geçmişte 10 bin TP topladığı her hafta bronz, 25 bin topladığı gümüş, 50 bin topladığı altın kupa oluyor. Kupalar hangarın önündeki ışıklı vitrinde duruyor (en yeni 12 kupa). Başlıkta kupa sayısı görünüyor, şeritteki "🏆 Kupalar" listesinde her kupanın haftası ve TP'si var.

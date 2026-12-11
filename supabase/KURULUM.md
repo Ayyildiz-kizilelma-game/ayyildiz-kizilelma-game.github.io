@@ -93,3 +93,6 @@ Filo artık 3B bir apron olarak açılır. Her pilotun kendi uçağı ve boyası
 
 ### Filo rengi ve kupalar (V3.33, isteğe bağlı)
 Supabase → **SQL Editor** → **New query** → `supabase/filo-renk-kupa.sql` → **Run**. Filo rengi bütün filoya görünür, kupalar geçmiş haftaların toplamından hesaplanır. Çalıştırılmazsa renk yalnız seçenin cihazında kalır, kupalar o cihazda görülen haftalardan sayılır.
+
+### Üs görünümü (V3.34, isteğe bağlı)
+Supabase → **SQL Editor** → **New query** → `supabase/filo-gorunum.sql` → **Run**. Hangar, ışık ve platform rengi bütün filoya görünür; çalıştırılmazsa yalnız seçenin cihazında kalır.

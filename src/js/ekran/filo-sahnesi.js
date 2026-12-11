@@ -68,11 +68,23 @@ function fsBuildEnv(){ const S=new THREE.Scene(); FS.S=S; const E=FS.env={};
   for(let i=-26;i<=26;i++) add(bg,i%2?bm1:bm2,i*10,0.4,70);
   /* the back group: hangar, flags, giant holiday flag (moved behind the last row) */
   const B=E.back=new THREE.Group(); S.add(B);
-  const hM=M(0x4a5058,{roughness:.55,metalness:.45});
+  const hM=M(0x4a5058,{roughness:.55,metalness:.45}), hD=M(0x2c3238,{metalness:.6}); E.hangM=[hM]; E.hangDk=[hD];
   const hb=add(new THREE.CylinderGeometry(46,46,230,40,1,true,-Math.PI/2,Math.PI),hM,0,0,0,B); hb.rotation.z=Math.PI/2;
   add(new THREE.PlaneGeometry(230,46),M(0x2b2f35),0,23,-46,B);
-  const fr=add(new THREE.TorusGeometry(46,1.6,8,48,Math.PI),M(0x2c3238,{metalness:.6}),0,0,0.5,B);
-  [-1,1].forEach(function(sd){ add(new THREE.BoxGeometry(4,46,6),M(0x2c3238),sd*114,23,0,B); });
+  const fr=add(new THREE.TorusGeometry(46,1.6,8,48,Math.PI),hD,0,0,0.5,B);
+  [-1,1].forEach(function(sd){ add(new THREE.BoxGeometry(4,46,6),hD,sd*114,23,0,B); });
+  /* V3.34: more hangars behind and beside the main one — two arched side hangars turned toward the apron, a tall helicopter hangar and a far row */
+  const doorM=new THREE.MeshBasicMaterial({color:0x3a3024,fog:true}); E.sideDoors=[doorM];
+  const arch=function(x,z,ry,k){ const g=new THREE.Group(); g.position.set(x,0,z); g.rotation.y=ry; g.scale.setScalar(k); B.add(g);
+    const a=new THREE.Mesh(new THREE.CylinderGeometry(46,46,150,28,1,true,-Math.PI/2,Math.PI),hM); a.rotation.z=Math.PI/2; g.add(a);
+    const bk=new THREE.Mesh(new THREE.PlaneGeometry(150,46),M(0x2b2f35)); bk.position.set(0,23,-46); g.add(bk);
+    const f=new THREE.Mesh(new THREE.TorusGeometry(46,1.6,6,36,Math.PI),hD); f.position.z=0.5; g.add(f);
+    const d=new THREE.Mesh(new THREE.PlaneGeometry(96,20),doorM); d.position.set(0,10.5,45.2); g.add(d); return g; };
+  arch(-190,40,0.55,0.62); arch(190,40,-0.55,0.62);
+  const tall=new THREE.Group(); tall.position.set(150,0,-30); B.add(tall);
+  const tb2=new THREE.Mesh(new THREE.BoxGeometry(44,40,40),hM); tb2.position.y=20; tall.add(tb2); const tr2=new THREE.Mesh(new THREE.BoxGeometry(46,2.5,42),hD); tr2.position.y=41; tall.add(tr2);
+  const td=new THREE.Mesh(new THREE.PlaneGeometry(34,30),doorM); td.position.set(0,15,20.1); tall.add(td);
+  for(let i=0;i<5;i++){ const g=new THREE.Group(); g.position.set(-200+i*100,0,-140); g.scale.setScalar(0.4); B.add(g); const a=new THREE.Mesh(new THREE.CylinderGeometry(46,46,150,20,1,true,-Math.PI/2,Math.PI),hM); a.rotation.z=Math.PI/2; g.add(a); }
   E.doorM=new THREE.MeshBasicMaterial({fog:false}); const dr=add(new THREE.PlaneGeometry(150,20),E.doorM,0,10.5,45.2,B); E.door=dr;
   E.signM=new THREE.MeshBasicMaterial({fog:false,toneMapped:false}); E.sign=add(new THREE.PlaneGeometry(112,9),E.signM,0,25,39.1,B);
   E.signGlowM=new THREE.MeshBasicMaterial({map:fsGlowTex(),color:0xffffff,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,fog:false,toneMapped:false,opacity:.9}); const sgw=add(new THREE.PlaneGeometry(150,30),E.signGlowM,0,25,38.6,B); sgw.rotation.x=-0.58; E.sign.rotation.x=-0.58;
@@ -139,11 +151,24 @@ function fsApplyTod(){ const E=FS.env, T=FS_TOD[FS.tod=fsTodNow()];
   E.stars.visible=!!T.stars; E.mtnM.color.setHex(T.mtn);
   const bOn=T.beams>0&&!fsLow(); E.beams.forEach(function(b){ b.visible=bOn; }); E.beamM.opacity=T.beams; E.mastHeads.forEach(function(m){ m.emissiveIntensity=T.beams>0?1.6:0.3; });
   E.dust.visible=!fsLow()&&T.beams>0;
-  E.doorM.map=fsCv(256,32,function(c,w,h){ const col='#'+('000000'+T.inner.toString(16)).slice(-6), g=c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#4a3e30'); g.addColorStop(1,col); c.fillStyle=g; c.fillRect(0,0,w,h); c.fillStyle='rgba(0,0,0,.35)'; for(let i=1;i<12;i++) c.fillRect(i*w/12-1,0,2,h); }); E.doorM.needsUpdate=true;
+  E.doorM.map=fsCv(256,32,function(c,w,h){ const col='#'+('000000'+T.inner.toString(16)).slice(-6), g=c.createLinearGradient(0,0,0,h); g.addColorStop(0,'#4a3e30'); g.addColorStop(1,col); c.fillStyle=g; c.fillRect(0,0,w,h); c.fillStyle='rgba(0,0,0,.35)'; for(let i=1;i<12;i++) c.fillRect(i*w/12-1,0,2,h); }); E.doorM.needsUpdate=true; (E.sideDoors||[]).forEach(function(m){ m.color.setHex(T.inner).multiplyScalar(FS.tod==='gunduz'?0.35:0.8); });
   E.towerG.emissiveIntensity=FS.tod==='gunduz'?0.2:0.7; }
 /* ---- fleet colour (V3.33): chosen by the komutan or yardımcı; tints the sign, the banners, the halos and the rings */
 const FS_RENK=[['#e30a17','Al'],['#1f4fbf','Lacivert'],['#1d8a4a','Yeşil'],['#d4a017','Altın'],['#7b3fbf','Mor'],['#e8711a','Turuncu'],['#159aa6','Turkuaz'],['#8a96a3','Gümüş']];
 function fsRenk(){ const F=FL.fleet||{}; let r=F.renk; if(!r) try{ r=stGet('ayy-fs-renk-'+F.id); }catch(e){} return FS_RENK.some(function(q){ return q[0]===r; })?r:'#e30a17'; }
+/* ---- base look (V3.34): hangar outside, light and platform colours — komutan and yardımcı choose, the whole fleet sees it */
+const FS_GOR={
+  hangar:[['#4a5058','Gri'],['#c9ccd0','Beyaz'],['#2a2d31','Antrasit'],['#a08b6a','Kum'],['#c2a172','Çöl'],['#4a5a3a','Kamuflaj'],['#2c3e5c','Lacivert'],['#7a2226','Bordo']],
+  isik:[['#fff2d6','Sıcak beyaz'],['#e8f2ff','Soğuk beyaz'],['#ffd27a','Altın'],['filo','Filo rengi'],['#ff5a5a','Kırmızı'],['#6ab8ff','Mavi'],['#7dff9a','Yeşil'],['#c08aff','Mor']],
+  platform:[['#1d2228','Koyu metal'],['#d8d8d4','Mermer'],['#111316','Karbon'],['#8a6a2a','Altın'],['#6b4a2e','Bronz'],['#1c2a44','Lacivert'],['#5a1a1e','Bordo'],['#3e4a32','Kamuflaj']]};
+const FS_GOR_AD={renk:'Filo rengi',hangar:'Hangar',isik:'Işık',platform:'Platform'};
+function fsGor(k){ const F=FL.fleet||{}; let g=F.gorunum&&typeof F.gorunum==='object'?F.gorunum:null; if(!g) try{ g=JSON.parse(stGet('ayy-fs-gor-'+F.id)||'null'); }catch(e){ g=null; } g=g||{};
+  const v=g[k], L=FS_GOR[k]; return L.some(function(q){ return q[0]===v; })?v:L[0][0]; }
+function fsIsik(){ const v=fsGor('isik'); return v==='filo'?fsRenk():v; }
+function fsSetGor(k,v){ const F=FL.fleet; if(!F||!fsCanColor()) return; const g=Object.assign({},F.gorunum||{}); g[k]=v; F.gorunum=g; try{ stSet('ayy-fs-gor-'+F.id,JSON.stringify(g)); }catch(e){} fsApplyGor(); FS.sig=''; fsBuildPilots(); fsRender();
+  toast(FS_GOR_AD[k]+': '+(FS_GOR[k].find(function(q){ return q[0]===v; })||[0,''])[1],'#7dffb0'); if(typeof flRpc==='function'&&typeof flOn==='function'&&flOn()) flRpc('filo_gorunum',{g:g}).catch(function(){}); }
+function fsApplyGor(){ const E=FS.env; if(!E||!E.hangM) return; const h=new THREE.Color(fsGor('hangar')); E.hangM.forEach(function(m){ m.color.copy(h); });
+  E.hangDk.forEach(function(m){ m.color.copy(h).multiplyScalar(0.55); }); const L=new THREE.Color(fsIsik()); E.flood.color.copy(new THREE.Color(0xffffff).lerp(L,0.55)); E.beamM.color=new THREE.Color(0xffffff).lerp(L,0.6); }
 function fsHexI(h){ return parseInt(String(h).slice(1),16); }
 function fsShade(h,k){ const n=fsHexI(h), r=Math.round(((n>>16)&255)*k), g=Math.round(((n>>8)&255)*k), b=Math.round((n&255)*k); return '#'+((1<<24)|(Math.min(255,r)<<16)|(Math.min(255,g)<<8)|Math.min(255,b)).toString(16).slice(1); }
 function fsCanColor(){ const r=fsRol(); return r==='komutan'||r==='yardimci'; }
@@ -184,12 +209,13 @@ function fsBuildPilots(){ const G=FS.G; while(G.children.length){ const c=G.chil
   FS.pos=[]; FS.turn=[]; FS.glow=[]; FS.lamps=[]; FS.halos=[];
   const Mm=(FL.members||[]).slice().sort(function(a,b){ return (+b.tp||0)-(+a.tp||0); }).slice(0,FL_MAX||30), n=Mm.length, sl=fsSlots(n,fsDiz()), now=Date.now(), sc=fsSeasonCol(), low=fsLow();
   const own=function(m){ m.userData.own=true; return m; };
-  const plinthM=own(new THREE.MeshStandardMaterial({color:0x1d2228,metalness:.65,roughness:.35})), topM=own(new THREE.MeshStandardMaterial({color:0x2c333b,metalness:.5,roughness:.4}));
+  const pc=new THREE.Color(fsGor('platform')), pm=fsGor('platform')==='#d8d8d4'?0.1:0.65; const plinthM=own(new THREE.MeshStandardMaterial({color:pc,metalness:pm,roughness:.35})), topM=own(new THREE.MeshStandardMaterial({color:pc.clone().lerp(new THREE.Color(0xffffff),0.1),metalness:pm*0.8,roughness:.4}));
   const ringMs={}; const ringM=function(c,i){ const k=c+':'+i; return ringMs[k]||(ringMs[k]=own(new THREE.MeshStandardMaterial({color:0x000000,emissive:c,emissiveIntensity:i}))); };
+  const LC=new THREE.Color(fsIsik());
   const beamT=fsCv(16,128,function(x,w,h){ const g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(255,244,220,.75)'); g.addColorStop(1,'rgba(255,244,220,.05)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
-  const beamM=own(new THREE.MeshBasicMaterial({map:beamT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,opacity:FS.tod==='gunduz'?0.1:0.3})); beamM.map.userData=beamM.map.userData||{};
-  const poolM=own(new THREE.MeshBasicMaterial({map:fsGlowTex(),color:0xfff1d8,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:FS.tod==='gunduz'?0.8:2}));
-  const lampM=own(new THREE.MeshStandardMaterial({color:0x111111,emissive:0xfff4dc,emissiveIntensity:2.6})), haloM=own(new THREE.MeshStandardMaterial({color:0x000000,emissive:new THREE.Color(0xfff2d6).lerp(new THREE.Color(fsRenk()),0.45),emissiveIntensity:2.4}));
+  const beamM=own(new THREE.MeshBasicMaterial({map:beamT,color:new THREE.Color(0xffffff).lerp(LC,0.75),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,opacity:FS.tod==='gunduz'?0.1:0.3})); beamM.map.userData=beamM.map.userData||{};
+  const poolM=own(new THREE.MeshBasicMaterial({map:fsGlowTex(),color:new THREE.Color(0xffffff).lerp(LC,0.7),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:FS.tod==='gunduz'?0.8:2}));
+  const lampM=own(new THREE.MeshStandardMaterial({color:0x111111,emissive:0xfff4dc,emissiveIntensity:2.6})), haloM=own(new THREE.MeshStandardMaterial({color:0x000000,emissive:LC.clone(),emissiveIntensity:2.4}));
   const upT=fsCv(16,64,function(x,w,h){ const g=x.createLinearGradient(0,0,0,h); g.addColorStop(0,'rgba(255,244,220,0)'); g.addColorStop(1,'rgba(255,244,220,.55)'); x.fillStyle=g; x.fillRect(0,0,w,h); });
   const upM=own(new THREE.MeshBasicMaterial({map:upT,transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,side:THREE.DoubleSide,fog:false,opacity:FS.tod==='gunduz'?0.15:0.45}));
   const cone=own(new THREE.MeshStandardMaterial({color:0xff5a1a,emissive:0x401000})), gse=own(new THREE.MeshStandardMaterial({color:0xe0b020,roughness:.6})), gsd=own(new THREE.MeshStandardMaterial({color:0x2a2e33}));
@@ -322,7 +348,7 @@ function fsUI(){ let el=$('fsUI'); if(el) return el; el=document.createElement('
     if(k==='x') fsPhoto(false); else if(k==='logo'){ FS.phLogo=!FS.phLogo; b.classList.toggle('on',FS.phLogo); b.setAttribute('aria-pressed',String(FS.phLogo)); } else if(k==='shot') fsShot(); });
   el.querySelector('#fsPrev').addEventListener('click',function(e){ const b=e.target.closest('button[data-pv]'); if(!b) return; const k=b.dataset.pv;
     if(k==='x'){ el.querySelector('#fsPrev').classList.add('hidden'); return; } if(k==='share') fsShare(); else if(k==='save') fsSave(); });
-  el.querySelector('#fsPan').addEventListener('click',function(e){ const b=e.target.closest('button'); if(!b) return; if(b.dataset.pc==='x'){ fsPanel(null); return; } if(b.dataset.rk){ fsSetRenk(b.dataset.rk); fsPanel('renk'); } });
+  el.querySelector('#fsPan').addEventListener('click',function(e){ const b=e.target.closest('button'); if(!b) return; if(b.dataset.pc==='x'){ fsPanel(null); return; } if(b.dataset.tab){ fsPanel(b.dataset.tab); return; } if(b.dataset.rk){ const gk=b.dataset.gk; if(gk==='renk') fsSetRenk(b.dataset.rk); else fsSetGor(gk,b.dataset.rk); fsPanel(gk); } });
   el.querySelector('#fsCard').addEventListener('click',function(e){ const b=e.target.closest('button[data-pc]'); if(!b) return; const k=b.dataset.pc;
     if(k==='x') fsFocus(null); else if(k==='fly') fsFlyTogether(); });
   el.querySelector('#fsSt').addEventListener('click',function(e){ const b=e.target.closest('button'); if(!b) return;
@@ -367,9 +393,12 @@ function fsCardHtml(i){ const p=FS.pos[i]; if(!p) return ''; const m=p.m, me=fsM
   return '<button type="button" class="fscx" data-pc="x" aria-label="Kapat">✕</button><div class="fsch"><span class="fsce">'+(typeof flEmb==='function'?flEmb(m.emblem):'')+'</span><div><small>'+fsEsc(rk)+(rol&&m.rol!=='pilot'?' · '+fsEsc(rol):'')+'</small><b>'+fsEsc(m.callsign||'Pilot')+(me?' <i>sen</i>':'')+'</b></div></div>'+
     '<dl>'+rows.map(function(r){ return '<dt>'+r[0]+'</dt><dd>'+r[1]+'</dd>'; }).join('')+'</dl>'+
     (me?'':'<button type="button" class="btn primary fscfly" data-pc="fly">✈ Birlikte uç</button>'); }
-function fsPanel(k){ const P=FS.ui&&FS.ui.querySelector('#fsPan'); if(!P) return; if(!k||FS.pan===k&&!P.classList.contains('hidden')&&k!=='renk'){ P.classList.add('hidden'); FS.pan=null; return; } FS.pan=k; fsCard(null);
+function fsPanel(k){ const P=FS.ui&&FS.ui.querySelector('#fsPan'); if(!P) return; if(!k||FS.pan===k&&!P.classList.contains('hidden')&&k!=='renk'&&!FS_GOR[k]){ P.classList.add('hidden'); FS.pan=null; return; } FS.pan=k; fsCard(null);
   let h='<button type="button" class="fscx" data-pc="x" aria-label="Kapat">✕</button>';
-  if(k==='renk'){ const cur=fsRenk(); h+='<div class="fsch"><div><small>Komutan · Yardımcı</small><b>Filo rengi</b></div></div><div class="fsrenk">'+FS_RENK.map(function(q){ return '<button type="button" data-rk="'+q[0]+'" class="'+(q[0]===cur?'on':'')+'" aria-pressed="'+(q[0]===cur)+'"><i style="background:'+q[0]+'"></i>'+q[1]+'</button>'; }).join('')+'</div><p class="fsnot">Tabela, flamalar, haleler ve halkalar bu renkte olur. Bütün filo aynı rengi görür.</p>'; }
+  if(k==='renk'||FS_GOR[k]){ const tab=k==='renk'?'renk':k, L=tab==='renk'?FS_RENK:FS_GOR[tab], cur=tab==='renk'?fsRenk():fsGor(tab);
+    h+='<div class="fsch"><div><small>Komutan · Yardımcı</small><b>Üs görünümü</b></div></div><div class="fstab">'+['renk','hangar','isik','platform'].map(function(t){ return '<button type="button" data-tab="'+t+'" class="'+(t===tab?'on':'')+'">'+FS_GOR_AD[t]+'</button>'; }).join('')+'</div>'+
+      '<div class="fsrenk">'+L.map(function(q){ const c=q[0]==='filo'?fsRenk():q[0]; return '<button type="button" data-rk="'+q[0]+'" data-gk="'+tab+'" class="'+(q[0]===cur?'on':'')+'" aria-pressed="'+(q[0]===cur)+'"><i style="background:'+c+'"></i>'+q[1]+'</button>'; }).join('')+'</div>'+
+      '<p class="fsnot">'+{renk:'Tabela, flamalar ve halkalar bu renkte olur.',hangar:'Bütün hangarların dış rengi.',isik:'Haleler, ışık hüzmeleri ve apron projektörleri.',platform:'Bütün platformların kaidesi.'}[tab]+' Bütün filo aynısını görür.</p>'; FS.pan=tab; }
   else { const K=fsKupalar(); h+='<div class="fsch"><div><small>Hangar vitrini</small><b>Filo kupaları</b></div></div>'+(K.length?'<dl class="fskl">'+K.slice(0,12).map(function(x){ const T=FS_KUPA[x.t]; return '<dt>'+T[2]+' '+T[0]+'</dt><dd>'+new Date(x.hafta).toLocaleDateString('tr-TR',{day:'numeric',month:'long'})+' haftası · '+(typeof lbTp==='function'?lbTp(x.tp):x.tp+' TP')+'</dd>'; }).join('')+'</dl>':'<p class="fsnot">Henüz kupa yok. Bir haftada filo olarak 10 bin TP toplayınca bronz, 25 bin gümüş, 50 bin altın kupa hangara girer.</p>')+(K.length>12?'<p class="fsnot">+'+(K.length-12)+' kupa daha</p>':''); }
   P.innerHTML=h; P.classList.remove('hidden'); }
 function fsCard(i){ if(i!=null){ const P=FS.ui&&FS.ui.querySelector('#fsPan'); if(P) P.classList.add('hidden'); FS.pan=null; } const C=FS.ui&&FS.ui.querySelector('#fsCard'); if(!C) return; if(i==null||FS.photo){ C.classList.add('hidden'); FS.cardI=null; return; } FS.cardI=i; C.innerHTML=fsCardHtml(i); C.classList.remove('hidden'); }
@@ -401,7 +430,7 @@ function fsStrip(){ const el=FS.ui&&FS.ui.querySelector('#fsSt'); if(!el) return
   let h=FS.pos.map(function(p,i){ const m=p.m; return '<button type="button" role="option" data-i="'+i+'" class="'+(fsMe(m)?'me ':'')+(FS.focusI===i?'on':'')+'" aria-selected="'+(FS.focusI===i)+'"><i>'+(i+1)+'</i>'+fsEsc(m.callsign||'Pilot')+(fsOnline(m)?'<u title="çevrimiçi"></u>':'')+' <small>'+((+m.tp||0)/1000).toLocaleString('tr-TR',{maximumFractionDigits:1})+'B</small></button>'; }).join('');
   if(rol==='komutan') h+='<span class="fsdz">'+FS_DIZ.map(function(d){ return '<button type="button" data-diz="'+d[0]+'" class="'+(fsDiz()===d[0]?'on':'')+'">'+d[1]+'</button>'; }).join('')+'</span>';
   h+='<button type="button" data-fs="kupa">🏆 Kupalar</button>';
-  if(fsCanColor()) h+='<button type="button" data-fs="renk" class="fsrk2"><i style="background:'+fsRenk()+'"></i>Renk</button>';
+  if(fsCanColor()) h+='<button type="button" data-fs="renk" class="fsrk2"><i style="background:'+fsRenk()+'"></i>Görünüm</button>';
   if(mine) h+='<button type="button" class="fsinv" data-fs="davet">+ Pilot davet et</button>';
   else if(!FL.me&&(FL.members||[]).length<(FL_MAX||30)&&typeof flOn==='function'&&flOn()) h+='<button type="button" class="fsinv" data-fs="katil" data-id="'+fsEsc(F.id)+'">'+(F.acik?'Katıl':'Başvur')+'</button>';
   h+='<button type="button" class="fsop" data-fs="islem">⚙ Filo işlemleri</button>';
@@ -417,7 +446,7 @@ function fsModal(on){ const el=$('flUI'); FS.modal=!!on; if(!el) return; if(on){
 function fsShow(){ if(fsOff()||!FL.fleet) return false; try{ if(!FS.built) fsBuildEnv(); }catch(e){ console.warn('[AyYildiz] filo sahnesi kurulamadı',e&&e.message); SETTINGS.fsOff=true; return false; }
   const first=!FS.on, fid=FL.fleet.id; FS.on=true; fsUI(); document.body.classList.add('fson'); FS.ui.classList.remove('hidden');
   if(first){ fsApplyTod(); } fsSign(FL.fleet);
-  const sig=fid+':'+fsDiz()+':'+fsRenk()+':'+(FL.members||[]).map(function(m){ return m.user_id+'/'+m.tp+'/'+(m.ac||'')+(m.boya||''); }).join(',');
+  fsApplyGor(); const sig=fid+':'+fsDiz()+':'+fsRenk()+':'+fsGor('hangar')+fsGor('isik')+fsGor('platform')+':'+(FL.members||[]).map(function(m){ return m.user_id+'/'+m.tp+'/'+(m.ac||'')+(m.boya||''); }).join(',');
   if(sig!==FS.sig){ FS.sig=sig; fsBuildPilots(); }
   fsRender(); if(first){ FS.focusI=null; const full=FS.seenF!==fid; FS.seenF=fid; if(typeof DEV!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ FS.intro=null; FS.view=Object.assign({},FS.home); } else fsIntro(full); fsAudStart(); FS.jetT=full?6:12; fsCelebrate(fsTot());
     fsHistNote(); FS.hist=null; if(typeof flRpc==='function'&&typeof flOn==='function'&&flOn()) flRpc('filo_gecmis',{f:fid}).then(function(L){ FS.hist=L||[]; if(FS.on){ fsTrophies(); fsRender(); } }).catch(function(){});
