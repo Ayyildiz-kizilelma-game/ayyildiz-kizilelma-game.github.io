@@ -4,8 +4,8 @@ const pk=mzProducts('air','pk'), tb=mzProducts('air','tb'), ot=mzProducts('air',
 T_('packs listed',pk.length>=3&&pk.every(function(x){ return x.t==='pk'&&PSCHEMES.some(function(P){ return P.p===x.id; }); }),pk.map(function(x){ return x.id; }));
 T_('single paints are pack paints',tb.length>0&&tb.every(function(x){ return !!x.P.p; }));
 T_('other items are not paint packs',ot.every(function(x){ return !PSCHEMES.some(function(P){ return P.p===x.id; }); }));
-T_('every STORE item appears once',pk.length+ot.length===STORE.length);
-T_('ships and land have no products yet (M2)',mzProducts('sea','pk').length===0&&mzProducts('land','pk').length===0);
+T_('every STORE item appears once',pk.length+ot.length+mzProducts('sea','pk').length+mzProducts('land','pk').length===STORE.length);
+T_('ships and land have their own products (M2, V3.47)',mzProducts('sea','pk').length===2&&mzProducts('land','pk').length===2);
 T_('pack price in Akçe',mzPrice({t:'pk',id:'paket_kis'})===AK_FIYAT.paket_kis);
 T_('single paint price',mzPrice(tb[0])===AK_BOYA);
 T_('ownership follows entitlement',mzOwns({t:'pk',id:'paket_kis'})===entOwns('paket_kis'));

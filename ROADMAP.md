@@ -139,6 +139,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V3.44 | Apronda insanlar: düşük poligonlu teknisyenler (çalışır ya da yürür), lider platformun önünde işaretçi, çevrimiçi pilotlar kendi uçaklarının yanında; telefonda sayı azalır | ✅ |
 | V3.45 | Ortam mağazası: filo apronunun yerine hangar içi, İHA üssü, deniz üssü ya da TCG Anadolu güvertesi; Mağaza → 🏗 Üs → Ortam bölümünden Akçe ile filoya bağışlanır, komutan/yardımcı apronda "🌍 Ortam" ile seçer; bütün filo aynı ortamı görür | ✅ |
 | V3.46 | Mağaza M0 — ürün şeması: bütün mağaza ürünleri tek veri listesinde (veri/urunler-veri.js: kod, ad, sınıf, kategori, araçlar, boyalar, fiyat, tarih, durum); STORE, paket boyaları ve Akçe fiyatları buradan kurulur; yönetici panelinde ürün denetimi | ✅ |
+| V3.47 | Mağaza M2 — gemi ve kara aracı boyaları: Müze Mağaza'nın Deniz ve Kara sekmelerinde kaplama paketleri ve tek boyalar (kara: orman, çöl, kentsel, kış, gece dijitali, tören yeşili; gemi: Ege grisi, lacivert, gece grisi, kırık desen, dijital deniz, kıyı kamuflajı); platformda önizleme, "Araca uygula", sürülen tank, zırhlı araç ve gemide görünür (borda numarası kalır) | ✅ |
 | Sonra | Gelir yolu 3 — Google Play satın alımları (Play Billing; Akçe paketleri dahil) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**

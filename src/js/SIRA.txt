@@ -144,6 +144,7 @@ veri/rehber-veri.js
 veri/urunler-veri.js
 ekran/rehber.js
 ekran/magaza.js
+modeller/arac-boya.js
 ag/uygulama.js
 ag/guncelleme.js
 ag/reklam.js

@@ -59,7 +59,7 @@ function akPlanePrice(id){ const need=RANK_LOCK[id]; if(need==null) return 0; co
 function akPrice(pid){ if(AK_FIYAT[pid]) return AK_FIYAT[pid]; if(/^kart_/.test(pid)) return AK_KART; return 0; }
 function akBuy(pid){ const price=akPrice(pid), s=STORE.find(function(x){ return x.id===pid; }); if(!price||!s||entOwns(pid)) return false; if(!akSpend(price,s.ad)) return false;
   akW().al.push(pid); akSave(); toast('✓ '+s.ad+' senin · −'+akFmt(price)+' Akçe','#7dffb0'); try{ entTidyPaint(); if(typeof paintUI==='function') paintUI(); }catch(e){} try{ magRender(); }catch(e){} return true; }
-function akBuyPaint(sid){ const P=PSCHEMES.find(function(s){ return s.id===sid; }); if(!P||!P.p||entOwns(P.p)||akOwnsPaint(sid)) return false; if(!akSpend(AK_BOYA,P.n)) return false;
+function akBuyPaint(sid){ const P=PSCHEMES.concat(typeof VSCHEMES!=='undefined'?VSCHEMES:[]).find(function(s){ return s.id===sid; }); if(!P||!P.p||entOwns(P.p)||akOwnsPaint(sid)) return false; if(!akSpend(AK_BOYA,P.n)) return false;
   akW().boya.push(sid); akSave(); toast('🎨 '+P.n+' boyası senin · hangarda Boya\'dan seç','#7dffb0'); try{ if(typeof paintUI==='function') paintUI(); }catch(e){} try{ magRender(); }catch(e){} return true; }
 function akBuyPlane(id){ const A=AIRCRAFT[id], price=akPlanePrice(id); if(!A||!price||akOwnsPlane(id)||!(RANK_LOCK[id]>(accProfile().rank||0))) return false; if(!akSpend(price,A.name)) return false;
   akW().ucak.push(id); akSave(); toast('✈ '+A.name+' açıldı · −'+akFmt(price)+' Akçe','#7dffb0'); try{ magRender(); }catch(e){} return true; }

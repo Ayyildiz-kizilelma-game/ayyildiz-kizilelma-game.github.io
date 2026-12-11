@@ -47,7 +47,7 @@ function adsSimShow(kind){ return new Promise(function(res){ const d=document.cr
 const HOUSE={i:-1};
 function adsHousePool(){ const L=[], own=function(id){ return typeof entOwns==='function'&&entOwns(id); }, sw=function(id){ try{ return typeof magSw==='function'?magSw(id):''; }catch(e){ return ''; } };
   const IMG={paket_kis:'kis',paket_deniz:'deniz',paket_tarih:'tarih',destekci:'destekci',gece:'gece'};
-  if(typeof STORE!=='undefined') STORE.forEach(function(p){ if(!own(p.id)&&p.id!=='reklamsiz') L.push({k:p.tur.toUpperCase()+' · MAĞAZA',t:p.ad,d:p.ne,sw:sw(p.id),img:IMG[p.id]}); });
+  if(typeof STORE!=='undefined') STORE.forEach(function(p){ const img=(p.u&&p.u.tanitim)||IMG[p.id]; if(!own(p.id)&&p.id!=='reklamsiz'&&img) L.push({k:p.tur.toUpperCase()+' · MAĞAZA',t:p.ad,d:p.ne,sw:sw(p.id),img:img}); });   /* V3.47: resmi olmayan ürün tanıtım kartı olmaz (ürün kaydında isteğe bağlı tanitim: resim adı) */
   L.push({img:'sezon',k:'SEZON',t:'Harekât Kartı',d:'Kariyerde kazandığın her TP sezon puanı da sayılır. İlk sezon 18 Mart\'ta başlıyor; ücretsiz yolda TP, amblem ve kaplama var. Kariyer → Harekât Kartı.'});
   if(!own('gece')&&!L.some(function(c){ return c.img==='gece'; })) L.push({img:'gece',k:'GÖREV PAKETİ',t:'Gece Görev Paketi',d:'Beş gece görevi: keşif, İHA avı, gece taarruzu, deniz devriyesi, refakat. İlki ücretsiz. Kariyer → Gece Görev Paketi.'});
   L.push({img:'filo',k:'BİRLİKTE UÇ',t:'Filolar',d:'Teğmen rütbesinden sonra kendi filonu kur ya da birine katıl. Haftalık filo hedefini tutturan herkes TP kazanır. Kariyer → Filo.'});

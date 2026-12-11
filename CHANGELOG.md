@@ -1,6 +1,12 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.47 — 2026-12-11 · Mağaza M2: gemi ve kara aracı boyaları
+- **Gemi ve kara aracı boyaları (Mağaza M2):** Müze Mağaza'nın **Deniz** ve **Kara** sekmeleri artık ürün listeler: Paketler ve Tek boya.
+- Kara: **Kara kamuflajları** (Orman, Çöl, Kentsel) ve **Kara desenleri** (Kış beyazı, Gece dijitali, Tören yeşili). Gemi: **Gemi boyaları** (Ege grisi, Lacivert, Gece grisi) ve **Gövde desenleri** (Kırık desen, Dijital deniz, Kıyı kamuflajı). Paket 900, tek boya 350 Akçe; paketler 24 saat denenebilir.
+- Boya platformdaki araçta hemen görünür; "Denenen" listesinden başka araç seçilir. **Araca uygula** ile boya kaydedilir; tank, obüs, zırhlı araçlar, hücumbot, korvet ve TCG Anadolu'ya bir sonraki binişte sürülür. Geminin borda numarası boyalı gövdede de okunur.
+- Ürün kartı açıkken araç liste ile kart arasında ortalanır.
+
 ## V3.46 — 2026-12-11 · Mağaza M0: ürün şeması
 - **Mağaza M0 — ürün şeması:** bütün mağaza ürünleri artık kodda değil, tek bir veri listesinde (`src/js/veri/urunler-veri.js`). Her ürün bir kayıt: kod, ad, araç sınıfı (hava/deniz/kara/genel), kategori, hangi araçlar, boyalar, Akçe fiyatı, Google Play ürün kodu, yayın ve bitiş tarihi, durum (yayında/taslak/kapalı).
 - Mağaza listesi, paket boyaları ve Akçe fiyatları bu listeden kurulur. Kapatılan ürün mağazadan kalkar, alan oyuncu yine kullanır.

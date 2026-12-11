@@ -27,7 +27,8 @@ function urunDogrula(U,liste){ const E=[], W=[], L=liste||URUNLER;
       if(!v||!v.liv||!/^#[0-9a-f]{6}$/i.test(v.liv.color||'')) E.push('boya '+(i+1)+': renk (#rrggbb) yok');
       if(v&&v.id&&L.some(function(x){ return x!==U&&(x.varyantlar||[]).some(function(w){ return w.id===v.id; }); })) E.push('boya id başka üründe de var: '+v.id); });
     if(U.araclar!=='hepsi'&&!(Array.isArray(U.araclar)&&U.araclar.length)) E.push('araclar "hepsi" ya da araç listesi olmalı');
-    else if(Array.isArray(U.araclar)&&typeof AC!=='undefined') U.araclar.forEach(function(a){ if(!AC[a]) W.push('bilinmeyen araç: '+a); }); }
+    else if(Array.isArray(U.araclar)) U.araclar.forEach(function(a){ const bilinen=U.sinif==='hava'?(typeof AIRCRAFT==='undefined'||AIRCRAFT[a]):(typeof VB_ARACLAR==='undefined'||VB_ARACLAR[U.sinif].some(function(x){ return x[0]===a; })); if(!bilinen) W.push('bilinmeyen araç: '+a); });
+    if(U.sinif==='genel') E.push('kaplama paketinin sınıfı hava, deniz ya da kara olmalı'); }
   else if(U.varyantlar&&U.varyantlar.length) W.push('kaplama olmayan üründe boya var; kullanılmaz');
   if(U.kategori==='paket'){ if(!Array.isArray(U.icerir)||!U.icerir.length) E.push('paketin içi boş');
     else U.icerir.forEach(function(k){ if(k===U.kod) E.push('paket kendini içeriyor'); else if(!L.some(function(x){ return x&&x.kod===k; })) E.push('pakette bilinmeyen ürün: '+k); }); }
@@ -41,12 +42,13 @@ function urunGorunur(U,t){ const d=U.durum||'yayinda', g=(t?new Date(t):new Date
   return !(U.yayin&&g<U.yayin)&&!(U.bitis&&g>U.bitis); }
 const URUN_RED=[];
 function urunMagaza(U){ return {id:U.kod, ad:U.ad, tur:U.tur||'', ne:U.ne||'', icerir:U.icerir, sinif:U.sinif, kategori:U.kategori, fiyat:U.fiyat||{}, deneme:!!U.deneme, durum:U.durum||'yayinda', u:U}; }
+const VSCHEMES=[];   /* V3.47: gemi ve kara aracı boyaları (uçak boya listesi PSCHEMES'e karışmaz): {id,n,p,liv,sw,cls:'deniz'|'kara',araclar} */
 const STORE=[]; Object.defineProperty(STORE,'tum',{value:[],enumerable:false});   /* STORE: görünür ürünler; STORE.tum: geçerli bütün ürünler (alınmış ama kapalı olanlar dahil) */
-function urunKur(L){ const liste=L||URUNLER; STORE.length=0; STORE.tum.length=0; URUN_RED.length=0;
+function urunKur(L){ const liste=L||URUNLER; STORE.length=0; STORE.tum.length=0; URUN_RED.length=0; VSCHEMES.length=0;
   for(let i=PSCHEMES.length-1;i>=0;i--) if(PSCHEMES[i].p&&!PSCHEMES[i].sz) PSCHEMES.splice(i,1);
   liste.forEach(function(U){ const d=urunDogrula(U,liste); if(!d.tamam){ URUN_RED.push({ad:(U&&(U.ad||U.kod))||'?',hatalar:d.hatalar}); console.warn('[AyYildiz] ürün alınmadı',U&&U.kod,d.hatalar); return; }
     const S=urunMagaza(U); STORE.tum.push(S); if(urunGorunur(U)) STORE.push(S);
-    (U.kategori==='kaplama'?U.varyantlar:[]).forEach(function(v){ PSCHEMES.push({id:v.id,n:v.n,r:0,p:U.kod,liv:v.liv,sw:v.sw||v.liv.color}); }); }); }
+    (U.kategori==='kaplama'?U.varyantlar:[]).forEach(function(v){ const P={id:v.id,n:v.n,r:0,p:U.kod,liv:v.liv,sw:v.sw||v.liv.color}; if(U.sinif==='hava'||U.sinif==='genel') PSCHEMES.push(P); else VSCHEMES.push(Object.assign(P,{cls:U.sinif,araclar:U.araclar})); }); }); }
 urunKur();
 function urunBul(pid){ return STORE.find(function(s){ return s.id===pid; })||STORE.tum.find(function(s){ return s.id===pid; }); }
 const ENT={own:{}, from:'yok', busy:false};
@@ -70,7 +72,7 @@ function entPull(){ if(!ACC||!ACC.sb||!ACC.user) return Promise.resolve(); ENT.b
     .catch(function(e){ ENT.from='hata'; console.warn('ürünler okunamadı',e&&e.message||e); }).then(function(){ ENT.busy=false; }); }
 function entIsSupporter(){ return entOwns('destekci'); }
 function magEsc(t){ return String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;'); }
-function magSw(pid){ return PSCHEMES.filter(function(P){ return P.p===pid; }).map(function(P){ return '<i title="'+magEsc(P.n)+'" style="background:'+P.sw+(P.liv&&P.liv.camo2?';box-shadow:inset -7px -7px 0 '+P.liv.camo2:'')+'"></i>'; }).join(''); }
+function magSw(pid){ return PSCHEMES.concat(VSCHEMES).filter(function(P){ return P.p===pid; }).map(function(P){ return '<i title="'+magEsc(P.n)+'" style="background:'+P.sw+(P.liv&&P.liv.camo2?';box-shadow:inset -7px -7px 0 '+P.liv.camo2:'')+'"></i>'; }).join(''); }
 function magRender(){ const el=$('magBody'); if(!el) return; const admin=typeof accIsAdmin==='function'&&accIsAdmin()&&ACC.user;
   el.innerHTML=STORE.map(function(s){ const own=entOwns(s.id), trial=!ENT.own[s.id]&&entTrialLeft(s.id)>0, canTry=!own&&!s.icerir&&magSw(s.id)&&typeof adsOfferable==='function'&&adsOfferable(), sw=s.icerir?s.icerir.map(magSw).join(''):magSw(s.id);
     return '<div class="mgc'+(own?' own':'')+(MAG.focus===s.id?' fx':'')+'" data-pid="'+s.id+'"><div class="mgh"><b>'+magEsc(s.ad)+'</b><small>'+magEsc(s.tur)+'</small></div>'+

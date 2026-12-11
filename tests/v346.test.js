@@ -2,7 +2,7 @@ let ok=0,bad=0; function T_(n,c,i){ if(c){ok++;} else {bad++; console.log('FAIL'
 /* V3.46: Mağaza M0 — ürünler veriden */
 T_('every product valid',URUNLER.every(function(U){ return urunDogrula(U).tamam; }),URUNLER.map(function(U){ return urunDogrula(U).hatalar; }));
 T_('store built from data',['reklamsiz','paket_kis','paket_deniz','paket_tarih','destekci','gece'].every(function(k){ return STORE.some(function(s){ return s.id===k; }); }));
-T_('nine pack paints',PSCHEMES.filter(function(P){ return P.p&&/^paket_/.test(P.p); }).length===9);
+T_("nine pack paints",PSCHEMES.filter(function(P){ return P.p&&/^paket_/.test(P.p); }).length===9);
 T_('paint keeps look',(PSCHEMES.find(function(P){ return P.id==='tarih_hilal'; })||{}).liv.camo2==='#c8102e');
 T_('akce price from data',akPrice('paket_kis')===900&&akPrice('gece')===1200&&akPrice('reklamsiz')===0);
 T_('bundle ownership',typeof entOwns==='function');
@@ -31,5 +31,5 @@ T_('closed paints remain',PSCHEMES.some(function(P){ return P.id==='tarih_hilal'
 T_('broken product rejected',URUN_RED.length===1&&!urunBul('kirik'));
 T_('no duplicate paints',PSCHEMES.filter(function(P){ return P.id==='kis_kar'; }).length===1);
 urunKur();
-T_('admin report',/Ürün denetimi · 6\/6/.test(urunDenetimHtml()));
+T_('admin report',/Ürün denetimi · 10\/10/.test(urunDenetimHtml()));
 console.log('v346: pass '+ok+' fail '+bad);
