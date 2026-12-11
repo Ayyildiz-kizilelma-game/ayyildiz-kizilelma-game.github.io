@@ -157,6 +157,7 @@ ekran/filo-sahnesi.js
 ag/ortak-ucus.js
 ag/filo-hava.js
 ag/us-gelistirme.js
+ag/us-duzen.js
 gorev/gece-paketi.js
 gorev/harekat-kilit.js
 harekat/harekatlar.js

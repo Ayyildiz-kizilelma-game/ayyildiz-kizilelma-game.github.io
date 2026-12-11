@@ -1894,3 +1894,8 @@ img.embi{ width:1.15em; height:1.15em; object-fit:contain; vertical-align:-0.2em
 .uslist small{ display:block; color:var(--dim); font-size:10px; } .uskay small{ color:var(--dim); font-size:11px; } .uskay p{ margin:2px 0; font-size:12px; } .usfin{ color:#ffd27a; font-weight:700; }
 #fsUI .fsst button.usok{ border-color:#ffd27a; color:#ffd27a; }
 .usdet summary{ cursor:pointer; font-size:12px; color:var(--dim); margin:4px 0; }
+/* V3.42 üs düzenleme */
+.udsec{ display:flex; gap:6px; align-items:center; margin:6px 0 8px; font-size:13px; } .udsec span{ flex:1; font-weight:700; color:#ffd27a; }
+.udsec button,.udlist button{ border:1px solid rgba(255,255,255,.16); background:#121b28; color:#dfe8f1; border-radius:9px; padding:6px 9px; font:600 12px Inter,sans-serif; cursor:pointer; }
+.udlist{ display:grid; grid-template-columns:repeat(2,1fr); gap:5px; margin:6px 0; } .udlist button{ display:flex; align-items:center; gap:6px; text-align:left; } .udlist i{ font-style:normal; font-size:16px; }
+.udbt{ display:flex; gap:8px; margin-top:8px; } .udbt .btn{ flex:1; }

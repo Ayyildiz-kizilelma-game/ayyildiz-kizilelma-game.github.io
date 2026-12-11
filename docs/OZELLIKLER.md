@@ -4,7 +4,7 @@
 
 **Durum:** ✅ iyi · 🔧 iyileştirilmeli · 🔀 birleştirilmeli · 🗑 kaldırılmalı · 🧪 denenmeli (gerçek cihazda doğrulanmalı)
 
-**Özet:** 95 özellik · ✅ iyi 82 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 8 · testi olmayan: 0
+**Özet:** 96 özellik · ✅ iyi 82 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 9 · testi olmayan: 0
 
 ## Karar listesi
 
@@ -22,7 +22,8 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 10. **Ortak uçuş** (🧪 denenmeli) — Gerçek filoyla iki cihazda denenmeli.
 11. **Apron havası ve kalkış** (🧪 denenmeli) — Telefonda yağmur ve karla FPS ölçülmeli.
 12. **Üs Geliştirme** (🧪 denenmeli) — supabase/us-gelistirme.sql çalıştırılmalı; gerçek filoda bağış denenmeli.
-13. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
+13. **Üs düzenleme** (🧪 denenmeli) — Telefonda sürükleme denenmeli; supabase/us-duzen.sql çalıştırılmalı.
+14. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
 
 ## Uçuş
 
@@ -116,6 +117,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | **Ortak uçuş** | V3.39: komutan ya da yardımcı ortak uçuş zamanını seçer, filo duyurusuna yazılır (elle yazılan "Ortak uçuş Cumartesi 21:00" da tanınır). 15 dakika kala apronda geri sayım ve Katıl; herkes aynı çok oyunculu odaya gider (en çok 4 pilot). Saat gelince gösteri kolu ve havai fişek. | Kariyer → Filo → apron → Ortak uçuş | — | V3.39 | v339 | 🧪 denenmeli |
 | **Apron havası ve kalkış** | V3.40: her gün filoya göre hava (açık, yağmur ve ıslak beton, sis, kışın kar; bütün filo aynısını görür). Haftalık hedefe ulaşılınca motorlar sırayla çalışır, haftanın birincisinin uçağı kalkıp tırmanır, sonra yerine döner. | Kariyer → Filo → apron | — | V3.40 | v340 | 🧪 denenmeli |
 | **Üs Geliştirme** | V3.41: filo üssü 10 seviye. Üyeler kasaya Akçe bağışlar (sunucuda bakiyeden düşülür), komutan ya da yardımcı kasa ve filonun toplam TP si yetince geliştirir. Her seviye apronda yeni bir şey açar. | Kariyer → Filo → apron → Üs | — | V3.41 | v341 | 🧪 denenmeli |
+| **Üs düzenleme** | V3.42: komutan ya da yardımcı apronda Düzenle der; ızgaraya 12 tür nesne koyar (yer aracı, römork, bayrak direği, bank, çiçeklik, radar, SİHA çadırı, tanıtım panosu, ışıklı tabela, koni, merdiven, itfaiye), sürükler, döndürür, kaldırır. En çok 60 nesne; filoya kaydedilir. | Kariyer → Filo → apron → Düzenle | — | V3.42 | v342 | 🧪 denenmeli |
 
 ## Hesap ve kayıt
 

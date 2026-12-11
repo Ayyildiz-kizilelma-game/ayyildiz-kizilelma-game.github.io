@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.42 — 2026-12-11 · Üs düzenleme
+- **Üs düzenleme.** Komutan ya da yardımcı apronda **✏ Düzenle** der: zemine 5 metrelik ızgara çizilir, yanda nesne listesi açılır.
+- 12 tür nesne: yer aracı, römork, bayrak direği, bank, çiçeklik, radar (döner), SİHA çadırı, tanıtım panosu, ışıklı tabela (filo renginde), koni grubu, uçak merdiveni, itfaiye aracı.
+- Listeden bir türe dokun, kameranın baktığı yere gelir. Nesneye dokun ve sürükle, ızgaraya oturarak taşınır. **⟳ 45°** döndürür, **🗑 Kaldır** siler. En çok 60 nesne.
+- **Kaydet** yerleşimi filoya yazar, bütün filo aynısını görür. **Vazgeç** her şeyi geri alır.
+- Sunucu eki: `supabase/us-duzen.sql` (ya da hepsi tek dosyada: `supabase/hepsi.sql`). Çalıştırılmazsa yerleşim yalnız düzenleyenin cihazında kalır.
+- Sıradaki V3.43: Aksesuar mağazası (Müze Mağaza'da "Üs" sekmesi); oradan alınanlar bu listeye eklenecek.
+
 ## V3.41 — 2026-12-11 · Üs Geliştirme
 - **Üs Geliştirme.** Filonun üssü artık 10 seviye. Apronda **🏗 Üs** düğmesi paneli açar: sıradaki seviye, kasadaki Akçe ve filonun toplam TP'si çubuklarla; eksik olan yazılır ("400 Akçe daha gerekli").
 - **Bağış:** Her üye kasaya Akçe bağışlar (50, 100, 500, 1000 ya da istediği kadar). Oyunda kazanılan da satın alınan da bağışlanabilir. Bağış sunucuda oyuncunun bakiyesinden düşülür.

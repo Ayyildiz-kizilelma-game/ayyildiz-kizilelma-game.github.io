@@ -134,7 +134,8 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V3.39 | Ortak uçuş anı: komutan/yardımcı gün ve saati seçer (filo duyurusuna yazılır); 15 dakika kala apronda geri sayım ve "Katıl" (herkes aynı çok oyunculu odaya, kod filodan türer); saat gelince gösteri kolu ve havai fişek | ✅ |
 | V3.40 | Apronda hava durumu (her gün filoya göre: açık, yağmur + ıslak beton, sis, kışın kar) ve kalkış gösterisi (haftalık hedefte motorlar sırayla çalışır, haftanın birincisi kalkar) | ✅ |
 | V3.41 | Üs Geliştirme: 10 seviye; filo kasasına Akçe bağışı (sunucuda bakiyeden düşülür) + filonun toplam TP'si; komutan/yardımcı geliştirir; her seviye apronda yeni nesne (pist ışıkları, radar, yakıt tankları, çevre, rüzgâr tulumu ve bayraklar, SİHA çadırı, ışıklı kemer, KAAN anıtı, altın üs). Sunucu eki: supabase/us-gelistirme.sql | ✅ |
-| V3.42–V3.45 | Filo apronu ve Üs Geliştirme, ortam mağazası (hangar içi, İHA üssü, deniz üssü, TCG Anadolu): kupalar, ortak uçuş anı, hava durumu, kalkış gösterisi, üs geliştirme (bağış + TP), üs düzenleme, aksesuar mağazası, insanlar — ayrıntı docs/YOL-HARITASI-FILO-US.md | |
+| V3.42 | Üs düzenleme: komutan/yardımcı apronda ızgaraya 12 tür nesne yerleştirir, sürükler, döndürür, kaldırır (en çok 60); filoya kaydedilir. Sunucu eki: supabase/us-duzen.sql | ✅ |
+| V3.43–V3.45 | Filo apronu ve Üs Geliştirme, ortam mağazası (hangar içi, İHA üssü, deniz üssü, TCG Anadolu): kupalar, ortak uçuş anı, hava durumu, kalkış gösterisi, üs geliştirme (bağış + TP), üs düzenleme, aksesuar mağazası, insanlar — ayrıntı docs/YOL-HARITASI-FILO-US.md | |
 | V3.46 | Gelir yolu 3 — Google Play satın alımları (Play Billing; Akçe paketleri dahil) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**

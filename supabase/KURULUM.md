@@ -100,7 +100,10 @@ Supabase → **SQL Editor** → **New query** → `supabase/filo-gorunum.sql` �
 ### V3.35: Amblem ve logo sistemi
 Supabase → **SQL Editor** → **New query** → `supabase/amblem.sql` → **Run**. Yönetici panelindeki **Amblemler** sekmesi bundan sonra çalışır (PNG/SVG yükle, ad, tür, fiyat). Ayrıca apronda her pilotun uçağı kendi simgeleri ve numarasıyla görünür, hangar tabelasına logo konabilir.
 
-**Hepsini birden:** bekleyen bütün ekleri (filo-sahne, filo-renk-kupa, filo-gorunum, amblem, us-gelistirme) tek seferde çalıştırmak için `supabase/hepsi.sql` dosyasının tamamını yapıştırıp **Run** de.
+**Hepsini birden:** bekleyen bütün ekleri (filo-sahne, filo-renk-kupa, filo-gorunum, amblem, us-gelistirme, us-duzen) tek seferde çalıştırmak için `supabase/hepsi.sql` dosyasının tamamını yapıştırıp **Run** de.
 
 ### V3.41: Üs Geliştirme
 Supabase → **SQL Editor** → **New query** → `supabase/us-gelistirme.sql` → **Run** (ya da `supabase/hepsi.sql`). Filo kasası, bağış kaydı ve 10 seviye. Çalıştırılmazsa apronda Üs paneli "sunucuda henüz kurulmadı" der, üs 1. seviyede kalır.
+
+### V3.42: Üs düzenleme
+`supabase/us-duzen.sql` (ya da `supabase/hepsi.sql`): apronda yerleştirilen nesneler filoya yazılır (en çok 60). Çalıştırılmazsa yerleşim yalnız düzenleyenin cihazında kalır.
