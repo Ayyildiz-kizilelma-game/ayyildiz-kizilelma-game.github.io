@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.39 — 2026-12-11 · Ortak uçuş anı
+- **Ortak uçuş anı.** Komutan ya da yardımcı apronda **🛫 Ortak uçuş** düğmesiyle gün ve saati seçip "Duyur" der. Zaman filo duyurusunun başına yazılır ("🛫 Ortak uçuş: 13.12 21:00"), bütün pilotlar görür. Duyuruya elle yazılan "Ortak uçuş Cumartesi 21:00" ya da "ortak uçuş yarın 20.30" da tanınır.
+- 15 dakika kala apronda geri sayım ve **Katıl** düğmesi çıkar; ana menüdeyken bir kez hatırlatılır.
+- **Katıl** herkesi filonun aynı çok oyunculu odasına götürür: oda kodu filodan ve saatten türetilir. Odayı ilk gelen açar, sonra gelenler katılır (bir odada en çok 4 pilot).
+- Saat gelince apronda gösteri kolu geçer ve havai fişek atılır. Uçuş başladıktan sonra bir saat boyunca "Katıl" durur.
+- Sunucuya yeni bir şey gerekmez.
+
 ## V3.38 — 2026-12-11 · Harekâtlar sayfası
 - Yeni **Harekâtlar** sayfası (Kariyer → Harekâtlar): bütün harekâtlar tek sayfada. Her biri bir kart: ilerleme çubuğu, yıldızlar ve kaldığın yer ("Devam: Bölüm 4 · Enkaz Altında"). Paket gerektiren görevde "Görev 2 paketle açılır" yazar.
 - Sonda **Yakında: Mavi Vatan** kartı. Yeni harekâtlar eklendikçe bu sayfada kendiliğinden çıkar.

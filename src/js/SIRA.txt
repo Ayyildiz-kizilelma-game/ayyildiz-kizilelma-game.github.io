@@ -154,6 +154,7 @@ ag/filo.js
 ekran/kart-kisa.js
 ekran/muze-magaza.js
 ekran/filo-sahnesi.js
+ag/ortak-ucus.js
 gorev/gece-paketi.js
 gorev/harekat-kilit.js
 harekat/harekatlar.js

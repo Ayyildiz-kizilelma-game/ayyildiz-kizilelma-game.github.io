@@ -22,13 +22,14 @@ function netSendTo(id,msg){
   if(NET.host){ if(id==='H'||id===NET.myId) netHandle(msg,NET.myId); else netSend(NET.conns[id],msg); }
   else netSend(NET.hconn,msg);
 }
-function netHost(){
+/* V3.39: sabit kodla (filonun ortak uçuş odası) da açılabilir; kod doluysa başkası açmıştır, ona katılınır */
+function netHost(fixed){ fixed=typeof fixed==='string'?fixed:null;
   NET.name=netNameVal(); NET.mode=netModeSel(); NET.bots=$('netBots').checked;
   netLib(function(){
-    netReset(); NET.on=true; NET.host=true; NET.myId='H'; NET.room=netCode(); netStatus('Oda açılıyor…');
+    netReset(); NET.on=true; NET.host=true; NET.myId='H'; NET.room=fixed||netCode(); netStatus('Oda açılıyor…');
     const peer=new window.Peer(NET_PREFIX+NET.room,{debug:0}); NET.peer=peer;
     peer.on('open',function(){ NET.roster=[{id:'H',name:NET.name,ac:selectedId,team:'blue',human:true,lv:lvPack(selectedId)}]; netStatus('Oda hazır. Kodu arkadaşlarına gönder.'); netShowLobby(); });
-    peer.on('error',function(e){ if(e&&e.type==='unavailable-id'){ netStatus('Kod kullanımda, yenisi deneniyor…'); peer.destroy(); NET.on=false; setTimeout(netHost,300); } else netStatus('Bağlantı hatası: '+(e&&e.type||e),true); });
+    peer.on('error',function(e){ if(e&&e.type==='unavailable-id'){ if(fixed){ peer.destroy(); NET.on=false; $('netCode').value=fixed; setTimeout(function(){ netJoin(fixed); },300); return; } netStatus('Kod kullanımda, yenisi deneniyor…'); peer.destroy(); NET.on=false; setTimeout(netHost,300); } else netStatus('Bağlantı hatası: '+(e&&e.type||e),true); });
     peer.on('connection',function(conn){
       conn.on('data',function(msg){ netHostData(conn,msg); });
       conn.on('close',function(){ netDrop(conn); });
@@ -36,8 +37,9 @@ function netHost(){
     });
   });
 }
-function netJoin(){
-  const code=($('netCode').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,''); if(code.length<4){ netStatus('Geçerli bir oda kodu yaz',true); return; }
+/* V3.39: netJoin(kod, yoksaAç): oda yoksa aynı kodla oda açılır (filonun ortak uçuşu) */
+function netJoin(fixed,hostIfMissing){ fixed=typeof fixed==='string'?fixed:null;
+  const code=(fixed||$('netCode').value||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,''); if(code.length<4){ netStatus('Geçerli bir oda kodu yaz',true); return; }
   NET.name=netNameVal();
   netLib(function(){
     netReset(); NET.on=true; NET.host=false; NET.room=code; netStatus('Odaya bağlanılıyor…');
@@ -48,7 +50,7 @@ function netJoin(){
       conn.on('data',function(msg){ netHandle(msg,'H'); });
       conn.on('close',function(){ if(NET.on){ netLeave(); toast('Oda kapandı','#ffc24a'); netStatus('Oda kapandı',true); } });
     });
-    peer.on('error',function(e){ netStatus(e&&e.type==='peer-unavailable'?'Oda bulunamadı — kodu kontrol et':('Bağlantı hatası: '+(e&&e.type||e)),true); NET.on=false; });
+    peer.on('error',function(e){ if(e&&e.type==='peer-unavailable'&&hostIfMissing){ try{ peer.destroy(); }catch(x){} NET.on=false; netStatus('Oda yok, sen açıyorsun…'); setTimeout(function(){ netHost(code); },300); return; } netStatus(e&&e.type==='peer-unavailable'?'Oda bulunamadı — kodu kontrol et':('Bağlantı hatası: '+(e&&e.type||e)),true); NET.on=false; });
   });
 }
 function netHostData(conn,msg){

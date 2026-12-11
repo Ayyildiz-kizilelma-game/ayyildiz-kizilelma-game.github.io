@@ -103,6 +103,7 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 - **Ehliyet ve sertifikalar:** İHA pilotu, pilot, tank sürücüsü, araç sürücüsü, kaptan belgeleri ve sınavları; belgesiz kullanım engeli. *Nereden:* Kariyer → Ehliyet ve Sertifikalar.
 - **Başarımlar, madalyalar, istatistikler:** Başarımlar, madalyalar, uçuş istatistikleri, rekorlar. *Nereden:* Kariyer · üstteki kupa düğmesi.
 - **Harekâtlar sayfası:** V3.38: bütün harekâtlar tek sayfada; her biri bir kart (ilerleme, yıldız, kaldığın bölüm), sonda Yakında kartı, altında Eğitim ve belgeler. Yeni harekât eklenince kendiliğinden çıkar. *Nereden:* Kariyer → Harekâtlar; Hızlı Oyun → Harekâtlar.
+- **Ortak uçuş:** V3.39: komutan ya da yardımcı ortak uçuş zamanını seçer, filo duyurusuna yazılır (elle yazılan "Ortak uçuş Cumartesi 21:00" da tanınır). 15 dakika kala apronda geri sayım ve Katıl; herkes aynı çok oyunculu odaya gider (en çok 4 pilot). Saat gelince gösteri kolu ve havai fişek. *Nereden:* Kariyer → Filo → apron → Ortak uçuş.
 
 ## Hesap ve kayıt
 
