@@ -15,7 +15,7 @@
    Performance: on low graphics or past the 10th pilot the aircraft are merged into one mesh; dust, beams and fireworks
    follow the quality setting. Server extras (supabase/filo-sahne.sql) are optional: without them aircraft come from rank. */
 const FS={on:false, built:false, S:null, cam:null, ui:null, env:null, G:null, pos:[], turn:[], glow:[], t:0, view:null, home:null, intro:null,
-  jets:null, jetT:8, jetOn:0, fw:[], fwT:0, flags:[], aud:null, todF:null, tod:null, no2:false, noV:false, rk:null, kut:0, focusI:null, modal:false};
+  jets:null, jetT:Infinity, jetOn:0, fw:[], fwT:0, flags:[], aud:null, todF:null, tod:null, no2:false, noV:false, rk:null, kut:0, focusI:null, modal:false};
 const FS_AC=['kaan','hurjet','hurkus','anka3','akinci','kizilelma','tb3','tb2','aksungur','anka'];
 const FS_DIZ=[['v','V'],['cizgi','Çizgi'],['blok','Blok']];
 const FS_TOD={
@@ -293,12 +293,13 @@ function fsLife(dt){ const E=FS.env; FS.t+=dt;
   E.bcn.visible=(FS.t%1.2)<0.5; (FS.halos||[]).forEach(function(h,i){ h.material.emissiveIntensity=2.1+Math.sin(FS.t*2+i)*0.35; });
   FS.flags.forEach(function(f){ if(f.big&&!E.bigFlag.visible) return; const a=f.g.attributes.position; if(f.ban){ for(let i=0;i<a.count;i++){ const v=13.5-a.getY(i); a.setZ(i,Math.sin(v*0.3-FS.t*1.6+f.ph)*v*0.035); } a.needsUpdate=true; return; } for(let i=0;i<a.count;i++){ const u=a.getX(i)+f.w/2; a.setZ(i,Math.sin(u*(f.big?0.18:0.55)-FS.t*3+f.ph)*u*(f.big?0.05:0.09)); } a.needsUpdate=true; });
   if(E.dust.visible) E.dust.rotation.y+=dt*0.01;
-  /* the flyby: every ~25 s (or on a celebration) across the sky above the hangar */
+  /* the flyby: V3.48 yalnız önemli anlarda (haftalık hedef, ortak uçuş saati, üs seviyesi); eskiden her ~25 sn geçiyordu */
   FS.jetT-=dt; if(FS.jetT<=0&&!FS.jetOn){ FS.jetOn=0.001; FS.jets.visible=true; }
   if(FS.jetOn){ FS.jetOn+=dt; const u=FS.jetOn/14, J=FS.jets; J.position.set(-430+860*u,38+Math.sin(u*Math.PI)*4,FS.jetZ2!=null?FS.jetZ2:-22); J.rotation.set(0.03*Math.sin(u*6.3),0,-0.05+0.1*Math.sin(u*Math.PI)); const camX=FS.cur?FS.cur.x:0, rel=J.position.x-camX; fsAudJet(Math.max(0,1-Math.abs(rel)/320), Math.max(-1,Math.min(1,rel/160)), rel);
     /* smoke: puffs every ~0.6 m along the path since the last frame (even when frames are slow), slightly jittered */
     /* the camera follows the formation (unless you are dragging), then goes back to where it was */
-    if(!FS.drag&&!FS.intro){ if(!FS.preFly) FS.preFly=Object.assign({},FS.view||FS.home); const cx=Math.max(-230,Math.min(230,J.position.x));
+    if(FS.drag&&FS.flyCam) FS.flyIptal=true;   /* V3.48: gösteri sırasında kamerayı sürükleyen oyuncunun kamerası geri alınmaz */
+    if(!FS.drag&&!FS.intro&&!FS.flyIptal){ if(!FS.preFly) FS.preFly=Object.assign({},FS.view||FS.home); const cx=Math.max(-230,Math.min(230,J.position.x));
       FS.view={x:cx-55,y:J.position.y+2,z:J.position.z+112,lx:cx+20,ly:J.position.y-4,lz:J.position.z}; FS.flyCam=true; }
     /* fireworks and confetti while they pass the middle */
     if(u>0.34&&u<0.8&&!fsLow()){ FS.fwT-=dt; if(FS.fwT<=0){ fsFireworks(2); FS.fwT=0.35+Math.random()*0.4; fsConfetti(J.position.x+(Math.random()-.5)*60,J.position.y+6+Math.random()*10,J.position.z+(Math.random()-.5)*30,90); } }
@@ -307,7 +308,7 @@ function fsLife(dt){ const E=FS.env; FS.t+=dt;
       for(let st=1;st<=steps;st++){ const f=st/steps, k=SM.i; SM.i=(SM.i+1)%SM.n; SM.pos[k*3]=p.x+(w.x-p.x)*f+(Math.random()-.5)*0.4; SM.pos[k*3+1]=p.y+(w.y-p.y)*f+(Math.random()-.5)*0.4; SM.pos[k*3+2]=p.z+(w.z-p.z)*f+(Math.random()-.5)*0.4;
         SM.age[k]=dt*(1-f); SM.col[k*3]=n.c[0]; SM.col[k*3+1]=n.c[1]; SM.col[k*3+2]=n.c[2]; }
       n.prev=w.clone(); });
-    if(u>=1){ FS.jetOn=0; J.visible=false; FS.jetN.forEach(function(n){ n.prev=null; }); FS.jetT=24+Math.random()*8; fsAudJet(0,0,0); if(FS.flyCam){ FS.view=FS.preFly||Object.assign({},FS.home); } FS.preFly=null; FS.flyCam=false; } }
+    if(u>=1){ FS.jetOn=0; J.visible=false; FS.jetN.forEach(function(n){ n.prev=null; }); FS.jetT=Infinity; fsAudJet(0,0,0); if(FS.flyCam&&!FS.flyIptal){ FS.view=FS.preFly||Object.assign({},FS.home); } FS.preFly=null; FS.flyCam=false; FS.flyIptal=false; } }
   fsConfStep(dt);
   fsSmoke(dt);
   /* fireworks: national days at dusk or night, and celebrations */
@@ -453,7 +454,7 @@ function fsShow(){ if(fsOff()||!FL.fleet) return false; try{ if(!FS.built) fsBui
   if(first){ fsApplyTod(); } fsSign(FL.fleet);
   fsApplyGor(); const sig=fid+':'+fsDiz()+':'+fsRenk()+':'+fsGor('hangar')+fsGor('isik')+fsGor('platform')+':'+(FL.members||[]).map(function(m){ return m.user_id+'/'+m.tp+'/'+(m.ac||'')+(m.boya||'')+(m.lv?'/'+JSON.stringify(m.lv).length:'')+(m.aks?'/'+JSON.stringify(m.aks):'')+(fsMe(m)&&typeof fsAksPaket==='function'?'/'+JSON.stringify(fsAksPaket()):''); }).join(',')+':'+(typeof EMB!=='undefined'?EMB.hazir:0);
   if(sig!==FS.sig){ FS.sig=sig; fsBuildPilots(); }
-  fsRender(); if(first){ FS.focusI=null; const full=FS.seenF!==fid; FS.seenF=fid; if(typeof DEV!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ FS.intro=null; FS.view=Object.assign({},FS.home); } else fsIntro(full); fsAudStart(); FS.jetT=full?6:12; fsCelebrate(fsTot());
+  fsRender(); if(first){ FS.focusI=null; const full=FS.seenF!==fid; FS.seenF=fid; if(typeof DEV!=='undefined'&&window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches){ FS.intro=null; FS.view=Object.assign({},FS.home); } else fsIntro(full); fsAudStart(); FS.jetT=Infinity; fsCelebrate(fsTot());
     fsHistNote(); FS.hist=null; if(typeof flRpc==='function'&&typeof flOn==='function'&&flOn()) flRpc('filo_gecmis',{f:fid}).then(function(L){ FS.hist=L||[]; if(FS.on){ fsTrophies(); fsRender(); } }).catch(function(){});
     if(typeof flRpc==='function'&&typeof flOn==='function'&&flOn()) flRpc('filo_liste',{q:null,lim:30,h:null}).then(function(L){ FS.rk=L||[]; if(FS.on) fsRender(); }).catch(function(){}); fsBeat(); }
   return true; }

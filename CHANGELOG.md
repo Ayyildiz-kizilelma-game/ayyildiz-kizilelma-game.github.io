@@ -1,6 +1,11 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.48 — 2026-12-11 · Filo: gösteri yalnız önemli anlarda
+- **Filo apronu:** gösteri kolu (Hürjetler) artık her 25 saniyede bir geçip kamerayı almıyor. Yalnız önemli anlarda geçer: haftalık filo hedefine ulaşınca, ortak uçuş saati gelince ve üs seviye atlayınca.
+- O anlarda kamera kolu izler; kamerayı parmakla sürüklersen gösteri boyunca kamera sende kalır.
+- Apronu açınca artık kendiliğinden gösteri başlamaz.
+
 ## V3.47 — 2026-12-11 · Mağaza M2: gemi ve kara aracı boyaları
 - **Gemi ve kara aracı boyaları (Mağaza M2):** Müze Mağaza'nın **Deniz** ve **Kara** sekmeleri artık ürün listeler: Paketler ve Tek boya.
 - Kara: **Kara kamuflajları** (Orman, Çöl, Kentsel) ve **Kara desenleri** (Kış beyazı, Gece dijitali, Tören yeşili). Gemi: **Gemi boyaları** (Ege grisi, Lacivert, Gece grisi) ve **Gövde desenleri** (Kırık desen, Dijital deniz, Kıyı kamuflajı). Paket 900, tek boya 350 Akçe; paketler 24 saat denenebilir.
