@@ -33,7 +33,7 @@ function audioUpdate(){
     gN=on?(0.05+th*0.08+Math.min(0.35,Math.max(0,(c.slip||0)-3)*0.05)+Math.abs(c.v)*0.002):0; fL=220+rpm*700+Math.max(0,(c.slip||0)-3)*260;
     id='eng_car'; lg=on?0.25+th*0.35:0; lr=0.55+rpm*0.95; }
   else { const on=state==='play'&&!S.crashed&&!muted, thr=S.ab?1:S.throttle, sn=CUR.snd; type=sn.type;
-    gN=on?(0.12+0.32*thr+(S.ab?0.18:0)+S.speed/900*0.1)*sn.n:0; fL=sn.lp0+thr*sn.lpK+S.speed*1.4+(S.ab?700:0); fO=sn.f0+thr*(sn.f1-sn.f0); gO=on?(0.012+thr*0.03)*sn.o:0;
+    gN=on?(0.12+0.28*thr+(S.ab?0.14:0)+S.speed/900*0.08)*sn.n:0; fL=sn.lp0+thr*sn.lpK+S.speed*0.5+(S.ab?220:0); fO=sn.f0+thr*(sn.f1-sn.f0); gO=on?(0.012+thr*0.03)*sn.o:0;
     id='eng_air'; lg=on?0.3+0.45*thr+(S.ab?0.25:0):0; lr=0.7+thr*0.6+(S.ab?0.25:0); }
   if(id!=='eng_air'&&SND.loops.eng_air) sndLoop('eng_air',0,1); if(id!=='eng_car'&&SND.loops.eng_car) sndLoop('eng_car',0,1);
   const file=id&&sndLoop(id,lg,lr), uv=id?sndVol(id):1, up=id?sndPitch(id):1;

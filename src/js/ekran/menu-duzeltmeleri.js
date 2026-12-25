@@ -165,7 +165,7 @@ function basePick(id){ const p=placeById(id); $('baseUI').classList.add('hidden'
 /* ---------- pause menu: back to the main menu */
 function toMenuFromPause(){ if(state!=='paused') return; if(NET.on){ netLeave(); return; } if(typeof RP!=='undefined'&&RP.on) rpClose(); enterHangar(); enterTitle(); }
 (function(){ const a=$('btnToHangar'); if(a&&a.parentNode&&!$('btnToMenu')){ const b=document.createElement('button'); b.className='btn'; b.id='btnToMenu'; b.type='button'; b.textContent='Ana menü'; a.parentNode.insertBefore(b,a.nextSibling); b.addEventListener('click',toMenuFromPause); }
-  const sub=document.querySelector('#pause .sub'); if(sub) sub.textContent='Uçağı ya da aracı değiştirmek için hangara, menüye dönmek için Ana menü.'; })();
+  })();
 /* ---------- admin icon: no menu-item styling on the round header button */
 (function(){ const b=document.querySelector('#cIbtns [data-act="admin"]'); if(b){ b.classList.remove('mc'); b.classList.remove('adm'); b.classList.add('admonly'); } })();
 /* real-data button in the hangar follows the selection (aircraft, helicopter, land / sea vehicle) */

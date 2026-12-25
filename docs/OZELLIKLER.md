@@ -4,7 +4,7 @@
 
 **Durum:** ✅ iyi · 🔧 iyileştirilmeli · 🔀 birleştirilmeli · 🗑 kaldırılmalı · 🧪 denenmeli (gerçek cihazda doğrulanmalı)
 
-**Özet:** 107 özellik · ✅ iyi 84 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 18 · testi olmayan: 0
+**Özet:** 112 özellik · ✅ iyi 84 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 23 · testi olmayan: 0
 
 ## Karar listesi
 
@@ -30,9 +30,14 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 18. **Haritalar** (🧪 denenmeli) — Telefonda kare hızı ölçülmedi
 19. **Gösteri uçuşları** (🧪 denenmeli) — 
 20. **Ses duvarı** (🧪 denenmeli) — 
-21. **Görsel Paket 3** (🧪 denenmeli) — Yüksek ve Ultra kalitede kendiliğinden açık; gerçek telefonda hız ölçülmeli.
-22. **Apronda insanlar** (🧪 denenmeli) — Telefonda FPS ölçülmeli.
-23. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
+21. **Duraklatma ekranı** (🧪 denenmeli) — 
+22. **Önceki sürümler** (🧪 denenmeli) — 
+23. **Yumuşak motor sesi** (🧪 denenmeli) — 
+24. **Harita müzikleri** (🧪 denenmeli) — 
+25. **Telefonda netlik** (🧪 denenmeli) — Gerçek telefonda FPS ölçülmeli
+26. **Görsel Paket 3** (🧪 denenmeli) — Yüksek ve Ultra kalitede kendiliğinden açık; gerçek telefonda hız ölçülmeli.
+27. **Apronda insanlar** (🧪 denenmeli) — Telefonda FPS ölçülmeli.
+28. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
 
 ## Uçuş
 
@@ -170,6 +175,8 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | **Müzik** | Oyunun kendi bestesi: menü, sakin uçuş, çatışma, zafer, yenilgi; ara ara çalar. V2.84: yeni çalgılar (yaylılar, ney, zurna, nefesliler, davul, zil, kanun benzeri telli) ve her tema için üç düzenleme: menüde Hicaz destan, mehter yürüyüşü, kahramanlık yaylıları; uçuşta sakin, Lidya ney, Re majör arpej; çatışmada asıl tema, Frig ostinato, ağır davul. Her yeni bölümde farklı bir düzenleme seçilir. V2.85: menüye dört yeni tema (Gök Vatan, Yüksek İrtifa, Ufuk, Anadolu); her düzenleme Ses Kütüphanesi → Müzik'te ayrı kayıt: dinle, çalma listesine ekle/çıkar, kendi dosyanı yükle (Yönetim → İçerik yayınla ile herkese gider). V2.86: yeni çalgılar (keman, kanun, ud, akustik gitar, elektro saz) ve sekiz yeni parça: menüde Kanun ve Keman, Ud Taksimi, Gitar Ufku, Halay; uçuşta Ney ve Ud, Gitar ve Keman; çatışmada Anadolu Rock, Keman Fırtınası (toplam 21). V2.87: aksak ritimler ve yeni çalgılar (kemençe, klarnet, tulum, bendir, kudüm): menüde Zeybek (9/8), Karadeniz Horonu (7/8), Roman Havası (9/8); uçuşta Semâ, Kemençe Sabahı; çatışmada Karadeniz Hücumu (7/8), Mehter Savaş Marşı (toplam 28). V2.88: parçalar arası yumuşak geçiş: çalan kısılırken yenisi sessizden yükselir; süre Ayarlar → Ses → Müzik geçişi (Kısa 1,5 · Normal 4 · Uzun 8 sn). | Ayarlar → Ses → Müzik / Müzik sıklığı | U sesi kapat | V1.61 | sound, v228, v284, v285, v286, v287, v288 | ✅ iyi |
 | **Ses efektleri ve denge** | V2.84 Ses 2.0: ana çıkışta sınırlayıcı (patlamalar üst üste binince cızırtı yok), yeni varsayılan seviyeler (müzik %34, efekt %85, arayüz %60, ortam %75; oynatılan kaydırıcı kendi değerinde kalır). Katmanlı efektler: patlama (çatlama, gövde, alt bas, kıymıklar, yankı), top, füze ateşleme ve uğultu, bomba bırakma, flare, iniş takımı, teker teması. Jet motorunda türbin ıslığı, alçak uğultu, art yakıcı çatırtısı ve hızla artan rüzgâr. Arayüzde yumuşak tık, çan sesleri, Akçe ve ödül sesleri. Her ses Ses Kütüphanesinden dosyayla değiştirilebilir. | Her yerde · Ayarlar → Ses | — | V2.84 | v284 | ✅ iyi |
 | **Telsiz** | Kule, AWACS (Kartal Gözü), kanat adamı ve eğitmen konuşmaları; hazır mesaj menüsü, altyazı. | Uçuşta | O telsiz menüsü | V1.62 | radio | ✅ iyi |
+| **Yumuşak motor sesi** | V3.51: vızıltı ve tiz ıslık azaltıldı; sabit gazda ses kendiliğinden kısılır. | Uçuşta | — | V3.51 | v351 | 🧪 denenmeli |
+| **Harita müzikleri** | V3.51: Çanakkale, Ankara ve Anadolu için altı yeni parça. | Haritalar; Ses Kütüphanesi | — | V3.51 | v351 | 🧪 denenmeli |
 
 ## Kontroller
 
@@ -198,6 +205,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | **Görüntü sorunu testi** | Katmanları tek tek kapatıp görüntü hatasının kaynağını bulma. | Ayarlar → Grafik → Sorun giderme → Görüntü testi | — | V1.97 | gfxtest, v237 | ✅ iyi |
 | **Grafik tanılama** | Cihaz bilgisi, derinlik, efekt durumu gibi tanılama satırları. | Ayarlar → Grafik → Sorun giderme → Tanılama | — | V1.59 | gfxtest, v237 | ✅ iyi |
 | **Yükleme ekranı** | Dönen 3B ay yıldız, uçak biçimli ilerleme çubuğu, ipucu kartları, oyun dilinde aşama adları, hafif yükleme sesi. | Açılışta | — | V2.20 | boot, v238 | ✅ iyi |
+| **Telefonda netlik** | V3.51: daha yüksek çözünürlük, daha hafif kenar yumuşatma ve arazi hesabı. | Kendiliğinden | — | V3.51 | v351 | 🧪 denenmeli |
 
 ## Yönetici araçları
 
@@ -215,3 +223,5 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | Özellik | Ne yapar | Nereden | Tuş | Sürüm | Test | Durum |
 |---|---|---|---|---|---|---|
 | **Klasik sürüm** | V3.50: önceki oyun (V3.48) klasik/ adresinde ayrı oynanır; kayıtlar ortaktır. | Ayarlar → Grafik → Klasik sürümü aç | — | V3.50 | v350 | ✅ iyi |
+| **Duraklatma ekranı** | V3.51: canlı sahnenin üstünde yan menü; sağda hava, gün saati ve ses ayarı; baştan başla ve harita değiştir. | Uçuşta duraklat | Esc / P | V3.51 | v351 | 🧪 denenmeli |
+| **Önceki sürümler** | V3.51: V3.50 ve V3.48 ayrı adreslerde oynanır; kayıtlar ortaktır. | Ayarlar → Grafik → Önceki sürümler | — | V3.51 | v351 | 🧪 denenmeli |

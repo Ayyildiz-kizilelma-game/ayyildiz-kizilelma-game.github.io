@@ -1,6 +1,14 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.51 — 2026-12-25 · Telefonda netlik, yeni duraklatma ekranı ve yumuşak motor sesi
+- **Telefonda daha net görüntü:** oyun telefonda daha yüksek çözünürlükte çiziliyor; arazi, deniz ve bulut hesapları hafifletildi. Çözünürlük artık sık sık değişmiyor.
+- **Ayarlar artık kalıcı.** Bir hata, oyun her açıldığında bütün ayarları sıfırlıyordu; dokunmatik eğitimin her seferinde açılması da bundandı. Eğitim artık bir kez gösterilir.
+- **Yeni duraklatma ekranı:** solda menü, arkada uçuşun, sağda hava, gün saati ve ses ayarları. **Baştan başla** ve **Harita değiştir** eklendi.
+- **Motor sesi yumuşadı:** vızıltı ve tiz ıslık azaldı; gaz sabitken ses kendiliğinden geri çekilir.
+- **Altı yeni müzik:** Çanakkale için Boğaz'da Sabah ve Siperde Sessizlik, Ankara için Başkent ve Kanatlar Selamda, Kapadokya için Peri Bacaları ve Balonlar Yükselirken.
+- **Önceki sürümler:** V3.50 ve V3.48 ayrı adreslerde duruyor: Ayarlar → Grafik → Önceki sürümler.
+
 ## V3.50 — 2026-12-25 · Haritalar: Çanakkale, Ankara ve gösteri uçuşları
 - **Haritalar artık ayrı ve seçilebilir.** Ana menüde **Haritalar**: Türkiye haritasında raptiyeye dokun, fotoğrafını ve etkinliklerini gör, **Uç** ya da **Yürüyerek gez** de. Kapadokya adadan ayrıldı, kendi haritası oldu.
 - **Yeni harita: Çanakkale.** 1915 Çanakkale Köprüsü (318 m kuleler, 2023 m açıklık), Gelibolu tepeleri, Şehitler Abidesi ve şehitlik, Kilitbahir ve Çimenlik kaleleri, yamaçta "18 MART 1915", feribotlar ve saygı geçidindeki gemiler.

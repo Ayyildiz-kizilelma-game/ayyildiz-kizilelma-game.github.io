@@ -8,7 +8,7 @@ T_('light centred on the aircraft',Math.abs(sunLight.target.position.x-planeGrou
 S.pos.set(0,groundH(0,0)+40,0); planeGroup.position.copy(S.pos); shadowFollow(); T_('low: normal box',SHP.mode===0&&SHP.R===75);
 S.onGround=true; shadowFollow(); T_('on ground: normal',SHP.mode===0); renderer.shadowMap.enabled=enS; S.onGround=false;
 /* phones at Yüksek/Ultra: MSAA instead of FXAA */
-const dm=DEV.mobile, q=SETTINGS.quality, aa=SETTINGS.aa; DEV.mobile=true; SETTINGS.aa='auto'; SETTINGS.quality=3; T_('phone Ultra MSAA',fxAAChoice()==='msaa4'); SETTINGS.quality=1; T_('phone Orta stays FXAA/auto',fxAAChoice()==='auto');
+const dm=DEV.mobile, q=SETTINGS.quality, aa=SETTINGS.aa; DEV.mobile=true; SETTINGS.aa='auto'; SETTINGS.quality=3; T_('phone Ultra FXAA (V3.51)',fxAAChoice()==='auto'); SETTINGS.quality=1; T_('phone Orta stays FXAA/auto',fxAAChoice()==='auto');
 T_('phone resolution floor 80 %',perfMin()>=0.8||PERF2.lvl>=3); DEV.mobile=dm; SETTINGS.quality=q; SETTINGS.aa=aa;
 /* music: phrases and rests */
 const AC0=AC; if(!AC) AC={currentTime:1000}; SETTINGS.music=true; SETTINGS.musMode='ara'; MUS.phName=null; MUS.rest=0; MUS.cur=null; state='menu';

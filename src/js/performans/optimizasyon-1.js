@@ -93,10 +93,10 @@ function perfLvlApply(){ if(typeof CULL!=='undefined') CULL.t=99;
   if(GFX.clouds&&GFX.cloudN) GFX.clouds.count=Math.floor(GFX.cloudN*[0.5,0.75,1,1][SETTINGS.quality||0]*(PERF2.lvl>=3?0.5:1)); }
 applyShadows=HOOK.wrap('applyShadows','performans/optimizasyon-1#_p2Shadows',function(_p2Shadows){ return function(){ _p2Shadows(); if(PERF2.lvl>=1&&renderer.shadowMap.enabled){ renderer.shadowMap.enabled=false; sunLight.castShadow=false; } }; },applyShadows);
 applyFX=HOOK.wrap('applyFX','performans/optimizasyon-1#_p2FX',function(_p2FX){ return function(){ _p2FX(); if(PERF2.lvl>=1){ FX.on=false; try{ glowApply(false); }catch(e){} } }; },applyFX);
-perfMin=HOOK.wrap('perfMin','performans/optimizasyon-1#_p2Min',function(_p2Min){ return function(){ return PERF2.lvl>=3?(DEV.mobile?0.55:0.7):_p2Min(); }; },perfMin);
+perfMin=HOOK.wrap('perfMin','performans/optimizasyon-1#_p2Min',function(_p2Min){ return function(){ return PERF2.lvl>=3?(DEV.mobile?0.72:0.7):_p2Min(); }; },perfMin);
 applyQuality=HOOK.wrap('applyQuality','performans/optimizasyon-1#_p2AQ',function(_p2AQ){ return function(){
   _p2AQ(); const fixed=SETTINGS.res&&SETTINGS.res!=='auto';
-  if(DEV.mobile&&!fixed){ const q=SETTINGS.quality||0, cap=[1,1.25,1.5,1.75][q]; if(PERF.base>cap){ PERF.base=cap; renderer.setPixelRatio(PERF.base*PERF.scale); resize(); } }   /* 3x phone screens: 1.25x is already sharp */
+  if(DEV.mobile&&!fixed){ const q=SETTINGS.quality||0, cap=[1.1,1.4,1.75,2][q]; if(PERF.base>cap){ PERF.base=cap; renderer.setPixelRatio(PERF.base*PERF.scale); resize(); } }   /* 3x phone screens: 1.25x is already sharp */
   if(typeof CULL!=='undefined'&&PERF2.lvl>=2) CULL.px*=1.6; perfLvlApply(); }; },applyQuality);
 function perfLadder(){
   if(!SETTINGS.autoPerf||(state!=='play'&&state!=='walk')){ PERF2.bad=PERF2.good=0; return; }

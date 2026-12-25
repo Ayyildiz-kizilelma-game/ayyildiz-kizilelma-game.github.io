@@ -15,7 +15,13 @@ const S2={verb:null, comp:null, eng:null, varLast:{}, quiet:0, off:false};
 /* ---- mix */
 const S2_BUS={music:0.34, sfx:0.85, ui:0.6, radio:1, amb:0.75};
 busVol=function(b){ const V=SETTINGS.vol||{}; if(V[b]!=null) return V[b]; return S2_BUS[b]==null?1:S2_BUS[b]; };
-SND_JET.n*=0.8; SND_JET.o*=0.55; SND_PROP.o*=0.7;
+/* V3.51 (oyuncu bildirimi: "uçma sesi baş ağrıtıyor"): testere dişli vızıltı üçgen dalgaya indi, gürültünün tizi kesildi, türbin
+   ıslığı 2–4 kHz'den 0,8–1,5 kHz'e ve dörtte bire düştü, rüzgâr tıslaması yumuşak bir uğultu oldu. Gaz sabitken ses birkaç
+   saniyede geri çekilir (kulak alışınca olan gibi), gaz değişince yeniden öne çıkar. */
+SND_JET.n*=0.62; SND_JET.o*=0.5; SND_JET.type='triangle'; SND_JET.f0=44; SND_JET.f1=82; SND_JET.lp0=170; SND_JET.lpK=330; SND_PROP.o*=0.5; SND_PROP.type='triangle'; SND_PROP.f0=44; SND_PROP.f1=84; SND_PROP.lpK=200;
+const MOTS={k:1, thr:0, t:0};
+function motAdim(){ const now=typeof performance!=='undefined'?performance.now()/1000:0, dt=Math.min(0.2,Math.max(0,now-(MOTS.now||now))), th=(S.ab?1.25:0)+(S.throttle||0); MOTS.now=now; if(Math.abs(th-MOTS.thr)>0.07){ MOTS.thr=th; MOTS.t=0; } else MOTS.t+=dt; const h=MOTS.t<3?1:0.55+0.45*Math.max(0,1-(MOTS.t-3)/7); MOTS.k+=(h-MOTS.k)*Math.min(1,dt*(h>MOTS.k?4:0.8)); return MOTS.k*(0.96+0.04*Math.sin(now*0.7)); }
+sndVol=HOOK.wrap('sndVol','ses/ses-2#_mot',function(next){ return function(id){ const v=next(id); return id==='eng_air'&&state==='play'?v*MOTS.k:v; }; },sndVol);
 function s2Setup(){ if(!AC||S2.comp||!master) return; try{
     const c=AC.createDynamicsCompressor(); c.threshold.value=-14; c.knee.value=10; c.ratio.value=6; c.attack.value=0.003; c.release.value=0.25;
     master.disconnect(); master.connect(c); c.connect(AC.destination); S2.comp=c;
@@ -78,14 +84,14 @@ function s2EngBuild(){ if(!AC||!noiseBuf||S2.eng) return; const out=sndOut('sfx'
   const len=AC.sampleRate*2, cb=AC.createBuffer(1,len,AC.sampleRate), d=cb.getChannelData(0); for(let i=0;i<len;i++){ d[i]=(Math.random()*2-1)*0.25; if(Math.random()<0.0009){ const a=Math.random()*0.9+0.3; for(let k=0;k<60&&i+k<len;k++) d[i+k]+=(Math.random()*2-1)*a*Math.exp(-k/12); } }
   const cs=AC.createBufferSource(); cs.buffer=cb; cs.loop=true; cs.start();
   const w1=AC.createOscillator(), w2=AC.createOscillator(); w1.type='sine'; w2.type='triangle'; const wf=AC.createBiquadFilter(), wg=AC.createGain(); wf.type='bandpass'; wf.Q.value=0.8; wg.gain.value=0; w1.connect(wf); w2.connect(wf); wf.connect(wg); wg.connect(out); w1.start(); w2.start();
-  S2.eng={whine:{o1:w1,o2:w2,f:wf,g:wg}, roar:mk(nz(),'bandpass',900,0.6), rumble:mk(nz(),'lowpass',120,0.5), crack:mk(cs,'highpass',350,0.5), wind:mk(nz(),'highpass',800,0.5), last:{}}; }
+  S2.eng={whine:{o1:w1,o2:w2,f:wf,g:wg}, roar:mk(nz(),'bandpass',900,0.6), rumble:mk(nz(),'lowpass',120,0.5), crack:mk(cs,'highpass',350,0.5), wind:mk(nz(),'bandpass',420,0.4), last:{}}; }
 function s2Tgt(par,v,t,k,tc){ const L=S2.eng.last; if(L[k]!=null&&Math.abs(L[k]-v)<(k.charAt(0)==='f'?1:2e-4)) return; L[k]=v; par.setTargetAtTime(v,t,tc||0.1); }
-audioUpdate=HOOK.wrap('audioUpdate','ses/ses-2#_s2Eng',function(next){ return function(){ next.apply(this,arguments); if(!AC||!eng) return; s2Setup(); s2EngBuild(); const E=S2.eng; if(!E) return; const t=AC.currentTime;
+audioUpdate=HOOK.wrap('audioUpdate','ses/ses-2#_s2Eng',function(next){ return function(){ next.apply(this,arguments); if(!AC||!eng) return; s2Setup(); s2EngBuild(); const E=S2.eng; if(!E) return; const t=AC.currentTime; motAdim();
   const on=state==='play'&&typeof S!=='undefined'&&!S.crashed&&!muted&&!SND.buf.eng_air&&!(typeof WALK!=='undefined'&&state==='walk');
   let gw=0,fw=2000,gr=0,fr=900,gu=0,gc=0,gwi=0,fwi=800;
   if(on){ const thr=S.ab?1:(S.throttle||0), spd=S.speed||0, prop=CUR&&CUR.snd===SND_PROP;
-    if(!prop){ fw=1700+thr*2700; gw=0.004+thr*0.012; gr=0.02+thr*0.06; fr=500+thr*900+(S.ab?300:0); }
-    gu=(prop?0.025:0.03)+thr*0.05+(S.ab?0.08:0); gc=S.ab?0.09:0; const sp=Math.min(1,spd/320); gwi=0.11*sp*sp; fwi=600+spd*6; }
+    if(!prop){ fw=820+thr*700; gw=0.0012+thr*0.0032; gr=0.018+thr*0.042; fr=240+thr*420+(S.ab?160:0); }
+    gu=(prop?0.025:0.03)+thr*0.05+(S.ab?0.08:0); gc=S.ab?0.032:0; const sp=Math.min(1,spd/320); gwi=0.075*sp*sp; fwi=320+spd*1.3; }
   const any=gw+gr+gu+gc+gwi>0; if(!any){ S2.quiet++; } else { S2.quiet=0; if(S2.off){ S2.off=false; [E.whine.g,E.roar.g,E.rumble.g,E.crack.g,E.wind.g].forEach(function(g){ try{ g.connect(sndOut('sfx')); }catch(x){} }); } }
   if(S2.quiet>90&&!S2.off){ S2.off=true; [E.whine.g,E.roar.g,E.rumble.g,E.crack.g,E.wind.g].forEach(function(g){ try{ g.disconnect(); }catch(x){} }); }
   if(S2.off) return; const uv=sndVol('eng_air');

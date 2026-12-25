@@ -1,6 +1,6 @@
 let ok=0,bad=0; function T_(n,c,i){ if(c){ok++;} else {bad++; console.log('FAIL',n,i===undefined?'':i);} }
 /* V2.89 — music for every scene */
-T_('44 library entries',SND_DEFS.filter(function(d){ return d.cat==='muzik'&&d.mk!=null; }).length===44,SND_DEFS.filter(function(d){ return d.cat==='muzik'&&d.mk!=null; }).length);
+T_('50 library entries',SND_DEFS.filter(function(d){ return d.cat==='muzik'&&d.mk!=null; }).length===50,SND_DEFS.filter(function(d){ return d.cat==='muzik'&&d.mk!=null; }).length);
 T_('scene music tracks',['night','walk','drive','school','brief','ceremony'].every(function(k){ return MUS_T[k]&&M2[k]&&M2[k].length&&SNDI['mus_'+k+'_0']; }));
 T_('stinger variants',M2.victory.length===3&&M2.defeat.length===2&&SNDI['mus_victory_2']&&SNDI['mus_defeat_1']);
 T_('variants have bar counts',['night','walk','drive','school','brief','ceremony','victory','defeat'].every(function(n){ return M2[n].every(function(V){ return V.bars>=1&&V.bpm>0&&typeof V.tick==='function'; }); }));

@@ -144,6 +144,8 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 - **Müzik:** Oyunun kendi bestesi: menü, sakin uçuş, çatışma, zafer, yenilgi; ara ara çalar. V2.84: yeni çalgılar (yaylılar, ney, zurna, nefesliler, davul, zil, kanun benzeri telli) ve her tema için üç düzenleme: menüde Hicaz destan, mehter yürüyüşü, kahramanlık yaylıları; uçuşta sakin, Lidya ney, Re majör arpej; çatışmada asıl tema, Frig ostinato, ağır davul. Her yeni bölümde farklı bir düzenleme seçilir. V2.85: menüye dört yeni tema (Gök Vatan, Yüksek İrtifa, Ufuk, Anadolu); her düzenleme Ses Kütüphanesi → Müzik'te ayrı kayıt: dinle, çalma listesine ekle/çıkar, kendi dosyanı yükle (Yönetim → İçerik yayınla ile herkese gider). V2.86: yeni çalgılar (keman, kanun, ud, akustik gitar, elektro saz) ve sekiz yeni parça: menüde Kanun ve Keman, Ud Taksimi, Gitar Ufku, Halay; uçuşta Ney ve Ud, Gitar ve Keman; çatışmada Anadolu Rock, Keman Fırtınası (toplam 21). V2.87: aksak ritimler ve yeni çalgılar (kemençe, klarnet, tulum, bendir, kudüm): menüde Zeybek (9/8), Karadeniz Horonu (7/8), Roman Havası (9/8); uçuşta Semâ, Kemençe Sabahı; çatışmada Karadeniz Hücumu (7/8), Mehter Savaş Marşı (toplam 28). V2.88: parçalar arası yumuşak geçiş: çalan kısılırken yenisi sessizden yükselir; süre Ayarlar → Ses → Müzik geçişi (Kısa 1,5 · Normal 4 · Uzun 8 sn). *Nereden:* Ayarlar → Ses → Müzik / Müzik sıklığı. *Tuş:* U sesi kapat.
 - **Ses efektleri ve denge:** V2.84 Ses 2.0: ana çıkışta sınırlayıcı (patlamalar üst üste binince cızırtı yok), yeni varsayılan seviyeler (müzik %34, efekt %85, arayüz %60, ortam %75; oynatılan kaydırıcı kendi değerinde kalır). Katmanlı efektler: patlama (çatlama, gövde, alt bas, kıymıklar, yankı), top, füze ateşleme ve uğultu, bomba bırakma, flare, iniş takımı, teker teması. Jet motorunda türbin ıslığı, alçak uğultu, art yakıcı çatırtısı ve hızla artan rüzgâr. Arayüzde yumuşak tık, çan sesleri, Akçe ve ödül sesleri. Her ses Ses Kütüphanesinden dosyayla değiştirilebilir. *Nereden:* Her yerde · Ayarlar → Ses.
 - **Telsiz:** Kule, AWACS (Kartal Gözü), kanat adamı ve eğitmen konuşmaları; hazır mesaj menüsü, altyazı. *Nereden:* Uçuşta. *Tuş:* O telsiz menüsü.
+- **Yumuşak motor sesi:** V3.51: vızıltı ve tiz ıslık azaltıldı; sabit gazda ses kendiliğinden kısılır. *Nereden:* Uçuşta.
+- **Harita müzikleri:** V3.51: Çanakkale, Ankara ve Anadolu için altı yeni parça. *Nereden:* Haritalar; Ses Kütüphanesi.
 
 ## Kontroller
 
@@ -166,8 +168,11 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 - **Görüntü sorunu testi:** Katmanları tek tek kapatıp görüntü hatasının kaynağını bulma. *Nereden:* Ayarlar → Grafik → Sorun giderme → Görüntü testi.
 - **Grafik tanılama:** Cihaz bilgisi, derinlik, efekt durumu gibi tanılama satırları. *Nereden:* Ayarlar → Grafik → Sorun giderme → Tanılama.
 - **Yükleme ekranı:** Dönen 3B ay yıldız, uçak biçimli ilerleme çubuğu, ipucu kartları, oyun dilinde aşama adları, hafif yükleme sesi. *Nereden:* Açılışta.
+- **Telefonda netlik:** V3.51: daha yüksek çözünürlük, daha hafif kenar yumuşatma ve arazi hesabı. *Nereden:* Kendiliğinden.
 
 ## Arayüz
 
 - **Klasik sürüm:** V3.50: önceki oyun (V3.48) klasik/ adresinde ayrı oynanır; kayıtlar ortaktır. *Nereden:* Ayarlar → Grafik → Klasik sürümü aç.
+- **Duraklatma ekranı:** V3.51: canlı sahnenin üstünde yan menü; sağda hava, gün saati ve ses ayarı; baştan başla ve harita değiştir. *Nereden:* Uçuşta duraklat. *Tuş:* Esc / P.
+- **Önceki sürümler:** V3.51: V3.50 ve V3.48 ayrı adreslerde oynanır; kayıtlar ortaktır. *Nereden:* Ayarlar → Grafik → Önceki sürümler.
 
