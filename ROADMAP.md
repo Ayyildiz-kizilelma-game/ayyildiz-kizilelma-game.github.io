@@ -144,6 +144,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V3.49 | Görsel Paket 3 ve Kapadokya: güneşe göre parlayan yükseklikli atmosfer pusu, 3B hacimden pişirilmiş altı yönlü ışıklı bulutlar, sirrus ve Samanyolu, tarla parselleri, yeni ağaçlar, kıyı köpüğü ve turkuaz sığlık, şok elmaslı alev, mercek parlaması; kuzeyde yeni bölge Kapadokya (Erciyes, peribacaları, köy, pist, 130 balon) ve "Balon festivali" görevi | ✅ |
 | V3.50 | Ayrı ve seçilebilir haritalar (harita motoru, Türkiye seçim ekranı), Çanakkale ve Ankara, gösteri uçuşları, ses duvarı, filo sekmeleri, mağaza akordeonu, klasik sürüm | ✅ |
 | V3.51 | Telefonda netlik ve akıcılık, yeni duraklatma ekranı, yumuşak motor sesi, harita müzikleri, kalıcı ayarlar, önceki sürümler (V3.50, V3.48) | ✅ |
+| V3.52 | Dolu haritalar (köy, tarla, trafik, tren, anıtlar), kol uçuşu komutları ve kendi gösterin, Vecihi K-VI ve tarihî uçaklar müzesi, gezi haritalarında silahsız uçuş | ✅ |
 | Sonra | Gelir yolu 3 — Google Play satın alımları (Play Billing; Akçe paketleri dahil) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**

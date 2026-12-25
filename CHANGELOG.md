@@ -1,6 +1,17 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.52 — 2026-12-25 · Dolu haritalar, kol komutları ve Vecihi K-VI
+- **Haritalar doldu.** Üç haritada köyler, tarlalar, meyve bahçeleri, köy yolları ve yollarda akan trafik var.
+- **Çanakkale:** Conkbayırı kitabeleri ve siperleri, Rumeli Mecidiye Tabyası, Nusret mayın gemisi ve döktüğü 26 mayının yerinde yanan 26 fener, Abide çevresinde çam parkı, rüzgâr türbinleri, yelkenliler.
+- **Ankara:** şehir birkaç kat büyüdü; toplu konutlar, çevre yolu, gar ve çalışan tren, Birinci Meclis. Pistin çevresi artık açık bir ova.
+- **Kapadokya:** on iki köy, bağlar, nehir boyu kavaklar ve dörtnala koşan yılkı atları.
+- **Kol komutları:** gösteride **KOL** düğmesi (F9) ile düzen değiştir: Kama, Baklava, Hat, Sütun, Hilal. Yelpaze ile kolu aç; **göğe ay yıldız ya da kalp çizdir.**
+- **Kendi gösterin:** her haritada programsız gösteri. Figür, akrobasi ve selam geçişi coşku toplar.
+- **Tarihî uçak: Vecihi K-VI (1925).** İlk Türk uçağıyla silahsız gezi ve "Vecihi'nin izinde" etkinliği. Ankara pistinin yanında **Tarihî uçaklar müzesi** var; yürüyerek gezilir.
+- **Gezi haritalarında silah yok.** Ateş, füze ve flare düğmeleri kalktı; savaş Ay Yıldız Adası'nda.
+- Önceki sürümlere V3.51 eklendi.
+
 ## V3.51 — 2026-12-25 · Telefonda netlik, yeni duraklatma ekranı ve yumuşak motor sesi
 - **Telefonda daha net görüntü:** oyun telefonda daha yüksek çözünürlükte çiziliyor; arazi, deniz ve bulut hesapları hafifletildi. Çözünürlük artık sık sık değişmiyor.
 - **Ayarlar artık kalıcı.** Bir hata, oyun her açıldığında bütün ayarları sıfırlıyordu; dokunmatik eğitimin her seferinde açılması da bundandı. Eğitim artık bir kez gösterilir.

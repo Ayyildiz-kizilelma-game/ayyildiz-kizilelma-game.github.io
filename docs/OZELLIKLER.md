@@ -4,7 +4,7 @@
 
 **Durum:** ✅ iyi · 🔧 iyileştirilmeli · 🔀 birleştirilmeli · 🗑 kaldırılmalı · 🧪 denenmeli (gerçek cihazda doğrulanmalı)
 
-**Özet:** 112 özellik · ✅ iyi 84 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 23 · testi olmayan: 0
+**Özet:** 116 özellik · ✅ iyi 84 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 27 · testi olmayan: 0
 
 ## Karar listesi
 
@@ -35,9 +35,13 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 23. **Yumuşak motor sesi** (🧪 denenmeli) — 
 24. **Harita müzikleri** (🧪 denenmeli) — 
 25. **Telefonda netlik** (🧪 denenmeli) — Gerçek telefonda FPS ölçülmeli
-26. **Görsel Paket 3** (🧪 denenmeli) — Yüksek ve Ultra kalitede kendiliğinden açık; gerçek telefonda hız ölçülmeli.
-27. **Apronda insanlar** (🧪 denenmeli) — Telefonda FPS ölçülmeli.
-28. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
+26. **Kol komutları** (🧪 denenmeli) — 
+27. **Kendi gösterin** (🧪 denenmeli) — 
+28. **Vecihi K-VI** (🧪 denenmeli) — Boya ayrıntıları kendi yorumumuz
+29. **Dolu haritalar** (🧪 denenmeli) — Gerçek telefonda FPS ölçülmeli
+30. **Görsel Paket 3** (🧪 denenmeli) — Yüksek ve Ultra kalitede kendiliğinden açık; gerçek telefonda hız ölçülmeli.
+31. **Apronda insanlar** (🧪 denenmeli) — Telefonda FPS ölçülmeli.
+32. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
 
 ## Uçuş
 
@@ -62,6 +66,10 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | **Bakım hangarı** | Yerde bakım hangarına girince silah yükleme ve onarım. | Üste bakım hangarı | — | V1.00 | service | ✅ iyi |
 | **İHA uçuş bilgisayarı** | İHA'larda irtifa ve rota tutan uçuş bilgisayarı. | İHA ile uçarken | — | V1.96 | uav, assist | ✅ iyi |
 | **Ses duvarı** | V3.50: Mach 1 geçilirken yoğuşma konisi ve patlama sesi. | Hızlı uçaklarla uçuşta | Shift art yakıcı | V3.50 | v350 | 🧪 denenmeli |
+| **Kol komutları** | V3.52: Kama, Baklava, Hat, Sütun, Hilal düzenleri; Yelpaze; göğe ay yıldız ve kalp çizme. | Gösteri uçuşlarında KOL düğmesi | F9, sonra 1–8 | V3.52 | v352 | 🧪 denenmeli |
+| **Kendi gösterin** | V3.52: programsız gösteri uçuşu; figürler ve akrobasi coşku toplar. | Haritalar → Etkinlikler | F9 | V3.52 | v352 | 🧪 denenmeli |
+| **Vecihi K-VI** | V3.52: 1925 yapımı ilk Türk uçağı ile silahsız gezi ve hikâyeli etkinlik. | Haritalar → Etkinlikler → Tarihî uçakla gez | — | V3.52 | v352 | 🧪 denenmeli |
+| **Dolu haritalar** | V3.52: köyler, tarlalar, trafik, tren, türbinler, yılkı atları, Nusret, Conkbayırı, Rumeli Mecidiye, müze. | Haritalar | — | V3.52 | v352 | 🧪 denenmeli |
 
 ## Silah ve savaş
 

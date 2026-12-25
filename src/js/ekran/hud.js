@@ -47,7 +47,7 @@ function hudHealth(x,y){
   hx.restore();
   tx('CAN',x,by+bh+13*sc,12,'left',CD); tx('%'+Math.round(hp*100),x+bw,by+bh+14*sc,16,'right',col);
 }
-function hudWeapons(cx,h,tch){
+function hudWeapons(cx,h,tch){ if(silahKapali()){ WBOX=[]; WPANEL=null; return; }
   const items=WORDER.filter(function(k){ return INV[k]>0; });
   const list=tch?['gun'].concat(items):items;
   let bw=tch?Math.max(60*sc,56):60*sc, bh=tch?Math.max(44*sc,42):44*sc, gap=6*sc; const fw=tch?0:72*sc;
@@ -72,7 +72,7 @@ function hudWeapons(cx,h,tch){
     tx('FLARE',x+fw/2,y+14*sc,12,'center',CD); tx(String(flaresLeft),x+fw/2,y+31*sc,19,'center',flaresLeft>0?C:RED); }
   if(!items.length&&SLOTS[activeId]>0&&!tch) tx('SİLAH YOK — BAKIM HANGARI',cx,y-9*sc,12,'center',AMB);
 }
-function hudPipper(w,h){
+function hudPipper(w,h){ if(silahKapali()) return;
   if(WEAPONS[selW].kind!=='bomb'||INV[selW]<=0||S.onGround||S.crashed) return;
   const ip=ccipPoint(); if(!ip) return; const cs=toScreen(ip);
   if(!(cs.front&&cs.x>20&&cs.x<w-20&&cs.y>20&&cs.y<h-20)) return;

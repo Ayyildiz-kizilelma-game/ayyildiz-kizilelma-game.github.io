@@ -190,7 +190,10 @@ dunya/harita-motoru.js
 dunya/kapadokya.js
 dunya/canakkale.js
 dunya/ankara.js
+dunya/harita-dolgu.js
+dunya/tarih-ucak.js
 gorev/gosteri.js
+gorev/kol-ucusu.js
 dunya/arazi-kademeleri.js
 ekran/grafik-ayarlari.js
 ekran/ayarlar-gozden-gecirme.js

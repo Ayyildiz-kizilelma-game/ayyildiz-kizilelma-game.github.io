@@ -109,7 +109,7 @@ function damageGround(o,amount){
   if(o.hp<=0.02) killGround(o); else { explode(o.pos,16,3); toast(o.label+' hasar aldı','#ffb25a'); }
 }
 function killAir(t){ if(!t.alive) return; t.alive=false; kills++; score+=100; noteScore(); explode(t.pos,45,7); toast('Hedef vuruldu  +100','#ffb25a'); rumble(220,0.5,0.8); }
-function fireWeapon(){
+function fireWeapon(){ if(silahKapali()){ toast('Gezi uçuşunda silah yok','#cfd8e0'); return; }
   if(state!=='play'||S.onGround||S.crashed) return false;
   if(stockTotal()<=0){ toast((SLOTS[activeId]>0)?'Silah kalmadı — bakım hangarında yükle':'Bu uçakta silah yok','#ffc24a'); return false; }
   if(INV[selW]<=0) cycleWeapon(1);

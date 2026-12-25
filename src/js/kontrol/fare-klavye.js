@@ -108,7 +108,7 @@ INPUT.on('keydown',e=>{
   if(isKey(e,'air','nextWpn')) cycleWeapon(1);
   if(isKey(e,'air','lock')) toggleLock();
   if(e.code.indexOf('Digit')===0&&+e.code[5]>=1&&+e.code[5]<=5) pickWeaponByNumber(+e.code[5]);
-  if(isKey(e,'air','flares')) dropFlares();
+  if(isKey(e,'air','flares')&&!silahKapali()) dropFlares();
   if(isKey(e,'air','nextTarget')){ e.preventDefault(); cycleLock(); }
 },false,'kontrol/fare-klavye','her yerde');
 INPUT.on('keyup',e=>{ keys[e.code]=false; },false,'kontrol/fare-klavye','her yerde');

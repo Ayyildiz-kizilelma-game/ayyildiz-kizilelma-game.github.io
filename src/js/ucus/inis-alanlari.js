@@ -106,7 +106,7 @@ function update(dt){
 
   if(!S.crashed){
     if(MS.rings&&rings.length) checkRing(prevPos,S.pos);
-    if(kb('air','gun')||PAD.fire||TOUCH.fire){ fireCd-=dt; while(fireCd<=0){ fire(); fireCd+=CUR.fireInt; } } else fireCd=0;
+    if(!silahKapali()&&(kb('air','gun')||PAD.fire||TOUCH.fire)){ fireCd-=dt; while(fireCd<=0){ fire(); fireCd+=CUR.fireInt; } } else fireCd=0;
   }
   updateBullets(dt); updateParts(dt); updateTargets(dt); vaporStep(dt); updateBombs(dt); updateGround(dt); updateThreats(dt);
   if(M.id==='free' && targets.length && targets.every(t=>!t.alive)){ allDeadT+=dt; if(allDeadT>4){ allDeadT=0; spawnTargets(); toast('Yeni hedefler havada','#ffb25a'); } } else allDeadT=0;

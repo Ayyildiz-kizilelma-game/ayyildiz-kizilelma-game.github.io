@@ -3,7 +3,7 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="game-version" content="V3.51">
+<meta name="game-version" content="V3.52">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <title>Ay Yıldız: Hedef Kızıl Elma</title>
 <meta name="theme-color" content="#a10d1c">
@@ -1969,8 +1969,11 @@ body.hmsin #tCam, body.hmsin .cambtn{ visibility:hidden!important; }
 @media (max-height:520px){ #pause .card{ gap:8px; padding-top:12px; padding-bottom:10px; justify-content:flex-start; } #pause .stack{ display:grid; grid-template-columns:auto auto; gap:1px 6px; justify-content:start; } #pause .stack .btn.primary{ grid-column:1/-1; justify-self:start; } #pause .stack .btn{ font-size:16px; min-height:42px; } #pause .stack .btn.primary{ font-size:20px; } #pause .pzyan{ justify-content:flex-start; padding-top:12px; } #pause .pzyan h3{ margin:8px 0 4px; font-size:13px; } #pause .pzseg button{ min-height:36px; } #pause .pzgor p{ font-size:12.5px; } #pause .pzses{ min-height:32px; } }
 @media (max-width:640px) and (orientation:portrait){ #pause{ grid-template-columns:1fr; grid-template-rows:auto auto; overflow:auto; background:rgba(4,10,19,.86); } #pause .pzyan{ justify-content:flex-start; } }
 body:has(#pause:not(.hidden)) #hud, body:has(#pause:not(.hidden)) #radioSub, body:has(#pause:not(.hidden)) #miniMap, body:has(#pause:not(.hidden)) .cambtn{ visibility:hidden; }
+/* V3.52 kol komut şeridi */
+#kolPan{ position:fixed; left:50%; bottom:max(12px,env(safe-area-inset-bottom,0px)); transform:translateX(-50%); z-index:32; display:none; gap:5px; padding:6px; border-radius:14px; background:rgba(5,13,24,.78); max-width:calc(100vw - 24px); overflow-x:auto; } #kolPan.on{ display:flex; } #kolPan button{ position:relative; flex:none; width:clamp(52px,6.2vw,72px); min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; border:1px solid rgba(255,255,255,.16); border-radius:10px; background:rgba(255,255,255,.05); color:#e6eef5; font:600 11px Inter,sans-serif; padding:4px 2px; cursor:pointer; touch-action:manipulation; } #kolPan svg{ width:32px; height:24px; fill:currentColor; } #kolPan button[aria-pressed=true]{ background:#ffe2ab; border-color:#ffe2ab; color:#14202c; } #kolPan button:focus-visible{ outline:2px solid #ffe2ab; } #kolPan kbd{ position:absolute; right:4px; top:3px; font:600 9px Inter,sans-serif; opacity:.6; } body:has(#pause:not(.hidden)) #kolPan, body.hmsin #kolPan{ display:none; }
+body.silahsiz #tFire, body.silahsiz #tFlare{ display:none!important; }
 </style>
-<link rel="preload" href="oyun.js?v=V3.51" as="script">
+<link rel="preload" href="oyun.js?v=V3.52" as="script">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -2155,7 +2158,7 @@ body:has(#pause:not(.hidden)) #hud, body:has(#pause:not(.hidden)) #radioSub, bod
     <p class="snores hidden" id="setNoRes">Aramana uyan ayar yok.</p>
     <section data-tab="g">
       <div class="srow"><div class="sl"><b>Grafik kalitesi</b><small id="setQInfo">Hazır ayar</small></div><div class="seg" id="setQ"><button type="button" data-q="auto">Otomatik</button><button type="button" data-q="0">Düşük</button><button type="button" data-q="1">Orta</button><button type="button" data-q="2">Yüksek</button><button type="button" data-q="3">Ultra</button></div></div>
-      <div class="srow"><div class="sl"><b>Önceki sürümler</b><small>Eski sürümler ayrı adreslerde duruyor; bir sorun olursa birine dönebilirsin. Rütbe, Akçe ve ayarlar hepsinde ortaktır.</small></div><div class="seg"><a class="btn" href="surumler/V3.50/">V3.50</a><a class="btn" id="btnKlasik" href="klasik/">V3.48</a></div></div>
+      <div class="srow"><div class="sl"><b>Önceki sürümler</b><small>Eski sürümler ayrı adreslerde duruyor; bir sorun olursa birine dönebilirsin. Rütbe, Akçe ve ayarlar hepsinde ortaktır.</small></div><div class="seg"><a class="btn" href="surumler/V3.51/">V3.51</a><a class="btn" href="surumler/V3.50/">V3.50</a><a class="btn" id="btnKlasik" href="klasik/">V3.48</a></div></div>
       <div class="srow"><div class="sl"><b>Gelişmiş görsel <i class="cost c2">orta etki</i></b><small>Uçaklarda metal kaplama ve panel çizgileri, dalgalı deniz, hacimli bulutlar, gerçekçi arazi, güneş huzmesi. Otomatik: Yüksek ve Ultra kalitede açık · <span id="setGPInfo"></span></small></div><div class="seg" id="setGP"><button type="button" data-g="auto">Otomatik</button><button type="button" data-g="off">Kapalı</button><button type="button" data-g="on">Açık</button></div></div>
       <div class="srow"><div class="sl"><b>Gölgeler <i class="cost c3">çok etki</i></b><small>Güneş gölgeleri. Telefonda varsayılan kapalı; açınca FPS düşebilir</small></div><div class="seg" id="setShadow"><button type="button" data-s="0">Kapalı</button><button type="button" data-s="1">Açık</button></div></div>
       <div class="srow"><div class="sl"><b>Görsel efektler <i class="cost c3">çok etki</i></b><small>Düşük: renk düzeltme, hız bulanıklığı, kenar yumuşatma. Yüksek: + ışık parlaması (bloom). Telefonda FPS düşürebilir</small></div><div class="seg" id="setFx"><button type="button" data-f="0">Kapalı</button><button type="button" data-f="1">Düşük</button><button type="button" data-f="2">Yüksek</button></div></div>
@@ -2546,6 +2549,6 @@ body:has(#pause:not(.hidden)) #hud, body:has(#pause:not(.hidden)) #radioSub, bod
   <p class="vr" id="prepVr"></p>
 </div>
 <script src="vendor/three-r187/three.min.js"></script>
-<script src="oyun.js?v=V3.51"></script>
+<script src="oyun.js?v=V3.52"></script>
 </body>
 </html>

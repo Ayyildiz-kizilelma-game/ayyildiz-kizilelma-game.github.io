@@ -49,6 +49,10 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 - **Bakım hangarı:** Yerde bakım hangarına girince silah yükleme ve onarım. *Nereden:* Üste bakım hangarı.
 - **İHA uçuş bilgisayarı:** İHA'larda irtifa ve rota tutan uçuş bilgisayarı. *Nereden:* İHA ile uçarken.
 - **Ses duvarı:** V3.50: Mach 1 geçilirken yoğuşma konisi ve patlama sesi. *Nereden:* Hızlı uçaklarla uçuşta. *Tuş:* Shift art yakıcı.
+- **Kol komutları:** V3.52: Kama, Baklava, Hat, Sütun, Hilal düzenleri; Yelpaze; göğe ay yıldız ve kalp çizme. *Nereden:* Gösteri uçuşlarında KOL düğmesi. *Tuş:* F9, sonra 1–8.
+- **Kendi gösterin:** V3.52: programsız gösteri uçuşu; figürler ve akrobasi coşku toplar. *Nereden:* Haritalar → Etkinlikler. *Tuş:* F9.
+- **Vecihi K-VI:** V3.52: 1925 yapımı ilk Türk uçağı ile silahsız gezi ve hikâyeli etkinlik. *Nereden:* Haritalar → Etkinlikler → Tarihî uçakla gez.
+- **Dolu haritalar:** V3.52: köyler, tarlalar, trafik, tren, türbinler, yılkı atları, Nusret, Conkbayırı, Rumeli Mecidiye, müze. *Nereden:* Haritalar.
 
 ## Silah ve savaş
 
