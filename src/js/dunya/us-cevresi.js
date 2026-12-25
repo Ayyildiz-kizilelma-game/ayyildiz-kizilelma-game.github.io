@@ -33,6 +33,8 @@ function buildSurroundings(){
     x.fillStyle='rgba(255,255,230,0.035)'; x.fillRect(0,0,W/2,H); },[1,1]);
   grass.repeat.set(1/24,1/24);
   const gm=new THREE.MeshLambertMaterial({map:grass,color:0x9c9a8c}); gm.userData.flat=true;
+  /* V3.50: üs çimi çevredeki araziyle aynı tonda (düz parlak yeşil dikdörtgen gibi duruyordu) */
+  gm.onBeforeCompile=function(sh){ sh.vertexShader='varying vec2 vCm;\n'+sh.vertexShader.replace('#include <begin_vertex>','#include <begin_vertex>\n vCm=(modelMatrix*vec4(position,1.0)).xz;'); sh.fragmentShader='varying vec2 vCm;\n'+GV_N3+sh.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\n { float a=gfbm(vCm*0.018), b=gfbm(vCm*0.15), l=dot(diffuseColor.rgb,vec3(0.333)); vec3 c=mix(vec3(0.215,0.262,0.118),vec3(0.340,0.352,0.180),a); c=mix(c,vec3(0.42,0.39,0.23),smoothstep(0.55,0.8,gfbm(vCm*0.006+7.0))*0.6); float ser=0.94+0.06*step(0.5,fract(vCm.x/36.0)); diffuseColor.rgb=c*(0.86+0.34*b)*ser*(0.85+0.6*l); }'); }; gm.customProgramCacheKey=function(){ return 'uscim'; };
   /* mowed only inside the fence: the edge of the cut grass follows the fence line */
   const gshape=new THREE.Shape(); rrPath(-572,292,-1672,1672,110,20).forEach(function(p,i){ if(i===0) gshape.moveTo(p[0],-p[1]); else gshape.lineTo(p[0],-p[1]); });
   const gg=new THREE.ShapeGeometry(gshape); gg.rotateX(-Math.PI/2);

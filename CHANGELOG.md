@@ -1,6 +1,17 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.50 — 2026-12-25 · Haritalar: Çanakkale, Ankara ve gösteri uçuşları
+- **Haritalar artık ayrı ve seçilebilir.** Ana menüde **Haritalar**: Türkiye haritasında raptiyeye dokun, fotoğrafını ve etkinliklerini gör, **Uç** ya da **Yürüyerek gez** de. Kapadokya adadan ayrıldı, kendi haritası oldu.
+- **Yeni harita: Çanakkale.** 1915 Çanakkale Köprüsü (318 m kuleler, 2023 m açıklık), Gelibolu tepeleri, Şehitler Abidesi ve şehitlik, Kilitbahir ve Çimenlik kaleleri, yamaçta "18 MART 1915", feribotlar ve saygı geçidindeki gemiler.
+- **Yeni harita: Ankara.** Anıtkabir (Aslanlı Yol ve 24 aslan, Tören Meydanı, 44 sütunlu mozole), Ankara Kalesi, Kocatepe, Atakule, Söğütözü kuleleri ve binlerce binalı şehir.
+- **Yeni etkinlikler: Şehitlere saygı uçuşu ve Başkent gösterisi.** Dört Hürjet'in liderisin; kol izinden gelir, kırmızı-beyaz duman bırakır. Köprünün altından, kulelerin arasından geç, sırtüstü uç, looping at, anıtı selamla. Selam anını kamera yerden gösterir.
+- Her harita kısa bir sinema çekimiyle açılır (dokununca geçilir).
+- **Ses duvarı:** Mach 1'i geçerken gövdenin çevresinde yoğuşma konisi ve patlama sesi.
+- **Mağaza:** boyalar listenin içinde açılır, araç hep tam görünür. **Filo:** beş alt sekme (Pilotlar, Hafta, Üs, Etkinlik, Filo); ekran sade.
+- **Klasik sürüm:** önceki oyun (V3.48) ayrı adreste duruyor: Ayarlar → Grafik → Klasik sürümü aç. Kayıtların ortak.
+- Üs çimi çevredeki araziyle aynı tonda.
+
 ## V3.49 — 2026-12-25 · Kapadokya ve Görsel Paket 3
 - **Yeni bölge: Kapadokya.** Ana adanın 30 km kuzeyinde 14 × 14 km: karlı **Erciyes**, peribacalı vadiler, kaya kale, taş köy, nehir ve iniş yapılabilen bir pist. Gökyüzünde 130 sıcak hava balonu (telefonda 70); gece içlerinden aydınlanırlar. Uçarak ya da Harita (M) → Kapadokya ile gidilir; yürüyerek de gezilir.
 - **Yeni görev: Balon festivali.** Gün doğumunda 12 altın balonun yanından sırayla geç; 4 dakikanın altı üç yıldız.

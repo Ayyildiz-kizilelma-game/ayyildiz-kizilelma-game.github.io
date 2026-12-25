@@ -1,32 +1,28 @@
-/* ------------------------------------------------------------------ Kapadokya (V3.49)
-   İkinci harita bölgesi: ana adanın 30 km kuzeyinde, 14 × 14 km. Karlı Erciyes, peribacalı vadiler, Uçhisar benzeri kaya kale,
-   kayaya oyulmuş köy, nehir, küçük bir pist ve gün doğumunda gökyüzünü dolduran sıcak hava balonları.
-   Kendi yükseklik ızgarası var (KAP.H, 50 m); terrainH() bölgenin içinde bu ızgaranın çizilen yüzeyini verir, yani iniş,
-   yürüyüş, araç ve çarpışma ana adadaki gibi çalışır. Uzaktayken hiçbir parçası çizilmez.
-   Görev "Balon festivali": 12 altın balonun yakınından geç. Harita → Kapadokya ile de gidilir. */
-const KAP={cx:0, cz:-31000, R:7000, CELL:50, GS:281, x0:-7000, z0:-38000, H:null, tiles:[], bal:[], built:false, near:false,
-  rw:{x:-1500, z0:-29900, z1:-28300, y:118}, kale:{x:1250, z:-31200}, koy:{x:900,z:-30650}, erc:{x:3300,z:-34700}, gold:[], gi:0, hit:0, kayalar:[], baca:[]};
-function kapHA(x,z){ const lx=x-KAP.cx, lz=z-KAP.cz, d=Math.hypot(lx,lz)/KAP.R; if(d>=1) return -45;
-  const kiyi=1-smooth(0.80,0.985,d+(fbm(x/1500+3,z/1500+8,3)-0.5)*0.16);
-  let h=96+fbm(x/2600+4,z/2600+9,4)*130;
+/* ------------------------------------------------------------------ Kapadokya (V3.49; V3.50'de kendi başına ayrı bir harita)
+   14 × 14 km: karlı Erciyes, peribacalı vadiler, Uçhisar benzeri kaya kale, kayaya oyulmuş köy, nehir, küçük bir pist ve gün
+   doğumunda gökyüzünü dolduran sıcak hava balonları. Arazi, sınır, geçiş ve açılış çekimi dunya/harita-motoru.js'ten gelir.
+   Görev "Balon festivali": 12 altın balonun yakınından geç. */
+const KAP=HARITA.ekle({id:'kapadokya', ad:'Kapadokya', il:'Nevşehir', slogan:'Peribacalarının üstünde yüzlerce balon', ne:'Peribacalı vadiler, kaya kale, taş köy ve karlı Erciyes. Gün doğumunda gökyüzünü sıcak hava balonları doldurur.', poz:[478,237], cx:0, cz:-52000, taban:45, bal:[],
+  bas:[-300,620,-47900,0], yuru:[830,-51560,2.6], gorevler:['balon'], ha:function(x,z){ return kapHA(x,z); }, kur:function(){ buildKapadokya(); }, adim:function(dt){ kapStep(dt); },
+  haritaRenk:function(h,hx){ return h>950?[236,240,245]:h>420?[120,108,98]:Math.abs(hx)>14?[214,172,140]:[184,160,112]; },
+  giris:[[[-2600,330,2300],[-1500,300,1500],[400,240,-300],[900,230,-300],3.4],[[1700,260,300],[900,330,700],[1250,250,-200],[1250,230,-200],3.0],[[-900,900,4300],[-300,640,4120],[600,520,-1500],[900,560,-2300],3.0]],
+  rw:{x:-1500, z0:-50900, z1:-49300, y:118}, kale:{x:1250, z:-52200}, koy:{x:900,z:-51650}, erc:{x:3300,z:-55700}, gold:[], gi:0, hit:0, kayalar:[], baca:[]});
+function kapHA(x,z){ const lx=x-KAP.cx, lz=z-KAP.cz, d=Math.hypot(lx,lz)/KAP.R, Zg=z+21000; if(d>=1) return 45;
+  const kiyi=1-smooth(0.80,0.985,d+(fbm(x/1500+3,Zg/1500+8,3)-0.5)*0.16);
+  let h=96+fbm(x/2600+4,Zg/2600+9,4)*130;
   /* vadiler: kıvrılan, dik yamaçlı yarıklar */
-  const v=Math.abs(fbm(x/1500+31,z/1500+12,4)-0.5)*2, vm=smooth(4700,2600,Math.hypot(lx+300,lz-100)); h-=(1-smooth(0.02,0.17,v))*95*vm; h+=smooth(0.14,0.19,v)*22*vm;
+  const v=Math.abs(fbm(x/1500+31,Zg/1500+12,4)-0.5)*2, vm=smooth(4700,2600,Math.hypot(lx+300,lz-100)); h-=(1-smooth(0.02,0.17,v))*95*vm; h+=smooth(0.14,0.19,v)*22*vm;
   /* Erciyes */
-  const ex=x-KAP.erc.x, ez=z-KAP.erc.z, ed=Math.hypot(ex,ez), a=Math.atan2(ez,ex), sirt=0.86+0.14*Math.cos(a*7+fbm(x/900,z/900,3)*7);
-  const kon=Math.max(0,1-ed/3500); h+=Math.pow(kon,1.75)*2350*sirt+Math.pow(kon,1.2)*(fbm(x/520+2,z/520+5,4)-0.5)*420; if(ed<230) h-=(1-ed/230)*110;
+  const ex=x-KAP.erc.x, ez=z-KAP.erc.z, ed=Math.hypot(ex,ez), a=Math.atan2(ez,ex), sirt=0.86+0.14*Math.cos(a*7+fbm(x/900,Zg/900,3)*7);
+  const kon=Math.max(0,1-ed/3500); h+=Math.pow(kon,1.75)*2350*sirt+Math.pow(kon,1.2)*(fbm(x/520+2,Zg/520+5,4)-0.5)*420; if(ed<230) h-=(1-ed/230)*110;
   /* kaya kale ve köy terası */
-  const kd=Math.hypot(x-KAP.kale.x,z-KAP.kale.z); h+=(1-smooth(60,260,kd+(vnoise(x/40,z/40)-0.5)*70))*105;
+  const kd=Math.hypot(x-KAP.kale.x,z-KAP.kale.z); h+=(1-smooth(60,260,kd+(vnoise(x/40,Zg/40)-0.5)*70))*105;
   const kw=1-smooth(230,460,Math.hypot(x-KAP.koy.x,z-KAP.koy.z)); h+=(150-h)*kw*0.85;
   /* nehir */
   const nz=KAP.cz+2150+Math.sin(lx/1100)*420+Math.sin(lx/430)*90, nd=Math.abs(z-nz); if(lx<5200) h+=(Math.min(h,-5)-h)*(1-smooth(45,240,nd))*smooth(5600,4200,lx);
   /* pist */
   const P=KAP.rw, dx=Math.max(0,Math.abs(x-P.x)-90), dz=Math.max(0,P.z0-60-z,z-P.z1-60), pd=Math.hypot(dx,dz); h+=(P.y-h)*(1-smooth(0,320,pd));
-  return -45+(h+45)*kiyi; }
-function kapIn(x,z){ return x>KAP.x0&&z>KAP.z0&&x<KAP.x0+14000&&z<KAP.z0+14000; }
-(function(){ const G=KAP.GS, H=new Float32Array(G*G); for(let j=0;j<G;j++) for(let i=0;i<G;i++) H[j*G+i]=kapHA(KAP.x0+i*KAP.CELL,KAP.z0+j*KAP.CELL); KAP.H=H;
-  TERH_X=function(x,z){ if(z>-24000||!kapIn(x,z)) return null;
-    const fx0=(x-KAP.x0)/KAP.CELL, fz0=(z-KAP.z0)/KAP.CELL, i=Math.min(G-2,fx0|0), j=Math.min(G-2,fz0|0), fx=fx0-i, fz=fz0-j, k=j*G+i, h10=H[k+1], h01=H[k+G]; if(fx+fz<=1){ const h00=H[k]; return h00+fx*(h10-h00)+fz*(h01-h00); } const h11=H[k+G+1]; return h11+(1-fx)*(h01-h11)+(1-fz)*(h10-h11); }; })();
-
+  return 45+(h-45)*kiyi; }
 /* tüf malzemesi: krem-pembe katmanlı kaya, seyrek ot, Erciyes'te kar */
 function kapMat(kaya){ const m=new THREE.MeshLambertMaterial({color:kaya?0xffffff:0xffffff,vertexColors:!kaya});
   m.onBeforeCompile=function(sh){ sh.uniforms.uGp=GVP.uOn;
@@ -58,18 +54,10 @@ function kapBalloonMat(){ const m=new THREE.MeshLambertMaterial({color:0xffffff,
       .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\n { float br=smoothstep(0.55,0.75,sin(uT*0.55+vD.y*40.0)*0.5+0.5)*(0.75+0.25*sin(uT*37.0+vD.y*9.0)); float ic=vS.y<-0.5?0.0:exp(-vS.y*2.6); totalEmissiveRadiance+=kc*(0.10+uGece*0.18+ic*br*(0.45+uGece*0.95))*vec3(1.0,0.80,0.52); }'); };
   m.customProgramCacheKey=function(){ return 'kapbalon'; }; return m; }
 
-function buildKapadokya(){ const G=KAP.GS, C=KAP.CELL, H=KAP.H, r=mulberry32(1950), root=new THREE.Group(); root.name='kapadokya'; root.userData.noMerge=true; KAP.uGece={value:0};
-  /* arazi: 7×7 parça, iki ayrıntı kademesi, kenar eteği */
-  const NR=new Float32Array(G*G*3), hA=function(i,j){ return H[Math.max(0,Math.min(G-1,j))*G+Math.max(0,Math.min(G-1,i))]; }, col=new Float32Array(G*G*3), A=new THREE.Color();
-  for(let j=0;j<G;j++) for(let i=0;i<G;i++){ const dx=(hA(i+1,j)-hA(i-1,j))/(2*C), dz=(hA(i,j+1)-hA(i,j-1))/(2*C), l=Math.hypot(dx,1,dz), k=(j*G+i)*3; NR[k]=-dx/l; NR[k+1]=1/l; NR[k+2]=-dz/l; const h=H[j*G+i]; A.setHex(h>950?0xeef2f6:h>420?0x6a625c:1/l<0.95?0xc9a583:h<4?0xcdb48c:0x9a8c58); col[k]=A.r; col[k+1]=A.g; col[k+2]=A.b; }
-  const mat=kapMat(false), SEG=40; const geo=function(i0,j0,st){ const n=SEG/st, P=[], Nn=[], Cc=[], I=[]; let lo=1e9, hi=-1e9; const put=function(i,j,dy){ const k=j*G+i; P.push(KAP.x0+i*C,H[k]-dy,KAP.z0+j*C); for(let c=0;c<3;c++){ Nn.push(NR[k*3+c]); Cc.push(col[k*3+c]); } lo=Math.min(lo,H[k]); hi=Math.max(hi,H[k]); };
-    for(let b=0;b<=n;b++) for(let a=0;a<=n;a++) put(i0+a*st,j0+b*st,0); for(let b=0;b<n;b++) for(let a=0;a<n;a++){ const v=b*(n+1)+a, w=v+n+1; I.push(v,w,v+1,w,w+1,v+1); }
-    [[0,0,1,0],[0,n,1,0],[0,0,0,1],[n,0,0,1]].forEach(function(e){ const b=P.length/3; for(let t=0;t<=n;t++) put(i0+(e[0]+e[2]*t)*st,j0+(e[1]+e[3]*t)*st,70); for(let t=0;t<n;t++){ const u=(e[1]+e[3]*t)*(n+1)+e[0]+e[2]*t, v=(e[1]+e[3]*(t+1))*(n+1)+e[0]+e[2]*(t+1); I.push(u,b+t,v,v,b+t,b+t+1,u,v,b+t,v,b+t+1,b+t); } });
-    const g=new THREE.BufferGeometry(); g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(Nn,3)); g.setAttribute('color',new THREE.Float32BufferAttribute(Cc,3)); g.setIndex(I); g.computeBoundingSphere(); return {g:g,hi:hi}; };
-  for(let j=0;j<7;j++) for(let i=0;i<7;i++){ const a=geo(i*SEG,j*SEG,1); if(a.hi<-30) continue; const b=geo(i*SEG,j*SEG,4), m=new THREE.Mesh(b.g,mat); m.userData={terrainTile:true,noMerge:true,noBake:true,rs:true,cs:false}; m.receiveShadow=true; root.add(m); KAP.tiles.push({m:m,g:[a.g,b.g],x:KAP.x0+(i+0.5)*SEG*C,z:KAP.z0+(j+0.5)*SEG*C}); }
+function buildKapadokya(){ const r=mulberry32(1950), root=KAP.root, mat=kapMat(false), renk=function(h,ny,x,z,A){ A.setHex(h>950?0xeef2f6:h>420?0x6a625c:ny<0.95?0xc9a583:h<4?0xcdb48c:0x9a8c58); }; KAP.uGece=HARITA.uGece; hmArazi(KAP,mat,renk); hmUfuk(KAP,mat,renk,260);
   /* peribacaları: vadi kenarlarında kümeler; büyükleri engel sayılır */
   const M4=new THREE.Matrix4(), q=new THREE.Quaternion(), e=new THREE.Euler(), p=new THREE.Vector3(), s=new THREE.Vector3(), kaya=kapMat(true), L=[[],[],[]]; let kume=0;
-  for(let t=0;t<20000&&kume<250;t++){ const x=KAP.cx-300+(r()-0.5)*8600, z=KAP.cz+100+(r()-0.5)*8600, v=Math.abs(fbm(x/1500+31,z/1500+12,4)-0.5)*2; if(v<0.025||v>0.19||Math.hypot(x-KAP.cx+300,z-KAP.cz-100)>4300) continue; const h=terrainH(x,z); if(h<14||h>330||Math.hypot(x-KAP.rw.x,(z-(KAP.rw.z0+KAP.rw.z1)/2)*0.45)<420||Math.hypot(x-KAP.koy.x,z-KAP.koy.z)<240) continue; kume++;
+  for(let t=0;t<20000&&kume<250;t++){ const x=KAP.cx-300+(r()-0.5)*8600, z=KAP.cz+100+(r()-0.5)*8600, v=Math.abs(fbm(x/1500+31,(z+21000)/1500+12,4)-0.5)*2; if(v<0.025||v>0.19||Math.hypot(x-KAP.cx+300,z-KAP.cz-100)>4300) continue; const h=terrainH(x,z); if(h<14||h>330||Math.hypot(x-KAP.rw.x,(z-(KAP.rw.z0+KAP.rw.z1)/2)*0.45)<420||Math.hypot(x-KAP.koy.x,z-KAP.koy.z)<240) continue; kume++;
     const n=7+Math.floor(r()*11), tp=r(); for(let k=0;k<n;k++){ const a=r()*6.283, R=Math.sqrt(r())*95, X=x+Math.cos(a)*R, Z=z+Math.sin(a)*R, y=terrainH(X,Z); if(y<8) continue; const sc=0.9+Math.pow(r(),1.8)*2.7; L[tp<0.45?(r()<0.8?0:1):tp<0.75?(r()<0.8?1:0):(r()<0.75?2:0)].push([X,y-2.5,Z,sc,sc*(0.85+r()*0.45),r()*6.283]); } }
   /* kaya kale: iç içe kuleler */
   for(let k=0;k<26;k++){ const a=r()*6.283, R=Math.sqrt(r())*85, X=KAP.kale.x+Math.cos(a)*R, Z=KAP.kale.z+Math.sin(a)*R; L[1].push([X,terrainH(X,Z)-8,Z,3.0+r()*3.2,(3.6-R/45)*(0.8+r()*0.5),r()*6.283]); }
@@ -79,10 +67,7 @@ function buildKapadokya(){ const G=KAP.GS, C=KAP.CELL, H=KAP.H, r=mulberry32(195
   const ev=new THREE.BoxGeometry(1,1,1); ev.translate(0,0.5,0); const evM=new THREE.MeshLambertMaterial({map:kapEvTex()}), evs=[]; for(let k=0;k<150;k++){ const a=r()*6.283, R=30+Math.sqrt(r())*235, X=KAP.koy.x+Math.cos(a)*R, Z=KAP.koy.z+Math.sin(a)*R; if(evs.some(function(o){ return Math.hypot(o[0]-X,o[1]-Z)<17; })) continue; evs.push([X,Z,8+r()*7,5+r()*6,8+r()*6,Math.floor(r()*4)*0.35]); }
   const evI=new THREE.InstancedMesh(ev,evM,evs.length), cR=new THREE.Color(); evs.forEach(function(o,i){ evI.setMatrixAt(i,M4.compose(p.set(o[0],terrainH(o[0],o[1])-1.5,o[1]),q.setFromAxisAngle(UP,o[5]),s.set(o[2],o[3]+1.5,o[4]))); { const l=0.62+r()*0.22; evI.setColorAt(i,cR.setRGB(l*1.06,l*0.95,l*0.80)); } }); evI.userData={noChunk:true,noMerge:true,rs:true,cs:true}; evI.castShadow=evI.receiveShadow=true; evI.frustumCulled=false; root.add(evI); NIGHTMATS.push([evM,0.55]); evM.emissiveMap=evM.map&&evM.map.userData.em||null;
   { const y=terrainH(KAP.koy.x,KAP.koy.z), tas=new THREE.MeshLambertMaterial({color:0xe4d3b4}), kur=new THREE.MeshLambertMaterial({color:0x6e7f86}); const ek=function(g,m,X,Y,Z){ const o=new THREE.Mesh(g,m); o.position.set(X,Y,Z); o.castShadow=true; root.add(o); }; ek(new THREE.BoxGeometry(18,10,18),tas,KAP.koy.x,y+4,KAP.koy.z); ek(new THREE.SphereGeometry(8.2,20,10,0,6.3,0,1.57),kur,KAP.koy.x,y+9,KAP.koy.z); ek(new THREE.CylinderGeometry(1.2,1.5,34,12),tas,KAP.koy.x+13,y+16,KAP.koy.z+9); ek(new THREE.CylinderGeometry(2,2,1,12),tas,KAP.koy.x+13,y+27,KAP.koy.z+9); ek(new THREE.ConeGeometry(1.5,7,12),kur,KAP.koy.x+13,y+36.4,KAP.koy.z+9); }
-  /* pist */
-  { const P=KAP.rw, t=apTex(128,1024,function(x,w,h){ if(x.scale){ x.scale(2,2); w=64; h=512; } x.fillStyle='#46494d'; x.fillRect(0,0,w,h); for(let k=0;k<700;k++){ x.fillStyle='rgba('+(r()<0.5?'30,30,32':'120,118,112')+',.12)'; x.fillRect(r()*w,r()*h,1+r()*3,2+r()*9); } x.fillStyle='#eceae2'; for(let y=30;y<h-30;y+=28) x.fillRect(w/2-0.7,y,1.4,15); x.fillRect(2,0,1.2,h); x.fillRect(w-3.2,0,1.2,h); [6,h-22].forEach(function(y){ for(let k=0;k<8;k++) x.fillRect(7+k*6.6,y,3,16); }); });
-    t.anisotropy=8; const m=new THREE.Mesh(new THREE.PlaneGeometry(36,P.z1-P.z0),new THREE.MeshLambertMaterial({map:t,polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-2})); m.rotation.x=-Math.PI/2; m.position.set(P.x,P.y+0.12,(P.z0+P.z1)/2); m.receiveShadow=true; root.add(m);
-    const lt=[]; for(let z=P.z0;z<=P.z1;z+=50) lt.push(P.x-19.5,P.y+0.7,z,P.x+19.5,P.y+0.7,z); const lg=new THREE.BufferGeometry(); lg.setAttribute('position',new THREE.Float32BufferAttribute(lt,3)); root.add(new THREE.Points(lg,new THREE.PointsMaterial({color:0xffdf9a,size:3,sizeAttenuation:false}))); }
+  hmPist(KAP,KAP.rw);
   /* balonlar */
   { const n=DEV.mobile?70:130, g=new THREE.InstancedBufferGeometry(), b=kapBalloonGeo(); g.setIndex(b.index); ['position','normal','aS'].forEach(function(k){ g.setAttribute(k,b.attributes[k]); }); const c1=new Float32Array(n*3), c2=new Float32Array(n*3), dd=new Float32Array(n*2);
     const im=new THREE.InstancedMesh(b,kapBalloonMat(),n); for(let i=0;i<n;i++){ const alt=i<12, a=r()*6.283, R=300+Math.sqrt(r())*3300; let x=KAP.cx-150+Math.cos(a)*R, z=KAP.cz-150+Math.sin(a)*R*0.9; if(alt){ const u=i/12*6.283; x=KAP.cx-200+Math.sin(u)*2300; z=KAP.cz-150+Math.sin(u*2+0.5)*1500; }
@@ -90,16 +75,14 @@ function buildKapadokya(){ const G=KAP.GS, C=KAP.CELL, H=KAP.H, r=mulberry32(195
       KAP.bal.push({x:x,y:y,z:z,s:sc,f:r()*6.283,r:r()*6.283,alt:alt,al:false}); }
     b.setAttribute('aC1',new THREE.InstancedBufferAttribute(c1,3)); b.setAttribute('aC2',new THREE.InstancedBufferAttribute(c2,3)); b.setAttribute('aD',new THREE.InstancedBufferAttribute(dd,2)); im.instanceMatrix.usage=THREE.DynamicDrawUsage; im.frustumCulled=false; im.userData={noChunk:true,noMerge:true,noBake:true,rs:false,cs:true,noCull:true}; im.castShadow=false; root.add(im); KAP.balM=im; KAP.gold=KAP.bal.filter(function(o){ return o.alt; });
     const hr=new THREE.Mesh(new THREE.TorusGeometry(75,1.6,8,64),new THREE.MeshBasicMaterial({color:0xffd23a,transparent:true,opacity:0.85,fog:false})); hr.visible=false; root.add(hr); KAP.halka=hr; }
-  scene.add(root); KAP.root=root; root.visible=false; KAP.built=true; const P=KAP.rw; if(LZONES&&!LZONES.some(function(z){ return z.id==='kap'; })) LZONES.push({id:'kap',name:'Kapadokya pisti',x0:P.x-90,x1:P.x+90,z0:P.z0-60,z1:P.z1+60,y:P.y}); kapStep(0,true); }
+  kapStep(0,true); }
 function kapEvTex(){ const mk=function(em){ const c=document.createElement('canvas'); c.width=c.height=128; const x=c.getContext('2d'); if(!x) return null; x.fillStyle=em?'#000':'#f0e0c4'; x.fillRect(0,0,128,128); if(!em) for(let k=0;k<11;k++) for(let j=0;j<7;j++){ x.fillStyle='rgba(120,90,60,'+(0.05+((k*7+j*13)%5)*0.03)+')'; x.fillRect(j*19+(k%2)*9,k*12,17,10); } for(let j=0;j<3;j++) for(let i=0;i<3;i++){ const X=16+i*38,Y=18+j*40; x.fillStyle=em?((i*3+j*5)%4<2?'#ffb85a':'#1a1008'):'#3b2c22'; x.fillRect(X,Y+5,16,17); x.beginPath(); x.arc(X+8,Y+5,8,Math.PI,0); x.fill(); } return new THREE.CanvasTexture(c); }; const t=mk(false); if(t) t.userData={em:mk(true)}; return t; }
 
 /* yalnız yakındaki peribacaları karta gönderilir (kaya kale her uzaklıkta) */
 function kapBaca(c){ const R=state==='walk'?1500:DEV.mobile?2300:[2300,2900,3800,4600][SETTINGS.quality||0], R2=R*R; let ad=0; KAP.baca.forEach(function(B){ const a=B.all, d=B.im.instanceMatrix&&B.im.instanceMatrix.array; if(!d) return; let k=0; for(let i=0;i<a.length;i+=16){ const dx=a[i+12]-c.x, dz=a[i+14]-c.z, kl=Math.abs(a[i+12]-KAP.kale.x)<90&&Math.abs(a[i+14]-KAP.kale.z)<90; if(!kl&&dx*dx+dz*dz>R2) continue; for(let j=0;j<16;j++) d[k*16+j]=a[i+j]; k++; } B.im.count=k; B.im.instanceMatrix.needsUpdate=true; ad+=k; }); KAP.cizilen=ad; }
-function disAlan(x,z,L){ return (Math.abs(x)>L||Math.abs(z)>L)&&!kapIn(x,z); }   /* yürüyüş, araç ve helikopter sınırı */
 const _kM=new THREE.Matrix4(), _kq=new THREE.Quaternion(), _kp=new THREE.Vector3(), _ks=new THREE.Vector3();
-function kapStep(dt,force){ if(!KAP.built) return; const c=camera.position, d=Math.hypot(c.x-KAP.cx,c.z-KAP.cz)-KAP.R, on=d<Math.max(9000,scene.fog.far*0.95); if(KAP.root.visible!==on) KAP.root.visible=on; KAP.near=on; if(!on&&!force) return; KAP.uGece.value=TOD.nightK||0;
-  KAP.lt=(KAP.lt||0)-dt; if(KAP.lt<=0||force||!KAP.lc||Math.hypot(KAP.lc[0]-c.x,KAP.lc[1]-c.z)>400){ KAP.lt=0.3; KAP.lc=[c.x,c.z]; const D=(typeof terLodDist==='function'?terLodDist()[0]:4000)*0.95; KAP.tiles.forEach(function(t){ const k=Math.hypot(c.x-t.x,c.z-t.z)-1400<D?0:1; if(t.m.geometry!==t.g[k]) t.m.geometry=t.g[k]; }); kapBaca(c); }
-  if(d>9000&&!force) return; for(let i=0;i<KAP.bal.length;i++){ const o=KAP.bal[i]; o.px=o.x+Math.sin(T*0.021+o.f)*60; o.pz=o.z+Math.cos(T*0.017+o.f*2)*60; o.py=o.y+Math.sin(T*0.11+o.f)*9; const gz=o.al?0.001:o.s; _kM.compose(_kp.set(o.px,o.py,o.pz),_kq.setFromAxisAngle(UP,o.r+T*0.03),_ks.set(gz,gz,gz)); KAP.balM.setMatrixAt(i,_kM); } KAP.balM.instanceMatrix.needsUpdate=true;
+function kapStep(dt,force){ const c=camera.position; KAP.bt=(KAP.bt||0)-dt; if(KAP.bt<=0||force||!KAP.bc||Math.hypot(KAP.bc[0]-c.x,KAP.bc[1]-c.z)>400){ KAP.bt=0.3; KAP.bc=[c.x,c.z]; kapBaca(c); }
+  for(let i=0;i<KAP.bal.length;i++){ const o=KAP.bal[i]; o.px=o.x+Math.sin(T*0.021+o.f)*60; o.pz=o.z+Math.cos(T*0.017+o.f*2)*60; o.py=o.y+Math.sin(T*0.11+o.f)*9; const gz=o.al?0.001:o.s; _kM.compose(_kp.set(o.px,o.py,o.pz),_kq.setFromAxisAngle(UP,o.r+T*0.03),_ks.set(gz,gz,gz)); KAP.balM.setMatrixAt(i,_kM); } KAP.balM.instanceMatrix.needsUpdate=true;
   kapGorev(dt); }
 /* balona çarpma: balon sönmez, uçak hasar alır (bir kez) */
 function kapGorev(dt){ const h=KAP.halka, gorev=M&&M.id==='balon'&&!M.done&&state==='play'; if(state==='play'&&!S.crashed&&!S.onGround){ KAP.hit=Math.max(0,KAP.hit-dt); if(S.pos.y<520) for(let i=0;i<KAP.kayalar.length;i++){ const o=KAP.kayalar[i], dx=S.pos.x-o[0], dz=S.pos.z-o[2]; if(dx*dx+dz*dz<(o[3]+3)*(o[3]+3)&&S.pos.y<o[1]+o[4]+1){ crash('Peribacasına çarptın'); return; } } for(let i=0;i<KAP.bal.length;i++){ const o=KAP.bal[i]; if(o.al) continue; const dx=S.pos.x-o.px, dy=S.pos.y-(o.py+13*o.s), dz=S.pos.z-o.pz, D2=dx*dx+dy*dy+dz*dz;
@@ -108,21 +91,11 @@ function kapGorev(dt){ const h=KAP.halka, gorev=M&&M.id==='balon'&&!M.done&&stat
   if(h){ h.visible=!!gorev; const o=KAP.gold[KAP.gi]; if(gorev&&o){ h.position.set(o.px,o.py+13*o.s,o.pz); h.lookAt(camera.position); h.scale.setScalar(1+0.05*Math.sin(T*4)); } } }
 
 /* bağlantılar: açılış adımı, kare adımı, yer listesi, görev */
-southStep=HOOK.wrap('southStep','dunya/kapadokya#_kapS',function(next){ return function(dt){ next(dt); try{ kapStep(dt); }catch(e){ if(!KAP.err){ KAP.err=1; console.warn('kapadokya',e); } } }; },southStep);
-buildSouth=HOOK.wrap('buildSouth','dunya/kapadokya#_kapB',function(next){ return function(){ const r=next(); buildKapadokya(); return r; }; },buildSouth);
-initLandZones=HOOK.wrap('initLandZones','dunya/kapadokya#_kapL',function(next){ return function(){ next(); const P=KAP.rw; LZONES.push({id:'kap',name:'Kapadokya pisti',x0:P.x-90,x1:P.x+90,z0:P.z0-60,z1:P.z1+60,y:P.y}); }; },initLandZones);
-PLACES.push({id:'kapadokya',n:'Kapadokya',k:'site',x:-250,z:-30900,g:[830,-30560,2.6]},{id:'erciyes',n:'Erciyes',k:'site',x:KAP.erc.x,z:KAP.erc.z,g:null},{id:'kappist',n:'Kapadokya pisti',k:'air',x:KAP.rw.x,z:(KAP.rw.z0+KAP.rw.z1)/2,g:[KAP.rw.x+30,KAP.rw.z1-60,0],rw:'kap'});
-applyStartPlace=HOOK.wrap('applyStartPlace','dunya/kapadokya#_kapStart',function(next){ return function(mode){ if(!NET.on&&missionId==='balon'){ S.pos.set(-300,620,-26900); S.q.identity(); S.speed=CUR.airV; S.throttle=0.6; S.gear=false; S.onGround=false; S.taxi=false; S.clearance=true; S.auto=false; if(typeof stopTaxi==='function') stopTaxi(); return; }
-  if(!NET.on&&SETTINGS.startPlace==='kappist'&&mode!=='air'){ const P=KAP.rw; S.pos.set(P.x,P.y+CUR.gearOff,P.z1-60); S.q.identity(); S.speed=0; S.throttle=0; S.gear=true; S.onGround=true; S.taxi=false; S.clearance=true; S.auto=false; S.zoneY=P.y; if(typeof stopTaxi==='function') stopTaxi(); return; } return next(mode); }; },applyStartPlace);
-MISSIONS.balon={name:'Balon festivali',desc:'Kapadokya\'da gün doğumu: peribacalarının üstünde süzülen 12 altın balonun yanından sırayla geç. Balonlara çarpma!',limit:600};
-BMETA.balon={cat:'egitim',diff:2,dur:8,xp:320,obj:['Altın halkayla işaretli balonun 130 metre yakınından geç','12 altın balonu 10 dakika içinde tamamla'],thr:['Balona çarpmak uçağa hasar verir','Vadilerde alçak uçarken peribacalarına dikkat'],load:'clr',area:[0,-31000,5000]};
+PLACES.push({id:'kapadokya',h:'kapadokya',n:'Balon vadisi',k:'site',x:-250,z:-51900,g:[830,-51560,2.6]},{id:'kapkale',h:'kapadokya',n:'Kaya kale',k:'site',x:KAP.kale.x,z:KAP.kale.z,g:null},{id:'erciyes',h:'kapadokya',n:'Erciyes',k:'site',x:KAP.erc.x,z:KAP.erc.z,g:null},{id:'kappist',h:'kapadokya',n:'Kapadokya pisti',k:'air',x:KAP.rw.x,z:(KAP.rw.z0+KAP.rw.z1)/2,g:[KAP.rw.x+30,KAP.rw.z1-60,0],rw:'kapadokya'});
+MISSIONS.balon={name:'Balon festivali',desc:'Kapadokya\'da gün doğumu: peribacalarının üstünde süzülen 12 altın balonun yanından sırayla geç. Balonlara çarpma!',limit:600,harita:'kapadokya',tod:'dawn',bas:[-300,620,-47900,0]};
+BMETA.balon={cat:'egitim',diff:2,dur:8,xp:320,obj:['Altın halkayla işaretli balonun 130 metre yakınından geç','12 altın balonu 10 dakika içinde tamamla'],thr:['Balona çarpmak uçağa hasar verir','Vadilerde alçak uçarken peribacalarına dikkat'],load:'clr',area:[0,-52000,5000]};
 if(MORDER.indexOf('balon')<0) MORDER.splice(1,0,'balon');
-setupMission=HOOK.wrap('setupMission','dunya/kapadokya#_kapSet',function(next){ return function(){ const r=next(); KAP.gi=0; const g=missionId==='balon'; if(g&&KAP.tod==null){ KAP.tod=SETTINGS.tod||'day'; SETTINGS.tod='dawn'; todReset(); } else if(!g&&KAP.tod!=null){ SETTINGS.tod=KAP.tod; KAP.tod=null; todReset(); } return r; }; },setupMission);
-enterHangar=HOOK.wrap('enterHangar','dunya/kapadokya#_kapHan',function(next){ return function(){ if(KAP.tod!=null){ SETTINGS.tod=KAP.tod; KAP.tod=null; todReset(); } return next.apply(this,arguments); }; },enterHangar);
-saveSettings=HOOK.wrap('saveSettings','dunya/kapadokya#_kapSave',function(next){ return function(){ if(KAP.tod==null) return next.apply(this,arguments); const t=SETTINGS.tod; SETTINGS.tod=KAP.tod; try{ return next.apply(this,arguments); }finally{ SETTINGS.tod=t; } }; },saveSettings);   /* görevin gün doğumu ayarı kaydedilmez */
+setupMission=HOOK.wrap('setupMission','dunya/kapadokya#_kapSet',function(next){ return function(){ const r=next(); KAP.gi=0; return r; }; },setupMission);
 updateMission=HOOK.wrap('updateMission','dunya/kapadokya#_kapUpd',function(next){ return function(dt){ if(M&&M.id==='balon'){ if(!M.done&&state==='play'){ M.started=true; M.t+=dt; if(M.t>MISSIONS.balon.limit) endMission(false); } return; } return next(dt); }; },updateMission);
 bObjective=HOOK.wrap('bObjective','dunya/kapadokya#_kapObj',function(next){ return function(){ if(state==='play'&&M&&M.id==='balon'&&!M.done){ const o=KAP.gold[KAP.gi]; return {name:'Balon festivali',txt:(KAP.gi+1)+'/'+KAP.gold.length+' · Altın balonun yanından geç',rem:Math.max(0,MISSIONS.balon.limit-M.t),tgt:o?new THREE.Vector3(o.px,o.py+13*o.s,o.pz):null}; } return next(); }; },bObjective);
 bStarsFor=HOOK.wrap('bStarsFor','dunya/kapadokya#_kapStar',function(next){ return function(ok){ if(M&&M.id==='balon') return !ok?0:M.t<240?3:M.t<400?2:1; return next(ok); }; },bStarsFor);
-/* harita ekranı: bölgenin kuşbakışı resmi (ilk gerektiğinde bir kez) */
-function kapMapImage(){ if(KAP.img) return KAP.img; const N=280, c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d'), im=x.createImageData(N,N), d=im.data; for(let j=0;j<N;j++) for(let i=0;i<N;i++){ const h=KAP.H[j*KAP.GS+i], hx=KAP.H[j*KAP.GS+i+1]-h, o=(j*N+i)*4, sh=1+Math.max(-0.35,Math.min(0.35,-hx/60)); let r=184,g=160,b=112; if(h<0){ const t=Math.min(1,-h/45); r=40-18*t; g=110-40*t; b=150-30*t; } else if(h>950){ r=236; g=240; b=245; } else if(h>420){ r=120; g=108; b=98; } else if(Math.abs(hx)>14){ r=214; g=172; b=140; } d[o]=h<0?r:r*sh; d[o+1]=h<0?g:g*sh; d[o+2]=h<0?b:b*sh; d[o+3]=255; }
-  x.putImageData(im,0,0); KAP.img=c; return c; }

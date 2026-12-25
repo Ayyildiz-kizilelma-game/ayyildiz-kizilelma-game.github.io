@@ -48,6 +48,7 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 - **Hasar, yakıt ve fırlatma koltuğu:** Parça hasarı, yakıt tüketimi, ikmal-onarım, fırlatma koltuğu. *Nereden:* Her uçuşta. *Tuş:* J (iki kez) fırlatma.
 - **Bakım hangarı:** Yerde bakım hangarına girince silah yükleme ve onarım. *Nereden:* Üste bakım hangarı.
 - **İHA uçuş bilgisayarı:** İHA'larda irtifa ve rota tutan uçuş bilgisayarı. *Nereden:* İHA ile uçarken.
+- **Ses duvarı:** V3.50: Mach 1 geçilirken yoğuşma konisi ve patlama sesi. *Nereden:* Hızlı uçaklarla uçuşta. *Tuş:* Shift art yakıcı.
 
 ## Silah ve savaş
 
@@ -112,6 +113,8 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 - **Ürün listesi (mağaza verisi):** V3.46: mağaza ürünleri kodda değil tek bir veri listesinde: kod, ad, araç sınıfı, kategori, boyalar, Akçe fiyatı, Google Play kodu, yayın ve bitiş tarihi, durum. Bozuk kayıt oyuna alınmaz; yönetici panelinde ürün denetimi. *Nereden:* Mağaza; Yönetici → Oyun ayarları.
 - **Gemi ve kara aracı boyaları:** V3.47: Mağaza Deniz ve Kara sekmelerinde kaplama paketleri (Kara kamuflajları, Kara desenleri, Gemi boyaları, Gövde desenleri) ve tek boyalar. Platformda denenir; Araca uygula ile sürülen tank, zırhlı araç ve gemide görünür, borda numarası kalır. *Nereden:* Mağaza → Deniz / Kara.
 - **Kapadokya ve Balon festivali:** V3.49: ana adanın 30 km kuzeyinde yeni bölge: karlı Erciyes, peribacalı vadiler, kaya kale, köy, pist ve sıcak hava balonları. Balon festivali görevinde gün doğumunda 12 altın balonun yanından sırayla geçilir. *Nereden:* Görevler → Balon festivali; Harita (M) → Kapadokya.
+- **Haritalar:** V3.50: ayrı ve seçilebilir haritalar. Türkiye haritasından seçilir: Ay Yıldız Adası, Kapadokya, Çanakkale, Ankara. Her harita kısa bir çekimle açılır; uçarak ya da yürüyerek gezilir. İlk açılışta kurulur, kapalı haritalar çizilmez. *Nereden:* Ana menü → Haritalar.
+- **Gösteri uçuşları:** V3.50: Şehitlere saygı uçuşu (Çanakkale) ve Başkent gösterisi (Ankara). Dört Hürjet kolda gelir, duman bırakır; duraklarda istenen hareket puanlanır, anıt selamında kamera yerden izler. *Nereden:* Haritalar → etkinlik ya da Görevler. *Tuş:* F6 duman.
 - **Görsel Paket 3:** V3.49: atmosfer pusu, hacimli bulutlar, Samanyolu, tarlalar, yeni ağaçlar, kıyı köpüğü, şok elmaslı alev, mercek parlaması. *Nereden:* Ayarlar → Grafik → Gelişmiş görsel.
 - **Apronda insanlar:** V3.44: teknisyenler uçakların yanında çalışır ya da platformlar arasında yürür, işaretçi lider platformun önünde çubuklarını sallar, çevrimiçi pilotlar kendi uçaklarının yanında durur. Düşük grafikte sayı azalır. *Nereden:* Kariyer → Filo → apron.
 
@@ -163,4 +166,8 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 - **Görüntü sorunu testi:** Katmanları tek tek kapatıp görüntü hatasının kaynağını bulma. *Nereden:* Ayarlar → Grafik → Sorun giderme → Görüntü testi.
 - **Grafik tanılama:** Cihaz bilgisi, derinlik, efekt durumu gibi tanılama satırları. *Nereden:* Ayarlar → Grafik → Sorun giderme → Tanılama.
 - **Yükleme ekranı:** Dönen 3B ay yıldız, uçak biçimli ilerleme çubuğu, ipucu kartları, oyun dilinde aşama adları, hafif yükleme sesi. *Nereden:* Açılışta.
+
+## Arayüz
+
+- **Klasik sürüm:** V3.50: önceki oyun (V3.48) klasik/ adresinde ayrı oynanır; kayıtlar ortaktır. *Nereden:* Ayarlar → Grafik → Klasik sürümü aç.
 

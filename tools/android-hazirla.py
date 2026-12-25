@@ -25,7 +25,7 @@ BG = '#0a1220'
 # (a new Capacitor plugin, a manifest change the game code relies on): older apps are then offered the new APK instead.
 EN_AZ_KOD = 263
 SITE_FILES = ['index.html', 'oyun.js', 'manifest.webmanifest', 'privacy.html', 'version.json', 'icon-192.png', 'icon-512.png']
-SITE_DIRS = ['icons', 'assets', 'vendor']
+SITE_DIRS = ['icons', 'assets', 'vendor', 'klasik']
 
 
 def www():

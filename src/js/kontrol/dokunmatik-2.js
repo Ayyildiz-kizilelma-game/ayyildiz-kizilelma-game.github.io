@@ -51,7 +51,7 @@ function t2Preset(k){ SETTINGS.tch=SETTINGS.tch||{}; SETTINGS.tch.preset=k; SETT
   if(k==='egim'){ SETTINGS.gyro=true; try{ gyroStart(); }catch(e){} } else if(SETTINGS.gyro&&k!=='egim'){ SETTINGS.gyro=false; try{ gyroStop(); }catch(e){} }
   saveSettings(); applyTouchOpt(); syncSettingsUI(); toast({klasik:'Klasik düzen',solel:'Sol el düzeni: çubuk sağda, düğmeler solda',egim:'Eğerek uç: telefonu eğerek yönlendir, çubuk gizli'}[k],'#b8ecff'); }
 /* ---- first-time guide */
-function t2Guide(){ if(TED.on) return;
+function t2Guide(){ if(TED.on||(typeof HARITA!=='undefined'&&HARITA.giris)) return;
   /* V3.32: the guide fits what you are flying; the helicopter has its own tips (the aircraft ones were showing over it) */
   if(typeof state!=='undefined'&&state==='walk'){ if(typeof WALK!=='undefined'&&WALK.mode==='heli') t2GuideHeli(); return; }
   if(SETTINGS.tchTut) return; const st=$('tStick'); if(!st||!TOUCH.vis) return;

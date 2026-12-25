@@ -19,7 +19,7 @@ function ykiDrawMap(){ const M=YKI.mapC; if(!M) return; const x=M.x, W=M.c.width
   x.fillStyle='#06120c'; x.fillRect(0,0,W,H); x.strokeStyle='#123a26'; x.lineWidth=1; for(let i=1;i<8;i++){ x.beginPath(); x.moveTo(i*W/8,0); x.lineTo(i*W/8,H); x.stroke(); x.beginPath(); x.moveTo(0,i*H/8); x.lineTo(W,i*H/8); x.stroke(); }
   const P=function(wx,wz){ return [W/2+wx*S, H/2+wz*S]; };
   x.fillStyle='#1d4a2e'; x.beginPath(); x.ellipse(W/2,H/2,W*0.42,H*0.42,0,0,6.283); x.fill();
-  (typeof PLACES!=='undefined'?PLACES:[]).forEach(function(p){ const q=P(p.x,p.z); x.fillStyle=p.k==='enemy'?'#ff5a4a':p.k==='air'?'#5ad0ff':'#2c8a52'; x.fillRect(q[0]-3,q[1]-3,6,6); });
+  (typeof PLACES!=='undefined'?PLACES:[]).forEach(function(p){ if(p.h) return; const q=P(p.x,p.z); x.fillStyle=p.k==='enemy'?'#ff5a4a':p.k==='air'?'#5ad0ff':'#2c8a52'; x.fillRect(q[0]-3,q[1]-3,6,6); });
   YKI.sites.forEach(function(s){ const q=P(s.x,s.z); x.strokeStyle='#ffd27a'; x.lineWidth=2; x.strokeRect(q[0]-5,q[1]-5,10,10); if(s.id==='c'){ x.strokeStyle='rgba(255,210,122,.35)'; x.beginPath(); x.arc(q[0],q[1],YKI_RANGE*S,0,6.283); x.stroke(); } });
   const tri=function(wx,wz,h,col){ const q=P(wx,wz); x.save(); x.translate(q[0],q[1]); x.rotate(-h); x.fillStyle=col; x.beginPath(); x.moveTo(0,-8); x.lineTo(6,6); x.lineTo(-6,6); x.closePath(); x.fill(); x.restore(); };
   if(typeof UAV!=='undefined'&&UAV.orbit&&UAV.orbit.group){ const g=UAV.orbit.group; tri(g.position.x,g.position.z,g.rotation.y,'#5dff9a'); }

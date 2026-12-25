@@ -115,8 +115,8 @@ function mzFrame(dt){ const k=Math.min(1,(dt||0.016)*4);
   if(!MZ.drag&&MZ.pts.size===0) MZ.P.rotation.y+=(dt||0.016)*0.18;
   const sz=new THREE.Vector2(); renderer.getSize(sz); const cam=MZ.cam; cam.aspect=Math.max(0.3,sz.x/Math.max(1,sz.y)); cam.fov=cam.aspect<1.2?58:45; cam.updateProjectionMatrix();
   /* the vehicle sits in the free area right of the product list (like the hangar's C layout, V3.13) */
-  const L=MZ.ui&&MZ.ui.querySelector('#mzLeft'), lw=L&&L.getBoundingClientRect?L.getBoundingClientRect().right:0, iw=window.innerWidth||sz.x, Cr=MZ.ui&&MZ.ui.querySelector('#mzCard'), cw=Cr&&!Cr.classList.contains('hidden')&&Cr.getBoundingClientRect?Math.max(0,iw-Cr.getBoundingClientRect().left):0, shift=lw>0||cw>0?Math.max(-iw*0.22,Math.min(iw*0.22,(lw-cw)/2)):0;   /* V3.47: sağdaki ürün kartı açıkken araç liste ile kart arasında ortalanır */
-  const Cc=MZ.ui&&MZ.ui.querySelector('#mzCard'), ch=Cc&&Cc.getBoundingClientRect?Cc.getBoundingClientRect().height:0, ih=window.innerHeight||sz.y, up=Math.min(ih*0.09,ch*0.2);   /* and above the product card */
+  const L=MZ.ui&&MZ.ui.querySelector('#mzLeft'), lw=L&&L.getBoundingClientRect?L.getBoundingClientRect().right:0, iw=window.innerWidth||sz.x, Cr=MZ.ui&&MZ.ui.querySelector('#mzCard'), cw=Cr&&!Cr.classList.contains('mzic')&&!Cr.classList.contains('hidden')&&Cr.getBoundingClientRect?Math.max(0,iw-Cr.getBoundingClientRect().left):0, shift=lw>0||cw>0?Math.max(-iw*0.22,Math.min(iw*0.22,(lw-cw)/2)):0;   /* V3.47: sağdaki ürün kartı açıkken araç liste ile kart arasında ortalanır */
+  const Cc=MZ.ui&&MZ.ui.querySelector('#mzCard'), ch=Cc&&!Cc.classList.contains('mzic')&&Cc.getBoundingClientRect?Cc.getBoundingClientRect().height:0, ih=window.innerHeight||sz.y, up=Math.min(ih*0.09,ch*0.2);   /* and above the product card */
   const fw=MZ.fly?mzFlyW(MZ.fly.t):0, ko=1-fw;   /* at a vitrine the model sits in the middle of the screen */
   if((Math.abs(shift)>1||up>1)&&ko>0.01) cam.setViewOffset(sz.x,sz.y,-shift*ko*sz.x/iw,up*ko*sz.y/ih,sz.x,sz.y); else cam.clearViewOffset();
   const cp=Math.cos(MZ.pitch), sp=Math.sin(MZ.pitch);
@@ -187,7 +187,7 @@ function mzRender(){ const el=MZ.ui; if(!el) return;
   if(!it){ C.innerHTML=''; C.classList.add('hidden'); mzKartGeri(false); return; }   /* the vehicle's name is on the platform plaque; the card is for a chosen product */
   C.innerHTML=mzCardHtml(it); mzKartGeri(true); }
 /* V3.47: kart açıkken kara aracı ve gemi biraz geriden gösterilir (liste ile kart arasına sığsın); kart kapanınca yerine döner */
-function mzKartGeri(acik){ if(MZ.kind!=='land'&&MZ.kind!=='sea') return; const v=MZ_VIEW[MZ.kind]; if(!v||MZ.fly) return; const k=acik?1.45:1, small=(window.innerHeight||800)<560?1.3:1; if(MZ.kartK!==k){ MZ.kartK=k; MZ.tgt.dist=v.dist*small*k; } }
+function mzKartGeri(acik){ if(MZ.kind!=='land'&&MZ.kind!=='sea') return; const v=MZ_VIEW[MZ.kind]; if(!v||MZ.fly) return; const k=1, small=(window.innerHeight||800)<560?1.3:1; if(MZ.kartK!==k){ MZ.kartK=k; MZ.tgt.dist=v.dist*small*k; } }
 function mzAcSel(){ const L=MZ.kind==='air'?MZ_AIR.filter(function(id){ return AIRCRAFT[id]; }).map(function(id){ return [id,AIRCRAFT[id].name]; }):mzList(MZ.kind);
   return '<label class="mzac">Denenen <select id="mzAc">'+L.map(function(x){ return '<option value="'+x[0]+'"'+(x[0]===MZ.id?' selected':'')+'>'+mzEsc(x[1])+'</option>'; }).join('')+'</select></label>'; }
 function mzCardHtml(it){ const own=mzOwns(it), price=mzPrice(it), bal=akBal();

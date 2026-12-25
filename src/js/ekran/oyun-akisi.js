@@ -183,7 +183,7 @@ $('gl').addEventListener('click',()=>$('gl').focus());
 
 
 /* start screen: where to start */
-function refreshStartPlace(){ const el=$('startPlace'); if(!el) return; if(!el.dataset.ok){ el.dataset.ok='1'; el.innerHTML=PLACES.map(function(p){ return '<option value="'+p.id+'">'+p.n+(p.rw||p.id==='base'?'':' (havada)')+'</option>'; }).join(''); }
+function refreshStartPlace(){ const el=$('startPlace'); if(!el) return; if(!el.dataset.ok){ el.dataset.ok='1'; el.innerHTML=PLACES.filter(function(p){ return !p.h; }).map(function(p){ return '<option value="'+p.id+'">'+p.n+(p.rw||p.id==='base'?'':' (havada)')+'</option>'; }).join(''); }
   el.value=SETTINGS.startPlace||'base'; }
 $('startPlace').addEventListener('change',function(e){ const p=placeById(e.target.value); if(p){ SETTINGS.startPlace=p.id==='base'?null:p.id; saveSettings(); } });
 refreshStartPlace();

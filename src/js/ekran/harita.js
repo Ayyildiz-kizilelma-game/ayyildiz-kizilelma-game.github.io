@@ -51,7 +51,8 @@ const KCOL={air:'#7fd0ff',navy:'#5aa0ff',army:'#9fd36a',town:'#ffd27a',city:'#ff
 /* draw the map (full screen or minimap) into a 2D context */
 function drawMap(x,W,H,mini){
   x.save(); x.fillStyle='#1a3d55'; x.fillRect(0,0,W,H);
-  const img=mapImage(), a=mapToScreen(-MAP_W/2,-MAP_W/2,W,H), s=MAP_W*MAPV.scale; x.imageSmoothingEnabled=true; x.drawImage(img,a[0],a[1],s,s); if(typeof kapMapImage==='function'){ const kb=mapToScreen(KAP.x0,KAP.z0,W,H), ks=14000*MAPV.scale; if(kb[1]+ks>0&&kb[1]<H&&kb[0]+ks>0&&kb[0]<W) x.drawImage(kapMapImage(),kb[0],kb[1],ks,ks); }
+  if(HARITA.id!=='ada') hmCiz(x,W,H); else {   /* V3.50: her haritanın kendi resmi */
+  const img=mapImage(), a=mapToScreen(-MAP_W/2,-MAP_W/2,W,H), s=MAP_W*MAPV.scale; x.imageSmoothingEnabled=true; x.drawImage(img,a[0],a[1],s,s);
   const line=function(pts,col,w){ if(!pts||pts.length<2) return; x.strokeStyle=col; x.lineWidth=w; x.beginPath(); pts.forEach(function(p,i){ const q=mapToScreen(p[0],p[1],W,H); if(i) x.lineTo(q[0],q[1]); else x.moveTo(q[0],q[1]); }); x.stroke(); };
   const roads=[ENV.road].concat(EXTRA_ROADS); roads.forEach(function(r){ line(r,'rgba(60,60,60,0.85)',mini?1.5:2.5); });
   line([[SOUTH.bx,SOUTH.zN],[SOUTH.bx,SOUTH.zS]],'#d83a2a',mini?2:3.5);
@@ -65,8 +66,9 @@ function drawMap(x,W,H,mini){
   if(MARINA.movers) MARINA.movers.forEach(function(m){ const p=mapToScreen(m.g.position.x,m.g.position.z,W,H); x.fillStyle='#ffffff'; x.fillRect(p[0]-1.5,p[1]-1.5,3,3); });
   if(typeof gtargets!=='undefined') gtargets.forEach(function(o){ if(!o.alive) return; const p=mapToScreen(o.pos.x,o.pos.z,W,H); x.fillStyle=o.type==='sam'?'#ff3a2a':'#ff8a5a'; x.fillRect(p[0]-3,p[1]-3,6,6); });
   if(typeof ACT!=='undefined') ACT.forEach(function(a){ if(!a.alive||a.isMe) return; const p=mapToScreen(a.pos.x,a.pos.z,W,H); x.fillStyle=a.team==='red'?'#ff4a4a':'#5ab0ff'; x.beginPath(); x.arc(p[0],p[1],3.5,0,6.3); x.fill(); });
+  }
   /* places */
-  PLACES.forEach(function(pl){ const p=mapToScreen(pl.x,pl.z,W,H); if(p[0]<-20||p[0]>W+20||p[1]<-20||p[1]>H+20) return; const sel=MAPV.sel===pl;
+  hmYerler().forEach(function(pl){ const p=mapToScreen(pl.x,pl.z,W,H); if(p[0]<-20||p[0]>W+20||p[1]<-20||p[1]>H+20) return; const sel=MAPV.sel===pl;
     x.fillStyle=KCOL[pl.k]||'#fff'; x.strokeStyle='#08121c'; x.lineWidth=2; x.beginPath(); x.arc(p[0],p[1],mini?3:(sel?8:5.5),0,6.3); x.fill(); x.stroke();
     if(!mini&&(MAPV.scale>0.02||pl.k==='air'||pl.k==='city'||pl.k==='navy'||pl.k==='army'&&pl.id==='land'||sel)){ x.font=(sel?'700 14px':'600 12px')+' "Chakra Petch",system-ui,sans-serif'; x.textAlign='left';
       x.lineWidth=3; x.strokeStyle='rgba(6,14,24,0.85)'; x.strokeText(pl.n,p[0]+9,p[1]+4); x.fillStyle='#fff'; x.fillText(pl.n,p[0]+9,p[1]+4); } });
@@ -84,7 +86,7 @@ function openMap(){
 function closeMap(){ if(!MAPV.open) return; MAPV.open=false; $('mapUI').classList.add('hidden'); if(state==='map') state=MAPV.from; padFireLock=true; $('gl').focus(); }
 function mapResize(){ const c=$('mapCv'), r=c.getBoundingClientRect(), d=Math.min(2,window.devicePixelRatio||1); c.width=Math.round(r.width*d); c.height=Math.round(r.height*d); }
 function mapDraw(){ if(!MAPV.open) return; const c=$('mapCv'), x=c.getContext('2d'), d=c.width/c.getBoundingClientRect().width; x.setTransform(d,0,0,d,0,0); drawMap(x,c.width/d,c.height/d,false); }
-function mapList(){ $('mapList').innerHTML=PLACES.map(function(p){ return '<button type="button" data-id="'+p.id+'"><i style="background:'+(KCOL[p.k]||'#fff')+'"></i>'+p.n+'</button>'; }).join(''); }
+function mapList(){ $('mapList').innerHTML=hmYerler().map(function(p){ return '<button type="button" data-id="'+p.id+'"><i style="background:'+(KCOL[p.k]||'#fff')+'"></i>'+p.n+'</button>'; }).join(''); }
 function mapPanel(){ const p=MAPV.sel, el=$('mapSel'); if(MAPV.pick&&typeof callPickPanel==='function'){ el.innerHTML=callPickPanel(); return; } if(!p){ el.innerHTML='<b>Bir yer seç</b><small>Haritada ya da listede bir yere dokun.'+(NET.on?' Çevrimiçi oyunda ışınlanma kapalı.':'')+'</small>'; return; }
   const fly=MAPV.from==='play'||(MAPV.from==='walk'&&WALK.mode==='heli'), canTp=!NET.on&&(fly||p.g), start=SETTINGS.startPlace===p.id;
   el.innerHTML='<b>'+p.n+'</b><small>'+(fly?'Işınlanınca bu yerin üstünde, havada devam edersin.':(p.g?'Yürüyerek ya da araçla buraya geçersin.':'Bu yere yalnızca uçarken gidilebilir.'))+'</small>'+
@@ -111,7 +113,7 @@ function setStartPlace(p){ SETTINGS.startPlace=p.id==='base'?null:p.id; saveSett
     else if(ptr.size===2){ const v=Array.from(ptr.values()), d=Math.hypot(v[0].x-v[1].x,v[0].y-v[1].y); if(pinch>0) mapZoom(d/pinch); pinch=d; } });
   const up=function(e){ if(!ptr.has(e.pointerId)) return; if(ptr.size===1&&moved<6&&MAPV.pick){ const r=cv.getBoundingClientRect(), w=mapToWorld(e.clientX-r.left,e.clientY-r.top,r.width,r.height); callPickAt(w[0],w[1]); }
     else if(ptr.size===1&&moved<6){ const r=cv.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top; let best=null, bd=18;
-      PLACES.forEach(function(p){ const q=mapToScreen(p.x,p.z,r.width,r.height), d=Math.hypot(q[0]-px,q[1]-py); if(d<bd){ bd=d; best=p; } }); mapSelect(best); }
+      hmYerler().forEach(function(p){ const q=mapToScreen(p.x,p.z,r.width,r.height), d=Math.hypot(q[0]-px,q[1]-py); if(d<bd){ bd=d; best=p; } }); mapSelect(best); }
     ptr.delete(e.pointerId); pinch=0; };
   cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
   cv.addEventListener('wheel',function(e){ e.preventDefault(); mapZoom(Math.exp(-clamp(e.deltaY,-120,120)*0.0015)); },{passive:false});

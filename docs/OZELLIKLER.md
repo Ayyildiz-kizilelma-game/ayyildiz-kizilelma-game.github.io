@@ -4,7 +4,7 @@
 
 **Durum:** ✅ iyi · 🔧 iyileştirilmeli · 🔀 birleştirilmeli · 🗑 kaldırılmalı · 🧪 denenmeli (gerçek cihazda doğrulanmalı)
 
-**Özet:** 103 özellik · ✅ iyi 83 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 15 · testi olmayan: 0
+**Özet:** 107 özellik · ✅ iyi 84 · 🔧 iyileştirilmeli 5 · 🧪 denenmeli 18 · testi olmayan: 0
 
 ## Karar listesi
 
@@ -27,9 +27,12 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 15. **Filo ortamı** (🧪 denenmeli) — supabase/us-ortam.sql çalıştırılmalı.
 16. **Gemi ve kara aracı boyaları** (🧪 denenmeli) — Boya bir sonraki binişte görünür. Denizaltı oyunda sürülmez.
 17. **Kapadokya ve Balon festivali** (🧪 denenmeli) — Harita paketi biçimine geçiş ileride.
-18. **Görsel Paket 3** (🧪 denenmeli) — Yüksek ve Ultra kalitede kendiliğinden açık; gerçek telefonda hız ölçülmeli.
-19. **Apronda insanlar** (🧪 denenmeli) — Telefonda FPS ölçülmeli.
-20. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
+18. **Haritalar** (🧪 denenmeli) — Telefonda kare hızı ölçülmedi
+19. **Gösteri uçuşları** (🧪 denenmeli) — 
+20. **Ses duvarı** (🧪 denenmeli) — 
+21. **Görsel Paket 3** (🧪 denenmeli) — Yüksek ve Ultra kalitede kendiliğinden açık; gerçek telefonda hız ölçülmeli.
+22. **Apronda insanlar** (🧪 denenmeli) — Telefonda FPS ölçülmeli.
+23. **Uçak, helikopter, araç ve gemi modelleri** (🔧 iyileştirilmeli) — Gerçeğe benzerlik zayıf; ANKA-3 +%37, Kızılelma +%18, Hürjet +%17 ölçü sapması. KARAR: model serisi V2.41'den itibaren, her model onaya sunulur.
 
 ## Uçuş
 
@@ -53,6 +56,7 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | **Hasar, yakıt ve fırlatma koltuğu** | Parça hasarı, yakıt tüketimi, ikmal-onarım, fırlatma koltuğu. | Her uçuşta | J (iki kez) fırlatma | V1.73 | damage, service | ✅ iyi |
 | **Bakım hangarı** | Yerde bakım hangarına girince silah yükleme ve onarım. | Üste bakım hangarı | — | V1.00 | service | ✅ iyi |
 | **İHA uçuş bilgisayarı** | İHA'larda irtifa ve rota tutan uçuş bilgisayarı. | İHA ile uçarken | — | V1.96 | uav, assist | ✅ iyi |
+| **Ses duvarı** | V3.50: Mach 1 geçilirken yoğuşma konisi ve patlama sesi. | Hızlı uçaklarla uçuşta | Shift art yakıcı | V3.50 | v350 | 🧪 denenmeli |
 
 ## Silah ve savaş
 
@@ -129,6 +133,8 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | **Ürün listesi (mağaza verisi)** | V3.46: mağaza ürünleri kodda değil tek bir veri listesinde: kod, ad, araç sınıfı, kategori, boyalar, Akçe fiyatı, Google Play kodu, yayın ve bitiş tarihi, durum. Bozuk kayıt oyuna alınmaz; yönetici panelinde ürün denetimi. | Mağaza; Yönetici → Oyun ayarları | — | V3.46 | v346 | ✅ iyi |
 | **Gemi ve kara aracı boyaları** | V3.47: Mağaza Deniz ve Kara sekmelerinde kaplama paketleri (Kara kamuflajları, Kara desenleri, Gemi boyaları, Gövde desenleri) ve tek boyalar. Platformda denenir; Araca uygula ile sürülen tank, zırhlı araç ve gemide görünür, borda numarası kalır. | Mağaza → Deniz / Kara | — | V3.47 | v347 | 🧪 denenmeli |
 | **Kapadokya ve Balon festivali** | V3.49: ana adanın 30 km kuzeyinde yeni bölge: karlı Erciyes, peribacalı vadiler, kaya kale, köy, pist ve sıcak hava balonları. Balon festivali görevinde gün doğumunda 12 altın balonun yanından sırayla geçilir. | Görevler → Balon festivali; Harita (M) → Kapadokya | — | V3.49 | v349 | 🧪 denenmeli |
+| **Haritalar** | V3.50: ayrı ve seçilebilir haritalar. Türkiye haritasından seçilir: Ay Yıldız Adası, Kapadokya, Çanakkale, Ankara. Her harita kısa bir çekimle açılır; uçarak ya da yürüyerek gezilir. İlk açılışta kurulur, kapalı haritalar çizilmez. | Ana menü → Haritalar | — | V3.50 | v350 | 🧪 denenmeli |
+| **Gösteri uçuşları** | V3.50: Şehitlere saygı uçuşu (Çanakkale) ve Başkent gösterisi (Ankara). Dört Hürjet kolda gelir, duman bırakır; duraklarda istenen hareket puanlanır, anıt selamında kamera yerden izler. | Haritalar → etkinlik ya da Görevler | F6 duman | V3.50 | v350 | 🧪 denenmeli |
 | **Görsel Paket 3** | V3.49: atmosfer pusu, hacimli bulutlar, Samanyolu, tarlalar, yeni ağaçlar, kıyı köpüğü, şok elmaslı alev, mercek parlaması. | Ayarlar → Grafik → Gelişmiş görsel | — | V3.49 | v349 | 🧪 denenmeli |
 | **Apronda insanlar** | V3.44: teknisyenler uçakların yanında çalışır ya da platformlar arasında yürür, işaretçi lider platformun önünde çubuklarını sallar, çevrimiçi pilotlar kendi uçaklarının yanında durur. Düşük grafikte sayı azalır. | Kariyer → Filo → apron | — | V3.44 | v344 | 🧪 denenmeli |
 
@@ -203,3 +209,9 @@ Aşağıdakiler senin kararını bekliyor. "iyi" durumundaki özellikler olduğu
 | **Amblemler** | PNG ya da SVG yükle (512 piksel PNG olarak saklanır), ad, tür ve fiyat ver. Türler: pilot amblemi (Profil), filo arması (filo kurma), çıkartma (Boyama atölyesi), tabela logosu (Filo apronu, Görünüm, Logo). Akçeli olanlar bir kez alınır. Apronda her pilotun uçağı kendi simgeleri ve numarasıyla görünür. | Yönetim paneli → Amblemler | — | V3.35 | v335 | 🧪 denenmeli |
 | **Harekât denetimi** | V3.36: harekât motorunun doğrulayıcısı her harekâtı denetler (eksik alan, olmayan araç ya da helikopter, bilinmeyen hedef türü, harita dışı koordinat, çift kimlik). Hatalı harekât oyuna girmez; sonuç burada görünür. | Yönetim paneli → Oyun ayarları | — | V3.36 | v336 | ✅ iyi |
 | **Sistem envanteri** | Gerçek Türk sistemlerinin verileri (Defence Turk kaynaklı, atıflı). | Hangar → Gerçek veriler | — | V1.86 | envanter | ✅ iyi |
+
+## Arayüz
+
+| Özellik | Ne yapar | Nereden | Tuş | Sürüm | Test | Durum |
+|---|---|---|---|---|---|---|
+| **Klasik sürüm** | V3.50: önceki oyun (V3.48) klasik/ adresinde ayrı oynanır; kayıtlar ortaktır. | Ayarlar → Grafik → Klasik sürümü aç | — | V3.50 | v350 | ✅ iyi |

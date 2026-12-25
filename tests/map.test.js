@@ -1,6 +1,6 @@
 let ok=0,bad=0; function T(n,c,i){ if(c){ok++;} else {bad++; console.log('FAIL',n,i===undefined?'':i);} }
 T('places listed',PLACES.length>=20&&PLACES.every(function(p){ return isFinite(p.x)&&isFinite(p.z); }));
-T('ground places are on land',PLACES.filter(function(p){ return p.g; }).every(function(p){ return groundH(p.g[0],p.g[1])>0.8; }),PLACES.filter(function(p){ return p.g&&groundH(p.g[0],p.g[1])<=0.8; }).map(function(p){ return p.id; }).join());
+T('ground places are on land',PLACES.filter(function(p){ return !p.h&&p.g; }).every(function(p){ return groundH(p.g[0],p.g[1])>0.8; }),PLACES.filter(function(p){ return !p.h&&p.g&&groundH(p.g[0],p.g[1])<=0.8; }).map(function(p){ return p.id; }).join());
 // teleport while flying
 selectedId='kaan'; setAircraft('kaan'); startGame('air'); MAPV.from='play'; teleportTo(placeById('hilalkent'));
 T('flight teleport above the place',Math.hypot(S.pos.x+8200,S.pos.z+7050-900)<5&&S.pos.y>terrainH(S.pos.x,S.pos.z)+300,S.pos.x+','+S.pos.z+','+S.pos.y);

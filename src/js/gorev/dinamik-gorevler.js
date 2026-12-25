@@ -14,7 +14,7 @@ const UAVS=['aksungur','anka','tb3','akinci','tb2','anka3'];
 function dynLand(r,cx,cz,R,minD){ for(let k=0;k<160;k++){ const a=r()*6.283, d=(minD||0)+r()*(R-(minD||0)), x=cx+Math.cos(a)*d, z=cz+Math.sin(a)*d, h=terrainH(x,z);
     if(h<6||h>900||Math.abs(x)>13500||Math.abs(z)>13500) continue; if(Math.abs(terrainH(x+15,z)-h)+Math.abs(terrainH(x,z+15)-h)>4) continue; if(inFriendlyPad&&inFriendlyPad(x,z,150)) continue; return [x,z]; } return null; }
 function dynSea(r){ for(let k=0;k<200;k++){ const x=(r()-0.5)*24000, z=(r()-0.5)*24000; if(terrainH(x,z)<-20) return [x,z]; } return [-6000,0]; }
-function dynPlaces(r,f){ const L=PLACES.filter(function(p){ return p.g&&p.k!=='enemy'&&(!f||f(p)); }); for(let i=L.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); const t=L[i]; L[i]=L[j]; L[j]=t; } return L; }
+function dynPlaces(r,f){ const L=PLACES.filter(function(p){ return !p.h&&p.g&&p.k!=='enemy'&&(!f||f(p)); }); for(let i=L.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); const t=L[i]; L[i]=L[j]; L[j]=t; } return L; }
 /* ---- generation */
 function dynGen(seed){
   const r=mulberry32(seed), out=[], heli=[];

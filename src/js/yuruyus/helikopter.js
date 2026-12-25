@@ -84,7 +84,7 @@ function heliStep(dt){
     const tyr=inp.y*D.yawR+H.roll*Math.min(sp,60)*0.018; H.yr+=(tyr-H.yr)*Math.min(1,dt*3); H.h-=H.yr*dt;
     const ox=H.x, oz=H.z; H.x+=H.vx*dt; H.z+=H.vz*dt; H.y+=H.vy*dt;
     if(heliObst(H)){ H.x=ox; H.z=oz; const s2=Math.hypot(H.vx,H.vz); if(s2>18) return heliCrash(H,'Engele çarptın'); H.vx*=-0.3; H.vz*=-0.3; }
-    if(disAlan(H.x,H.z,14500)&&!(H.z<0&&H.z>-41000&&Math.abs(H.x)<11000)){   /* V3.49: Kapadokya koridoru */ H.x=clamp(H.x,-14500,14500); H.z=clamp(H.z,-14500,14500); H.vx*=-0.3; H.vz*=-0.3; }
+    if(disAlan(H.x,H.z,14500)){ const hb=hmB(); if(hb){ const ha=Math.atan2(H.z-hb.cz,H.x-hb.cx); H.x=hb.cx+Math.cos(ha)*(hb.R-260); H.z=hb.cz+Math.sin(ha)*(hb.R-260); } else { H.x=clamp(H.x,-14500,14500); H.z=clamp(H.z,-14500,14500); } H.vx*=-0.3; H.vz*=-0.3; }
     if(H.y>3500){ H.y=3500; H.vy=Math.min(H.vy,0); }
     const F2=heliFloor(H);
     if(H.y<=F2.y){ const imp=-H.vy, s3=Math.hypot(H.vx,H.vz), tilt=Math.abs(H.pitch)+Math.abs(H.roll);
