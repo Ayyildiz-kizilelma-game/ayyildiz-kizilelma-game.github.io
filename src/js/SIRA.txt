@@ -182,6 +182,8 @@ performans/doku-bellegi.js
 performans/doku-mesafe.js
 performans/shader-isitma.js
 performans/gorsel-paket.js
+performans/gorsel-paket-3.js
+dunya/kapadokya.js
 dunya/arazi-kademeleri.js
 ekran/grafik-ayarlari.js
 ekran/ayarlar-gozden-gecirme.js

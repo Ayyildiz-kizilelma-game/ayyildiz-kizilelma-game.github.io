@@ -76,7 +76,7 @@ function walkUpdate(dt){
     let mx=(-sy*inp.f+cy*inp.r), mz=(-cy*inp.f-sy*inp.r); const m=Math.hypot(mx,mz); if(m>1){ mx/=m; mz/=m; }
     WALK.pos.x+=mx*sp*dt; WALK.pos.z+=mz*sp*dt;
     pushCircle(WALK.pos,0.35,WALK.boxes); pushCircle(WALK.pos,0.35,vehBoxes(null)); pushCircle(WALK.pos,0.35,heliBoxes());
-    if(Math.abs(WALK.pos.x)>14500||Math.abs(WALK.pos.z)>14500||groundH(WALK.pos.x,WALK.pos.z)<0.8){ WALK.pos.x-=mx*sp*dt; WALK.pos.z-=mz*sp*dt; }
+    if(disAlan(WALK.pos.x,WALK.pos.z,14500)||groundH(WALK.pos.x,WALK.pos.z)<0.8){ WALK.pos.x-=mx*sp*dt; WALK.pos.z-=mz*sp*dt; }
     const gh=groundH(WALK.pos.x,WALK.pos.z)+1.7;
     if(WALK.jumpQ&&!WALK.air){ WALK.vy=5.4; WALK.air=true; WALK.y=WALK.pos.y; } WALK.jumpQ=false;
     if(WALK.air){ WALK.vy-=13*dt; WALK.y+=WALK.vy*dt; if(WALK.y<=gh){ WALK.y=gh; WALK.air=false; WALK.vy=0; } WALK.pos.y=WALK.y; }
@@ -124,7 +124,7 @@ function carStep(dt,inp){
   const o1=c.m.wb*0.55, rad=c.m.tw*0.62;
   const VB=vehBoxes(c); let hit=false; for(const o of [o1,0,-o1]){ const p={x:c.x-Math.sin(c.h)*o, z:c.z-Math.cos(c.h)*o}, ox=p.x, oz=p.z; if(pushCircle(p,rad,WALK.boxes)|pushCircle(p,rad,VB)){ hit=true; c.x+=p.x-ox; c.z+=p.z-oz; } }
   if(hit){ c.vx*=0.35; c.vz*=0.35; vf*=0.35; }
-  if(Math.abs(c.x)>14500||Math.abs(c.z)>14500||groundH(c.x,c.z)<0.8){ c.x-=c.vx*dt; c.z-=c.vz*dt; c.vx*=-0.2; c.vz*=-0.2; vf*=-0.2; }
+  if(disAlan(c.x,c.z,14500)||groundH(c.x,c.z)<0.8){ c.x-=c.vx*dt; c.z-=c.vz*dt; c.vx*=-0.2; c.vz*=-0.2; vf*=-0.2; }
   c.v=vf; c._v=vf;
 }
 /* simulated gearbox for the HUD and the engine note: [gear, rpm 0..1] */

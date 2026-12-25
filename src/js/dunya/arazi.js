@@ -45,9 +45,10 @@ function groundH(x,z){ let h=terrainH(x,z); for(let i=0;i<DECKS.length;i++){ con
    above the formula by up to a few metres, so wheels and road strips were inside the drawn ground. Once the grid exists,
    terrainH() returns the height of the drawn triangle itself (same diagonal as the mesh), so wheels, feet, roads and trees all
    sit on the visible surface. Outside the 30 km grid (open sea) the formula is used as before. */
+var TERH_X=null;   /* V3.49: ana ada dışındaki bölge (dunya/kapadokya.js): yükseklik ya da null */
 var TERH_G=null;   /* {H, GS, CELL, H0} — set once the terrain grid is built */
 function terrainH(x,z){ const G=TERH_G; if(!G) return terrainHA(x,z);
-  const fx0=(x-G.H0)/G.CELL, fz0=(z-G.H0)/G.CELL; if(!(fx0>=0&&fz0>=0&&fx0<G.GS-1&&fz0<G.GS-1)) return terrainHA(x,z);
+  const fx0=(x-G.H0)/G.CELL, fz0=(z-G.H0)/G.CELL; if(!(fx0>=0&&fz0>=0&&fx0<G.GS-1&&fz0<G.GS-1)){ if(TERH_X){ const h=TERH_X(x,z); if(h!==null) return h; } return terrainHA(x,z); }
   const i=fx0|0, j=fz0|0, fx=fx0-i, fz=fz0-j, H=G.H, GS=G.GS, k=j*GS+i, h00=H[k], h10=H[k+1], h01=H[k+GS];
   if(fx+fz<=1) return h00+fx*(h10-h00)+fz*(h01-h00);                           /* triangle (i,j) (i,j+1) (i+1,j) */
   const h11=H[k+GS+1]; return h11+(1-fx)*(h01-h11)+(1-fz)*(h10-h11); }          /* triangle (i,j+1) (i+1,j+1) (i+1,j) */
@@ -67,6 +68,20 @@ function terrainHA(x,z){
   return h;
 }
 
+/* V3.49: ağaç kartları. Dört ağaç (iki ladin, bir çam, bir meşe) kodla çizilir; her ağaç yerine göre birini ve bir renk tonunu alır.
+   Normaller dışa ve yukarı bakar: kesişen düzlemler tek bir hacim gibi ışık alır. */
+function treeCardGeo(){ const g=new THREE.BufferGeometry(), P=[], N=[], U=[], I=[]; for(let q=0;q<3;q++){ const a=q*Math.PI/3+0.2, c=Math.cos(a)*6.2, s=Math.sin(a)*6.2, b=P.length/3; [[-1,0],[1,0],[1,1],[-1,1]].forEach(function(v){ P.push(c*v[0],v[1]*21,s*v[0]); const nx=Math.cos(a)*v[0]*0.75, nz=Math.sin(a)*v[0]*0.75, ny=0.35+v[1]*0.55, l=Math.hypot(nx,ny,nz); N.push(nx/l,ny/l,nz/l); U.push((v[0]+1)/2,v[1]); }); I.push(b,b+1,b+2,b,b+2,b+3); }
+  g.setAttribute('position',new THREE.Float32BufferAttribute(P,3)); g.setAttribute('normal',new THREE.Float32BufferAttribute(N,3)); g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2)); g.setIndex(I); return g; }
+function treeCardTex(){ const W=128, H=256, cv=document.createElement('canvas'); cv.width=W*4; cv.height=H; const x=cv.getContext('2d'); if(!x||!x.save) return null; let sd=4242; const r=function(){ sd=(sd*16807)%2147483647; return sd/2147483647; };
+  const fir=function(ox,w,tiers,hue){ x.fillStyle='#4a3a2a'; x.fillRect(ox+W/2-3,H-26,6,26); for(let t=0;t<tiers;t++){ const f=t/(tiers-1), y=12+f*(H-44), hw=(4+Math.pow(f,0.85)*w)*(0.86+r()*0.28); for(let k=0;k<26;k++){ const u=r()*2-1, bx=ox+W/2+u*hw*0.25, ex=ox+W/2+u*hw, ey=y+10+Math.abs(u)*13+r()*7, li=17+(1-f)*11+(1-Math.abs(u))*-5+r()*11; x.strokeStyle='hsl('+(hue-12+r()*18)+',' +(17+r()*11)+'%,'+(li*0.86)+'%)'; x.lineWidth=2.2+r()*2.6; x.beginPath(); x.moveTo(bx,y-4+r()*6); x.quadraticCurveTo((bx+ex)/2,y+2,ex,ey); x.stroke(); } } };
+  fir(0,46,17,104); fir(W,36,20,118);
+  /* çam: uzun gövde, üstte yayvan tepe */ (function(ox){ x.strokeStyle='#5a4330'; x.lineWidth=7; x.beginPath(); x.moveTo(ox+W/2,H); x.quadraticCurveTo(ox+W/2-5,H*0.6,ox+W/2+3,H*0.32); x.stroke(); const T=[[-20,0.44,34,15],[24,0.40,32,14],[-8,0.28,42,17],[12,0.17,30,14],[0,0.35,48,16]]; for(let k=0;k<900;k++){ const b=T[k%5], a=r()*6.283, q=Math.sqrt(r()), px=ox+W/2+b[0]+Math.cos(a)*q*b[2], py=H*b[1]+Math.sin(a)*q*b[3]; if(px<ox+2||px>ox+W-2) continue; const li=14-Math.sin(a)*q*9+r()*10; x.fillStyle='hsl('+(92+r()*20)+','+(19+r()*11)+'%,'+li+'%)'; x.beginPath(); x.ellipse(px,py,4+r()*6,2.4+r()*3.4,r()*3,0,7); x.fill(); } })(W*2);
+  /* meşe */ (function(ox){ x.strokeStyle='#4d3b2a'; x.lineWidth=9; x.beginPath(); x.moveTo(ox+W/2,H); x.lineTo(ox+W/2,H*0.62); x.stroke(); const B=[[0,0.50,50],[-26,0.64,34],[27,0.62,34],[-14,0.34,36],[18,0.38,36],[2,0.24,28]]; B.forEach(function(b){ for(let k=0;k<330;k++){ const a=r()*6.283, q=Math.sqrt(r())*(0.9+r()*0.15), px=ox+W/2+b[0]+Math.cos(a)*q*b[2], py=H*b[1]+Math.sin(a)*q*b[2]; if(px<ox+2||px>ox+W-2) continue; const li=16-Math.sin(a)*q*9+r()*12; x.fillStyle='hsl('+(80+r()*26)+','+(22+r()*13)+'%,'+li+'%)'; x.beginPath(); x.ellipse(px,py,3+r()*4,2.4+r()*3,r()*3,0,7); x.fill(); } }); })(W*3);
+  const t=new THREE.CanvasTexture(cv); t.generateMipmaps=true; t.minFilter=THREE.LinearMipmapLinearFilter; t.anisotropy=4; return t; }
+function treeCardMat(){ const t=treeCardTex(), m=new THREE.MeshLambertMaterial(t?{map:t,alphaTest:0.42,side:THREE.DoubleSide}:{color:0x2d5a2f,side:THREE.DoubleSide}); m.userData.noMerge=true;
+  m.onBeforeCompile=function(sh){ sh.vertexShader='varying vec3 vTr;\n'+sh.vertexShader.replace('#include <uv_vertex>','#include <uv_vertex>\n#ifdef USE_INSTANCING\n vec2 tc=instanceMatrix[3].xz; float th=fract(sin(dot(floor(tc*0.31),vec2(12.99,78.23)))*43758.5), tb=fract(sin(dot(floor(tc*0.0045),vec2(39.3,11.1)))*24634.6);  float tk=floor(mod((tb<0.62?th*2.0:2.0+th*2.0)+step(0.86,fract(th*7.7))*2.0,4.0)); if(instanceMatrix[3].y>330.0) tk=mod(tk,2.0);\n#ifdef USE_MAP\n vMapUv.x=(tk+0.01+uv.x*0.98)*0.25;\n#endif\n vTr=mix(vec3(0.82,0.88,0.80),vec3(1.22,1.14,0.92),fract(th*5.3));\n#else\n vTr=vec3(1.0);\n#endif\n vTr*=0.62+0.48*uv.y;');
+    sh.fragmentShader='varying vec3 vTr;\n'+sh.fragmentShader.replace('#include <map_fragment>','#include <map_fragment>\n diffuseColor.rgb*=vTr*1.05;').replace('#include <alphatest_fragment>','#ifdef USE_MAP\n diffuseColor.a*=1.0+max(0.0,dot(fwidth(vMapUv),vec2(512.0,256.0))*0.35);\n#endif\n#include <alphatest_fragment>').replace('#include <normal_fragment_maps>','#include <normal_fragment_maps>\n normal=normalize(vNormal);'); };
+  m.customProgramCacheKey=function(){ return 'agac3'; }; return m; }
 /* Terrain tiles with levels of detail (V2.21). Before: one 30 km mesh, 300×300 cells of 100 m = 180 k triangles drawn in every
    frame, also behind the camera. Now the same 100 m height grid (terrainH, sampled once) is cut into 6×6 tiles of 5 km; each
    tile has four versions (every 1st, 2nd, 5th, 10th grid point: 100/200/500/1000 m) and shows the one its distance asks for
@@ -126,12 +141,12 @@ const TER={N:6, SEG:50, STEPS:[1,2,5,10], tiles:[], mat:null, size:30000, cell:1
   scene.add(water); GFX.water=water;
 
   // trees
-  const tg = new THREE.ConeGeometry(5,20,6); tg.translate(0,10,0);
-  const NT = 14000;
-  const trees = new THREE.InstancedMesh(tg, new THREE.MeshLambertMaterial({color:0x2d5a2f}), NT);
+  const tg = treeCardGeo();   /* V3.49: koni yerine dal dal çizilmiş, üç kesişen yapraklı ağaç (6 üçgen; koniden az) */
+  const NT = DEV.mobile?16000:26000;
+  const trees = new THREE.InstancedMesh(tg, treeCardMat(), NT);
   const m4=new THREE.Matrix4(), q4=new THREE.Quaternion(), s3=new THREE.Vector3(), p3=new THREE.Vector3();
   const r=mulberry32(99); let k=0;
-  for(let tries=0; tries<170000 && k<NT; tries++){
+  for(let tries=0; tries<230000 && k<NT; tries++){
     const x=(r()-.5)*28000, z=(r()-.5)*28000;
     if(fbm(x/900+40,z/900+40,2)<0.52) continue;
     if(Math.hypot(x,z)<1900) continue;

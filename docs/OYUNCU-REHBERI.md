@@ -111,6 +111,8 @@ Bu rehber `python3 tools/ozellikler.py` ile oyundaki **Rehber** ekranıyla aynı
 - **Filo ortamı:** V3.45: apronun yerine dört ortam: hangar içi, İHA üssü, deniz üssü, TCG Anadolu güvertesi. Akçe ile filoya bağışlanır; komutan ya da yardımcı seçer, bütün filo aynı ortamı görür. *Nereden:* Mağaza → Üs → Ortam; apronda Ortam düğmesi.
 - **Ürün listesi (mağaza verisi):** V3.46: mağaza ürünleri kodda değil tek bir veri listesinde: kod, ad, araç sınıfı, kategori, boyalar, Akçe fiyatı, Google Play kodu, yayın ve bitiş tarihi, durum. Bozuk kayıt oyuna alınmaz; yönetici panelinde ürün denetimi. *Nereden:* Mağaza; Yönetici → Oyun ayarları.
 - **Gemi ve kara aracı boyaları:** V3.47: Mağaza Deniz ve Kara sekmelerinde kaplama paketleri (Kara kamuflajları, Kara desenleri, Gemi boyaları, Gövde desenleri) ve tek boyalar. Platformda denenir; Araca uygula ile sürülen tank, zırhlı araç ve gemide görünür, borda numarası kalır. *Nereden:* Mağaza → Deniz / Kara.
+- **Kapadokya ve Balon festivali:** V3.49: ana adanın 30 km kuzeyinde yeni bölge: karlı Erciyes, peribacalı vadiler, kaya kale, köy, pist ve sıcak hava balonları. Balon festivali görevinde gün doğumunda 12 altın balonun yanından sırayla geçilir. *Nereden:* Görevler → Balon festivali; Harita (M) → Kapadokya.
+- **Görsel Paket 3:** V3.49: atmosfer pusu, hacimli bulutlar, Samanyolu, tarlalar, yeni ağaçlar, kıyı köpüğü, şok elmaslı alev, mercek parlaması. *Nereden:* Ayarlar → Grafik → Gelişmiş görsel.
 - **Apronda insanlar:** V3.44: teknisyenler uçakların yanında çalışır ya da platformlar arasında yürür, işaretçi lider platformun önünde çubuklarını sallar, çevrimiçi pilotlar kendi uçaklarının yanında durur. Düşük grafikte sayı azalır. *Nereden:* Kariyer → Filo → apron.
 
 ## Hesap ve kayıt

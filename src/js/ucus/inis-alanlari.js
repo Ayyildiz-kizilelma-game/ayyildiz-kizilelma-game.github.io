@@ -103,7 +103,7 @@ function update(dt){
   obstacleStep();
   // world bounds
   const lim=Math.max(Math.abs(S.pos.x),Math.abs(S.pos.z));
-  if(lim>16500){ toast('Alan dışı — yeniden konumlandırıldın','#ffc24a'); resetFlight('air'); }
+  if(lim>16500&&!(S.pos.z<0&&S.pos.z>-41000&&Math.abs(S.pos.x)<11000)){   /* V3.49: kuzeyde Kapadokya'ya açık koridor */ toast('Alan dışı — yeniden konumlandırıldın','#ffc24a'); resetFlight('air'); }
 
   if(!S.crashed){
     if(MS.rings&&rings.length) checkRing(prevPos,S.pos);

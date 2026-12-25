@@ -32,7 +32,7 @@ function buildSurroundings(){
     for(let i=0;i<5000;i++){ const v=q(); x.fillStyle=v<0.5?'rgba(40,70,25,0.12)':'rgba(170,200,110,0.12)'; x.fillRect(q()*W,q()*H,1+q()*2,2+q()*4); }
     x.fillStyle='rgba(255,255,230,0.035)'; x.fillRect(0,0,W/2,H); },[1,1]);
   grass.repeat.set(1/24,1/24);
-  const gm=new THREE.MeshLambertMaterial({map:grass}); gm.userData.flat=true;
+  const gm=new THREE.MeshLambertMaterial({map:grass,color:0x9c9a8c}); gm.userData.flat=true;
   /* mowed only inside the fence: the edge of the cut grass follows the fence line */
   const gshape=new THREE.Shape(); rrPath(-572,292,-1672,1672,110,20).forEach(function(p,i){ if(i===0) gshape.moveTo(p[0],-p[1]); else gshape.lineTo(p[0],-p[1]); });
   const gg=new THREE.ShapeGeometry(gshape); gg.rotateX(-Math.PI/2);
@@ -115,7 +115,7 @@ function buildSurroundings(){
   const vb=bakeGroup(vg); vb.children.slice().forEach(function(m){ scene.add(m); }); vg.traverse(function(o){ if(o.isMesh) o.geometry.dispose(); });
   /* ---- fields north of the base */
   const fieldTex=function(base,line){ return apTex(64,64,function(x,W,H){ x.fillStyle=base; x.fillRect(0,0,W,H); x.fillStyle=line; for(let i=0;i<W;i+=8) x.fillRect(i,0,3,H); },[6,6]); };
-  const fmats=[['#c9b25a','rgba(150,120,40,0.5)'],['#7aa04a','rgba(60,100,40,0.5)'],['#8a6a48','rgba(70,50,30,0.6)'],['#a6b65a','rgba(110,130,50,0.5)']].map(function(c){ const m=new THREE.MeshLambertMaterial({map:fieldTex(c[0],c[1]),polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}); m.userData.flat=true; return m; });
+  const fmats=[['#a08c48','rgba(150,120,40,0.5)'],['#5c7438','rgba(60,100,40,0.5)'],['#8a6a48','rgba(70,50,30,0.6)'],['#80894a','rgba(110,130,50,0.5)']].map(function(c){ const m=new THREE.MeshLambertMaterial({map:fieldTex(c[0],c[1]),polygonOffset:true,polygonOffsetFactor:-2,polygonOffsetUnits:-4}); m.userData.flat=true; return m; });
   const fieldGroups=fmats.map(function(){ return []; });
   for(let k=0,placed=0;k<400&&placed<46;k++){
     const x=-1500+r()*2400, z=-3700+r()*1700; if(Math.hypot(x-V.x,z-V.z)<230||Math.hypot(x,z)<1950) continue;

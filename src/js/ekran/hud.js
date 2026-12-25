@@ -295,7 +295,7 @@ function drawHUD(){
       if(!S.onGround && S.speed<(CUR.stall[0]+(CUR.stall[1]-CUR.stall[0])*0.55)){ if(blink) tx('STOL',cx,wy,28,'center',AMB); wy+=32*sc; }
       if(!S.onGround && S.gear && S.speed>CUR.gearV){ tx('İNİŞ TAKIMI HIZI AŞTI',cx,wy,16,'center',AMB); wy+=22*sc; }
       const lim=Math.max(Math.abs(S.pos.x),Math.abs(S.pos.z));
-      if(lim>13500){ if(blink) tx('ALAN SINIRI — ADAYA DÖN',cx,wy,22,'center',AMB); wy+=28*sc; }
+      if(lim>13500&&!(S.pos.z<0&&S.pos.z>-39500&&Math.abs(S.pos.x)<9500)){ if(blink) tx('ALAN SINIRI — ADAYA DÖN',cx,wy,22,'center',AMB); wy+=28*sc; }
     }
   }
   if(MS.recon && M.scanT>0 && !M.done){

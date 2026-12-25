@@ -141,6 +141,7 @@ Bu belge şunları bir arada tutar: şu anki durum, sıradaki sürümler, kurall
 | V3.46 | Mağaza M0 — ürün şeması: bütün mağaza ürünleri tek veri listesinde (veri/urunler-veri.js: kod, ad, sınıf, kategori, araçlar, boyalar, fiyat, tarih, durum); STORE, paket boyaları ve Akçe fiyatları buradan kurulur; yönetici panelinde ürün denetimi | ✅ |
 | V3.47 | Mağaza M2 — gemi ve kara aracı boyaları: Müze Mağaza'nın Deniz ve Kara sekmelerinde kaplama paketleri ve tek boyalar (kara: orman, çöl, kentsel, kış, gece dijitali, tören yeşili; gemi: Ege grisi, lacivert, gece grisi, kırık desen, dijital deniz, kıyı kamuflajı); platformda önizleme, "Araca uygula", sürülen tank, zırhlı araç ve gemide görünür (borda numarası kalır) | ✅ |
 | V3.48 | Filo apronu: gösteri kolu artık her ~25 saniyede değil, yalnız önemli anlarda geçer (haftalık hedef, ortak uçuş saati, üs seviyesi); kamera o an kolu izler, oyuncu sürüklerse kamera ona kalır | ✅ |
+| V3.49 | Görsel Paket 3 ve Kapadokya: güneşe göre parlayan yükseklikli atmosfer pusu, 3B hacimden pişirilmiş altı yönlü ışıklı bulutlar, sirrus ve Samanyolu, tarla parselleri, yeni ağaçlar, kıyı köpüğü ve turkuaz sığlık, şok elmaslı alev, mercek parlaması; kuzeyde yeni bölge Kapadokya (Erciyes, peribacaları, köy, pist, 130 balon) ve "Balon festivali" görevi | ✅ |
 | Sonra | Gelir yolu 3 — Google Play satın alımları (Play Billing; Akçe paketleri dahil) ve sunucu doğrulaması; listenin en sonunda (oyuncu kararı, 24 Kasım) | |
 
 **Model serisinin kuralları:**

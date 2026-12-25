@@ -3,9 +3,9 @@
    beacons after dark; plus ambient sound (surf near the shore, wind, gulls, crickets at night). */
 const TOD={h:13, last:-1, stars:null, moon:null, sun0:SUN.clone(), presets:{dawn:6.4, day:13, dusk:17.6, night:23.2}};
 const TODC={
-  day:  {sun:0xfff0d6, si:1.25, hs:0xc4e0ff, hg:0x56653f, hi:0.72, top:0x2c68a8, mid:0x87b6de, hor:0xc2d8e8, fog:0xcfe0ec, water:0x2a7aa8, cloud:0xffffff},
-  gold: {sun:0xffb36a, si:1.05, hs:0xffd6b0, hg:0x4a4436, hi:0.52, top:0x3a5c96, mid:0xe7a477, hor:0xf3c08e, fog:0xe7c3a2, water:0x3a6e8e, cloud:0xffd2b4},
-  night:{sun:0x9fb4ff, si:0.22, hs:0x34477a, hg:0x0e1218, hi:0.26, top:0x040a18, mid:0x0a1730, hor:0x17263f, fog:0x0f1828, water:0x0d2236, cloud:0x3a4558}
+  day:  {sun:0xfff0d6, si:1.42, hs:0xb4d2f5, hg:0x5a5f45, hi:0.70, top:0x2c68a8, mid:0x87b6de, hor:0xc2d8e8, fog:0xcfe0ec, water:0x2a7aa8, cloud:0xffffff},
+  gold: {sun:0xffb36a, si:1.05, hs:0xffd6b0, hg:0x5a4e3e, hi:0.66, top:0x33538c, mid:0xc98f7e, hor:0xf0b17c, fog:0xd9ab8c, water:0x3a6e8e, cloud:0xffd2b4},
+  night:{sun:0xa9bdff, si:0.85, hs:0x5a74a8, hg:0x2a3240, hi:0.72, top:0x070c18, mid:0x101c34, hor:0x2a3c58, fog:0x202f47, water:0x183246, cloud:0x3a4558}
 };
 const _ca=new THREE.Color(), _cb=new THREE.Color();
 function todMix(k,a,b,t){ return _ca.setHex(TODC[a][k]).lerp(_cb.setHex(TODC[b][k]),t); }

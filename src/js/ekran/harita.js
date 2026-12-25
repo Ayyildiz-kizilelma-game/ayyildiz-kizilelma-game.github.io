@@ -51,7 +51,7 @@ const KCOL={air:'#7fd0ff',navy:'#5aa0ff',army:'#9fd36a',town:'#ffd27a',city:'#ff
 /* draw the map (full screen or minimap) into a 2D context */
 function drawMap(x,W,H,mini){
   x.save(); x.fillStyle='#1a3d55'; x.fillRect(0,0,W,H);
-  const img=mapImage(), a=mapToScreen(-MAP_W/2,-MAP_W/2,W,H), s=MAP_W*MAPV.scale; x.imageSmoothingEnabled=true; x.drawImage(img,a[0],a[1],s,s);
+  const img=mapImage(), a=mapToScreen(-MAP_W/2,-MAP_W/2,W,H), s=MAP_W*MAPV.scale; x.imageSmoothingEnabled=true; x.drawImage(img,a[0],a[1],s,s); if(typeof kapMapImage==='function'){ const kb=mapToScreen(KAP.x0,KAP.z0,W,H), ks=14000*MAPV.scale; if(kb[1]+ks>0&&kb[1]<H&&kb[0]+ks>0&&kb[0]<W) x.drawImage(kapMapImage(),kb[0],kb[1],ks,ks); }
   const line=function(pts,col,w){ if(!pts||pts.length<2) return; x.strokeStyle=col; x.lineWidth=w; x.beginPath(); pts.forEach(function(p,i){ const q=mapToScreen(p[0],p[1],W,H); if(i) x.lineTo(q[0],q[1]); else x.moveTo(q[0],q[1]); }); x.stroke(); };
   const roads=[ENV.road].concat(EXTRA_ROADS); roads.forEach(function(r){ line(r,'rgba(60,60,60,0.85)',mini?1.5:2.5); });
   line([[SOUTH.bx,SOUTH.zN],[SOUTH.bx,SOUTH.zS]],'#d83a2a',mini?2:3.5);

@@ -1,6 +1,13 @@
 # Değişiklik Günlüğü — Ay Yıldız: Hedef Kızıl Elma
 Biçim: `## Vx.xx — tarih`. Her güncellemede sürüm numarası artırılır (`bump_version.py`).
 
+## V3.49 — 2026-12-25 · Kapadokya ve Görsel Paket 3
+- **Yeni bölge: Kapadokya.** Ana adanın 30 km kuzeyinde 14 × 14 km: karlı **Erciyes**, peribacalı vadiler, kaya kale, taş köy, nehir ve iniş yapılabilen bir pist. Gökyüzünde 130 sıcak hava balonu (telefonda 70); gece içlerinden aydınlanırlar. Uçarak ya da Harita (M) → Kapadokya ile gidilir; yürüyerek de gezilir.
+- **Yeni görev: Balon festivali.** Gün doğumunda 12 altın balonun yanından sırayla geç; 4 dakikanın altı üç yıldız.
+- **Görsel Paket 3** (Yüksek ve Ultra; Ayarlar → Grafik → Gelişmiş görsel ile kapatılır): güneşe bakınca parlayan, yükseldikçe berraklaşan atmosfer; altı yönden ışık alan hacimli bulutlar; ince sirrus; gece Samanyolu ve titreşen yıldızlar.
+- Arazide tarla parselleri, orman lekeleri, katmanlı kaya ve kayan bulut gölgeleri; koni ağaçların yerine ladin, çam ve meşeler; ağaç sayısı neredeyse iki kat.
+- Denizde turkuaz sığlık, kıyıya vuran köpük; art yakıcıda şok elmaslı yumuşak alev; güneşte mercek parlaması. Parlak yüzeyler artık bembeyaz kesilmez, gece daha okunur.
+
 ## V3.48 — 2026-12-11 · Filo: gösteri yalnız önemli anlarda
 - **Filo apronu:** gösteri kolu (Hürjetler) artık her 25 saniyede bir geçip kamerayı almıyor. Yalnız önemli anlarda geçer: haftalık filo hedefine ulaşınca, ortak uçuş saati gelince ve üs seviye atlayınca.
 - O anlarda kamera kolu izler; kamerayı parmakla sürüklersen gösteri boyunca kamera sende kalır.
